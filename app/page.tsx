@@ -19,22 +19,22 @@ export default function Home() {
       <div className="site-grid pointer-events-none fixed inset-0 opacity-30" />
       <SiteHeader />
 
-      <section className="radman-hero relative isolate mx-auto grid min-h-[690px] max-w-7xl items-center gap-10 overflow-hidden px-5 pb-24 pt-16 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:pt-20">
+      <section className="radman-hero relative isolate mx-auto grid min-h-[calc(100svh-112px)] max-w-7xl items-center gap-5 overflow-hidden px-5 py-7 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:gap-4 lg:px-10 lg:py-5">
         <div className="hero-bubbles pointer-events-none absolute inset-0" aria-hidden="true">
-          <span className="bubble bubble-a" /><span className="bubble bubble-b" /><span className="bubble bubble-c" /><span className="bubble bubble-d" /><span className="bubble bubble-e" /><span className="bubble bubble-f" /><span className="bubble bubble-g" /><span className="bubble bubble-h" /><span className="bubble bubble-i" /><span className="bubble bubble-j" /><span className="bubble bubble-k" /><span className="bubble bubble-l" />
+          {Array.from({ length: 32 }, (_, i) => <span key={i} className={`bubble bubble-${i + 1}`} />)}
         </div>
         <div className="relative z-10">
-          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/[.07] px-4 py-2 text-xs text-[#E5C76B]"><span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_12px_#00d4ff]" /> شریک فناوری و تحول دیجیتال سازمان‌ها</div>
-          <h1 className="max-w-3xl text-4xl font-black leading-[1.5] tracking-tight sm:text-6xl lg:text-[4.1rem]">زیرساختی هوشمند،<br /><span className="bg-gradient-to-l from-[#F0D47A] via-[#D4AF37] to-[#00D4FF] bg-clip-text text-transparent">آینده‌ای مطمئن.</span></h1>
-          <p className="mt-7 max-w-xl text-base leading-9 text-white/60 sm:text-lg">از طراحی و امن‌سازی زیرساخت تا توسعه راهکارهای دیجیتال؛ رادمان فناوری را یکپارچه، قابل اتکا و هم‌مسیر با اهداف راهبردی کسب‌وکار شما می‌سازد.</p>
-          <div className="mt-9 flex flex-wrap items-center gap-3"><a href="/services" className="rounded-full bg-gradient-to-l from-[#D4AF37] to-[#F0D47A] px-7 py-4 text-sm font-bold text-[#10140e] shadow-[0_12px_35px_rgba(212,175,55,.16)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(212,175,55,.25)]">کشف راهکارهای رادمان <span className="mr-3">←</span></a><a href="#about" className="rounded-full border border-white/15 bg-white/[.025] px-7 py-4 text-sm text-white/75 transition hover:border-[#00D4FF]/40 hover:text-[#00D4FF]">چرا رادمان؟</a></div>
-          <div className="mt-14 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6">
+          <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/[.07] px-4 py-2 text-xs text-[#E5C76B]"><span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_12px_#00d4ff]" /> شریک فناوری و تحول دیجیتال سازمان‌ها</div>
+          <h1 className="max-w-3xl text-4xl font-black leading-[1.35] tracking-tight sm:text-5xl lg:text-[3.55rem]">زیرساختی هوشمند،<br /><span className="bg-gradient-to-l from-[#F0D47A] via-[#D4AF37] to-[#00D4FF] bg-clip-text text-transparent">آینده‌ای مطمئن.</span></h1>
+          <p className="mt-4 max-w-xl text-sm leading-8 text-white/60 sm:text-base">از طراحی و امن‌سازی زیرساخت تا توسعه راهکارهای دیجیتال؛ رادمان فناوری را یکپارچه، قابل اتکا و هم‌مسیر با اهداف راهبردی کسب‌وکار شما می‌سازد.</p>
+          <div className="mt-6 flex flex-wrap items-center gap-3"><a href="/services" className="rounded-full bg-gradient-to-l from-[#D4AF37] to-[#F0D47A] px-7 py-4 text-sm font-bold text-[#10140e] shadow-[0_12px_35px_rgba(212,175,55,.16)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(212,175,55,.25)]">کشف راهکارهای رادمان <span className="mr-3">←</span></a><a href="#about" className="rounded-full border border-white/15 bg-white/[.025] px-7 py-4 text-sm text-white/75 transition hover:border-[#00D4FF]/40 hover:text-[#00D4FF]">چرا رادمان؟</a></div>
+          <div className="mt-7 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6">
             <div><p className="text-sm font-bold text-[#E5C76B]">یکپارچه</p><p className="mt-1 text-[11px] text-white/40">از مشاوره تا اجرا</p></div>
             <div><p className="text-sm font-bold text-[#E5C76B]">امن و پایدار</p><p className="mt-1 text-[11px] text-white/40">با نگاه بلندمدت</p></div>
             <div><p className="text-sm font-bold text-[#E5C76B]">متناسب شما</p><p className="mt-1 text-[11px] text-white/40">راهکار بر اساس نیاز</p></div>
           </div>
         </div>
-        <div className="hero-visual relative mx-auto flex aspect-square w-full max-w-[510px] items-center justify-center" aria-label="تصویر مفهومی شبکه‌ای از زیرساخت هوشمند">
+        <div className="hero-visual relative mx-auto flex aspect-square w-full max-w-[430px] items-center justify-center" aria-label="تصویر مفهومی شبکه‌ای از زیرساخت هوشمند">
           <div className="hero-visual-halo absolute inset-[8%] rounded-full" />
           <div className="hero-orbit hero-orbit-one absolute inset-[8%] rounded-full border border-[#00D4FF]/20" />
           <div className="hero-orbit hero-orbit-two absolute inset-[19%] rounded-full border border-dashed border-[#D4AF37]/25" />
@@ -52,8 +52,10 @@ export default function Home() {
             </div>
             <span className="absolute -bottom-3 rounded-full border border-[#D4AF37]/30 bg-[#101A29] px-4 py-1.5 text-[9px] tracking-[.28em] text-[#E5C76B]" dir="ltr">INTELLIGENT SYSTEMS</span>
           </div>
-          <div className="hero-float-card absolute right-0 top-[17%] rounded-2xl border border-white/10 bg-[#101D2D]/90 px-4 py-3 shadow-xl backdrop-blur-xl"><span className="block text-[9px] tracking-[.2em] text-[#00D4FF]" dir="ltr">SECURE NETWORK</span><span className="mt-1 block text-xs text-white/75">شبکه امن و یکپارچه</span></div>
-          <div className="hero-float-card hero-float-card-delay absolute bottom-[17%] left-0 rounded-2xl border border-white/10 bg-[#101D2D]/90 px-4 py-3 shadow-xl backdrop-blur-xl"><span className="block text-[9px] tracking-[.2em] text-[#E5C76B]" dir="ltr">DIGITAL GROWTH</span><span className="mt-1 block text-xs text-white/75">رشد در مسیر تحول دیجیتال</span></div>
+          <div className="hero-float-card absolute right-0 top-[12%] rounded-2xl border border-white/10 bg-[#101D2D]/90 px-3 py-2.5 shadow-xl backdrop-blur-xl"><span className="block text-[8px] tracking-[.18em] text-[#00D4FF]" dir="ltr">SECURE NETWORK</span><span className="mt-1 block text-[11px] text-white/75">شبکه امن و یکپارچه</span></div>
+          <div className="hero-float-card hero-float-card-delay absolute bottom-[12%] left-0 rounded-2xl border border-white/10 bg-[#101D2D]/90 px-3 py-2.5 shadow-xl backdrop-blur-xl"><span className="block text-[8px] tracking-[.18em] text-[#E5C76B]" dir="ltr">WEB DESIGN</span><span className="mt-1 block text-[11px] text-white/75">طراحی وب و تجربه دیجیتال</span></div>
+          <div className="hero-float-card hero-float-card-third absolute left-[2%] top-[15%] rounded-2xl border border-white/10 bg-[#101D2D]/90 px-3 py-2.5 shadow-xl backdrop-blur-xl"><span className="block text-[8px] tracking-[.18em] text-[#E5C76B]" dir="ltr">WEB DEVELOPMENT</span><span className="mt-1 block text-[11px] text-white/75">توسعه وب‌سایت و سامانه</span></div>
+          <div className="hero-float-card hero-float-card-fourth absolute bottom-[13%] right-[1%] rounded-2xl border border-white/10 bg-[#101D2D]/90 px-3 py-2.5 shadow-xl backdrop-blur-xl"><span className="block text-[8px] tracking-[.18em] text-[#00D4FF]" dir="ltr">LEARNING HUB</span><span className="mt-1 block text-[11px] text-white/75">آموزش و توانمندسازی</span></div>
         </div>
         <div className="absolute bottom-0 left-5 right-5 h-px bg-gradient-to-l from-transparent via-white/15 to-transparent sm:left-8 sm:right-8 lg:left-10 lg:right-10" />
       </section>
