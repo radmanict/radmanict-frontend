@@ -1244,3 +1244,77 @@ html[data-theme="dark"] .radman-feature-card:hover {
 @media (max-width:1023px) {
   [data-admin-ui] aside { box-shadow:12px 0 42px rgba(15,35,52,.2) !important; }
 }
+
+
+/* Admin workspace refinement — scoped, calm and compact */
+[data-admin-ui] {
+  --admin-bg: #f4f6f9;
+  --admin-panel: #ffffff;
+  --admin-line: #e6eaf0;
+  --admin-ink: #263548;
+  --admin-muted: #748195;
+}
+[data-admin-ui] main {
+  color: var(--admin-ink) !important;
+}
+[data-admin-ui] main > div:first-child {
+  color: var(--admin-ink);
+}
+[data-admin-ui] main section:not([data-admin-hero]) {
+  border-color: var(--admin-line) !important;
+}
+[data-admin-ui] main input:not([type="checkbox"]),
+[data-admin-ui] main textarea,
+[data-admin-ui] main select {
+  min-height: 38px !important;
+  border: 1px solid #dfe5ec !important;
+  border-radius: 9px !important;
+  background: #f8fafc !important;
+  color: #263548 !important;
+  padding: 8px 11px !important;
+  font-size: 12px !important;
+  line-height: 1.65 !important;
+  box-shadow: none !important;
+}
+[data-admin-ui] main textarea { min-height: 88px !important; }
+[data-admin-ui] main input:focus,
+[data-admin-ui] main textarea:focus,
+[data-admin-ui] main select:focus {
+  border-color: #80aaa5 !important;
+  background: #fff !important;
+  outline: 0 !important;
+  box-shadow: 0 0 0 3px rgba(15,118,110,.08) !important;
+}
+[data-admin-ui] main label > span,
+[data-admin-ui] main label {
+  color: #526176;
+}
+[data-admin-ui] main article {
+  border-color: #e7ebf0 !important;
+  background: #fbfcfd !important;
+  border-radius: 13px !important;
+}
+[data-admin-ui] main section.rounded-\[25px\] {
+  border-radius: 16px !important;
+  background: #fff !important;
+  box-shadow: 0 3px 14px rgba(25,42,62,.035) !important;
+}
+[data-admin-ui] main section.rounded-\[25px\] > div.border-b {
+  border-color: #edf0f4 !important;
+}
+[data-admin-ui] main section.rounded-\[25px\] > div.grid {
+  padding: 18px !important;
+}
+[data-admin-ui] main button {
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+[data-admin-ui] main button:not([disabled]) {
+  cursor: pointer;
+}
+[data-admin-ui] aside .bg-\[\#D4AF37\]\/\[\.035\] {
+  background: transparent !important;
+}
+@media (max-width: 640px) {
+  [data-admin-ui] main { padding-inline: 12px !important; }
+  [data-admin-ui] main section.rounded-\[25px\] > div.grid { padding: 14px !important; }
+}
