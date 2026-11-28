@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 
 const links = [
   { label: "صفحه اصلی", href: "/" },
@@ -11,6 +12,9 @@ const links = [
   { label: "وبلاگ", href: "/blog" },
   { label: "ارتباط با ما", href: "/#contact" },
 ];
+
+function UserIcon() { return <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.3 3.2-5 7-5s6.3 1.7 7 5"/></svg>; }
+function UserPlusIcon() { return <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.6-3.2 2.7-4.8 6.2-4.8 1.4 0 2.6.3 3.5.8M18 8v8m-4-4h8"/></svg>; }
 
 function SearchIcon() {
   return <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>;
@@ -70,7 +74,7 @@ export default function SiteHeader() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-7 lg:px-9">
         <div className="flex min-h-[92px] flex-wrap items-center justify-between gap-4 py-4">
           <a href="/" aria-label="رادمان، صفحه اصلی" className="group flex shrink-0 items-center gap-3">
-            <span className="relative grid h-[58px] w-[58px] place-items-center rounded-2xl border border-[#00D4FF]/20 bg-gradient-to-br from-white/[.09] to-transparent shadow-[0_8px_24px_rgba(0,0,0,.14)] transition duration-300 group-hover:-translate-y-0.5 group-hover:border-[#00D4FF]/50">
+            <span className={`relative grid h-[58px] w-[58px] place-items-center rounded-2xl border shadow-[0_8px_24px_rgba(0,0,0,.18)] transition duration-300 group-hover:-translate-y-0.5 ${theme === "dark" ? "border-[#00D4FF]/25 bg-gradient-to-br from-white/[.09] to-[#07111F]/90 group-hover:border-[#00D4FF]/55" : "border-[#00D4FF]/45 bg-gradient-to-br from-[#16324A] to-[#071522] ring-1 ring-[#D4AF37]/35 group-hover:border-[#00D4FF]/75"}`}>
               <img src="/brand/radman-mark.svg" alt="نشان رادمان" className="h-12 w-12 object-contain" />
             </span>
             <span dir="ltr" className="leading-tight">
@@ -80,10 +84,10 @@ export default function SiteHeader() {
             </span>
           </a>
 
-          <div className="order-3 relative w-full flex-1 sm:order-none sm:max-w-[440px]">
+          <div className="order-3 relative w-full flex-1 sm:order-none sm:max-w-[520px]">
             <form onSubmit={(event) => { event.preventDefault(); if (matches[0]) window.location.href = matches[0].href; }} className="relative">
               <span className={`pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 ${theme === "dark" ? "text-[#00D4FF]/80" : "text-[#168AA5]"}`}><SearchIcon /></span>
-              <input value={query} onChange={(event) => setQuery(event.target.value)} onFocus={() => setFocused(true)} onBlur={() => window.setTimeout(() => setFocused(false), 140)} placeholder="جستجو در خدمات و راهکارهای رادمان..." aria-label="جستجو در سایت" className={`h-[50px] w-full rounded-2xl border pr-12 pl-4 text-sm outline-none transition-all duration-300 focus:ring-4 ${theme === "dark" ? "border-white/10 bg-[#07111F]/65 text-white placeholder:text-white/35 focus:border-[#00D4FF]/55 focus:ring-[#00D4FF]/[.08]" : "border-slate-200 bg-slate-100/80 text-slate-800 placeholder:text-slate-400 focus:border-cyan-600/50 focus:ring-cyan-600/[.08]"}`} />
+              <input value={query} onChange={(event) => setQuery(event.target.value)} onFocus={() => setFocused(true)} onBlur={() => window.setTimeout(() => setFocused(false), 140)} placeholder="جستجو در خدمات و راهکارهای رادمان..." aria-label="جستجو در سایت" className={`h-[50px] w-full rounded-2xl border pr-12 pl-4 text-xs outline-none transition-all duration-300 focus:ring-4 ${theme === "dark" ? "border-white/10 bg-[#07111F]/65 text-white placeholder:text-white/35 focus:border-[#00D4FF]/55 focus:ring-[#00D4FF]/[.08]" : "border-slate-200 bg-slate-100/80 text-slate-800 placeholder:text-slate-400 focus:border-cyan-600/50 focus:ring-cyan-600/[.08]"}`} />
               <kbd className={`absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-lg border px-2 py-1 text-[10px] sm:block ${theme === "dark" ? "border-white/10 text-white/30" : "border-slate-200 text-slate-400"}`}>جستجو</kbd>
             </form>
             {focused && <div className={`absolute right-0 left-0 top-[calc(100%+10px)] z-50 overflow-hidden rounded-2xl border p-2 shadow-2xl backdrop-blur-2xl ${theme === "dark" ? "border-white/10 bg-[#101E30]/95" : "border-slate-200 bg-white/95"}`}>
@@ -102,10 +106,15 @@ export default function SiteHeader() {
         </div>
 
         <nav aria-label="منوی اصلی" className={`relative flex min-h-[58px] items-center gap-1 overflow-x-auto border-t py-2 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${theme === "dark" ? "border-white/[.08]" : "border-slate-200/80"}`}>
-          {links.map((item, index) => <a key={item.href} href={item.href} className={`group relative shrink-0 rounded-xl px-4 py-3 font-semibold transition-all duration-300 ${theme === "dark" ? (index === 0 ? "text-[#F0D47A]" : "text-white/65 hover:text-[#55DDF4]") : (index === 0 ? "text-cyan-800" : "text-slate-600 hover:text-cyan-800")}`}>
-            {item.label}
-            {index === 0 && <span className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />}
-          </a>)}
+          {links.map((item) => {
+            const active = item.href === "/"
+              ? pathname === "/"
+              : !item.href.includes("#") && (pathname === item.href || pathname.startsWith(`${item.href}/`));
+            return <a key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`group relative shrink-0 rounded-xl px-4 py-3 font-semibold transition-all duration-300 ${active ? (theme === "dark" ? "text-[#F0D47A]" : "text-[#087E9A]") : (theme === "dark" ? "text-white/65 hover:text-[#55DDF4]" : "text-slate-600 hover:text-cyan-800")}`}>
+              {item.label}
+              {active && <span className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />}
+            </a>;
+          })}
         </nav>
       </div>
       <div className={`pointer-events-none absolute inset-x-8 -bottom-5 h-8 rounded-full blur-2xl ${theme === "dark" ? "bg-[#00D4FF]/[.10]" : "bg-cyan-700/[.08]"}`} />
