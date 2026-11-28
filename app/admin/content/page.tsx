@@ -41,7 +41,7 @@ function SectionHeading({ number, eyebrow, title, description, icon }: { number:
   </div>;
 }
 
-export default function ContentManagementPage() {
+export default function ContentManagementPage({ section = "header" }: { section?: "header" | "hero" }) {
   const [content, setContent] = useState<SiteContent>(emptyContent);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -62,8 +62,15 @@ export default function ContentManagementPage() {
   function updateHero<K extends keyof SiteContent["hero"]>(key: K, value: SiteContent["hero"][K]) {
     setContent((current) => ({ ...current, hero: { ...current.hero, [key]: value } }));
   }
-  function updateHeroCard(group: "feature_cards" | "callout_cards", index: number, key: "icon" | "title" | "description" | "href" | "enabled", value: string | boolean) {
+  function updateHeroCard(group: "feature_cards" | "callout_cards", index: number, key: "icon" | "title" | "description" | "href" | "enabled" | "font_family", value: string | boolean) {
     setContent((current) => ({ ...current, hero: { ...current.hero, [group]: current.hero[group].map((card, i) => i === index ? { ...card, [key]: value } : card) } }));
+  }
+  function addHeroCard(group: "feature_cards" | "callout_cards") {
+    const card = { icon: "sparkles", title: "عنوان جدید", description: "توضیحات کوتاه", href: "/services", enabled: true, font_family: "IRANSans" };
+    setContent((current) => ({ ...current, hero: { ...current.hero, [group]: [...current.hero[group], card] } }));
+  }
+  function removeHeroCard(group: "feature_cards" | "callout_cards", index: number) {
+    setContent((current) => ({ ...current, hero: { ...current.hero, [group]: current.hero[group].filter((_, i) => i !== index) } }));
   }
   async function save() {
     setSaving(true); setError(""); setSuccess("");
@@ -83,7 +90,7 @@ export default function ContentManagementPage() {
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-[.16]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)", backgroundSize: "34px 34px", maskImage: "linear-gradient(135deg,black,transparent 75%)" }} />
       <div className="pointer-events-none absolute -left-16 -top-20 -z-10 h-64 w-64 rounded-full border border-[#D4AF37]/10" /><div className="pointer-events-none absolute -left-8 -top-12 -z-10 h-48 w-48 rounded-full border border-[#D4AF37]/10" />
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <div className="max-w-2xl"><div className="flex items-center gap-2"><span className="h-px w-7 bg-[#D4AF37]" /><p className="text-[9px] font-bold tracking-[.25em] text-[#E8CD79]" dir="ltr">WEBSITE CONTENT STUDIO</p></div><h1 className="mt-4 text-2xl font-black leading-relaxed text-white sm:text-3xl">استودیوی مدیریت محتوا</h1><p className="mt-2 max-w-xl text-[11px] leading-7 text-slate-400 sm:text-xs">تمام بخش‌های وب‌سایت را از یک فضای یکپارچه، دقیق و حرفه‌ای مدیریت کنید. تغییرات پس از ذخیره در پایگاه داده ثبت می‌شوند.</p></div>
+        <div className="max-w-2xl"><div className="flex items-center gap-2"><span className="h-px w-7 bg-[#D4AF37]" /><p className="text-[9px] font-bold tracking-[.25em] text-[#E8CD79]" dir="ltr">WEBSITE CONTENT STUDIO</p></div><h1 className="mt-4 text-2xl font-black leading-relaxed text-white sm:text-3xl">{section === "header" ? "مدیریت هدر و منو" : "مدیریت Hero و کارت‌ها"}</h1><p className="mt-2 max-w-xl text-[11px] leading-7 text-slate-400 sm:text-xs">تمام بخش‌های وب‌سایت را از یک فضای یکپارچه، دقیق و حرفه‌ای مدیریت کنید. تغییرات پس از ذخیره در پایگاه داده ثبت می‌شوند.</p></div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="rounded-2xl border border-white/[.09] bg-black/15 px-4 py-3"><p className="text-[8px] tracking-[.15em] text-slate-500" dir="ltr">ACTIVE SECTIONS</p><p className="mt-1 text-lg font-black text-white">02 <span className="text-[9px] font-medium text-slate-500">/ 07</span></p></div>
           <button onClick={save} disabled={saving} className="inline-flex items-center gap-2 rounded-[13px] bg-gradient-to-l from-[#D4AF37] to-[#F1D98A] px-5 py-3.5 text-[11px] font-black text-[#101820] shadow-[0_8px_24px_rgba(212,175,55,.16)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(212,175,55,.22)] disabled:cursor-wait disabled:opacity-60"><span className="text-base">↥</span>{saving ? "در حال ذخیره..." : "ذخیره همه تغییرات"}</button>
@@ -99,7 +106,7 @@ export default function ContentManagementPage() {
 
     <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_250px]">
       <div className="min-w-0 space-y-5">
-        <section id="header" className="scroll-mt-28 overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
+        {section === "header" && <section id="header" className="scroll-mt-28 overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
           <SectionHeading number="01" eyebrow="GLOBAL HEADER" title="هدر و هویت برند" description="نام تجاری، نشان برند و پیوندهای منوی اصلی وب‌سایت" icon="⌑" />
           <div className="grid gap-5 p-5 sm:grid-cols-2 sm:p-8">
             <Field label="نام برند" value={content.header.brand_name} onChange={(v) => updateHeader("brand_name", v)} dir="ltr" />
@@ -110,8 +117,9 @@ export default function ContentManagementPage() {
             <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-[12px] font-bold text-white">پیوندهای منوی اصلی</h3><p className="mt-1 text-[9px] text-slate-500">ترتیب این فهرست، ترتیب نمایش منو در سایت را تعیین می‌کند.</p></div><button onClick={() => updateHeader("menu", [...content.header.menu, { label: "لینک جدید", href: "/" }])} className="rounded-xl border border-[#D4AF37]/25 bg-[#D4AF37]/[.05] px-3.5 py-2.5 text-[10px] font-bold text-[#E8CD79] transition hover:bg-[#D4AF37]/[.12]">+ افزودن پیوند</button></div>
             <div className="mt-4 space-y-3">{content.header.menu.map((item, index) => <div key={index} className="grid gap-3 rounded-[16px] border border-white/[.06] bg-[#091522]/80 p-3.5 sm:grid-cols-[1fr_1.2fr_auto] sm:items-end"><Field label={`عنوان پیوند ${index + 1}`} value={item.label} onChange={(v) => updateHeader("menu", content.header.menu.map((x, i) => i === index ? { ...x, label: v } : x))} /><Field label="آدرس مقصد" value={item.href} onChange={(v) => updateHeader("menu", content.header.menu.map((x, i) => i === index ? { ...x, href: v } : x))} dir="ltr" /><button aria-label="حذف پیوند" onClick={() => updateHeader("menu", content.header.menu.filter((_, i) => i !== index))} className="h-11 rounded-xl px-3 text-[10px] text-rose-300 transition hover:bg-rose-400/10">حذف</button></div>)}</div>
           </div>
-        </section>
+        </section>}
 
+        {section === "hero" && <>
         <section id="hero" className="scroll-mt-28 overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
           <SectionHeading number="02" eyebrow="HOMEPAGE HERO" title="بخش اصلی صفحه نخست" description="عنوان، توضیحات و دکمه‌های دعوت به اقدام در ابتدای صفحه" icon="✧" />
           <div className="grid gap-5 p-5 sm:grid-cols-2 sm:p-8">
@@ -128,13 +136,14 @@ export default function ContentManagementPage() {
 
         <section id="hero-feature-cards" className="scroll-mt-28 overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
           <SectionHeading number="03" eyebrow="HERO FEATURE CARDS" title="۴ باکس زیر محتوای سمت راست" description="عنوان، توضیح، نماد، لینک و نمایش هر کارت را جداگانه مدیریت کنید." icon="▦" />
-          <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-8">{content.hero.feature_cards.map((card, index) => <article key={index} className="rounded-2xl border border-white/[.07] bg-[#091522]/75 p-4 sm:p-5"><div className="mb-4 flex items-center justify-between"><span className="text-[9px] font-bold tracking-[.18em] text-[#D4AF37]" dir="ltr">FEATURE 0{index + 1}</span><label className="flex items-center gap-2 text-[10px] text-slate-400"><input type="checkbox" checked={card.enabled} onChange={(e) => updateHeroCard("feature_cards", index, "enabled", e.target.checked)} className="accent-[#D4AF37]" />نمایش در سایت</label></div><div className="grid grid-cols-[76px_1fr] gap-3"><Field label="آیکون" value={card.icon} onChange={(v) => updateHeroCard("feature_cards", index, "icon", v)} /><Field label="عنوان" value={card.title} onChange={(v) => updateHeroCard("feature_cards", index, "title", v)} /></div><div className="mt-4 grid gap-3"><Field label="توضیح کوتاه" value={card.description} onChange={(v) => updateHeroCard("feature_cards", index, "description", v)} /><Field label="لینک مقصد" value={card.href} onChange={(v) => updateHeroCard("feature_cards", index, "href", v)} dir="ltr" /></div></article>)}</div>
+          <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-8">{content.hero.feature_cards.map((card, index) => <article key={index} className="rounded-2xl border border-white/[.07] bg-[#091522]/75 p-4 sm:p-5"><div className="mb-4 flex items-center justify-between"><span className="text-[9px] font-bold tracking-[.18em] text-[#D4AF37]" dir="ltr">FEATURE {String(index + 1).padStart(2, "0")}</span><label className="flex items-center gap-2 text-[10px] text-slate-400"><input type="checkbox" checked={card.enabled} onChange={(e) => updateHeroCard("feature_cards", index, "enabled", e.target.checked)} className="accent-[#D4AF37]" />نمایش در سایت</label></div><div className="grid grid-cols-[76px_1fr] gap-3"><IconPicker value={card.icon} onChange={(v) => updateHeroCard("feature_cards", index, "icon", v)} /><Field label="عنوان" value={card.title} onChange={(v) => updateHeroCard("feature_cards", index, "title", v)} /></div><div className="mt-4 grid gap-3"><Field label="توضیح کوتاه" value={card.description} onChange={(v) => updateHeroCard("feature_cards", index, "description", v)} /><FontPicker value={card.font_family || "IRANSans"} onChange={(v) => updateHeroCard("feature_cards", index, "font_family", v)} /><Field label="لینک مقصد" value={card.href} onChange={(v) => updateHeroCard("feature_cards", index, "href", v)} dir="ltr" /></div></article>)}</div>
         </section>
 
         <section id="hero-callout-cards" className="scroll-mt-28 overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
           <SectionHeading number="04" eyebrow="FLOATING IMAGE CARDS" title="۴ باکس شناور روی تصویر سمت چپ" description="عنوان انگلیسی، توضیح فارسی، آیکون، لینک و وضعیت نمایش کارت‌های شناور." icon="✧" />
-          <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-8">{content.hero.callout_cards.map((card, index) => <article key={index} className="rounded-2xl border border-white/[.07] bg-[#091522]/75 p-4 sm:p-5"><div className="mb-4 flex items-center justify-between"><span className="text-[9px] font-bold tracking-[.18em] text-[#D4AF37]" dir="ltr">FLOATING 0{index + 1}</span><label className="flex items-center gap-2 text-[10px] text-slate-400"><input type="checkbox" checked={card.enabled} onChange={(e) => updateHeroCard("callout_cards", index, "enabled", e.target.checked)} className="accent-[#D4AF37]" />نمایش در سایت</label></div><div className="grid grid-cols-[76px_1fr] gap-3"><Field label="آیکون" value={card.icon} onChange={(v) => updateHeroCard("callout_cards", index, "icon", v)} /><Field label="عنوان انگلیسی" value={card.title} onChange={(v) => updateHeroCard("callout_cards", index, "title", v)} dir="ltr" /></div><div className="mt-4 grid gap-3"><Field label="توضیح فارسی" value={card.description} onChange={(v) => updateHeroCard("callout_cards", index, "description", v)} /><Field label="لینک مقصد" value={card.href} onChange={(v) => updateHeroCard("callout_cards", index, "href", v)} dir="ltr" /></div></article>)}</div>
+          <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-8">{content.hero.callout_cards.map((card, index) => <article key={index} className="rounded-2xl border border-white/[.07] bg-[#091522]/75 p-4 sm:p-5"><div className="mb-4 flex items-center justify-between"><span className="text-[9px] font-bold tracking-[.18em] text-[#D4AF37]" dir="ltr">FLOATING 0{index + 1}</span><label className="flex items-center gap-2 text-[10px] text-slate-400"><input type="checkbox" checked={card.enabled} onChange={(e) => updateHeroCard("callout_cards", index, "enabled", e.target.checked)} className="accent-[#D4AF37]" />نمایش در سایت</label></div><div className="grid grid-cols-[76px_1fr] gap-3"><IconPicker value={card.icon} onChange={(v) => updateHeroCard("callout_cards", index, "icon", v)} /><Field label="عنوان انگلیسی" value={card.title} onChange={(v) => updateHeroCard("callout_cards", index, "title", v)} dir="ltr" /></div><div className="mt-4 grid gap-3"><Field label="توضیح فارسی" value={card.description} onChange={(v) => updateHeroCard("callout_cards", index, "description", v)} /><FontPicker value={card.font_family || "IRANSans"} onChange={(v) => updateHeroCard("callout_cards", index, "font_family", v)} /><Field label="لینک مقصد" value={card.href} onChange={(v) => updateHeroCard("callout_cards", index, "href", v)} dir="ltr" /></div></article>)}</div>
         </section>
+        </>}
         <div className="flex flex-col justify-between gap-3 rounded-[20px] border border-[#D4AF37]/15 bg-gradient-to-l from-[#D4AF37]/[.075] to-transparent p-5 sm:flex-row sm:items-center"><div><p className="text-[11px] font-bold text-[#E8CD79]">ذخیره‌سازی امن در سرور</p><p className="mt-1 text-[9px] leading-6 text-slate-500">اطلاعات با نشست Sanctum ارسال و در Laravel اعتبارسنجی می‌شوند.</p></div><button onClick={save} disabled={saving} className="rounded-xl bg-[#D4AF37] px-5 py-3 text-[10px] font-black text-[#101820] transition hover:brightness-110 disabled:opacity-60">{saving ? "در حال ذخیره..." : "ذخیره نهایی"}</button></div>
       </div>
 
