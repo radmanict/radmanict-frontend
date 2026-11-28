@@ -134,3 +134,6 @@ html[data-theme="dark"] .radman-callout-copy small { color: #B8C2D2; }
 /* Text glyph support for CMS-managed floating callout icons */
 .radman-callout-icon { font-size: 19px; line-height: 1; font-weight: 700; }
 @media (max-width:640px) { .radman-callout-icon { font-size: 16px; } }
+
+/* Additional CMS-created floating cards remain visible without sharing fixed slots. */
+.radman-callout-extra { position: relative !important; inset: auto !important; width: min(100%, 240px); margin: 8px 0; animation-delay: .2s; }
