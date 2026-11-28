@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getSiteContent, updateSiteContent, uploadBrandLogo } from "@/lib/admin-api";
-import type { HeroCard, SiteContent } from "@/lib/admin-api";
+import type { HeroCard, MenuItem, SiteContent } from "@/lib/admin-api";
 
 const emptyContent: SiteContent = {
   header: { brand_name: "RADMAN", brand_subtitle: "ICT SOLUTIONS", logo: "/brand/radman-mark.svg", menu: [] },
@@ -63,6 +63,8 @@ export default function ContentManagementPage({ section = "header" }: { section?
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [logoUploading, setLogoUploading] = useState(false);
+  const [menuModal, setMenuModal] = useState<null | { mode: "category" | "link" | "child"; parentIndex?: number }>(null);
+  const [menuDraft, setMenuDraft] = useState({ label: "", href: "" });
 
   useEffect(() => {
     let alive = true;
@@ -158,9 +160,55 @@ export default function ContentManagementPage({ section = "header" }: { section?
               </div>
             </div>
           </div>
-          <div className="border-t border-white/[.06] bg-black/[.09] px-5 py-5 sm:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-[12px] font-bold text-white">پیوندهای منوی اصلی</h3><p className="mt-1 text-[9px] text-slate-500">ترتیب این فهرست، ترتیب نمایش منو در سایت را تعیین می‌کند.</p></div><button onClick={() => updateHeader("menu", [...content.header.menu, { label: "لینک جدید", href: "/" }])} className="rounded-xl border border-[#D4AF37]/25 bg-[#D4AF37]/[.05] px-3.5 py-2.5 text-[10px] font-bold text-[#E8CD79] transition hover:bg-[#D4AF37]/[.12]">+ افزودن پیوند</button></div>
-            <div className="mt-4 space-y-3">{content.header.menu.map((item, index) => <div key={index} className="grid gap-3 rounded-[16px] border border-white/[.06] bg-[#091522]/80 p-3.5 sm:grid-cols-[1fr_1.2fr_auto] sm:items-end"><Field label={`عنوان پیوند ${index + 1}`} value={item.label} onChange={(v) => updateHeader("menu", content.header.menu.map((x, i) => i === index ? { ...x, label: v } : x))} /><Field label="آدرس مقصد" value={item.href} onChange={(v) => updateHeader("menu", content.header.menu.map((x, i) => i === index ? { ...x, href: v } : x))} dir="ltr" /><button aria-label="حذف پیوند" onClick={() => updateHeader("menu", content.header.menu.filter((_, i) => i !== index))} className="h-11 rounded-xl px-3 text-[10px] text-rose-300 transition hover:bg-rose-400/10">حذف</button></div>)}</div>
+          <div className="border-t border-white/[.06] bg-black/[.04] px-5 py-6 sm:px-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div><h3 className="text-[13px] font-black text-white">ساختار منوی اصلی</h3><p className="mt-1 text-[10px] leading-6 text-slate-400">منو را به‌صورت درختی بسازید؛ هر دسته می‌تواند چند پیوند زیرمجموعه داشته باشد.</p></div>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => { setMenuDraft({ label: "", href: "" }); setMenuModal({ mode: "link" }); }} className="rounded-lg border border-white/10 bg-white/[.04] px-3 py-2.5 text-[10px] font-bold text-slate-200 hover:bg-white/[.08]">+ پیوند مستقل</button>
+                <button type="button" onClick={() => { setMenuDraft({ label: "", href: "" }); setMenuModal({ mode: "category" }); }} className="rounded-lg bg-teal-700 px-3.5 py-2.5 text-[10px] font-bold text-white hover:bg-teal-600">+ دسته جدید</button>
+              </div>
+            </div>
+            <div className="mt-5 space-y-3">
+              {content.header.menu.length === 0 && <div className="rounded-xl border border-dashed border-white/15 bg-white/[.02] px-4 py-8 text-center text-[11px] text-slate-400">هنوز موردی به منو اضافه نشده است. از «دسته جدید» یا «پیوند مستقل» شروع کنید.</div>}
+              {content.header.menu.map((item, index) => <div key={index} className="overflow-hidden rounded-xl border border-white/[.09] bg-[#0B1928]/70">
+                <div className="flex flex-wrap items-center gap-3 p-3.5">
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/[.06] text-sm text-teal-300">{item.type === "category" ? "▤" : "↗"}</span>
+                  <div className="min-w-[120px] flex-1">
+                    <div className="flex flex-wrap items-center gap-2"><span className="text-[12px] font-bold text-white">{item.label}</span><span className="rounded-md bg-white/[.06] px-2 py-1 text-[8px] text-slate-400">{item.type === "category" ? "دسته منو" : "پیوند مستقل"}</span></div>
+                    <p dir="ltr" className="mt-1 truncate text-left text-[9px] text-slate-500">{item.href || (item.type === "category" ? "فقط عنوان دسته" : "")}</p>
+                  </div>
+                  {item.type === "category" && <button type="button" onClick={() => { setMenuDraft({ label: "", href: "" }); setMenuModal({ mode: "child", parentIndex: index }); }} className="rounded-lg border border-teal-500/20 px-3 py-2 text-[9px] font-bold text-teal-300 hover:bg-teal-500/10">+ افزودن زیرمنو</button>}
+                  <button type="button" disabled={index === 0} onClick={() => updateHeader("menu", content.header.menu.map((x, i, arr) => i === index ? arr[i - 1] : i === index - 1 ? arr[index] : x))} className="rounded-lg px-2 py-2 text-[10px] text-slate-400 hover:bg-white/5 disabled:opacity-20" title="انتقال به بالا">↑</button>
+                  <button type="button" disabled={index === content.header.menu.length - 1} onClick={() => updateHeader("menu", content.header.menu.map((x, i, arr) => i === index ? arr[i + 1] : i === index + 1 ? arr[index] : x))} className="rounded-lg px-2 py-2 text-[10px] text-slate-400 hover:bg-white/5 disabled:opacity-20" title="انتقال به پایین">↓</button>
+                  <button type="button" onClick={() => updateHeader("menu", content.header.menu.filter((_, i) => i !== index))} className="rounded-lg px-2 py-2 text-[10px] text-rose-300 hover:bg-rose-400/10">حذف</button>
+                </div>
+                {item.type === "category" && <div className="border-t border-white/[.06] bg-black/[.12] px-3 py-3 sm:pl-5">
+                  {(item.children || []).length === 0 && <p className="py-2 text-[9px] text-slate-500">زیرمنویی برای این دسته ثبت نشده است.</p>}
+                  {(item.children || []).map((child, childIndex) => <div key={childIndex} className="mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-white/[.06] bg-white/[.025] px-3 py-2.5 last:mb-0">
+                    <span className="text-teal-400">↳</span><div className="min-w-[110px] flex-1"><p className="text-[10px] font-semibold text-slate-200">{child.label}</p><p dir="ltr" className="mt-1 truncate text-left text-[9px] text-slate-500">{child.href}</p></div>
+                    <button type="button" disabled={childIndex === 0} onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.map((x, j, arr) => j === childIndex ? arr[j - 1] : j === childIndex - 1 ? arr[childIndex] : x) } : entry))} className="px-2 py-1 text-[10px] text-slate-400 disabled:opacity-20">↑</button>
+                    <button type="button" disabled={childIndex === item.children.length - 1} onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.map((x, j, arr) => j === childIndex ? arr[j + 1] : j === childIndex + 1 ? arr[childIndex] : x) } : entry))} className="px-2 py-1 text-[10px] text-slate-400 disabled:opacity-20">↓</button>
+                    <button type="button" onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.filter((_, j) => j !== childIndex) } : entry))} className="px-2 py-1 text-[10px] text-rose-300">حذف</button>
+                  </div>)}
+                </div>}
+              </div>)}
+            </div>
+            {menuModal && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="menu-dialog-title">
+              <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 shadow-2xl sm:p-6">
+                <div className="flex items-start justify-between gap-3"><div><p className="text-[9px] font-bold tracking-[.16em] text-teal-700" dir="ltr">MENU BUILDER</p><h3 id="menu-dialog-title" className="mt-1 text-base font-black">{menuModal.mode === "category" ? "ایجاد دسته جدید" : menuModal.mode === "child" ? "افزودن پیوند به زیرمنو" : "افزودن پیوند مستقل"}</h3><p className="mt-1 text-[10px] leading-5 text-slate-500">{menuModal.mode === "category" ? "برای گروه‌بندی لینک‌ها یک عنوان و در صورت نیاز آدرس صفحه دسته را وارد کنید." : "عنوان و آدرس مقصد این پیوند را مشخص کنید."}</p></div><button type="button" onClick={() => setMenuModal(null)} className="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-100">✕</button></div>
+                <div className="mt-5 space-y-4">
+                  <label className="block"><span className="text-[10px] font-bold text-slate-600">عنوان نمایشی</span><input autoFocus value={menuDraft.label} onChange={(e) => setMenuDraft({ ...menuDraft, label: e.target.value })} placeholder={menuModal.mode === "category" ? "مثلاً آموزش و آکادمی" : "مثلاً دوره‌های آموزشی"} className="mt-2 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs outline-none focus:border-teal-600 focus:bg-white" /></label>
+                  <label className="block"><span className="text-[10px] font-bold text-slate-600">{menuModal.mode === "category" ? "آدرس صفحه دسته (اختیاری)" : "آدرس مقصد"}</span><input dir="ltr" value={menuDraft.href} onChange={(e) => setMenuDraft({ ...menuDraft, href: e.target.value })} placeholder={menuModal.mode === "category" ? "/academy" : "/academy/courses"} className="mt-2 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-left text-xs outline-none focus:border-teal-600 focus:bg-white" /></label>
+                </div>
+                <div className="mt-6 flex justify-end gap-2"><button type="button" onClick={() => setMenuModal(null)} className="rounded-lg border border-slate-200 px-4 py-2.5 text-[10px] font-bold text-slate-600">انصراف</button><button type="button" disabled={!menuDraft.label.trim() || (menuModal.mode !== "category" && !menuDraft.href.trim())} onClick={() => {
+                  const label = menuDraft.label.trim(), href = menuDraft.href.trim();
+                  if (menuModal.mode === "category") updateHeader("menu", [...content.header.menu, { type: "category", label, href, children: [] }]);
+                  else if (menuModal.mode === "link") updateHeader("menu", [...content.header.menu, { type: "link", label, href }]);
+                  else updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex && entry.type === "category" ? { ...entry, children: [...entry.children, { type: "link", label, href }] } : entry));
+                  setMenuModal(null);
+                }} className="rounded-lg bg-teal-700 px-4 py-2.5 text-[10px] font-bold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40">افزودن به منو</button></div>
+              </div>
+            </div>}
           </div>
         </section>}
 
