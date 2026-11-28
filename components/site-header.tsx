@@ -19,6 +19,7 @@ function SearchIcon() {
 export default function SiteHeader() {
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
+  const [mode, setMode] = useState<"auto" | "light" | "dark">("auto");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const matches = useMemo(() => {
     const q = query.trim().toLocaleLowerCase("fa");
@@ -27,19 +28,38 @@ export default function SiteHeader() {
   }, [query]);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("radman-theme");
-    const initial = saved === "light" || saved === "dark" ? saved : "dark";
-    setTheme(initial);
-    document.documentElement.dataset.theme = initial;
-    document.documentElement.style.colorScheme = initial;
+    const saved = window.localStorage.getItem("radman-theme-mode");
+    const initialMode = saved === "light" || saved === "dark" || saved === "auto" ? saved : "auto";
+    setMode(initialMode);
+
+    const applyTheme = (selectedMode: "auto" | "light" | "dark") => {
+      const resolved = selectedMode === "auto"
+        ? (new Date().getHours() >= 7 && new Date().getHours() < 19 ? "light" : "dark")
+        : selectedMode;
+      setTheme(resolved);
+      document.documentElement.dataset.theme = resolved;
+      document.documentElement.dataset.themeMode = selectedMode;
+      document.documentElement.style.colorScheme = resolved;
+    };
+
+    applyTheme(initialMode);
+    const timer = window.setInterval(() => {
+      if (initialMode === "auto") applyTheme("auto");
+    }, 60_000);
+    return () => window.clearInterval(timer);
   }, []);
 
   function changeTheme() {
-    const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    document.documentElement.style.colorScheme = next;
-    window.localStorage.setItem("radman-theme", next);
+    const nextMode = mode === "auto" ? "light" : mode === "light" ? "dark" : "auto";
+    setMode(nextMode);
+    window.localStorage.setItem("radman-theme-mode", nextMode);
+    const resolved = nextMode === "auto"
+      ? (new Date().getHours() >= 7 && new Date().getHours() < 19 ? "light" : "dark")
+      : nextMode;
+    setTheme(resolved);
+    document.documentElement.dataset.theme = resolved;
+    document.documentElement.dataset.themeMode = nextMode;
+    document.documentElement.style.colorScheme = resolved;
   }
 
   return (
@@ -73,8 +93,8 @@ export default function SiteHeader() {
           </div>
 
           <div className="order-2 flex shrink-0 items-center gap-2 sm:order-none">
-            <button type="button" onClick={changeTheme} aria-pressed={theme === "light"} aria-label={theme === "dark" ? "فعال‌سازی حالت روز" : "فعال‌سازی حالت شب"} title={theme === "dark" ? "حالت روز" : "حالت شب"} className={`group grid h-11 w-11 place-items-center rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 ${theme === "dark" ? "border-white/10 bg-white/[.05] text-[#F2C75C] hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10" : "border-slate-200 bg-slate-100 text-[#2563A6] hover:border-blue-300 hover:bg-blue-50"}`}>
-              {theme === "dark" ? <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform group-hover:rotate-45" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg> : <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform group-hover:-rotate-12" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>}
+            <button type="button" onClick={changeTheme} aria-pressed={mode !== "auto"} aria-label={`پوسته فعلی: ${mode === "auto" ? "خودکار" : mode === "light" ? "روز" : "شب"}`} title={`پوسته: ${mode === "auto" ? "خودکار" : mode === "light" ? "روز" : "شب"} (برای تغییر کلیک کنید)`} className={`group grid h-11 w-11 place-items-center rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 ${theme === "dark" ? "border-white/10 bg-white/[.05] text-[#F2C75C] hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10" : "border-slate-200 bg-slate-100 text-[#2563A6] hover:border-blue-300 hover:bg-blue-50"}`}>
+              {mode === "auto" ? <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z"/></svg> : theme === "light" ? <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform group-hover:rotate-45" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg> : <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform group-hover:-rotate-12" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>}
             </button>
             <a href="/login" className={`rounded-2xl border px-4 py-3 text-xs font-bold transition-all hover:-translate-y-0.5 ${theme === "dark" ? "border-white/10 text-white/75 hover:border-[#00D4FF]/50 hover:text-[#00D4FF]" : "border-slate-200 text-slate-700 hover:border-cyan-600/40 hover:text-cyan-700"}`}>ورود</a>
             <a href="/register" className="rounded-2xl bg-gradient-to-l from-[#D4AF37] to-[#F0D47A] px-4 py-3 text-xs font-black text-[#0B1220] shadow-[0_7px_22px_rgba(212,175,55,.2)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(212,175,55,.3)]">عضویت</a>
@@ -82,7 +102,7 @@ export default function SiteHeader() {
         </div>
 
         <nav aria-label="منوی اصلی" className={`relative flex min-h-[58px] items-center gap-1 overflow-x-auto border-t py-2 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${theme === "dark" ? "border-white/[.08]" : "border-slate-200/80"}`}>
-          {links.map((item, index) => <a key={item.href} href={item.href} className={`group relative shrink-0 rounded-xl px-4 py-3 font-semibold transition-all duration-300 ${theme === "dark" ? (index === 0 ? "bg-white/[.07] text-[#F0D47A]" : "text-white/65 hover:bg-white/[.05] hover:text-[#55DDF4]") : (index === 0 ? "bg-cyan-50 text-cyan-800" : "text-slate-600 hover:bg-slate-100 hover:text-cyan-800")}`}>
+          {links.map((item, index) => <a key={item.href} href={item.href} className={`group relative shrink-0 rounded-xl px-4 py-3 font-semibold transition-all duration-300 ${theme === "dark" ? (index === 0 ? "text-[#F0D47A]" : "text-white/65 hover:text-[#55DDF4]") : (index === 0 ? "text-cyan-800" : "text-slate-600 hover:text-cyan-800")}`}>
             {item.label}
             {index === 0 && <span className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />}
           </a>)}
