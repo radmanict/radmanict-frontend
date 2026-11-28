@@ -21,7 +21,7 @@ export default function Home() {
       <div className="site-grid pointer-events-none fixed inset-0 opacity-30" />
       <SiteHeader />
 
-      <section className="radman-hero relative isolate grid w-full min-h-[calc(100svh-112px)] max-w-none items-center gap-5 overflow-hidden px-5 py-7 sm:px-8 lg:grid-cols-2 lg:gap-10 lg:px-[clamp(2rem,5vw,5rem)] lg:py-5">
+      <section className="radman-hero relative isolate grid w-full min-h-0 max-w-7xl items-center gap-6 overflow-hidden px-5 py-6 sm:px-8 lg:grid-cols-2 lg:gap-8 lg:px-10 lg:py-8">
         
         <div className="relative z-10">
           <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/[.07] px-4 py-2 text-xs text-[#E5C76B]"><span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_12px_#00d4ff]" /> شریک فناوری و تحول دیجیتال سازمان‌ها</div>
