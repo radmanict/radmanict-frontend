@@ -15,10 +15,18 @@ const emptyContent: SiteContent = {
 function Field({ label, value, onChange, hint, multiline = false, dir }: {
   label: string; value: string; onChange: (value: string) => void; hint?: string; multiline?: boolean; dir?: "rtl" | "ltr";
 }) {
-  const cls = "mt-2 w-full rounded-xl border border-white/10 bg-[#091522] px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-[#D4AF37]/50 focus:ring-2 focus:ring-[#D4AF37]/10";
-  return <label className="block"><span className="text-xs font-semibold text-slate-300">{label}</span>{multiline
+  const cls = "mt-2 w-full rounded-[13px] border border-white/[.09] bg-[#081421] px-4 py-3.5 text-[13px] text-slate-100 outline-none transition duration-200 placeholder:text-slate-600 hover:border-white/[.16] focus:border-[#D4AF37]/55 focus:bg-[#0B1B2C] focus:ring-4 focus:ring-[#D4AF37]/[.07]";
+  return <label className="block"><span className="flex items-center gap-2 text-[11px] font-semibold text-slate-300"><span className="h-1 w-1 rounded-full bg-[#D4AF37]/70" />{label}</span>{multiline
     ? <textarea dir={dir || "rtl"} rows={3} value={value} onChange={(e) => onChange(e.target.value)} className={cls + " resize-y leading-7"} />
-    : <input dir={dir || "rtl"} value={value} onChange={(e) => onChange(e.target.value)} className={cls} />}{hint && <span className="mt-1.5 block text-[10px] text-slate-500">{hint}</span>}</label>;
+    : <input dir={dir || "rtl"} value={value} onChange={(e) => onChange(e.target.value)} className={cls} />}{hint && <span className="mt-2 block text-[9px] leading-5 text-slate-600">{hint}</span>}</label>;
+}
+
+function SectionHeading({ number, eyebrow, title, description, icon }: { number: string; eyebrow: string; title: string; description: string; icon: string }) {
+  return <div className="relative flex items-center gap-4 border-b border-white/[.07] px-5 py-5 sm:px-8">
+    <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[16px] border border-[#D4AF37]/20 bg-gradient-to-br from-[#D4AF37]/[.14] to-[#D4AF37]/[.025] text-xl text-[#E8CD79] shadow-[inset_0_1px_0_rgba(255,255,255,.05)]">{icon}</div>
+    <div className="min-w-0 flex-1"><p className="text-[8px] font-bold tracking-[.22em] text-[#D4AF37]" dir="ltr">{number} / {eyebrow}</p><h2 className="mt-1.5 text-[15px] font-black text-white sm:text-base">{title}</h2><p className="mt-1 text-[10px] leading-5 text-slate-500">{description}</p></div>
+    <span className="hidden rounded-full border border-white/[.08] px-3 py-1.5 text-[8px] tracking-[.12em] text-slate-500 sm:block" dir="ltr">EDITABLE</span>
+  </div>;
 }
 
 export default function ContentManagementPage() {
@@ -53,42 +61,68 @@ export default function ContentManagementPage() {
     } finally { setSaving(false); }
   }
 
-  if (loading) return <div className="rounded-2xl border border-white/[.08] bg-[#101D2D] p-10 text-center text-sm text-slate-400">در حال دریافت محتوای ذخیره‌شده از سرور...</div>;
+  if (loading) return <div className="relative overflow-hidden rounded-[26px] border border-white/[.08] bg-[#0D1B2A] p-12 text-center"><div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-[#D4AF37]/20 border-t-[#D4AF37]" /><p className="text-xs text-slate-400">در حال دریافت محتوای ذخیره‌شده از سرور...</p></div>;
 
   return <div className="space-y-6">
-    <section className="flex flex-col justify-between gap-4 rounded-[24px] border border-white/[.08] bg-[#101D2D] p-6 sm:flex-row sm:items-center sm:p-8">
-      <div><p className="text-[10px] tracking-[.22em] text-[#D4AF37]" dir="ltr">WEBSITE CONTENT STUDIO</p><h1 className="mt-3 text-xl font-black text-white sm:text-2xl">ویرایش هدر و بخش اصلی</h1><p className="mt-2 text-xs leading-7 text-slate-400">اطلاعات در پایگاه داده ذخیره می‌شوند و از طریق API در دسترس وب‌سایت قرار می‌گیرند.</p></div>
-      <button onClick={save} disabled={saving} className="shrink-0 rounded-xl bg-gradient-to-l from-[#D4AF37] to-[#F0D47A] px-6 py-3.5 text-xs font-black text-[#101820] transition hover:brightness-105 disabled:cursor-wait disabled:opacity-60">{saving ? "در حال ذخیره..." : "ذخیره تغییرات"}</button>
-    </section>
-
-    {error && <div role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/[.07] px-4 py-3 text-xs leading-6 text-rose-200">{error}</div>}
-    {success && <div role="status" className="rounded-xl border border-emerald-400/20 bg-emerald-400/[.07] px-4 py-3 text-xs leading-6 text-emerald-200">{success}</div>}
-
-    <section className="overflow-hidden rounded-[24px] border border-white/[.08] bg-[#101D2D]">
-      <div className="border-b border-white/[.07] px-6 py-5 sm:px-8"><p className="text-[9px] tracking-[.2em] text-[#D4AF37]" dir="ltr">01 / GLOBAL HEADER</p><h2 className="mt-2 text-base font-bold text-white">هدر و هویت برند</h2><p className="mt-1 text-[11px] text-slate-500">نام برند، زیرعنوان و مسیر لوگو</p></div>
-      <div className="grid gap-5 p-6 sm:grid-cols-2 sm:p-8">
-        <Field label="نام برند" value={content.header.brand_name} onChange={(v) => updateHeader("brand_name", v)} dir="ltr" />
-        <Field label="زیرعنوان برند" value={content.header.brand_subtitle} onChange={(v) => updateHeader("brand_subtitle", v)} dir="ltr" />
-        <div className="sm:col-span-2"><Field label="مسیر لوگو" value={content.header.logo} onChange={(v) => updateHeader("logo", v)} dir="ltr" hint="مثال: /brand/radman-mark.svg" /></div>
+    <section className="relative isolate overflow-hidden rounded-[28px] border border-white/[.09] bg-[radial-gradient(ellipse_at_82%_0%,rgba(212,175,55,.13),transparent_35%),linear-gradient(125deg,#142A40_0%,#0D1B2A_48%,#101A2B_100%)] p-6 shadow-[0_20px_65px_rgba(0,0,0,.18)] sm:p-8">
+      <div className="pointer-events-none absolute inset-0 -z-10 opacity-[.16]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)", backgroundSize: "34px 34px", maskImage: "linear-gradient(135deg,black,transparent 75%)" }} />
+      <div className="pointer-events-none absolute -left-16 -top-20 -z-10 h-64 w-64 rounded-full border border-[#D4AF37]/10" /><div className="pointer-events-none absolute -left-8 -top-12 -z-10 h-48 w-48 rounded-full border border-[#D4AF37]/10" />
+      <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="max-w-2xl"><div className="flex items-center gap-2"><span className="h-px w-7 bg-[#D4AF37]" /><p className="text-[9px] font-bold tracking-[.25em] text-[#E8CD79]" dir="ltr">WEBSITE CONTENT STUDIO</p></div><h1 className="mt-4 text-2xl font-black leading-relaxed text-white sm:text-3xl">استودیوی مدیریت محتوا</h1><p className="mt-2 max-w-xl text-[11px] leading-7 text-slate-400 sm:text-xs">تمام بخش‌های وب‌سایت را از یک فضای یکپارچه، دقیق و حرفه‌ای مدیریت کنید. تغییرات پس از ذخیره در پایگاه داده ثبت می‌شوند.</p></div>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="rounded-2xl border border-white/[.09] bg-black/15 px-4 py-3"><p className="text-[8px] tracking-[.15em] text-slate-500" dir="ltr">ACTIVE SECTIONS</p><p className="mt-1 text-lg font-black text-white">02 <span className="text-[9px] font-medium text-slate-500">/ 07</span></p></div>
+          <button onClick={save} disabled={saving} className="inline-flex items-center gap-2 rounded-[13px] bg-gradient-to-l from-[#D4AF37] to-[#F1D98A] px-5 py-3.5 text-[11px] font-black text-[#101820] shadow-[0_8px_24px_rgba(212,175,55,.16)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(212,175,55,.22)] disabled:cursor-wait disabled:opacity-60"><span className="text-base">↥</span>{saving ? "در حال ذخیره..." : "ذخیره همه تغییرات"}</button>
+        </div>
       </div>
-      <div className="border-t border-white/[.07] px-6 py-5 sm:px-8"><div className="flex items-center justify-between"><div><h3 className="text-sm font-bold text-slate-200">لینک‌های منوی اصلی</h3><p className="mt-1 text-[10px] text-slate-500">ترتیب نمایش منو از ترتیب این فهرست پیروی می‌کند.</p></div><button onClick={() => updateHeader("menu", [...content.header.menu, { label: "لینک جدید", href: "/" }])} className="rounded-lg border border-[#D4AF37]/25 px-3 py-2 text-[10px] font-bold text-[#E6C96D] hover:bg-[#D4AF37]/[.07]">+ افزودن لینک</button></div>
-        <div className="mt-4 space-y-3">{content.header.menu.map((item, index) => <div key={index} className="grid gap-3 rounded-xl border border-white/[.06] bg-[#0B1725] p-3 sm:grid-cols-[1fr_1.2fr_auto] sm:items-end"><Field label={`عنوان لینک ${index + 1}`} value={item.label} onChange={(v) => updateHeader("menu", content.header.menu.map((x, i) => i === index ? { ...x, label: v } : x))} /><Field label="آدرس مقصد" value={item.href} onChange={(v) => updateHeader("menu", content.header.menu.map((x, i) => i === index ? { ...x, href: v } : x))} dir="ltr" /><button aria-label="حذف لینک" onClick={() => updateHeader("menu", content.header.menu.filter((_, i) => i !== index))} className="h-11 rounded-lg px-3 text-xs text-rose-300 hover:bg-rose-400/10">حذف</button></div>)}</div>
+      <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {[{ n: "01", label: "هدر و منو", state: "قابل ویرایش" }, { n: "02", label: "بخش Hero", state: "قابل ویرایش" }, { n: "03", label: "خدمات", state: "در برنامه توسعه" }, { n: "04", label: "درباره ما", state: "در برنامه توسعه" }].map((item) => <div key={item.n} className="rounded-[15px] border border-white/[.07] bg-black/[.13] px-3.5 py-3"><div className="flex items-center justify-between"><span className="text-[9px] tracking-wider text-[#D4AF37]" dir="ltr">{item.n}</span><span className={`h-1.5 w-1.5 rounded-full ${item.n < "03" ? "bg-emerald-400" : "bg-slate-600"}`} /></div><p className="mt-2 text-[10px] font-bold text-slate-200">{item.label}</p><p className="mt-1 text-[8px] text-slate-500">{item.state}</p></div>)}
       </div>
     </section>
 
-    <section className="overflow-hidden rounded-[24px] border border-white/[.08] bg-[#101D2D]">
-      <div className="border-b border-white/[.07] px-6 py-5 sm:px-8"><p className="text-[9px] tracking-[.2em] text-[#D4AF37]" dir="ltr">02 / HOMEPAGE HERO</p><h2 className="mt-2 text-base font-bold text-white">محتوای بخش Hero</h2><p className="mt-1 text-[11px] text-slate-500">متن‌ها و دکمه‌های بخش ابتدایی صفحه اصلی</p></div>
-      <div className="grid gap-5 p-6 sm:grid-cols-2 sm:p-8">
-        <Field label="متن بالای عنوان" value={content.hero.eyebrow} onChange={(v) => updateHero("eyebrow", v)} />
-        <Field label="خط اول عنوان" value={content.hero.title_line1} onChange={(v) => updateHero("title_line1", v)} />
-        <div className="sm:col-span-2"><Field label="عبارت برجسته عنوان" value={content.hero.title_highlight} onChange={(v) => updateHero("title_highlight", v)} /></div>
-        <div className="sm:col-span-2"><Field label="توضیحات" value={content.hero.description} onChange={(v) => updateHero("description", v)} multiline /></div>
-        <Field label="عنوان دکمه اصلی" value={content.hero.primary_label} onChange={(v) => updateHero("primary_label", v)} />
-        <Field label="لینک دکمه اصلی" value={content.hero.primary_href} onChange={(v) => updateHero("primary_href", v)} dir="ltr" />
-        <Field label="عنوان دکمه دوم" value={content.hero.secondary_label} onChange={(v) => updateHero("secondary_label", v)} />
-        <Field label="لینک دکمه دوم" value={content.hero.secondary_href} onChange={(v) => updateHero("secondary_href", v)} dir="ltr" />
+    {error && <div role="alert" className="flex items-start gap-3 rounded-2xl border border-rose-400/20 bg-rose-400/[.07] px-5 py-4 text-[11px] leading-6 text-rose-200"><span className="text-base">!</span><span>{error}</span></div>}
+    {success && <div role="status" className="flex items-center gap-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/[.07] px-5 py-4 text-[11px] leading-6 text-emerald-200"><span className="grid h-6 w-6 place-items-center rounded-full bg-emerald-400/10">✓</span><span>{success}</span></div>}
+
+    <div className="grid gap-5 xl:grid-cols-[minmax(0,1fr)_250px]">
+      <div className="min-w-0 space-y-5">
+        <section id="header" className="scroll-mt-28 overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
+          <SectionHeading number="01" eyebrow="GLOBAL HEADER" title="هدر و هویت برند" description="نام تجاری، نشان برند و پیوندهای منوی اصلی وب‌سایت" icon="⌑" />
+          <div className="grid gap-5 p-5 sm:grid-cols-2 sm:p-8">
+            <Field label="نام برند" value={content.header.brand_name} onChange={(v) => updateHeader("brand_name", v)} dir="ltr" />
+            <Field label="زیرعنوان برند" value={content.header.brand_subtitle} onChange={(v) => updateHeader("brand_subtitle", v)} dir="ltr" />
+            <div className="sm:col-span-2"><Field label="مسیر لوگو" value={content.header.logo} onChange={(v) => updateHeader("logo", v)} dir="ltr" hint="نمونه مسیر فایل: /brand/radman-mark.svg" /></div>
+          </div>
+          <div className="border-t border-white/[.06] bg-black/[.09] px-5 py-5 sm:px-8">
+            <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-[12px] font-bold text-white">پیوندهای منوی اصلی</h3><p className="mt-1 text-[9px] text-slate-500">ترتیب این فهرست، ترتیب نمایش منو در سایت را تعیین می‌کند.</p></div><button onClick={() => updateHeader("menu", [...content.header.menu, { label: "لینک جدید", href: "/" }])} className="rounded-xl border border-[#D4AF37]/25 bg-[#D4AF37]/[.05] px-3.5 py-2.5 text-[10px] font-bold text-[#E8CD79] transition hover:bg-[#D4AF37]/[.12]">+ افزودن پیوند</button></div>
+            <div className="mt-4 space-y-3">{content.header.menu.map((item, index) => <div key={index} className="grid gap-3 rounded-[16px] border border-white/[.06] bg-[#091522]/80 p-3.5 sm:grid-cols-[1fr_1.2fr_auto] sm:items-end"><Field label={`عنوان پیوند ${index + 1}`} value={item.label} onChange={(v) => updateHeader("menu", content.header.menu.map((x, i) => i === index ? { ...x, label: v } : x))} /><Field label="آدرس مقصد" value={item.href} onChange={(v) => updateHeader("menu", content.header.menu.map((x, i) => i === index ? { ...x, href: v } : x))} dir="ltr" /><button aria-label="حذف پیوند" onClick={() => updateHeader("menu", content.header.menu.filter((_, i) => i !== index))} className="h-11 rounded-xl px-3 text-[10px] text-rose-300 transition hover:bg-rose-400/10">حذف</button></div>)}</div>
+          </div>
+        </section>
+
+        <section id="hero" className="scroll-mt-28 overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
+          <SectionHeading number="02" eyebrow="HOMEPAGE HERO" title="بخش اصلی صفحه نخست" description="عنوان، توضیحات و دکمه‌های دعوت به اقدام در ابتدای صفحه" icon="✧" />
+          <div className="grid gap-5 p-5 sm:grid-cols-2 sm:p-8">
+            <Field label="متن بالای عنوان" value={content.hero.eyebrow} onChange={(v) => updateHero("eyebrow", v)} />
+            <Field label="خط اول عنوان" value={content.hero.title_line1} onChange={(v) => updateHero("title_line1", v)} />
+            <div className="sm:col-span-2"><Field label="عبارت برجسته عنوان" value={content.hero.title_highlight} onChange={(v) => updateHero("title_highlight", v)} /></div>
+            <div className="sm:col-span-2"><Field label="توضیحات" value={content.hero.description} onChange={(v) => updateHero("description", v)} multiline /></div>
+            <Field label="عنوان دکمه اصلی" value={content.hero.primary_label} onChange={(v) => updateHero("primary_label", v)} />
+            <Field label="لینک دکمه اصلی" value={content.hero.primary_href} onChange={(v) => updateHero("primary_href", v)} dir="ltr" />
+            <Field label="عنوان دکمه دوم" value={content.hero.secondary_label} onChange={(v) => updateHero("secondary_label", v)} />
+            <Field label="لینک دکمه دوم" value={content.hero.secondary_href} onChange={(v) => updateHero("secondary_href", v)} dir="ltr" />
+          </div>
+        </section>
+        <div className="flex flex-col justify-between gap-3 rounded-[20px] border border-[#D4AF37]/15 bg-gradient-to-l from-[#D4AF37]/[.075] to-transparent p-5 sm:flex-row sm:items-center"><div><p className="text-[11px] font-bold text-[#E8CD79]">ذخیره‌سازی امن در سرور</p><p className="mt-1 text-[9px] leading-6 text-slate-500">اطلاعات با نشست Sanctum ارسال و در Laravel اعتبارسنجی می‌شوند.</p></div><button onClick={save} disabled={saving} className="rounded-xl bg-[#D4AF37] px-5 py-3 text-[10px] font-black text-[#101820] transition hover:brightness-110 disabled:opacity-60">{saving ? "در حال ذخیره..." : "ذخیره نهایی"}</button></div>
       </div>
-    </section>
-    <div className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#D4AF37]/15 bg-[#D4AF37]/[.04] p-5 sm:flex-row sm:items-center"><div><p className="text-xs font-bold text-[#E6C96D]">ذخیره امن و اعتبارسنجی سمت سرور</p><p className="mt-1 text-[10px] leading-6 text-slate-500">درخواست‌ها با نشست Sanctum ارسال می‌شوند و ورودی‌ها در Laravel اعتبارسنجی می‌شوند.</p></div><button onClick={save} disabled={saving} className="rounded-xl bg-[#D4AF37] px-5 py-3 text-xs font-black text-[#101820] disabled:opacity-60">{saving ? "..." : "ذخیره نهایی"}</button></div>
+
+      <aside className="hidden xl:block">
+        <div className="sticky top-28 space-y-3">
+          <div className="rounded-[20px] border border-white/[.08] bg-[#101E2E] p-4">
+            <p className="text-[8px] font-bold tracking-[.2em] text-slate-500" dir="ltr">QUICK NAVIGATION</p><p className="mt-2 text-[11px] font-bold text-white">دسترسی سریع به بخش‌ها</p>
+            <a href="#header" className="mt-4 flex items-center gap-3 rounded-xl border border-[#D4AF37]/15 bg-[#D4AF37]/[.055] p-3 transition hover:bg-[#D4AF37]/[.1]"><span className="grid h-8 w-8 place-items-center rounded-lg bg-[#D4AF37]/10 text-[#E8CD79]">⌑</span><span className="flex-1"><span className="block text-[10px] font-bold text-slate-200">هدر و منو</span><span className="mt-1 block text-[8px] text-slate-500">تنظیم هویت و ناوبری</span></span><span className="text-[9px] text-slate-500">01</span></a>
+            <a href="#hero" className="mt-2 flex items-center gap-3 rounded-xl border border-white/[.06] bg-white/[.02] p-3 transition hover:border-[#D4AF37]/20 hover:bg-[#D4AF37]/[.05]"><span className="grid h-8 w-8 place-items-center rounded-lg bg-white/[.05] text-[#E8CD79]">✧</span><span className="flex-1"><span className="block text-[10px] font-bold text-slate-200">بخش Hero</span><span className="mt-1 block text-[8px] text-slate-500">ویرایش محتوای صفحه نخست</span></span><span className="text-[9px] text-slate-500">02</span></a>
+          </div>
+          <div className="rounded-[20px] border border-white/[.07] bg-gradient-to-br from-[#142A40] to-[#0B1725] p-4"><div className="flex items-center justify-between"><span className="text-[8px] tracking-[.16em] text-slate-500" dir="ltr">CONTENT STATUS</span><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /></div><p className="mt-3 text-2xl font-black text-white">02<span className="mr-1 text-[11px] text-slate-500">/ 07</span></p><p className="mt-1 text-[9px] text-slate-500">بخش آماده مدیریت</p><div className="mt-3 h-1 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full w-[28.5%] rounded-full bg-gradient-to-l from-[#D4AF37] to-[#F1D98A]" /></div></div>
+        </div>
+      </aside>
+    </div>
   </div>;
 }
