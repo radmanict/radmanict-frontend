@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "رادمان | راهکارهای هوشمند فناوری اطلاعات",
-  description: "شرکت توسعه فناوری رادمان ایرانیان؛ ارائه‌دهنده خدمات زیرساخت شبکه، امنیت، طراحی وب و راهکارهای فناوری اطلاعات.",
+  description: "توسعه فناوری رادمان ایرانیان؛ راهکارهای سازمانی در شبکه و زیرساخت، امنیت اطلاعات، سیستم‌های نظارتی، نرم‌افزار و پشتیبانی فناوری اطلاعات.",
   applicationName: "Radman ICT",
   metadataBase: new URL("https://radmanict.ir"),
   openGraph: {
