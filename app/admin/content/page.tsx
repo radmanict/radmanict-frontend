@@ -33,6 +33,21 @@ function Field({ label, value, onChange, hint, multiline = false, dir }: {
     : <input dir={dir || "rtl"} value={value} onChange={(e) => onChange(e.target.value)} className={cls} />}{hint && <span className="mt-2 block text-[9px] leading-5 text-slate-600">{hint}</span>}</label>;
 }
 
+const iconOptions = [
+  { value: "sparkles", label: "درخشش", glyph: "✦" }, { value: "code", label: "کدنویسی", glyph: "⌘" },
+  { value: "globe", label: "وب", glyph: "◎" }, { value: "shield", label: "امنیت", glyph: "⬡" },
+  { value: "network", label: "شبکه", glyph: "⌘" }, { value: "chart", label: "تحلیل داده", glyph: "▥" },
+  { value: "graduation", label: "آموزش", glyph: "✧" }, { value: "server", label: "سرور", glyph: "▤" },
+  { value: "camera", label: "نظارت تصویری", glyph: "◉" }, { value: "layers", label: "لایه‌ها", glyph: "▱" },
+  { value: "zap", label: "سرعت", glyph: "↯" }, { value: "briefcase", label: "سازمانی", glyph: "▣" },
+];
+function IconPicker({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  return <label className="block"><span className="text-[11px] font-semibold text-white">انتخاب آیکون</span><select value={value} onChange={(e) => onChange(e.target.value)} className="mt-2 w-full rounded-[13px] border border-white/15 bg-[#081421] px-3 py-3 text-sm text-white outline-none focus:border-[#D4AF37]">{iconOptions.map((item) => <option key={item.value} value={item.value}>{item.glyph} — {item.label}</option>)}</select></label>;
+}
+function FontPicker({ value, onChange }: { value: string; onChange: (value: string) => void }) {
+  return <label className="block"><span className="text-[11px] font-semibold text-white">فونت کارت</span><select value={value} onChange={(e) => onChange(e.target.value)} className="mt-2 w-full rounded-[13px] border border-white/15 bg-[#081421] px-3 py-3 text-sm text-white outline-none focus:border-[#D4AF37]"><option value="IRANSans">ایران‌سنس</option><option value="IRANYekan">ایران‌یکان</option><option value="Tahoma">Tahoma</option><option value="Arial">Arial</option></select></label>;
+}
+
 function SectionHeading({ number, eyebrow, title, description, icon }: { number: string; eyebrow: string; title: string; description: string; icon: string }) {
   return <div className="relative flex items-center gap-4 border-b border-white/[.07] px-5 py-5 sm:px-8">
     <div className="grid h-12 w-12 shrink-0 place-items-center rounded-[16px] border border-[#D4AF37]/20 bg-gradient-to-br from-[#D4AF37]/[.14] to-[#D4AF37]/[.025] text-xl text-[#E8CD79] shadow-[inset_0_1px_0_rgba(255,255,255,.05)]">{icon}</div>
