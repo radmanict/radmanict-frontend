@@ -1104,3 +1104,15 @@ html[data-theme="dark"] .radman-callout-copy small { color:#B8C2D2; }
 @media (prefers-reduced-motion:reduce) {
   .radman-callout-card,.radman-callout-card::after { transition:none !important; }
 }
+
+
+/* Give the hero a little more breathing room below the floating header */
+.radman-hero {
+  padding-top:clamp(2rem,4vh,3.25rem) !important;
+}
+@media (max-width:1023px) {
+  .radman-hero { padding-top:clamp(1.5rem,3vh,2.25rem) !important; }
+}
+@media (max-height:700px) and (min-width:1024px) {
+  .radman-hero { padding-top:1.35rem !important; }
+}
