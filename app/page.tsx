@@ -25,16 +25,16 @@ export default function Home() {
         </div>
         <div className="relative z-10">
           <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/[.07] px-4 py-2 text-xs text-[#E5C76B]"><span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_12px_#00d4ff]" /> شریک فناوری و تحول دیجیتال سازمان‌ها</div>
-          <h1 className="max-w-3xl text-4xl font-black leading-[1.35] tracking-tight sm:text-5xl lg:text-[3.55rem]">زیرساختی هوشمند،<br /><span className="bg-gradient-to-l from-[#F0D47A] via-[#D4AF37] to-[#00D4FF] bg-clip-text text-transparent">آینده‌ای مطمئن.</span></h1>
-          <p className="mt-4 max-w-xl text-sm leading-8 text-white/60 sm:text-base">از طراحی و امن‌سازی زیرساخت تا توسعه راهکارهای دیجیتال؛ رادمان فناوری را یکپارچه، قابل اتکا و هم‌مسیر با اهداف راهبردی کسب‌وکار شما می‌سازد.</p>
-          <div className="mt-6 flex flex-wrap items-center gap-3"><a href="/services" className="rounded-full bg-gradient-to-l from-[#D4AF37] to-[#F0D47A] px-7 py-4 text-sm font-bold text-[#10140e] shadow-[0_12px_35px_rgba(212,175,55,.16)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(212,175,55,.25)]">کشف راهکارهای رادمان <span className="mr-3">←</span></a><a href="#about" className="rounded-full border border-white/15 bg-white/[.025] px-7 py-4 text-sm text-white/75 transition hover:border-[#00D4FF]/40 hover:text-[#00D4FF]">چرا رادمان؟</a></div>
-          <div className="mt-7 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6">
-            <div><p className="text-sm font-bold text-[#E5C76B]">یکپارچه</p><p className="mt-1 text-[11px] text-white/40">از مشاوره تا اجرا</p></div>
-            <div><p className="text-sm font-bold text-[#E5C76B]">امن و پایدار</p><p className="mt-1 text-[11px] text-white/40">با نگاه بلندمدت</p></div>
-            <div><p className="text-sm font-bold text-[#E5C76B]">متناسب شما</p><p className="mt-1 text-[11px] text-white/40">راهکار بر اساس نیاز</p></div>
+          <h1 className="max-w-2xl text-3xl font-black leading-[1.55] tracking-tight sm:text-[2.35rem] lg:text-[2.85rem]">طراحی تجربه‌های دیجیتال،<br /><span className="bg-gradient-to-l from-[#F0D47A] via-[#D4AF37] to-[#00D4FF] bg-clip-text text-transparent">تصمیم‌سازی هوشمند با داده.</span></h1>
+          <p className="mt-4 max-w-xl text-sm leading-8 text-white/60 sm:text-base">رادمان در سه مسیر تخصصی همراه شماست: طراحی و توسعه وب‌سایت و سامانه‌های حرفه‌ای، تحلیل داده و علم داده برای تصمیم‌گیری دقیق‌تر، و آموزش مهارت‌های کاربردی برای ساختن آینده‌ای توانمند.</p>
+          <div className="mt-5 flex flex-wrap items-center gap-3"><a href="/services" className="rounded-full bg-gradient-to-l from-[#D4AF37] to-[#F0D47A] px-6 py-3.5 text-[13px] font-bold text-[#10140e] shadow-[0_12px_35px_rgba(212,175,55,.16)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(212,175,55,.25)]">کشف راهکارهای رادمان <span className="mr-3">←</span></a><a href="#about" className="rounded-full border border-white/15 bg-white/[.025] px-6 py-3.5 text-[13px] text-white/75 transition hover:border-[#00D4FF]/40 hover:text-[#00D4FF]">چرا رادمان؟</a></div>
+          <div className="mt-6 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-5">
+            <div><p className="text-[13px] font-bold text-[#E5C76B]">طراحی وب</p><p className="mt-1 text-[10px] text-white/45">وب‌سایت و سامانه</p></div>
+            <div><p className="text-[13px] font-bold text-[#E5C76B]">علم داده</p><p className="mt-1 text-[10px] text-white/45">تحلیل و هوشمندسازی</p></div>
+            <div><p className="text-[13px] font-bold text-[#E5C76B]">آموزش</p><p className="mt-1 text-[10px] text-white/45">یادگیری مهارت‌محور</p></div>
           </div>
         </div>
-        <div className="hero-visual relative mx-auto flex aspect-square w-full max-w-[430px] items-center justify-center" aria-label="تصویر مفهومی شبکه‌ای از زیرساخت هوشمند">
+        <div className="hero-visual relative mx-auto flex aspect-square w-full max-w-[500px] items-center justify-center" aria-label="تصویر مفهومی شبکه‌ای از زیرساخت هوشمند">
           <div className="hero-visual-halo absolute inset-[8%] rounded-full" />
           <div className="hero-orbit hero-orbit-one absolute inset-[8%] rounded-full border border-[#00D4FF]/20" />
           <div className="hero-orbit hero-orbit-two absolute inset-[19%] rounded-full border border-dashed border-[#D4AF37]/25" />
