@@ -521,3 +521,53 @@ html[data-theme="dark"] .radman-art-mini-icon { background:rgba(163,127,194,.18)
  .radman-art-mini-four { right:0; bottom:0; }
  .radman-art-label { font-size:7px; padding:7px 9px; }
 }
+
+
+/* Consistent floating callout cards around the hero illustration */
+.radman-art-label,
+.radman-art-mini {
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 14px;
+  border:1px solid rgba(228,222,238,.95);
+  border-radius:15px;
+  background:rgba(255,255,255,.96);
+  box-shadow:0 12px 32px rgba(52,40,85,.13);
+  backdrop-filter:blur(12px);
+  direction:rtl;
+  animation:radman-callout-float 4.8s ease-in-out infinite;
+  will-change:transform;
+}
+.radman-art-label span {
+  display:grid;
+  width:30px;
+  height:30px;
+  flex:none;
+  place-items:center;
+  margin:0;
+  border-radius:10px;
+  background:#F0EAF5;
+  color:#B9293A;
+  font-size:10px;
+  font-weight:900;
+}
+.radman-art-label-one { animation-delay:0s; }
+.radman-art-label-two { animation-delay:1.2s; }
+.radman-art-mini-three { animation-delay:2.4s; }
+.radman-art-mini-four { animation-delay:3.6s; }
+.radman-art-mini { min-height:54px; }
+@keyframes radman-callout-float {
+  0%,100% { transform:translate3d(0,0,0); }
+  50% { transform:translate3d(0,-1px,0); }
+}
+html[data-theme="dark"] .radman-art-label,
+html[data-theme="dark"] .radman-art-mini {
+  background:rgba(25,34,52,.96);
+  border-color:rgba(202,175,220,.2);
+  box-shadow:0 12px 32px rgba(0,0,0,.24);
+}
+@media (prefers-reduced-motion:reduce) {
+  .radman-art-label,.radman-art-mini { animation:none !important; will-change:auto; }
+}
