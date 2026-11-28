@@ -21,38 +21,52 @@ export default function Home() {
       <div className="site-grid pointer-events-none fixed inset-0 opacity-30" />
       <SiteHeader />
 
-      <section className="radman-hero relative isolate mx-auto w-full max-w-7xl px-4 pb-10 pt-5 sm:px-6 lg:px-10 lg:pt-7">
-        <div className="radman-hero-shell relative grid min-h-[520px] items-center gap-8 overflow-hidden rounded-[2rem] border border-white/60 bg-white px-6 py-10 shadow-[0_30px_90px_rgba(20,35,60,.16)] sm:px-10 lg:grid-cols-[1fr_1.05fr] lg:px-14">
+      <section className="radman-hero relative mx-auto w-full max-w-7xl px-4 pb-8 pt-5 sm:px-6 lg:px-10 lg:pt-7">
+        <div className="radman-hero-shell relative grid items-center gap-8 overflow-visible py-5 lg:grid-cols-[1.08fr_.92fr] lg:gap-10 lg:py-8">
           <div className="radman-hero-copy relative z-20 text-right">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#1C9DB5]/20 bg-[#E8F8FA] px-4 py-2 text-[11px] font-semibold text-[#167E95]"><span className="h-2 w-2 rounded-full bg-[#1C9DB5]" /> فناوری برای رشد هوشمند</div>
-            <h1 className="max-w-xl text-[2rem] font-black leading-[1.55] tracking-tight text-[#172333] sm:text-[2.5rem] lg:text-[2.8rem]">آینده دیجیتال را<br /><span className="bg-gradient-to-l from-[#147FBA] via-[#3B69C8] to-[#8055B7] bg-clip-text text-transparent">هوشمندانه بسازید.</span></h1>
-            <p className="mt-5 max-w-lg text-sm leading-8 text-[#647184] sm:text-[15px]">از طراحی وب تا علم داده و آموزش؛ ابزارهای فردا را از امروز در اختیار شما می‌گذاریم.</p>
-            <div className="mt-7 flex flex-wrap items-center gap-3"><a href="/services" className="rounded-full bg-[#1D5FC4] px-6 py-3.5 text-[13px] font-bold text-white shadow-[0_10px_25px_rgba(29,95,196,.24)] transition hover:-translate-y-0.5 hover:bg-[#174FA8]">شروع همکاری <span className="mr-2">←</span></a><a href="#about" className="rounded-full border border-[#D9E1EA] bg-white px-6 py-3.5 text-[13px] font-semibold text-[#34445A] transition hover:border-[#1D5FC4]/40 hover:text-[#1D5FC4]">درباره رادمان</a></div>
-            <div className="mt-8 grid max-w-md grid-cols-3 gap-3 border-t border-[#E8EDF2] pt-5">
-              <div><p className="text-[13px] font-extrabold text-[#1D5FC4]">طراحی وب</p><p className="mt-1 text-[10px] text-[#8995A5]">تجربه دیجیتال</p></div>
-              <div><p className="text-[13px] font-extrabold text-[#1D5FC4]">علم داده</p><p className="mt-1 text-[10px] text-[#8995A5]">بینش هوشمند</p></div>
-              <div><p className="text-[13px] font-extrabold text-[#1D5FC4]">آموزش</p><p className="mt-1 text-[10px] text-[#8995A5]">مهارت آینده</p></div>
+            <div className="mb-5 inline-flex items-center gap-2 text-[12px] font-bold text-[#1B50B2]"><span className="h-2 w-2 rounded-full bg-[#B9293A] shadow-[0_0_0_5px_rgba(185,41,58,.10)]"/> راهکارهای دیجیتال برای فردا</div>
+            <h1 className="max-w-xl text-[2rem] font-black leading-[1.55] tracking-tight text-[#342855] sm:text-[2.5rem] lg:text-[3rem]">فناوری را<br/><span className="text-[#1B50B2]">متفاوت تجربه کنید.</span></h1>
+            <p className="mt-4 max-w-lg text-sm leading-8 text-[#687287] sm:text-[15px]">از ایده تا اجرا؛ تجربه‌های دیجیتال می‌سازیم، داده‌ها را به بینش تبدیل می‌کنیم و مسیر یادگیری را هموار می‌کنیم.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-3"><a href="/services" className="rounded-full bg-[#1B50B2] px-6 py-3.5 text-[13px] font-bold text-white shadow-[0_10px_24px_rgba(27,80,178,.2)] transition hover:-translate-y-0.5 hover:bg-[#342855]">شروع همکاری <span className="mr-2">←</span></a><a href="#about" className="rounded-full border border-[#E5E3EC] px-6 py-3.5 text-[13px] font-semibold text-[#342855] transition hover:border-[#A37FC2]">درباره رادمان</a></div>
+            <div className="mt-8 grid max-w-[540px] grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="radman-feature-card"><span className="radman-feature-icon">⌘</span><strong>طراحی وب</strong><small>تجربه دیجیتال</small></div>
+              <div className="radman-feature-card"><span className="radman-feature-icon">⌁</span><strong>علم داده</strong><small>تحلیل هوشمند</small></div>
+              <div className="radman-feature-card"><span className="radman-feature-icon">✳</span><strong>آموزش</strong><small>یادگیری کاربردی</small></div>
+              <div className="radman-feature-card"><span className="radman-feature-icon">◈</span><strong>زیرساخت IT</strong><small>شبکه و امنیت</small></div>
             </div>
           </div>
-          <div className="radman-hero-art relative mx-auto flex aspect-[1.08/1] w-full max-w-[530px] items-center justify-center">
-            <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(49,117,220,.18),rgba(189,95,194,.13)_48%,transparent_72%)] blur-2xl"/>
-            <div className="hero-art-orbit absolute left-[7%] top-[12%] h-24 w-24 rounded-[2rem] bg-gradient-to-br from-[#FFB35C] to-[#F07885] shadow-xl shadow-orange-200/60 rotate-[-13deg]"/>
-            <div className="hero-art-orbit-delay absolute bottom-[12%] right-[8%] h-28 w-28 rounded-full bg-gradient-to-br from-[#5CD7D0] to-[#4A8CEB] shadow-xl shadow-cyan-200/60"/>
-            <div className="relative z-10 w-[82%] rotate-[-5deg] rounded-[2rem] border border-white/80 bg-gradient-to-br from-[#E8F5FF] via-white to-[#F6EDFF] p-4 shadow-[0_28px_65px_rgba(45,76,130,.22)] sm:p-5">
-              <div className="flex items-center justify-between rounded-xl bg-white/90 px-4 py-3 shadow-sm"><div className="flex gap-1.5"><i className="h-2 w-2 rounded-full bg-[#F38C8C]"/><i className="h-2 w-2 rounded-full bg-[#F5C76A]"/><i className="h-2 w-2 rounded-full bg-[#63C9A6]"/></div><span className="text-[10px] font-bold tracking-widest text-[#53647A]" dir="ltr">RADMAN DIGITAL LAB</span></div>
-              <div className="mt-4 grid grid-cols-[1.2fr_.8fr] gap-3">
-                <div className="rounded-2xl bg-gradient-to-br from-[#2867C7] to-[#7754B8] p-4 text-white"><span className="text-[10px] text-white/70">DIGITAL EXPERIENCE</span><div className="mt-5 text-2xl font-black">01<span className="text-sm text-white/60"> / 03</span></div><div className="mt-4 h-1.5 overflow-hidden rounded-full bg-white/20"><div className="h-full w-2/3 rounded-full bg-[#F8C96B]"/></div></div>
-                <div className="flex flex-col justify-between rounded-2xl bg-white p-3 shadow-sm"><span className="text-[10px] text-[#8A96A6]">DATA INSIGHT</span><div className="flex h-16 items-end gap-1.5">{[35,58,43,78,62,95].map((h,i)=><i key={i} className="flex-1 rounded-t-md bg-gradient-to-t from-[#3989D6] to-[#68D5CE]" style={{height:h+"%"}}/>)}</div><span className="text-[9px] font-bold text-[#3D6DA8]">ANALYTICS</span></div>
-              </div>
-              <div className="mt-3 flex items-center justify-between rounded-2xl bg-white px-4 py-3 shadow-sm"><div><p className="text-[10px] text-[#8794A5]">LEARNING PATH</p><p className="mt-1 text-xs font-bold text-[#34445A]">Learn · Build · Grow</p></div><div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#FFF1D8] text-lg text-[#D58C32]">✦</div></div>
-            </div>
-            <div className="absolute right-[2%] top-[28%] z-20 rounded-2xl border border-white bg-white/95 px-4 py-3 shadow-[0_12px_35px_rgba(40,70,120,.16)]"><span className="block text-[9px] font-bold tracking-wider text-[#7D8CA0]" dir="ltr">WEB DESIGN</span><span className="mt-1 block text-xs font-extrabold text-[#2B5FA8]">خلق تجربه‌های نو</span></div>
-            <div className="absolute bottom-[13%] left-[0%] z-20 rounded-2xl border border-white bg-white/95 px-4 py-3 shadow-[0_12px_35px_rgba(40,70,120,.16)]"><span className="block text-[9px] font-bold tracking-wider text-[#7D8CA0]" dir="ltr">DATA SCIENCE</span><span className="mt-1 block text-xs font-extrabold text-[#2B5FA8]">داده، بینش، تصمیم</span></div>
+          <div className="radman-hero-art relative mx-auto flex aspect-[1.02/1] w-full max-w-[570px] items-center justify-center">
+            <svg viewBox="0 0 620 560" className="relative z-10 h-full w-full overflow-visible" role="img" aria-label="تصویرسازی اختصاصی رادمان از دنیای طراحی وب، علم داده و آموزش">
+              <defs>
+                <linearGradient id="foxBody" x1="120" y1="70" x2="490" y2="500" gradientUnits="userSpaceOnUse"><stop stopColor="#CAAFDC"/><stop offset=".52" stopColor="#A37FC2"/><stop offset="1" stopColor="#342855"/></linearGradient>
+                <linearGradient id="foxScreen" x1="180" y1="150" x2="430" y2="390" gradientUnits="userSpaceOnUse"><stop stopColor="#1B50B2"/><stop offset="1" stopColor="#342855"/></linearGradient>
+                <linearGradient id="foxAccent" x1="100" y1="100" x2="300" y2="450" gradientUnits="userSpaceOnUse"><stop stopColor="#F80C1A"/><stop offset="1" stopColor="#B9293A"/></linearGradient>
+                <filter id="softShadow" x="30" y="30" width="560" height="500" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="17"/></filter>
+              </defs>
+              <ellipse cx="315" cy="462" rx="190" ry="36" fill="#342855" opacity=".13" filter="url(#softShadow)"/>
+              <path d="M92 310C80 198 174 82 302 74c129-8 235 87 240 213 5 124-85 219-219 225C187 518 100 429 92 310Z" fill="#CAAFDC" opacity=".22"/>
+              <circle cx="450" cy="118" r="44" fill="#F80C1A" opacity=".10"/><circle cx="132" cy="390" r="26" fill="#1B50B2" opacity=".12"/>
+              <path d="M135 375 170 176Q176 145 210 145H421Q453 145 457 178L488 375Q493 405 461 410H166Q128 408 135 375Z" fill="url(#foxBody)" opacity=".98"/>
+              <path d="M167 181Q170 164 194 164H429Q450 164 454 186L478 354H144L167 181Z" fill="#FDFBFC"/>
+              <rect x="177" y="190" width="270" height="148" rx="20" fill="url(#foxScreen)"/>
+              <rect x="196" y="208" width="232" height="112" rx="12" fill="#FDFBFC" opacity=".08"/>
+              <circle cx="211" cy="224" r="4" fill="#F80C1A"/><circle cx="225" cy="224" r="4" fill="#CAAFDC"/><circle cx="239" cy="224" r="4" fill="#A37FC2"/>
+              <path d="M207 255H277M207 273H248M207 291H292" stroke="#CAAFDC" strokeWidth="7" strokeLinecap="round" opacity=".9"/>
+              <path d="m325 283 24-23 22 15 31-37" stroke="#F8B5C0" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/><circle cx="402" cy="238" r="6" fill="#F80C1A"/>
+              <path d="M110 379H510L478 414Q470 423 451 423H169Q150 423 140 411L110 379Z" fill="#342855"/>
+              <path d="M245 389H375L363 402H257L245 389Z" fill="#A37FC2"/>
+              <g transform="translate(255 42)"><path d="M48 0 59 31 91 39 61 53 53 86 39 56 7 47 37 34 48 0Z" fill="#F80C1A"/><circle cx="48" cy="43" r="9" fill="#FDFBFC"/></g>
+              <g transform="translate(55 155)"><rect width="104" height="86" rx="22" fill="#FDFBFC" stroke="#E8E1EF" strokeWidth="2"/><path d="M25 55 42 37 55 48 78 24" stroke="#1B50B2" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/><circle cx="78" cy="24" r="6" fill="#F80C1A"/></g>
+              <g transform="translate(458 315)"><rect width="112" height="90" rx="23" fill="#FDFBFC" stroke="#E8E1EF" strokeWidth="2"/><circle cx="56" cy="45" r="24" stroke="#A37FC2" strokeWidth="8"/><path d="M56 21A24 24 0 0 1 79 38" stroke="#F80C1A" strokeWidth="8" strokeLinecap="round"/><circle cx="56" cy="45" r="7" fill="#1B50B2"/></g>
+              <path d="M110 265 143 265M448 135 482 135M486 250 525 250" stroke="#A37FC2" strokeWidth="2" strokeDasharray="4 7" strokeLinecap="round"/>
+              <circle cx="110" cy="265" r="5" fill="#F80C1A"/><circle cx="482" cy="135" r="5" fill="#1B50B2"/><circle cx="525" cy="250" r="5" fill="#A37FC2"/>
+            </svg>
+            <div className="radman-art-label radman-art-label-one"><span>01</span> DIGITAL DESIGN</div>
+            <div className="radman-art-label radman-art-label-two"><span>02</span> DATA INTELLIGENCE</div>
           </div>
         </div>
       </section>
-
-      <section id="services" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
+<section id="services" className="relative mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-28">
         <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="mb-4 text-[11px] font-semibold tracking-[.3em] text-[#D4AF37]" dir="ltr">WHAT WE DO</p><h2 className="text-3xl font-bold sm:text-4xl">راهکارهایی برای <span className="text-white/35">دنیای متصل</span></h2></div><p className="max-w-md text-sm leading-8 text-white/45">از زیرساخت تا تجربه دیجیتال؛ خدمات تخصصی فناوری اطلاعات برای رشد مطمئن کسب‌وکار شما.</p></div>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{services.map((s) => <article key={s.n} className="group rounded-2xl border border-white/[.08] bg-white/[.025] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/30 hover:bg-[#D4AF37]/[.04]"><div className="mb-10 flex items-center justify-between"><span className="text-3xl text-[#D4AF37]">{s.icon}</span><span className="text-xs tracking-widest text-white/25" dir="ltr">{s.n}</span></div><h3 className="mb-3 text-lg font-bold">{s.title}</h3><p className="text-sm leading-8 text-white/45">{s.body}</p><div className="mt-7 h-px w-8 bg-[#D4AF37]/60 transition-all group-hover:w-16" /></article>)}</div>
       </section>
