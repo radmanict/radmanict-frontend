@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getSiteContent, updateSiteContent } from "@/lib/admin-api";
-import type { SiteContent } from "@/lib/admin-api";
+import type { HeroCard, SiteContent } from "@/lib/admin-api";
 
 const emptyContent: SiteContent = {
   header: { brand_name: "RADMAN", brand_subtitle: "ICT SOLUTIONS", logo: "/brand/radman-mark.svg", menu: [] },
@@ -81,7 +81,7 @@ export default function ContentManagementPage({ section = "header" }: { section?
     setContent((current) => ({ ...current, hero: { ...current.hero, [group]: current.hero[group].map((card, i) => i === index ? { ...card, [key]: value } : card) } }));
   }
   function addHeroCard(group: "feature_cards" | "callout_cards") {
-    const card = { icon: "✦", title: "عنوان جدید", description: "توضیحات کوتاه", href: "/services", enabled: true, font_family: "IRANSans" };
+    const card: HeroCard = { icon: "✦", title: "عنوان جدید", description: "توضیحات کوتاه", href: "/services", enabled: true, font_family: "IRANSans" };
     setContent((current) => ({ ...current, hero: { ...current.hero, [group]: [...current.hero[group], card] } }));
   }
   function removeHeroCard(group: "feature_cards" | "callout_cards", index: number) {
