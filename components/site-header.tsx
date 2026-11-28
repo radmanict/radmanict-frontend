@@ -2,16 +2,16 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { fetchPublicSiteContent } from "@/lib/public-content";
+import { fetchPublicSiteContent, type PublicMenuItem } from "@/lib/public-content";
 
-const links = [
-  { label: "صفحه اصلی", href: "/" },
-  { label: "خدمات", href: "/services" },
-  { label: "راهکارهای سازمانی", href: "/solutions" },
-  { label: "درباره رادمان", href: "/about" },
-  { label: "آموزش و آکادمی", href: "/academy" },
-  { label: "وبلاگ", href: "/blog" },
-  { label: "ارتباط با ما", href: "/#contact" },
+const links: PublicMenuItem[] = [
+  { type: "link", label: "صفحه اصلی", href: "/" },
+  { type: "category", label: "خدمات", href: "/services", children: [] },
+  { type: "link", label: "راهکارهای سازمانی", href: "/solutions" },
+  { type: "link", label: "درباره رادمان", href: "/about" },
+  { type: "category", label: "آموزش و آکادمی", href: "/academy", children: [] },
+  { type: "link", label: "وبلاگ", href: "/blog" },
+  { type: "link", label: "ارتباط با ما", href: "/#contact" },
 ];
 
 function UserIcon() { return <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.3 3.2-5 7-5s6.3 1.7 7 5"/></svg>; }
@@ -33,8 +33,9 @@ export default function SiteHeader() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const matches = useMemo(() => {
     const q = query.trim().toLocaleLowerCase("fa");
-    if (!q) return siteLinks.slice(0, 4);
-    return siteLinks.filter((item) => item.label.toLocaleLowerCase("fa").includes(q));
+    const allLinks = siteLinks.flatMap((item) => item.type === "category" ? [item, ...item.children] : [item]);
+    if (!q) return allLinks.slice(0, 4);
+    return allLinks.filter((item) => item.label.toLocaleLowerCase("fa").includes(q));
   }, [query, siteLinks]);
 
   useEffect(() => {
