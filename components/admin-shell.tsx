@@ -83,7 +83,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 </Link>;
               })}
 
-              <div className={`overflow-hidden rounded-[16px] border transition-all duration-300 ${pathname.startsWith("/admin/content") ? "border-[#D4AF37]/20 bg-[#D4AF37]/[.035]" : "border-transparent"}`}>
+              <div className="overflow-hidden rounded-[16px] border border-transparent bg-transparent">
                 <button type="button" aria-expanded={contentOpen} onClick={() => setContentOpen((value) => !value)} className={`flex w-full items-center gap-3 rounded-[14px] px-4 py-3.5 text-right text-[12px] transition-all ${pathname.startsWith("/admin/content") ? "font-bold text-[#E8CD79]" : "text-slate-400 hover:bg-white/[.045] hover:text-white"}`}>
                   <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/[.045] text-base">▤</span>
                   <span className="flex-1">محتوای وب‌سایت</span>
@@ -91,9 +91,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                 </button>
                 <div className={`grid transition-all duration-300 ${contentOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
                   <div className="min-h-0 overflow-hidden">
-                    <div className="mr-[29px] mb-2 border-r border-white/[.09] pr-3">
+                    <div className="mr-[29px] mb-2 border-r border-white/[.06] pr-3">
                       {contentSections.map((section) => {
-                        return <Link key={section.number} href={section.href} onClick={() => setMobileOpen(false)} className="group mb-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-slate-400 transition-all hover:bg-white/[.04] hover:text-slate-100">
+                        return <Link key={section.number} href={section.href} onClick={() => setMobileOpen(false)} className={`group mb-1 flex items-center gap-2.5 rounded-lg px-3 py-2 transition-all ${pathname === section.href ? "bg-white/[.07] text-[#E8CD79]" : "text-slate-400 hover:bg-white/[.035] hover:text-slate-100"}`}>
                           <span className="grid h-6 w-6 place-items-center rounded-lg border border-white/[.07] bg-[#101F30] text-[13px]">{section.icon}</span>
                           <span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold">{section.label}</span><span dir="ltr" className="mt-0.5 block text-[8px] tracking-[.16em] text-slate-600">{section.english}</span></span>
                           <span className="text-[9px] tabular-nums text-slate-600">{section.number}</span>
