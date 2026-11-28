@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./hero-callouts.css";
 
 export const metadata: Metadata = {
   title: "رادمان | راهکارهای هوشمند فناوری اطلاعات",
