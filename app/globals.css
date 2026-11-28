@@ -638,3 +638,57 @@ html[data-theme="dark"] .radman-callout-copy small { color:#B8C2D2; }
 @media (prefers-reduced-motion:reduce) {
   .radman-callout-card { animation:none !important; will-change:auto; }
 }
+
+
+/* Icon-led floating hero cards and premium four-service tiles */
+.radman-callout-icon {
+  display:grid; flex:0 0 36px; width:36px; height:36px; place-items:center;
+  border-radius:12px; color:#fff;
+  background:linear-gradient(145deg,#342855 0%,#1B50B2 100%);
+  box-shadow:0 5px 13px rgba(27,80,178,.2);
+}
+.radman-callout-icon svg,.radman-feature-icon svg {
+  width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.7;
+  stroke-linecap:round; stroke-linejoin:round;
+}
+.radman-callout-one { top:5%; right:4%; }
+.radman-callout-two { top:36%; left:0; }
+.radman-callout-three { right:0; bottom:31%; }
+.radman-callout-four { bottom:5%; left:5%; }
+.radman-feature-grid { gap:11px; }
+.radman-feature-card {
+  position:relative; min-height:116px; padding:14px 12px 13px;
+  overflow:hidden; border:1px solid rgba(163,127,194,.22);
+  border-radius:18px;
+  background:linear-gradient(145deg,#fff 0%,#FBF9FD 100%);
+  box-shadow:0 8px 24px rgba(52,40,85,.055);
+}
+.radman-feature-card::after {
+  content:""; position:absolute; width:64px; height:64px; left:-25px; bottom:-32px;
+  border-radius:50%; background:rgba(202,175,220,.16);
+}
+.radman-feature-icon {
+  display:grid; width:36px; height:36px; place-items:center;
+  margin-bottom:10px; border-radius:12px;
+  color:#1B50B2; background:linear-gradient(145deg,#EEF2FC,#F2EAF7);
+}
+.radman-feature-card:nth-child(2) .radman-feature-icon { color:#147F95; background:#E7F6F5; }
+.radman-feature-card:nth-child(3) .radman-feature-icon { color:#B9293A; background:#FCEBED; }
+.radman-feature-card:nth-child(4) .radman-feature-icon { color:#805BA2; background:#F2ECF7; }
+.radman-feature-card strong { font-size:12px; font-weight:850; }
+.radman-feature-card small { font-size:10px; }
+html[data-theme="dark"] .radman-feature-card {
+  background:linear-gradient(145deg,#1B2940,#202B43);
+  border-color:rgba(202,175,220,.18);
+  box-shadow:0 8px 24px rgba(0,0,0,.16);
+}
+html[data-theme="dark"] .radman-feature-card::after { background:rgba(202,175,220,.06); }
+html[data-theme="dark"] .radman-callout-icon { color:#fff; }
+@media (max-width:640px) {
+  .radman-callout-icon { width:31px; height:31px; flex-basis:31px; }
+  .radman-callout-icon svg { width:17px; height:17px; }
+  .radman-callout-one { top:3%; right:1%; }
+  .radman-callout-two { top:34%; left:0; }
+  .radman-callout-three { right:0; bottom:29%; }
+  .radman-callout-four { bottom:3%; left:1%; }
+}
