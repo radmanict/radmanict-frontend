@@ -39,7 +39,7 @@ const iconOptions = [
   { value: "⌁", label: "شبکه", glyph: "⌁" }, { value: "▥", label: "تحلیل داده", glyph: "▥" },
   { value: "✧", label: "آموزش", glyph: "✧" }, { value: "▤", label: "سرور", glyph: "▤" },
   { value: "◉", label: "نظارت تصویری", glyph: "◉" }, { value: "▱", label: "لایه‌ها", glyph: "▱" },
-  { value: "↯", label: "سرعت", glyph: "↯" }, { value: "▣", label: "سازمانی", glyph: "▣" },
+  { value: "↯", label: "سرعت", glyph: "↯" }, { value: "▣", label: "سازمانی", glyph: "▣" }, { value: "◈", label: "راهکار", glyph: "◈" }, { value: "↗", label: "ارتباط", glyph: "↗" },
 ];
 function IconPicker({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   return <label className="block"><span className="text-[11px] font-semibold text-white">انتخاب آیکون</span><select value={value} onChange={(e) => onChange(e.target.value)} className="mt-2 w-full rounded-[13px] border border-white/15 bg-[#081421] px-3 py-3 text-sm text-white outline-none focus:border-[#D4AF37]">{iconOptions.map((item) => <option key={item.value} value={item.value}>{item.glyph} — {item.label}</option>)}</select></label>;
