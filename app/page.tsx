@@ -27,12 +27,12 @@ export default function Home() {
             <div className="mb-5 inline-flex items-center gap-2 text-[12px] font-bold text-[#1B50B2]"><span className="h-2 w-2 rounded-full bg-[#B9293A] shadow-[0_0_0_5px_rgba(185,41,58,.10)]"/> راهکارهای دیجیتال برای فردا</div>
             <h1 className="max-w-xl text-[2rem] font-black leading-[1.55] tracking-tight text-[#342855] sm:text-[2.5rem] lg:text-[3rem]">فناوری را<br/><span className="text-[#1B50B2]">متفاوت تجربه کنید.</span></h1>
             <p className="mt-4 max-w-lg text-sm leading-8 text-[#687287] sm:text-[15px]">از ایده تا اجرا؛ تجربه‌های دیجیتال می‌سازیم، داده‌ها را به بینش تبدیل می‌کنیم و مسیر یادگیری را هموار می‌کنیم.</p>
-            <div className="radman-hero-actions mt-6 flex flex-wrap items-center justify-end gap-3"><a href="/services" className="radman-primary-action"><span>شروع همکاری</span><span className="radman-action-arrow">↗</span></a><a href="#about" className="radman-secondary-action"><span className="radman-secondary-mark">✳</span><span>درباره رادمان</span></a></div>
-            <div className="mt-8 grid max-w-[540px] grid-cols-2 gap-3 sm:grid-cols-4">
-              <div className="radman-feature-card"><span className="radman-feature-icon">⌘</span><strong>طراحی وب</strong><small>تجربه دیجیتال</small></div>
-              <div className="radman-feature-card"><span className="radman-feature-icon">⌁</span><strong>علم داده</strong><small>تحلیل هوشمند</small></div>
-              <div className="radman-feature-card"><span className="radman-feature-icon">✳</span><strong>آموزش</strong><small>یادگیری کاربردی</small></div>
-              <div className="radman-feature-card"><span className="radman-feature-icon">◈</span><strong>زیرساخت IT</strong><small>شبکه و امنیت</small></div>
+            <div className="radman-hero-actions mt-6 flex flex-wrap items-center justify-start gap-3"><a href="/services" className="radman-primary-action"><span>شروع همکاری</span><span className="radman-action-arrow">↗</span></a><a href="#about" className="radman-secondary-action"><span className="radman-secondary-mark">✳</span><span>درباره رادمان</span></a></div>
+            <div className="radman-feature-grid mt-8 grid max-w-[540px] grid-cols-2 gap-3 sm:grid-cols-4">
+              <div className="radman-feature-card"><span className="radman-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2 2-2 2M12 13h5"/></svg></span><strong>طراحی وب</strong><small>تجربه دیجیتال</small></div>
+              <div className="radman-feature-card"><span className="radman-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/></svg></span><strong>علم داده</strong><small>تحلیل هوشمند</small></div>
+              <div className="radman-feature-card"><span className="radman-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8M8 11h6"/></svg></span><strong>آموزش</strong><small>یادگیری کاربردی</small></div>
+              <div className="radman-feature-card"><span className="radman-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><strong>زیرساخت IT</strong><small>شبکه و امنیت</small></div>
             </div>
           </div>
           <div className="radman-hero-art relative mx-auto flex aspect-[1.02/1] w-full max-w-[570px] items-center justify-center">
@@ -61,10 +61,10 @@ export default function Home() {
               <path d="M110 265 143 265M448 135 482 135M486 250 525 250" stroke="#A37FC2" strokeWidth="2" strokeDasharray="4 7" strokeLinecap="round"/>
               <circle cx="110" cy="265" r="5" fill="#F80C1A"/><circle cx="482" cy="135" r="5" fill="#1B50B2"/><circle cx="525" cy="250" r="5" fill="#A37FC2"/>
             </svg>
-            <div className="radman-callout-card radman-callout-one"><span className="radman-callout-number">01</span><span className="radman-callout-copy"><b>WEB & SOFTWARE</b><small>طراحی وب و توسعه نرم‌افزار</small></span></div>
-            <div className="radman-callout-card radman-callout-two"><span className="radman-callout-number">02</span><span className="radman-callout-copy"><b>NETWORK & SECURITY</b><small>شبکه، زیرساخت و امنیت</small></span></div>
-            <div className="radman-callout-card radman-callout-three"><span className="radman-callout-number">03</span><span className="radman-callout-copy"><b>DATA SCIENCE</b><small>علم داده و هوشمندسازی</small></span></div>
-            <div className="radman-callout-card radman-callout-four"><span className="radman-callout-number">04</span><span className="radman-callout-copy"><b>ACADEMY</b><small>آموزش و توسعه مهارت</small></span></div>
+            <div className="radman-callout-card radman-callout-one"><span className="radman-callout-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2 2-2 2M12 13h5"/></svg></span><span className="radman-callout-copy"><b>WEB & SOFTWARE</b><small>طراحی وب و توسعه نرم‌افزار</small></span></div>
+            <div className="radman-callout-card radman-callout-two"><span className="radman-callout-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span className="radman-callout-copy"><b>NETWORK & SECURITY</b><small>شبکه، زیرساخت و امنیت</small></span></div>
+            <div className="radman-callout-card radman-callout-three"><span className="radman-callout-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/></svg></span><span className="radman-callout-copy"><b>DATA SCIENCE</b><small>علم داده و هوشمندسازی</small></span></div>
+            <div className="radman-callout-card radman-callout-four"><span className="radman-callout-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10v6M2 10v6M6 12h12M12 3l3 4H9l3-4ZM5 21h14M7 16v5m10-5v5"/></svg></span><span className="radman-callout-copy"><b>ACADEMY</b><small>آموزش و توسعه مهارت</small></span></div>
           </div>
         </div>
       </section>
