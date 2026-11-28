@@ -14,6 +14,8 @@ export type PublicSiteContent = {
     primary_href: string;
     secondary_label: string;
     secondary_href: string;
+    feature_cards: { icon: string; title: string; description: string; href: string; enabled: boolean }[];
+    callout_cards: { icon: string; title: string; description: string; href: string; enabled: boolean }[];
   };
 };
 
