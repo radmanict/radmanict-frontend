@@ -1318,3 +1318,110 @@ html[data-theme="dark"] .radman-feature-card:hover {
   [data-admin-ui] main { padding-inline: 12px !important; }
   [data-admin-ui] main section.rounded-\[25px\] > div.grid { padding: 14px !important; }
 }
+
+
+/* RADMAN TWO-COLOR SYSTEM — one ink, one paper; no competing accent colors */
+:root {
+  color-scheme: dark;
+  --background: #101B2B;
+  --foreground: #F4F1E8;
+  --radman-ink: #101B2B;
+  --radman-paper: #F4F1E8;
+}
+html, html[data-theme="dark"] {
+  color-scheme: dark !important;
+  --background: #101B2B !important;
+  --foreground: #F4F1E8 !important;
+}
+html[data-theme="light"] {
+  color-scheme: light !important;
+  --background: #F4F1E8 !important;
+  --foreground: #101B2B !important;
+}
+body {
+  background: var(--background) !important;
+  color: var(--foreground) !important;
+}
+/* Remove colorful gradients, glows and decorative accents from the public site. */
+body :where([class*="bg-gradient"], [class*="from-["], [class*="via-["], [class*="to-["]) {
+  background-image: none !important;
+}
+body :where([class*="text-[#"], [class*="text-blue-"], [class*="text-cyan-"], [class*="text-teal-"], [class*="text-emerald-"], [class*="text-green-"], [class*="text-amber-"], [class*="text-yellow-"], [class*="text-orange-"], [class*="text-red-"], [class*="text-purple-"], [class*="text-pink-"], [class*="text-indigo-"]) {
+  color: var(--foreground) !important;
+}
+body :where([class*="bg-[#"], [class*="bg-blue-"], [class*="bg-cyan-"], [class*="bg-teal-"], [class*="bg-emerald-"], [class*="bg-green-"], [class*="bg-amber-"], [class*="bg-yellow-"], [class*="bg-orange-"], [class*="bg-red-"], [class*="bg-purple-"], [class*="bg-pink-"], [class*="bg-indigo-"]) {
+  background-color: color-mix(in srgb, var(--foreground) 7%, var(--background)) !important;
+}
+body :where([class*="border-[#"], [class*="border-blue-"], [class*="border-cyan-"], [class*="border-teal-"], [class*="border-emerald-"], [class*="border-green-"], [class*="border-amber-"], [class*="border-yellow-"], [class*="border-orange-"], [class*="border-red-"], [class*="border-purple-"], [class*="border-pink-"], [class*="border-indigo-"]) {
+  border-color: color-mix(in srgb, var(--foreground) 22%, transparent) !important;
+}
+body :where(button, a[role="button"], [class*="rounded"]):where([class*="bg-[#D4AF37]"], [class*="bg-blue-"], [class*="bg-cyan-"], [class*="bg-teal-"], [class*="bg-purple-"]) {
+  background: var(--foreground) !important;
+  color: var(--background) !important;
+}
+/* Single restrained highlight treatment for the hero and navigation. */
+.site-grid, .hero-bubbles, .hero-visual-halo { opacity: .16 !important; }
+.hero-bubbles, .hero-visual-halo { background: none !important; }
+.bubble, .bubble:nth-child(4n) {
+  background: var(--foreground) !important;
+  box-shadow: none !important;
+}
+.radman-callout-icon, .radman-feature-icon {
+  background: var(--foreground) !important;
+  color: var(--background) !important;
+  box-shadow: none !important;
+}
+.radman-callout-card, .radman-feature-card {
+  border-color: color-mix(in srgb, var(--foreground) 20%, transparent) !important;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12) !important;
+}
+/* Admin uses the same two colors as the public site. */
+[data-admin-ui] {
+  --admin-bg: #101B2B !important;
+  --admin-panel: #101B2B !important;
+  --admin-line: rgba(244,241,232,.2) !important;
+  --admin-ink: #F4F1E8 !important;
+  --admin-muted: rgba(244,241,232,.68) !important;
+  background: #101B2B !important;
+  color: #F4F1E8 !important;
+  color-scheme: dark !important;
+}
+[data-admin-ui] aside,
+[data-admin-ui] header,
+[data-admin-ui] main,
+[data-admin-ui] main section,
+[data-admin-ui] main article,
+[data-admin-ui] main aside > div,
+[data-admin-ui] main section.rounded-\\[25px\\] {
+  background: #101B2B !important;
+  color: #F4F1E8 !important;
+  border-color: rgba(244,241,232,.2) !important;
+  box-shadow: none !important;
+}
+[data-admin-ui] main :where(h1,h2,h3,h4,p,label,span,strong,small,a,button,svg) {
+  color: inherit;
+}
+[data-admin-ui] main input,
+[data-admin-ui] main textarea,
+[data-admin-ui] main select {
+  background: rgba(244,241,232,.07) !important;
+  color: #F4F1E8 !important;
+  border-color: rgba(244,241,232,.24) !important;
+}
+[data-admin-ui] main input::placeholder,
+[data-admin-ui] main textarea::placeholder {
+  color: rgba(244,241,232,.58) !important;
+}
+[data-admin-ui] main button[class*="bg-"],
+[data-admin-ui] main a[class*="bg-"] {
+  background: #F4F1E8 !important;
+  color: #101B2B !important;
+  border-color: #F4F1E8 !important;
+}
+[data-admin-ui] main [class*="text-slate-400"],
+[data-admin-ui] main [class*="text-slate-500"],
+[data-admin-ui] main [class*="text-slate-600"],
+[data-admin-ui] main [class*="text-gray-400"],
+[data-admin-ui] main [class*="text-gray-500"] {
+  color: rgba(244,241,232,.68) !important;
+}
