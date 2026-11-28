@@ -27,7 +27,7 @@ export default function Home() {
             <div className="mb-5 inline-flex items-center gap-2 text-[12px] font-bold text-[#1B50B2]"><span className="h-2 w-2 rounded-full bg-[#B9293A] shadow-[0_0_0_5px_rgba(185,41,58,.10)]"/> راهکارهای دیجیتال برای فردا</div>
             <h1 className="max-w-xl text-[2rem] font-black leading-[1.55] tracking-tight text-[#342855] sm:text-[2.5rem] lg:text-[3rem]">فناوری را<br/><span className="text-[#1B50B2]">متفاوت تجربه کنید.</span></h1>
             <p className="mt-4 max-w-lg text-sm leading-8 text-[#687287] sm:text-[15px]">از ایده تا اجرا؛ تجربه‌های دیجیتال می‌سازیم، داده‌ها را به بینش تبدیل می‌کنیم و مسیر یادگیری را هموار می‌کنیم.</p>
-            <div className="mt-6 flex flex-wrap items-center gap-3"><a href="/services" className="rounded-full bg-[#1B50B2] px-6 py-3.5 text-[13px] font-bold text-white shadow-[0_10px_24px_rgba(27,80,178,.2)] transition hover:-translate-y-0.5 hover:bg-[#342855]">شروع همکاری <span className="mr-2">←</span></a><a href="#about" className="rounded-full border border-[#E5E3EC] px-6 py-3.5 text-[13px] font-semibold text-[#342855] transition hover:border-[#A37FC2]">درباره رادمان</a></div>
+            <div className="radman-hero-actions mt-6 flex flex-wrap items-center justify-end gap-3"><a href="/services" className="radman-primary-action"><span>شروع همکاری</span><span className="radman-action-arrow">↗</span></a><a href="#about" className="radman-secondary-action"><span className="radman-secondary-mark">✳</span><span>درباره رادمان</span></a></div>
             <div className="mt-8 grid max-w-[540px] grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="radman-feature-card"><span className="radman-feature-icon">⌘</span><strong>طراحی وب</strong><small>تجربه دیجیتال</small></div>
               <div className="radman-feature-card"><span className="radman-feature-icon">⌁</span><strong>علم داده</strong><small>تحلیل هوشمند</small></div>
@@ -61,8 +61,10 @@ export default function Home() {
               <path d="M110 265 143 265M448 135 482 135M486 250 525 250" stroke="#A37FC2" strokeWidth="2" strokeDasharray="4 7" strokeLinecap="round"/>
               <circle cx="110" cy="265" r="5" fill="#F80C1A"/><circle cx="482" cy="135" r="5" fill="#1B50B2"/><circle cx="525" cy="250" r="5" fill="#A37FC2"/>
             </svg>
-            <div className="radman-art-label radman-art-label-one"><span>01</span> DIGITAL DESIGN</div>
-            <div className="radman-art-label radman-art-label-two"><span>02</span> DATA INTELLIGENCE</div>
+            <div className="radman-art-label radman-art-label-one"><span>01</span> WEB & SOFTWARE</div>
+            <div className="radman-art-label radman-art-label-two"><span>02</span> NETWORK & SECURITY</div>
+            <div className="radman-art-mini radman-art-mini-three"><span className="radman-art-mini-icon">▥</span><span><b>DATA SCIENCE</b><small>تحلیل و هوشمندسازی</small></span></div>
+            <div className="radman-art-mini radman-art-mini-four"><span className="radman-art-mini-icon">✳</span><span><b>ACADEMY</b><small>آموزش و توسعه مهارت</small></span></div>
           </div>
         </div>
       </section>
