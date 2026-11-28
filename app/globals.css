@@ -132,3 +132,11 @@ html[data-theme="light"] body main [class*="text-white"]:is(a,button) {
 html[data-theme="light"] body main .site-grid {
   opacity: .16;
 }
+
+
+/* Match the header to the root theme before React hydration. */
+html[data-theme="light"] [data-site-header] { background: rgba(255,255,255,.92) !important; color: #17283D !important; border-color: rgba(148,163,184,.35) !important; box-shadow: 0 24px 70px rgba(15,23,42,.13), 0 1px 0 rgba(255,255,255,.9) inset !important; }
+html[data-theme="light"] [data-site-header] a, html[data-theme="light"] [data-site-header] button { color: #24364B; }
+html[data-theme="light"] [data-site-header] input { background: rgba(241,245,249,.9) !important; color: #17283D !important; }
+html[data-theme="light"] [data-site-header] nav { border-color: rgba(148,163,184,.3) !important; }
+html[data-theme="light"] [data-site-header] nav a[aria-current="page"] { color: #087E9A !important; }
