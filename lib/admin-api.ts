@@ -93,6 +93,7 @@ export type HeroCard = {
   description: string;
   href: string;
   enabled: boolean;
+  font_family?: "IRANSans" | "IRANYekan" | "Tahoma" | "Arial";
 };
 
 export async function getSiteContent() {
