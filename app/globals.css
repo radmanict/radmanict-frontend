@@ -1179,3 +1179,15 @@ html[data-theme="dark"] .radman-feature-card:hover {
     transition: none !important;
   }
 }
+
+/* Admin workspace: keep all editor labels and helper copy high-contrast white. */
+[data-admin-ui] .text-slate-300,
+[data-admin-ui] .text-slate-400,
+[data-admin-ui] .text-slate-500,
+[data-admin-ui] .text-slate-600,
+[data-admin-ui] .text-slate-700 { color: #FFFFFF !important; }
+[data-admin-ui] input,
+[data-admin-ui] textarea,
+[data-admin-ui] select { color: #FFFFFF !important; }
+[data-admin-ui] input::placeholder,
+[data-admin-ui] textarea::placeholder { color: rgba(255,255,255,.62) !important; }
