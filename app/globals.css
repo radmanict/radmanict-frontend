@@ -140,3 +140,32 @@ html[data-theme="light"] [data-site-header] a, html[data-theme="light"] [data-si
 html[data-theme="light"] [data-site-header] input { background: rgba(241,245,249,.9) !important; color: #17283D !important; }
 html[data-theme="light"] [data-site-header] nav { border-color: rgba(148,163,184,.3) !important; }
 html[data-theme="light"] [data-site-header] nav a[aria-current="page"] { color: #087E9A !important; }
+
+
+/* Radman ICT hero: subtle ambient bubbles and a bespoke infrastructure visual */
+.radman-hero { isolation: isolate; }
+.hero-bubbles { z-index: 0; overflow: hidden; opacity: .8; background: radial-gradient(ellipse at 74% 44%, rgba(0,212,255,.08), transparent 43%), radial-gradient(ellipse at 22% 58%, rgba(212,175,55,.055), transparent 45%); }
+.hero-bubbles::before, .hero-bubbles::after { content: ""; position: absolute; inset: -15%; pointer-events: none; background-image: radial-gradient(circle, rgba(0,212,255,.65) 1px, transparent 1.8px), radial-gradient(circle, rgba(212,175,55,.5) 1px, transparent 2px); background-size: 67px 71px, 103px 97px; background-position: 0 0, 29px 41px; opacity: .24; animation: radman-bubble-drift 32s linear infinite; }
+.hero-bubbles::after { background-size: 137px 131px, 181px 163px; background-position: 53px 19px, 81px 73px; opacity: .2; animation-duration: 46s; animation-direction: reverse; }
+.bubble { position: absolute; display: block; width: 4px; height: 4px; border-radius: 999px; background: #00D4FF; box-shadow: 0 0 12px rgba(0,212,255,.8); opacity: .5; animation: radman-bubble-float 9s ease-in-out infinite; }
+.bubble-a { left: 8%; top: 24%; }.bubble-b { left: 22%; top: 70%; animation-delay: -3s; width: 3px; height: 3px; }.bubble-c { left: 48%; top: 13%; animation-delay: -5s; }.bubble-d { left: 63%; top: 78%; animation-delay: -2s; width: 5px; height: 5px; }.bubble-e { left: 81%; top: 28%; animation-delay: -6s; }.bubble-f { left: 92%; top: 64%; animation-delay: -4s; width: 3px; height: 3px; }.bubble-g { left: 36%; top: 42%; animation-delay: -7s; }.bubble-h { left: 72%; top: 52%; animation-delay: -1s; }.bubble-i { left: 14%; top: 88%; animation-delay: -4s; }.bubble-j { left: 55%; top: 91%; animation-delay: -6s; }.bubble-k { left: 89%; top: 10%; animation-delay: -2s; }.bubble-l { left: 43%; top: 82%; animation-delay: -8s; }
+@keyframes radman-bubble-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(-28px,-36px,0); } }
+@keyframes radman-bubble-float { 0%,100% { transform: translate3d(0,0,0); opacity:.25; } 50% { transform: translate3d(0,-13px,0); opacity:.8; } }
+.hero-visual-halo { background: radial-gradient(circle, rgba(0,212,255,.11), rgba(212,175,55,.035) 44%, transparent 70%); }
+.hero-orbit-one { box-shadow: 0 0 45px rgba(0,212,255,.06), inset 0 0 35px rgba(0,212,255,.035); animation: hero-orbit 42s linear infinite; }
+.hero-orbit-two { animation: hero-orbit 58s linear infinite reverse; }
+.hero-orbit-three { box-shadow: 0 0 45px rgba(212,175,55,.06); }
+@keyframes hero-orbit { to { transform: rotate(360deg); } }
+.hero-core { animation: hero-core-hover 7s ease-in-out infinite; }
+@keyframes hero-core-hover { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.hero-float-card { animation: hero-card-hover 8s ease-in-out infinite; }
+.hero-float-card-delay { animation-delay: -4s; }
+@keyframes hero-card-hover { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+html[data-theme="light"] .hero-bubbles { opacity: .42; }
+html[data-theme="light"] .hero-core { background: linear-gradient(135deg,#e6f3fa,#dce8f2 55%,#f6f0dc) !important; border-color: rgba(0,120,160,.28) !important; }
+html[data-theme="light"] .hero-core-inner { background: rgba(255,255,255,.78) !important; }
+html[data-theme="light"] .hero-float-card { background: rgba(255,255,255,.9) !important; border-color: rgba(30,55,80,.15) !important; }
+html[data-theme="light"] .hero-float-card span:last-child { color: #34485F !important; }
+@media (prefers-reduced-motion: reduce) {
+ .hero-bubbles::before,.hero-bubbles::after,.bubble,.hero-orbit-one,.hero-orbit-two,.hero-core,.hero-float-card { animation: none !important; }
+}
