@@ -21,6 +21,7 @@ function SearchIcon() {
 }
 
 export default function SiteHeader() {
+  const pathname = usePathname() ?? "/";
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
   const [mode, setMode] = useState<"auto" | "light" | "dark">("auto");
