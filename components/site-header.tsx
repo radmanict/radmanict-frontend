@@ -44,7 +44,7 @@ export default function SiteHeader() {
 
     applyTheme(initialMode);
     const timer = window.setInterval(() => {
-      if (initialMode === "auto") applyTheme("auto");
+      if (document.documentElement.dataset.themeMode === "auto") applyTheme("auto");
     }, 60_000);
     return () => window.clearInterval(timer);
   }, []);
