@@ -17,7 +17,7 @@ const calloutFallback: Card[] = [
   { icon: "✧", title: "ACADEMY", description: "آموزش و توسعه مهارت", href: "/services", enabled: true },
 ];
 
-export default function HomeHeroCards() {
+export default function HomeHeroCards({ variant }: { variant: "features" | "callouts" }) {
   const [featureCards, setFeatureCards] = useState(featureFallback);
   const [calloutCards, setCalloutCards] = useState(calloutFallback);
 
@@ -33,22 +33,21 @@ export default function HomeHeroCards() {
 
   const positions = ["radman-callout-one", "radman-callout-two", "radman-callout-three", "radman-callout-four"];
 
-  return <>
-    <div className="radman-feature-grid mt-8 grid max-w-[540px] grid-cols-2 gap-3 sm:grid-cols-4">
+  if (variant === "features") return <div className="radman-feature-grid mt-8 grid max-w-[540px] grid-cols-2 gap-3 sm:grid-cols-4">
       {featureCards.filter((card) => card.enabled).map((card, index) => (
         <a href={card.href} key={index} className="radman-feature-card">
           <span className="radman-feature-icon" aria-hidden="true">{card.icon}</span>
           <strong>{card.title}</strong><small>{card.description}</small>
         </a>
       ))}
-    </div>
-    <div className="radman-hero-callouts">
-      {calloutCards.map((card, index) => card.enabled ? (
-        <a href={card.href} key={index} className={`radman-callout-card ${positions[index]}`}>
-          <span className="radman-callout-icon" aria-hidden="true">{card.icon}</span>
-          <span className="radman-callout-copy"><b>{card.title}</b><small>{card.description}</small></span>
-        </a>
-      ) : null)}
-    </div>
-  </>;
+    </div>;
+
+  return <div className="radman-hero-callouts">
+    {calloutCards.map((card, index) => card.enabled ? (
+      <a href={card.href} key={index} className={`radman-callout-card ${positions[index]}`}>
+        <span className="radman-callout-icon" aria-hidden="true">{card.icon}</span>
+        <span className="radman-callout-copy"><b>{card.title}</b><small>{card.description}</small></span>
+      </a>
+    ) : null)}
+  </div>;
 }
