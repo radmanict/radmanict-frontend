@@ -66,12 +66,16 @@ export async function adminLogout() {
   });
 }
 
+export type MenuLink = { type: "link"; label: string; href: string };
+export type MenuCategory = { type: "category"; label: string; href: string; children: MenuLink[] };
+export type MenuItem = MenuLink | MenuCategory;
+
 export type SiteContent = {
   header: {
     brand_name: string;
     brand_subtitle: string;
     logo: string;
-    menu: { label: string; href: string }[];
+    menu: MenuItem[];
   };
   hero: {
     eyebrow: string;
