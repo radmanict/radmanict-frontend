@@ -300,3 +300,32 @@ html[data-theme="light"] .hero-bubbles::after {
 @media (prefers-reduced-motion: reduce) {
   .hero-bubbles::before, .hero-bubbles::after, .bubble { animation: none !important; }
 }
+
+
+/* Shared full-bleed particle network spans the glass header and hero */
+.radman-particle-network { display:block; opacity:1; }
+.radman-header { background-color: rgba(13,27,42,.58); }
+html[data-theme="light"] .radman-header { background-color: rgba(255,255,255,.62); }
+.radman-hero {
+  width:100%;
+  max-width:none;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(1.5rem,4vw,4rem);
+  padding-inline:clamp(1.25rem,5vw,5rem);
+}
+.radman-hero > .relative.z-10 { min-width:0; max-width:620px; justify-self:center; width:100%; }
+.radman-hero .hero-visual {
+  width:100%;
+  max-width:460px;
+  min-width:0;
+  transform:none;
+  justify-self:center;
+}
+@media (max-width:1023px) {
+  .radman-hero { grid-template-columns:minmax(0,1fr); gap:1.5rem; }
+  .radman-hero .hero-visual { max-width:min(82vw,440px); }
+  .radman-particle-network { height:min(1150px,100svh); }
+}
+@media (min-width:1024px) {
+  .radman-hero { min-height:calc(100svh - 112px); }
+}
