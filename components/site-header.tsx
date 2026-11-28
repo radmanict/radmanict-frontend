@@ -119,7 +119,7 @@ export default function SiteHeader() {
           </div>
         </div>
 
-        <nav aria-label="منوی اصلی" className={`relative flex min-h-[58px] items-center gap-1 overflow-x-auto border-t py-2 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${theme === "dark" ? "border-white/[.08]" : "border-slate-200/80"}`}>
+        <nav aria-label="منوی اصلی" className={`relative flex min-h-[58px] flex-wrap items-center gap-1 overflow-visible border-t py-2 text-sm ${theme === "dark" ? "border-white/[.08]" : "border-slate-200/80"}`}>
           {siteLinks.map((item, index) => {
             const active = item.href === "/" ? pathname === "/" : !item.href.includes("#") && (pathname === item.href || pathname.startsWith(item.href + "/") || (item.type === "category" && item.children.some((child) => pathname === child.href || pathname.startsWith(child.href + "/"))));
             const tone = active ? (theme === "dark" ? "text-[#F0D47A]" : "text-[#087E9A]") : (theme === "dark" ? "text-white/65 hover:text-[#55DDF4]" : "text-slate-600 hover:text-cyan-800");
