@@ -120,15 +120,21 @@ export default function SiteHeader() {
         </div>
 
         <nav aria-label="منوی اصلی" className={`relative flex min-h-[58px] items-center gap-1 overflow-x-auto border-t py-2 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${theme === "dark" ? "border-white/[.08]" : "border-slate-200/80"}`}>
-          {siteLinks.map((item) => {
-            const active = item.href === "/"
-              ? pathname === "/"
-              : !item.href.includes("#") && (pathname === item.href || pathname.startsWith(`${item.href}/`));
-            return <a key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`group relative shrink-0 rounded-xl px-4 py-3 font-semibold transition-all duration-300 ${active ? (theme === "dark" ? "text-[#F0D47A]" : "text-[#087E9A]") : (theme === "dark" ? "text-white/65 hover:text-[#55DDF4]" : "text-slate-600 hover:text-cyan-800")}`}>
-              {item.label}
+          {siteLinks.map((item, index) => {
+            const active = item.href === "/" ? pathname === "/" : !item.href.includes("#") && (pathname === item.href || pathname.startsWith(item.href + "/") || (item.type === "category" && item.children.some((child) => pathname === child.href || pathname.startsWith(child.href + "/"))));
+            const tone = active ? (theme === "dark" ? "text-[#F0D47A]" : "text-[#087E9A]") : (theme === "dark" ? "text-white/65 hover:text-[#55DDF4]" : "text-slate-600 hover:text-cyan-800");
+            if (item.type === "category") return <div key={"menu-" + index} className="group/menu relative shrink-0">
+              <div className={"flex items-center rounded-xl " + tone}>
+                <a href={item.href || "#"} className="rounded-l-xl px-4 py-3 font-semibold">{item.label}</a>
+                <button type="button" aria-label={"نمایش زیرمنوی " + item.label} aria-haspopup="true" className="rounded-r-xl px-2 py-3 text-xs opacity-70 hover:opacity-100">⌄</button>
+              </div>
+              {item.children.length > 0 && <div className={"invisible absolute right-0 top-full z-[70] min-w-[230px] translate-y-2 rounded-2xl border p-2 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-200 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 " + (theme === "dark" ? "border-white/10 bg-[#101E30]/[.97]" : "border-slate-200 bg-white/[.98]")}>
+                {item.children.map((child, childIndex) => <a key={"child-" + index + "-" + childIndex} href={child.href} className={"block rounded-xl px-3 py-3 text-[12px] transition " + (theme === "dark" ? "text-white/75 hover:bg-white/[.07] hover:text-[#55DDF4]" : "text-slate-700 hover:bg-slate-100 hover:text-cyan-800")}>{child.label}<span className="float-left opacity-40">↖</span></a>)}
+              </div>}
               {active && <span className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />}
-            </a>;
-          })}
+            </div>;
+            return <a key={"link-" + index} href={item.href} aria-current={active ? "page" : undefined} className={"group relative shrink-0 rounded-xl px-4 py-3 font-semibold transition-all duration-300 " + tone}>{item.label}{active && <span className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />}</a>;
+          }))}
         </nav>
       </div>
       <div className={`pointer-events-none absolute inset-x-8 -bottom-5 h-8 rounded-full blur-2xl ${theme === "dark" ? "bg-[#00D4FF]/[.10]" : "bg-cyan-700/[.08]"}`} />
