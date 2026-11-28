@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <main dir="rtl" data-admin-ui className="relative grid min-h-screen overflow-hidden bg-[#091321] text-slate-100 lg:grid-cols-[1.05fr_.95fr]">
+    <div dir="rtl" data-admin-ui className="relative grid min-h-screen overflow-hidden bg-[#091321] text-slate-100 lg:grid-cols-[1.05fr_.95fr]">
       <div className="pointer-events-none absolute inset-0 opacity-30" style={{ backgroundImage: "linear-gradient(rgba(212,175,55,.045) 1px, transparent 1px),linear-gradient(90deg,rgba(212,175,55,.045) 1px,transparent 1px)", backgroundSize: "54px 54px" }} />
       <div className="pointer-events-none absolute -right-32 -top-32 h-[440px] w-[440px] rounded-full bg-cyan-500/[.08] blur-[110px]" />
       <div className="pointer-events-none absolute -bottom-40 left-0 h-[500px] w-[500px] rounded-full bg-[#D4AF37]/[.07] blur-[120px]" />
@@ -64,6 +64,6 @@ export default function AdminLoginPage() {
           <p className="mt-7 text-center text-[11px] text-slate-600"><Link href="/" className="transition hover:text-[#E6C96D]">بازگشت به وب‌سایت</Link></p>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
