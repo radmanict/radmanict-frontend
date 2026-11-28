@@ -1,0 +1,67 @@
+export type AdminUser = {
+  id: number;
+  name: string;
+  email: string;
+  role: "admin" | "editor" | string;
+  last_login_at: string | null;
+};
+
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+
+function readCookie(name: string) {
+  if (typeof document === "undefined") return "";
+  const value = document.cookie.split("; ").find((cookie) => cookie.startsWith(name + "="));
+  return value ? decodeURIComponent(value.slice(name.length + 1)) : "";
+}
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  const response = await fetch(API_URL + path, {
+    ...init,
+    credentials: "include",
+    headers: {
+      Accept: "application/json",
+      ...(init.body ? { "Content-Type": "application/json" } : {}),
+      ...(init.headers || {}),
+    },
+  });
+
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const validationMessage = payload?.errors
+      ? Object.values(payload.errors as Record<string, string[]>).flat()[0]
+      : null;
+    throw new Error(validationMessage || payload?.message || "ارتباط با سرور با خطا مواجه شد.");
+  }
+  return payload as T;
+}
+
+async function csrfCookie() {
+  const response = await fetch(API_URL + "/sanctum/csrf-cookie", {
+    method: "GET",
+    credentials: "include",
+    headers: { Accept: "application/json" },
+  });
+  if (!response.ok) throw new Error("دریافت توکن امنیتی از سرور انجام نشد.");
+}
+
+export async function adminLogin(email: string, password: string) {
+  await csrfCookie();
+  const token = readCookie("XSRF-TOKEN");
+  return request<{ message: string; data: { user: AdminUser } }>("/api/v1/auth/login", {
+    method: "POST",
+    headers: token ? { "X-XSRF-TOKEN": token } : {},
+    body: JSON.stringify({ email, password }),
+  });
+}
+
+export async function getAdminUser() {
+  return request<{ data: { user: AdminUser } }>("/api/v1/auth/user");
+}
+
+export async function adminLogout() {
+  const token = readCookie("XSRF-TOKEN");
+  return request<{ message: string }>("/api/v1/auth/logout", {
+    method: "POST",
+    headers: token ? { "X-XSRF-TOKEN": token } : {},
+  });
+}
