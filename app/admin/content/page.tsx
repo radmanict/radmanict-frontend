@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getSiteContent, updateSiteContent } from "@/lib/admin-api";
+import { getSiteContent, updateSiteContent, uploadBrandLogo } from "@/lib/admin-api";
 import type { HeroCard, SiteContent } from "@/lib/admin-api";
 
 const emptyContent: SiteContent = {
@@ -62,6 +62,7 @@ export default function ContentManagementPage({ section = "header" }: { section?
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [logoUploading, setLogoUploading] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -87,6 +88,19 @@ export default function ContentManagementPage({ section = "header" }: { section?
   function removeHeroCard(group: "feature_cards" | "callout_cards", index: number) {
     setContent((current) => ({ ...current, hero: { ...current.hero, [group]: current.hero[group].filter((_, i) => i !== index) } }));
   }
+  async function handleLogoUpload(file?: File) {
+    if (!file) return;
+    if (!["image/png", "image/jpeg", "image/webp", "image/svg+xml"].includes(file.type)) { setError("فرمت لوگو باید PNG، JPG، WEBP یا SVG باشد."); return; }
+    if (file.size > 2 * 1024 * 1024) { setError("حجم لوگو نباید بیشتر از ۲ مگابایت باشد."); return; }
+    setLogoUploading(true); setError(""); setSuccess("");
+    try {
+      const result = await uploadBrandLogo(file);
+      updateHeader("logo", result.data.logo);
+      setSuccess("لوگو بارگذاری شد؛ برای ثبت نهایی، تغییرات را ذخیره کنید.");
+    } catch (e) { setError(e instanceof Error ? e.message : "بارگذاری لوگو انجام نشد."); }
+    finally { setLogoUploading(false); }
+  }
+
   async function save() {
     setSaving(true); setError(""); setSuccess("");
     try {
@@ -126,7 +140,23 @@ export default function ContentManagementPage({ section = "header" }: { section?
           <div className="grid gap-5 p-5 sm:grid-cols-2 sm:p-8">
             <Field label="نام برند" value={content.header.brand_name} onChange={(v) => updateHeader("brand_name", v)} dir="ltr" />
             <Field label="زیرعنوان برند" value={content.header.brand_subtitle} onChange={(v) => updateHeader("brand_subtitle", v)} dir="ltr" />
-            <div className="sm:col-span-2"><Field label="مسیر لوگو" value={content.header.logo} onChange={(v) => updateHeader("logo", v)} dir="ltr" hint="نمونه مسیر فایل: /brand/radman-mark.svg" /></div>
+            <div className="sm:col-span-2">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <div className="grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-xl border border-slate-200 bg-white p-2">
+                      {content.header.logo ? <img src={content.header.logo} alt="پیش‌نمایش لوگو" className="max-h-full max-w-full object-contain" /> : <span className="text-xl text-slate-400">R</span>}
+                    </div>
+                    <div className="min-w-0"><p className="text-xs font-bold text-slate-700">لوگوی برند</p><p className="mt-1 text-[10px] text-slate-500">PNG، JPG، WEBP یا SVG · حداکثر ۲ مگابایت</p></div>
+                  </div>
+                  <label className="inline-flex cursor-pointer items-center justify-center rounded-lg border border-teal-700/15 bg-teal-700 px-4 py-2.5 text-[11px] font-bold text-white transition hover:bg-teal-800">
+                    {logoUploading ? "در حال بارگذاری..." : "بارگذاری تصویر لوگو"}
+                    <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" className="hidden" disabled={logoUploading} onChange={(e) => { void handleLogoUpload(e.target.files?.[0]); e.currentTarget.value = ""; }} />
+                  </label>
+                </div>
+                <div className="mt-3"><Field label="مسیر لوگو (قابل ویرایش)" value={content.header.logo} onChange={(v) => updateHeader("logo", v)} dir="ltr" hint="پس از بارگذاری، مسیر فایل به‌صورت خودکار ثبت می‌شود." /></div>
+              </div>
+            </div>
           </div>
           <div className="border-t border-white/[.06] bg-black/[.09] px-5 py-5 sm:px-8">
             <div className="flex flex-wrap items-center justify-between gap-3"><div><h3 className="text-[12px] font-bold text-white">پیوندهای منوی اصلی</h3><p className="mt-1 text-[9px] text-slate-500">ترتیب این فهرست، ترتیب نمایش منو در سایت را تعیین می‌کند.</p></div><button onClick={() => updateHeader("menu", [...content.header.menu, { label: "لینک جدید", href: "/" }])} className="rounded-xl border border-[#D4AF37]/25 bg-[#D4AF37]/[.05] px-3.5 py-2.5 text-[10px] font-bold text-[#E8CD79] transition hover:bg-[#D4AF37]/[.12]">+ افزودن پیوند</button></div>
