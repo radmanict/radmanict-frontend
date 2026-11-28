@@ -96,6 +96,22 @@ export type HeroCard = {
   font_family?: "IRANSans" | "IRANYekan" | "Tahoma" | "Arial";
 };
 
+export async function uploadBrandLogo(file: File) {
+  await csrfCookie();
+  const token = readCookie("XSRF-TOKEN");
+  const form = new FormData();
+  form.append("logo", file);
+  const response = await fetch(API_URL + "/api/v1/admin/brand-logo", {
+    method: "POST",
+    credentials: "include",
+    headers: { Accept: "application/json", ...(token ? { "X-XSRF-TOKEN": token } : {}) },
+    body: form,
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload?.message || "بارگذاری لوگو انجام نشد.");
+  return payload as { data: { logo: string } };
+}
+
 export async function getSiteContent() {
   return request<{ data: SiteContent }>("/api/v1/site-content");
 }
