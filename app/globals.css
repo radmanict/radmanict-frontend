@@ -7,21 +7,21 @@
  */
 @font-face {
   font-family: "IRANSans";
-  src: url("/fonts/IRANSansWeb.woff2") format("woff2");
+  src: local("IRANSans"), local("IRANSansWeb"), url("/fonts/IRANSansWeb.woff2") format("woff2");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "IRANSans";
-  src: url("/fonts/IRANSansWeb_Bold.woff2") format("woff2");
+  src: local("IRANSans Bold"), local("IRANSansWeb_Bold"), url("/fonts/IRANSansWeb_Bold.woff2") format("woff2");
   font-style: normal;
   font-weight: 700 900;
   font-display: swap;
 }
 @font-face {
   font-family: "BYekan";
-  src: url("/fonts/BYekan.woff2") format("woff2"), url("/fonts/BYekan.ttf") format("truetype");
+  src: local("B Yekan"), local("BYekan"), url("/fonts/BYekan.woff2") format("woff2"), url("/fonts/BYekan.ttf") format("truetype");
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;
