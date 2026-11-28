@@ -1425,3 +1425,30 @@ body :where(button, a[role="button"], [class*="rounded"]):where([class*="bg-[#D4
 [data-admin-ui] main [class*="text-gray-500"] {
   color: rgba(244,241,232,.68) !important;
 }
+
+
+/* Keep legacy light-theme component overrides inside the same two-color palette. */
+html[data-theme="light"] body main,
+html[data-theme="light"] body main section,
+html[data-theme="light"] body main article,
+html[data-theme="light"] [data-site-header] {
+  background-color: #F4F1E8 !important;
+  color: #101B2B !important;
+  border-color: rgba(16,27,43,.2) !important;
+}
+html[data-theme="light"] body main [class*="bg-"] {
+  background-color: rgba(16,27,43,.055) !important;
+  background-image: none !important;
+}
+html[data-theme="light"] body main [class*="text-"],
+html[data-theme="light"] [data-site-header] :where(a,button,span,p) {
+  color: #101B2B !important;
+}
+html[data-theme="light"] body main [class*="border-"] {
+  border-color: rgba(16,27,43,.2) !important;
+}
+html[data-theme="light"] body main button[class*="bg-"],
+html[data-theme="light"] body main a[class*="bg-"] {
+  background: #101B2B !important;
+  color: #F4F1E8 !important;
+}
