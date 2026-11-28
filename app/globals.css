@@ -1,5 +1,31 @@
 @import "tailwindcss";
 
+/*
+ * Place the licensed font files in public/fonts:
+ * IRANSansWeb.woff2, IRANSansWeb_Bold.woff2,
+ * BYekan.woff2 (or BYekan.ttf).
+ */
+@font-face {
+  font-family: "IRANSans";
+  src: url("/fonts/IRANSansWeb.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IRANSans";
+  src: url("/fonts/IRANSansWeb_Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "BYekan";
+  src: url("/fonts/BYekan.woff2") format("woff2"), url("/fonts/BYekan.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
   --background: #0B1220;
@@ -14,13 +40,23 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: IRANYekanX, Tahoma, Arial, sans-serif;
+  --font-sans: "IRANSans", "BYekan", Tahoma, Arial, sans-serif;
   --font-mono: var(--font-geist-mono);
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--background); color: var(--foreground); font-family: IRANYekanX, Tahoma, Arial, sans-serif; }
-::selection { background: rgba(0, 102, 255, .32); color: #fff; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "IRANSans", "BYekan", Tahoma, Arial, sans-serif;
+  font-feature-settings: "kern";
+}
+h1, h2, h3, h4, h5, h6, button, .font-heading {
+  font-family: "BYekan", "IRANSans", Tahoma, Arial, sans-serif;
+}
+input, textarea, select, button { font: inherit; }
+::selection { background: rgba(0, 212, 255, .32); color: #fff; }
 .site-grid {
   background-image: linear-gradient(rgba(0,212,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,.035) 1px, transparent 1px);
   background-size: 58px 58px;
