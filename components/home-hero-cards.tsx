@@ -25,8 +25,8 @@ export default function HomeHeroCards({ variant }: { variant: "features" | "call
     let active = true;
     fetchPublicSiteContent().then((data) => {
       if (!active || !data?.hero) return;
-      if (data.hero.feature_cards?.length === 4) setFeatureCards(data.hero.feature_cards);
-      if (data.hero.callout_cards?.length === 4) setCalloutCards(data.hero.callout_cards);
+      if (data.hero.feature_cards?.length) setFeatureCards(data.hero.feature_cards);
+      if (data.hero.callout_cards?.length) setCalloutCards(data.hero.callout_cards);
     });
     return () => { active = false; };
   }, []);
@@ -35,7 +35,7 @@ export default function HomeHeroCards({ variant }: { variant: "features" | "call
 
   if (variant === "features") return <div className="radman-feature-grid mt-8 grid max-w-[540px] grid-cols-2 gap-3 sm:grid-cols-4">
       {featureCards.filter((card) => card.enabled).map((card, index) => (
-        <a href={card.href} key={index} className="radman-feature-card">
+        <a href={card.href} key={index} className="radman-feature-card" style={{ fontFamily: card.font_family || "IRANSans" }}>
           <span className="radman-feature-icon" aria-hidden="true">{card.icon}</span>
           <strong>{card.title}</strong><small>{card.description}</small>
         </a>
@@ -44,7 +44,7 @@ export default function HomeHeroCards({ variant }: { variant: "features" | "call
 
   return <div className="radman-hero-callouts">
     {calloutCards.map((card, index) => card.enabled ? (
-      <a href={card.href} key={index} className={`radman-callout-card ${positions[index]}`}>
+      <a href={card.href} key={index} className={`radman-callout-card ${positions[index] || "radman-callout-extra"}`} style={{ fontFamily: card.font_family || "IRANSans" }}>
         <span className="radman-callout-icon" aria-hidden="true">{card.icon}</span>
         <span className="radman-callout-copy"><b>{card.title}</b><small>{card.description}</small></span>
       </a>
