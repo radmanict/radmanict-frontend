@@ -1191,3 +1191,56 @@ html[data-theme="dark"] .radman-feature-card:hover {
 [data-admin-ui] select { color: #FFFFFF !important; }
 [data-admin-ui] input::placeholder,
 [data-admin-ui] textarea::placeholder { color: rgba(255,255,255,.62) !important; }
+
+/* Admin workspace refresh: calm slate + teal, intentionally independent from the public brand palette. */
+[data-admin-ui] { background:#F3F6FA !important; color:#243447 !important; color-scheme:light; }
+[data-admin-ui] aside { background:#172B3A !important; border-color:rgba(255,255,255,.09) !important; box-shadow:12px 0 42px rgba(15,35,52,.12) !important; }
+[data-admin-ui] header { background:rgba(255,255,255,.92) !important; border-color:#E2E8F0 !important; box-shadow:0 1px 3px rgba(15,23,42,.035); }
+[data-admin-ui] main { color:#243447 !important; }
+[data-admin-ui] main > div > section:first-child { background:linear-gradient(125deg,#FFFFFF 0%,#F7FAFC 65%,#EDF5F5 100%) !important; border:1px solid #E1E8EF !important; box-shadow:0 12px 35px rgba(31,52,73,.055) !important; }
+[data-admin-ui] main > div > section:first-child h1 { color:#172B3A !important; }
+[data-admin-ui] main > div > section:first-child p { color:#64748B !important; }
+[data-admin-ui] main > div > section:first-child [class*="bg-black"] { background:#F1F5F9 !important; border-color:#E2E8F0 !important; }
+[data-admin-ui] main > div > section:first-child [class*="text-white"], 
+[data-admin-ui] main > div > section:first-child [class*="text-slate-200"] { color:#334155 !important; }
+[data-admin-ui] main > div > section:first-child [class*="text-[#D4AF37]"],
+[data-admin-ui] main > div > section:first-child [class*="text-[#E8CD79]"] { color:#0F766E !important; }
+[data-admin-ui] main section:not(:first-child),
+[data-admin-ui] main article,
+[data-admin-ui] main aside > div { border-color:#E2E8F0 !important; }
+[data-admin-ui] main [class*="bg-[#0D1B2A]"],
+[data-admin-ui] main [class*="bg-[#101E2E]"],
+[data-admin-ui] main [class*="bg-[#0B1725]"],
+[data-admin-ui] main [class*="bg-[#142A40]"],
+[data-admin-ui] main [class*="bg-[#081421]"],
+[data-admin-ui] main [class*="bg-[#0B1B2C]"] { background:#FFFFFF !important; }
+[data-admin-ui] main [class*="bg-gradient-to-br"],
+[data-admin-ui] main [class*="bg-gradient-to-l"],
+[data-admin-ui] main [class*="bg-[radial-gradient"] { background:#FFFFFF !important; }
+[data-admin-ui] main [class*="text-white"],
+[data-admin-ui] main [class*="text-slate-100"],
+[data-admin-ui] main [class*="text-slate-200"],
+[data-admin-ui] main [class*="text-slate-300"] { color:#243447 !important; }
+[data-admin-ui] main [class*="text-slate-400"],
+[data-admin-ui] main [class*="text-slate-500"],
+[data-admin-ui] main [class*="text-slate-600"] { color:#64748B !important; }
+[data-admin-ui] main [class*="border-white"] { border-color:#E2E8F0 !important; }
+[data-admin-ui] main input,
+[data-admin-ui] main textarea,
+[data-admin-ui] main select { background:#F8FAFC !important; color:#1E293B !important; border-color:#DCE4EC !important; }
+[data-admin-ui] main input::placeholder,
+[data-admin-ui] main textarea::placeholder { color:#94A3B8 !important; }
+[data-admin-ui] main [class*="text-[#D4AF37]"],
+[data-admin-ui] main [class*="text-[#E8CD79]"] { color:#0F766E !important; }
+[data-admin-ui] main [class*="border-[#D4AF37]"] { border-color:#B8DCD7 !important; }
+[data-admin-ui] main button[class*="bg-[#D4AF37]"],
+[data-admin-ui] main button[class*="from-[#D4AF37]"] { background:#0F766E !important; color:#FFFFFF !important; }
+[data-admin-ui] main button[class*="bg-gradient-to-l"] { background:#0F766E !important; color:#FFFFFF !important; }
+[data-admin-ui] main [class*="bg-[#D4AF37]/"] { background:#E6F3F1 !important; }
+[data-admin-ui] main [class*="shadow-"] { box-shadow:0 8px 24px rgba(31,52,73,.055) !important; }
+[data-admin-ui] main [class*="bg-white/[.02]"],
+[data-admin-ui] main [class*="bg-white/[.025]"],
+[data-admin-ui] main [class*="bg-white/[.04]"] { background:#F8FAFC !important; }
+@media (max-width:1023px) {
+  [data-admin-ui] aside { box-shadow:12px 0 42px rgba(15,35,52,.2) !important; }
+}
