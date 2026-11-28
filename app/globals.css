@@ -1392,7 +1392,7 @@ body :where(button, a[role="button"], [class*="rounded"]):where([class*="bg-[#D4
 [data-admin-ui] main section,
 [data-admin-ui] main article,
 [data-admin-ui] main aside > div,
-[data-admin-ui] main section.rounded-\\[25px\\] {
+[data-admin-ui] main section {
   background: #101B2B !important;
   color: #F4F1E8 !important;
   border-color: rgba(244,241,232,.2) !important;
