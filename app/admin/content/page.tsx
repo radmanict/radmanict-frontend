@@ -9,6 +9,18 @@ const emptyContent: SiteContent = {
   hero: {
     eyebrow: "", title_line1: "", title_highlight: "", description: "",
     primary_label: "", primary_href: "", secondary_label: "", secondary_href: "",
+    feature_cards: [
+      { icon: "⌘", title: "طراحی وب", description: "تجربه دیجیتال", href: "/services", enabled: true },
+      { icon: "◉", title: "علم داده", description: "تحلیل هوشمند", href: "/services", enabled: true },
+      { icon: "⌁", title: "آموزش", description: "یادگیری کاربردی", href: "/services", enabled: true },
+      { icon: "↗", title: "زیرساخت IT", description: "شبکه و امنیت", href: "/services", enabled: true },
+    ],
+    callout_cards: [
+      { icon: "⌘", title: "WEB & SOFTWARE", description: "طراحی وب و توسعه نرم‌افزار", href: "/services", enabled: true },
+      { icon: "◈", title: "NETWORK & SECURITY", description: "شبکه، زیرساخت و امنیت", href: "/services", enabled: true },
+      { icon: "⌁", title: "DATA SCIENCE", description: "علم داده و هوشمندسازی", href: "/services", enabled: true },
+      { icon: "✧", title: "ACADEMY", description: "آموزش و توسعه مهارت", href: "/services", enabled: true },
+    ],
   },
 };
 
@@ -49,6 +61,9 @@ export default function ContentManagementPage() {
   }
   function updateHero<K extends keyof SiteContent["hero"]>(key: K, value: SiteContent["hero"][K]) {
     setContent((current) => ({ ...current, hero: { ...current.hero, [key]: value } }));
+  }
+  function updateHeroCard(group: "feature_cards" | "callout_cards", index: number, key: "icon" | "title" | "description" | "href" | "enabled", value: string | boolean) {
+    setContent((current) => ({ ...current, hero: { ...current.hero, [group]: current.hero[group].map((card, i) => i === index ? { ...card, [key]: value } : card) } }));
   }
   async function save() {
     setSaving(true); setError(""); setSuccess("");
@@ -109,6 +124,16 @@ export default function ContentManagementPage() {
             <Field label="عنوان دکمه دوم" value={content.hero.secondary_label} onChange={(v) => updateHero("secondary_label", v)} />
             <Field label="لینک دکمه دوم" value={content.hero.secondary_href} onChange={(v) => updateHero("secondary_href", v)} dir="ltr" />
           </div>
+        </section>
+
+        <section id="hero-feature-cards" className="scroll-mt-28 overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
+          <SectionHeading number="03" eyebrow="HERO FEATURE CARDS" title="۴ باکس زیر محتوای سمت راست" description="عنوان، توضیح، نماد، لینک و نمایش هر کارت را جداگانه مدیریت کنید." icon="▦" />
+          <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-8">{content.hero.feature_cards.map((card, index) => <article key={index} className="rounded-2xl border border-white/[.07] bg-[#091522]/75 p-4 sm:p-5"><div className="mb-4 flex items-center justify-between"><span className="text-[9px] font-bold tracking-[.18em] text-[#D4AF37]" dir="ltr">FEATURE 0{index + 1}</span><label className="flex items-center gap-2 text-[10px] text-slate-400"><input type="checkbox" checked={card.enabled} onChange={(e) => updateHeroCard("feature_cards", index, "enabled", e.target.checked)} className="accent-[#D4AF37]" />نمایش در سایت</label></div><div className="grid grid-cols-[76px_1fr] gap-3"><Field label="آیکون" value={card.icon} onChange={(v) => updateHeroCard("feature_cards", index, "icon", v)} /><Field label="عنوان" value={card.title} onChange={(v) => updateHeroCard("feature_cards", index, "title", v)} /></div><div className="mt-4 grid gap-3"><Field label="توضیح کوتاه" value={card.description} onChange={(v) => updateHeroCard("feature_cards", index, "description", v)} /><Field label="لینک مقصد" value={card.href} onChange={(v) => updateHeroCard("feature_cards", index, "href", v)} dir="ltr" /></div></article>)}</div>
+        </section>
+
+        <section id="hero-callout-cards" className="scroll-mt-28 overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
+          <SectionHeading number="04" eyebrow="FLOATING IMAGE CARDS" title="۴ باکس شناور روی تصویر سمت چپ" description="عنوان انگلیسی، توضیح فارسی، آیکون، لینک و وضعیت نمایش کارت‌های شناور." icon="✧" />
+          <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-8">{content.hero.callout_cards.map((card, index) => <article key={index} className="rounded-2xl border border-white/[.07] bg-[#091522]/75 p-4 sm:p-5"><div className="mb-4 flex items-center justify-between"><span className="text-[9px] font-bold tracking-[.18em] text-[#D4AF37]" dir="ltr">FLOATING 0{index + 1}</span><label className="flex items-center gap-2 text-[10px] text-slate-400"><input type="checkbox" checked={card.enabled} onChange={(e) => updateHeroCard("callout_cards", index, "enabled", e.target.checked)} className="accent-[#D4AF37]" />نمایش در سایت</label></div><div className="grid grid-cols-[76px_1fr] gap-3"><Field label="آیکون" value={card.icon} onChange={(v) => updateHeroCard("callout_cards", index, "icon", v)} /><Field label="عنوان انگلیسی" value={card.title} onChange={(v) => updateHeroCard("callout_cards", index, "title", v)} dir="ltr" /></div><div className="mt-4 grid gap-3"><Field label="توضیح فارسی" value={card.description} onChange={(v) => updateHeroCard("callout_cards", index, "description", v)} /><Field label="لینک مقصد" value={card.href} onChange={(v) => updateHeroCard("callout_cards", index, "href", v)} dir="ltr" /></div></article>)}</div>
         </section>
         <div className="flex flex-col justify-between gap-3 rounded-[20px] border border-[#D4AF37]/15 bg-gradient-to-l from-[#D4AF37]/[.075] to-transparent p-5 sm:flex-row sm:items-center"><div><p className="text-[11px] font-bold text-[#E8CD79]">ذخیره‌سازی امن در سرور</p><p className="mt-1 text-[9px] leading-6 text-slate-500">اطلاعات با نشست Sanctum ارسال و در Laravel اعتبارسنجی می‌شوند.</p></div><button onClick={save} disabled={saving} className="rounded-xl bg-[#D4AF37] px-5 py-3 text-[10px] font-black text-[#101820] transition hover:brightness-110 disabled:opacity-60">{saving ? "در حال ذخیره..." : "ذخیره نهایی"}</button></div>
       </div>
