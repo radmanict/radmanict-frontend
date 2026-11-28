@@ -93,8 +93,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                   <div className="min-h-0 overflow-hidden">
                     <div className="mr-[29px] mb-2 border-r border-white/[.09] pr-3">
                       {contentSections.map((section) => {
-                        const active = typeof window !== "undefined" && pathname.startsWith("/admin/content") && (section.number === "01" ? window.location.hash === "#header" || !window.location.hash : window.location.hash === "#hero");
-                        return <Link key={section.number} href={section.href} onClick={() => setMobileOpen(false)} className={`group mb-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 transition-all ${active ? "bg-[#D4AF37]/[.09] text-[#E8CD79]" : "text-slate-400 hover:bg-white/[.04] hover:text-slate-100"}`}>
+                        return <Link key={section.number} href={section.href} onClick={() => setMobileOpen(false)} className="group mb-1 flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-slate-400 transition-all hover:bg-white/[.04] hover:text-slate-100">
                           <span className="grid h-6 w-6 place-items-center rounded-lg border border-white/[.07] bg-[#101F30] text-[13px]">{section.icon}</span>
                           <span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold">{section.label}</span><span dir="ltr" className="mt-0.5 block text-[8px] tracking-[.16em] text-slate-600">{section.english}</span></span>
                           <span className="text-[9px] tabular-nums text-slate-600">{section.number}</span>
