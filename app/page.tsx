@@ -34,57 +34,16 @@ export default function Home() {
             <div><p className="text-[13px] font-bold text-[#E5C76B]">آموزش</p><p className="mt-1 text-[10px] text-white/45">یادگیری مهارت‌محور</p></div>
           </div>
         </div>
-        <div className="hero-visual relative mx-auto flex aspect-square w-full max-w-[460px] items-center justify-center" aria-label="تصویر سه‌بعدی مفهومی از طراحی وب، علم داده و آموزش">
-          <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(circle,rgba(0,212,255,.16),rgba(212,175,55,.07)_45%,transparent_72%)] blur-xl" />
-          <div className="absolute inset-[12%] rounded-full border border-white/10" />
-          <div className="absolute inset-[22%] rounded-full border border-dashed border-[#00D4FF]/25" />
-          <svg viewBox="0 0 560 560" className="relative z-10 h-full w-full overflow-visible" fill="none" role="img" aria-label="ساختار سه‌بعدی شیشه‌ای متشکل از لایه‌های دیجیتال">
-            <defs>
-              <linearGradient id="glassMain" x1="120" y1="70" x2="430" y2="490" gradientUnits="userSpaceOnUse"><stop stopColor="#C9F7FF" stopOpacity=".88"/><stop offset=".35" stopColor="#2B9BB9" stopOpacity=".42"/><stop offset="1" stopColor="#10283D" stopOpacity=".92"/></linearGradient>
-              <linearGradient id="glassGold" x1="180" y1="120" x2="400" y2="430" gradientUnits="userSpaceOnUse"><stop stopColor="#F4D987" stopOpacity=".9"/><stop offset="1" stopColor="#B78A2A" stopOpacity=".16"/></linearGradient>
-              <linearGradient id="glassEdge" x1="90" y1="100" x2="470" y2="470" gradientUnits="userSpaceOnUse"><stop stopColor="#E4FCFF"/><stop offset=".5" stopColor="#00D4FF"/><stop offset="1" stopColor="#D4AF37"/></linearGradient>
-              <filter id="glassShadow" x="30" y="30" width="500" height="500" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="18"/></filter>
-              <filter id="glassGlow" x="60" y="60" width="440" height="440" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="5"/></filter>
-            </defs>
-            <ellipse cx="282" cy="454" rx="160" ry="34" fill="#00D4FF" fillOpacity=".12" filter="url(#glassShadow)"/>
-            <path d="M280 75 440 166 440 350 280 443 120 350 120 166 280 75Z" stroke="url(#glassEdge)" strokeOpacity=".52" strokeWidth="1.2"/>
-            <path d="M280 75V443M120 166 440 350M440 166 120 350" stroke="#9BEFFF" strokeOpacity=".22" strokeWidth="1"/>
-            <g transform="translate(0 3)">
-              <path d="M280 120 390 184 280 248 170 184 280 120Z" fill="url(#glassMain)" fillOpacity=".28" stroke="#B8F4FF" strokeOpacity=".72"/>
-              <path d="M170 184 280 248V365L170 301V184Z" fill="#0F334A" fillOpacity=".72" stroke="#8DEAFF" strokeOpacity=".55"/>
-              <path d="M390 184 280 248V365L390 301V184Z" fill="#173B4C" fillOpacity=".66" stroke="#D4AF37" strokeOpacity=".55"/>
-              <path d="M170 301 280 365 390 301 280 237 170 301Z" fill="#10283D" fillOpacity=".8" stroke="#B6F4FF" strokeOpacity=".55"/>
-              <path d="M280 120 390 184 280 248 170 184 280 120Z" stroke="url(#glassEdge)" strokeWidth="2"/>
-              <path d="M193 185 280 135 366 185M193 300 280 350 366 300" stroke="white" strokeOpacity=".22"/>
-              <path d="M215 184 280 146 345 184 280 222 215 184Z" fill="#D9F9FF" fillOpacity=".08" stroke="#D9F9FF" strokeOpacity=".52"/>
-              <circle cx="280" cy="184" r="13" fill="#D4AF37" fillOpacity=".92"/>
-              <circle cx="280" cy="184" r="24" stroke="#00D4FF" strokeOpacity=".7"/>
-              <path d="M280 161V207M257 184H303" stroke="#F8E8B4" strokeOpacity=".8"/>
-            </g>
-            <g fill="#BDEFFF">
-              <circle cx="120" cy="166" r="4"/><circle cx="440" cy="166" r="4"/><circle cx="440" cy="350" r="4"/><circle cx="120" cy="350" r="4"/><circle cx="280" cy="75" r="4"/><circle cx="280" cy="443" r="4"/>
-            </g>
-            <g transform="translate(38 210)">
-              <rect width="126" height="82" rx="15" fill="#10253A" fillOpacity=".92" stroke="#00D4FF" strokeOpacity=".52"/>
-              <rect x="14" y="14" width="98" height="7" rx="3.5" fill="#DDF9FF" fillOpacity=".55"/>
-              <rect x="14" y="32" width="61" height="5" rx="2.5" fill="#00D4FF" fillOpacity=".75"/>
-              <rect x="14" y="45" width="82" height="5" rx="2.5" fill="#DDF9FF" fillOpacity=".28"/>
-              <rect x="14" y="58" width="46" height="5" rx="2.5" fill="#D4AF37" fillOpacity=".8"/>
-            </g>
-            <g transform="translate(397 250)">
-              <rect width="125" height="91" rx="15" fill="#10253A" fillOpacity=".94" stroke="#D4AF37" strokeOpacity=".55"/>
-              <path d="M15 70V50L34 38 51 48 69 22 88 34 108 12" stroke="#00D4FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              <path d="M15 70H109" stroke="white" strokeOpacity=".2"/>
-              <circle cx="69" cy="22" r="4" fill="#D4AF37"/>
-            </g>
-            <g transform="translate(216 32)">
-              <rect width="128" height="48" rx="14" fill="#10253A" fillOpacity=".92" stroke="#BDEFFF" strokeOpacity=".42"/>
-              <circle cx="23" cy="24" r="8" fill="#D4AF37"/>
-              <path d="M43 18H109M43 29H91" stroke="#DDF9FF" strokeOpacity=".6" strokeWidth="3" strokeLinecap="round"/>
-            </g>
-            <path d="M164 250 190 250M390 294 397 294M280 80V110" stroke="url(#glassEdge)" strokeWidth="1.3" strokeDasharray="3 5"/>
-          </svg>
-          <div className="hero-float-card absolute bottom-[8%] left-[5%] rounded-xl border border-white/10 bg-[#101D2D]/90 px-3 py-2 shadow-xl backdrop-blur-xl"><span className="block text-[8px] tracking-[.18em] text-[#D4AF37]" dir="ltr">DIGITAL CRAFT</span><span className="mt-1 block text-[10px] text-white/75">طراحی تا یادگیری</span></div>
+        <div className="hero-visual relative mx-auto flex aspect-square w-full max-w-[460px] items-center justify-center" aria-label="تصویر کارتونی متحرک فناوری و هوش مصنوعی">
+          <div className="hero-art-frame absolute inset-[4%] rounded-[2.25rem] border border-[#00D4FF]/25 bg-gradient-to-br from-[#16334a]/65 via-[#102237]/35 to-[#D4AF37]/[.07] shadow-[0_25px_90px_rgba(0,0,0,.24)] backdrop-blur-sm" />
+          <span className="hero-frame-corner hero-frame-tl" /><span className="hero-frame-corner hero-frame-tr" />
+          <span className="hero-frame-corner hero-frame-bl" /><span className="hero-frame-corner hero-frame-br" />
+          <div className="absolute inset-[10%] rounded-full bg-[radial-gradient(circle,rgba(0,212,255,.19),rgba(212,175,55,.08)_48%,transparent_72%)] blur-2xl" />
+          <div className="hero-art-float relative z-10 w-[94%]">
+            <img src="https://images.ctfassets.net/jdtwqhzvc2n1/1KWjELa07BsukwsxXhwlza/d3a8d8b00e06c05acdc3f4e77766700f/nuneybits_Vector_art_of_a_cute_robot_coding_on_a_computer_the_s_19fc3865-26b4-44b4-a547-71d72317afb7.webp" alt="ربات کارتونی در حال برنامه‌نویسی" className="h-auto w-full drop-shadow-[0_25px_35px_rgba(0,0,0,.35)]" />
+          </div>
+          <div className="hero-float-card absolute bottom-[9%] left-[1%] z-20 rounded-2xl border border-[#00D4FF]/25 bg-[#102237]/95 px-4 py-3 shadow-2xl backdrop-blur-xl"><span className="block text-[9px] tracking-[.18em] text-[#00D4FF]" dir="ltr">SMART TECHNOLOGY</span><span className="mt-1 block text-[11px] text-white/85">ایده تا اجرا</span></div>
+          <div className="hero-float-card hero-float-card-delay absolute right-[1%] top-[12%] z-20 rounded-2xl border border-[#D4AF37]/30 bg-[#102237]/95 px-4 py-3 shadow-2xl backdrop-blur-xl"><span className="block text-[9px] tracking-[.18em] text-[#D4AF37]" dir="ltr">DATA · WEB · LEARN</span><span className="mt-1 block text-[11px] text-white/85">فناوری با نگاه انسانی</span></div>
         </div>
         <div className="absolute bottom-0 left-5 right-5 h-px bg-gradient-to-l from-transparent via-white/15 to-transparent sm:left-8 sm:right-8 lg:left-10 lg:right-10" />
       </section>
