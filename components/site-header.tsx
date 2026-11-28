@@ -134,7 +134,7 @@ export default function SiteHeader() {
               {active && <span className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />}
             </div>;
             return <a key={"link-" + index} href={item.href} aria-current={active ? "page" : undefined} className={"group relative shrink-0 rounded-xl px-4 py-3 font-semibold transition-all duration-300 " + tone}>{item.label}{active && <span className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />}</a>;
-          }))}
+          })}
         </nav>
       </div>
       <div className={`pointer-events-none absolute inset-x-8 -bottom-5 h-8 rounded-full blur-2xl ${theme === "dark" ? "bg-[#00D4FF]/[.10]" : "bg-cyan-700/[.08]"}`} />
