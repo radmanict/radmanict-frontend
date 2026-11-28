@@ -1116,3 +1116,66 @@ html[data-theme="dark"] .radman-callout-copy small { color:#B8C2D2; }
 @media (max-height:700px) and (min-width:1024px) {
   .radman-hero { padding-top:1.35rem !important; }
 }
+
+
+/* Matching premium hover interaction for the four hero feature cards */
+.radman-feature-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(163,127,194,.22);
+  transition:
+    transform .3s cubic-bezier(.2,.8,.2,1),
+    box-shadow .3s ease,
+    border-color .3s ease,
+    background .3s ease;
+}
+.radman-feature-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: -60%;
+  left: -75%;
+  width: 42%;
+  height: 220%;
+  transform: rotate(23deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  transition: left .65s ease;
+  pointer-events: none;
+}
+.radman-feature-card:hover {
+  transform: translateY(-6px) scale(1.025);
+  border-color: rgba(130,98,162,.48);
+  box-shadow: 0 13px 25px rgba(35,42,66,.12), 0 25px 42px rgba(35,42,66,.1);
+}
+.radman-feature-card:hover::before { left: 135%; }
+.radman-feature-card > * {
+  position: relative;
+  z-index: 1;
+}
+.radman-feature-card .radman-feature-icon {
+  transition: transform .3s ease, filter .3s ease;
+}
+.radman-feature-card:hover .radman-feature-icon {
+  transform: scale(1.08);
+  filter: saturate(1.12);
+}
+html[data-theme="dark"] .radman-feature-card {
+  border-color: rgba(202,175,220,.2);
+  transition:
+    transform .3s cubic-bezier(.2,.8,.2,1),
+    box-shadow .3s ease,
+    border-color .3s ease,
+    background .3s ease;
+}
+html[data-theme="dark"] .radman-feature-card:hover {
+  border-color: rgba(202,175,220,.48);
+  box-shadow: 0 14px 28px rgba(0,0,0,.3), 0 25px 44px rgba(0,0,0,.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  .radman-feature-card,
+  .radman-feature-card::before,
+  .radman-feature-card .radman-feature-icon {
+    transition: none !important;
+  }
+}
