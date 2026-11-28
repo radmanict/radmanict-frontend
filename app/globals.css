@@ -56,8 +56,8 @@ input, textarea, select, button { font: inherit; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
 /* Site-wide color themes */
-html { transition: background-color .35s ease, color .35s ease; }
-body { transition: background-color .35s ease, color .35s ease; }
+/* Never animate the document background during initial theme resolution. */
+html, body { transition: none !important; }
 html[data-theme="light"] {
   color-scheme: light;
   --background: #F3F6FA;
