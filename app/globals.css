@@ -380,3 +380,18 @@ html[data-theme="light"] .radman-header { background-color: rgba(255,255,255,.62
   .radman-hero h1 { font-size: 1.5rem; }
   .radman-hero > .relative.z-10 > div:first-child { font-size: 10px; padding: .5rem .75rem; }
 }
+
+
+/* Framed hero illustration with gentle cartoon motion */
+.hero-art-frame { pointer-events:none; }
+.hero-frame-corner { position:absolute; z-index:5; width:27px; height:27px; border-color:#D4AF37; opacity:.9; }
+.hero-frame-tl { top:3%; left:3%; border-top:2px solid; border-left:2px solid; border-radius:10px 0 0; }
+.hero-frame-tr { top:3%; right:3%; border-top:2px solid; border-right:2px solid; border-radius:0 10px 0 0; }
+.hero-frame-bl { bottom:3%; left:3%; border-bottom:2px solid; border-left:2px solid; border-radius:0 0 0 10px; }
+.hero-frame-br { bottom:3%; right:3%; border-bottom:2px solid; border-right:2px solid; border-radius:0 0 10px; }
+.hero-art-float { animation: hero-art-bob 6s ease-in-out infinite; }
+@keyframes hero-art-bob { 0%,100% { transform:translateY(0) rotate(-.5deg); } 50% { transform:translateY(-10px) rotate(.5deg); } }
+html[data-theme="light"] .hero-art-frame { background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(222,239,247,.7),rgba(246,239,218,.48)) !important; border-color:rgba(0,130,165,.3) !important; }
+html[data-theme="light"] .hero-float-card { background:rgba(255,255,255,.94) !important; border-color:rgba(0,130,165,.22) !important; }
+html[data-theme="light"] .hero-float-card span:last-child { color:#24364B !important; }
+@media (prefers-reduced-motion: reduce) { .hero-art-float { animation:none !important; } }
