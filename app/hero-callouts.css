@@ -130,3 +130,7 @@ html[data-theme="dark"] .radman-callout-copy small { color: #B8C2D2; }
 @media (prefers-reduced-motion: reduce) {
   .radman-callout-card, .radman-callout-card::after { animation: none !important; transition: none !important; }
 }
+
+/* Text glyph support for CMS-managed floating callout icons */
+.radman-callout-icon { font-size: 19px; line-height: 1; font-weight: 700; }
+@media (max-width:640px) { .radman-callout-icon { font-size: 16px; } }
