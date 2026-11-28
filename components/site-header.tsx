@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
+import { fetchPublicSiteContent } from "@/lib/public-content";
 
 const links = [
   { label: "صفحه اصلی", href: "/" },
@@ -22,17 +23,29 @@ function SearchIcon() {
 
 export default function SiteHeader() {
   const pathname = usePathname() ?? "/";
+  const [siteLinks, setSiteLinks] = useState(links);
+  const [brandName, setBrandName] = useState("RADMAN");
+  const [brandSubtitle, setBrandSubtitle] = useState("ICT SOLUTIONS");
+  const [brandLogo, setBrandLogo] = useState("/brand/radman-mark.svg");
   const [query, setQuery] = useState("");
   const [focused, setFocused] = useState(false);
   const [mode, setMode] = useState<"auto" | "light" | "dark">("auto");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const matches = useMemo(() => {
     const q = query.trim().toLocaleLowerCase("fa");
-    if (!q) return links.slice(0, 4);
-    return links.filter((item) => item.label.toLocaleLowerCase("fa").includes(q));
-  }, [query]);
+    if (!q) return siteLinks.slice(0, 4);
+    return siteLinks.filter((item) => item.label.toLocaleLowerCase("fa").includes(q));
+  }, [query, siteLinks]);
 
   useEffect(() => {
+    let active = true;
+    fetchPublicSiteContent().then((data) => {
+      if (!active || !data?.header) return;
+      setSiteLinks(data.header.menu);
+      setBrandName(data.header.brand_name);
+      setBrandSubtitle(data.header.brand_subtitle);
+      setBrandLogo(data.header.logo);
+    });
     const saved = window.localStorage.getItem("radman-theme-mode");
     const initialMode = saved === "light" || saved === "dark" || saved === "auto" ? saved : "auto";
     setMode(initialMode);
@@ -51,7 +64,7 @@ export default function SiteHeader() {
     const timer = window.setInterval(() => {
       if (document.documentElement.dataset.themeMode === "auto") applyTheme("auto");
     }, 60_000);
-    return () => window.clearInterval(timer);
+    return () => { active = false; window.clearInterval(timer); };
   }, []);
 
   function changeTheme() {
@@ -76,11 +89,11 @@ export default function SiteHeader() {
         <div className="flex min-h-[92px] flex-wrap items-center justify-between gap-4 py-4">
           <a href="/" aria-label="رادمان، صفحه اصلی" className="group flex shrink-0 items-center gap-3">
             <span className={`relative grid h-[58px] w-[58px] place-items-center rounded-2xl border shadow-[0_8px_24px_rgba(0,0,0,.18)] transition duration-300 group-hover:-translate-y-0.5 ${theme === "dark" ? "border-[#00D4FF]/25 bg-gradient-to-br from-white/[.09] to-[#07111F]/90 group-hover:border-[#00D4FF]/55" : "border-[#00D4FF]/45 bg-gradient-to-br from-[#16324A] to-[#071522] ring-1 ring-[#D4AF37]/35 group-hover:border-[#00D4FF]/75"}`}>
-              <img src="/brand/radman-mark.svg" alt="نشان رادمان" className="h-12 w-12 object-contain" />
+              <img src={brandLogo} alt="نشان رادمان" className="h-12 w-12 object-contain" />
             </span>
             <span dir="ltr" className="leading-tight">
-              <b className={`block text-[19px] font-black tracking-[.2em] ${theme === "dark" ? "text-white" : "text-[#10243A]"}`}>RADMAN</b>
-              <small className="mt-1.5 block text-[9px] font-semibold tracking-[.29em] text-[#00AFCF]">ICT SOLUTIONS</small>
+              <b className={`block text-[19px] font-black tracking-[.2em] ${theme === "dark" ? "text-white" : "text-[#10243A]"}`}>{brandName}</b>
+              <small className="mt-1.5 block text-[9px] font-semibold tracking-[.29em] text-[#00AFCF]">{brandSubtitle}</small>
               <span className="mt-1 block h-px w-9 bg-gradient-to-r from-[#D4AF37] to-transparent transition-all duration-300 group-hover:w-full" />
             </span>
           </a>
@@ -106,7 +119,7 @@ export default function SiteHeader() {
         </div>
 
         <nav aria-label="منوی اصلی" className={`relative flex min-h-[58px] items-center gap-1 overflow-x-auto border-t py-2 text-sm [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${theme === "dark" ? "border-white/[.08]" : "border-slate-200/80"}`}>
-          {links.map((item) => {
+          {siteLinks.map((item) => {
             const active = item.href === "/"
               ? pathname === "/"
               : !item.href.includes("#") && (pathname === item.href || pathname.startsWith(`${item.href}/`));
