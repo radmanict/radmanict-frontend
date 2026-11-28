@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getSiteContent, SiteContent, updateSiteContent } from "@/lib/admin-api";
+import { getSiteContent, updateSiteContent } from "@/lib/admin-api";
+import type { SiteContent } from "@/lib/admin-api";
 
 const emptyContent: SiteContent = {
   header: { brand_name: "RADMAN", brand_subtitle: "ICT SOLUTIONS", logo: "/brand/radman-mark.svg", menu: [] },
