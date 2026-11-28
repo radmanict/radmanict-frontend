@@ -1,4 +1,5 @@
 import SiteHeader from "@/components/site-header";
+import ParticleNetwork from "@/components/particle-network";
 const services = [
   { n: "01", icon: "⌘", title: "زیرساخت و شبکه", body: "طراحی، پیاده‌سازی و پشتیبانی شبکه‌های سازمانی، سرورها و زیرساخت ارتباطی." },
   { n: "02", icon: "◉", title: "امنیت و نظارت تصویری", body: "راهکارهای دوربین مداربسته، کنترل تردد و حفاظت هوشمند برای سازمان‌ها." },
@@ -15,14 +16,13 @@ const steps = [
 
 export default function Home() {
   return (
-    <main dir="rtl" className="min-h-screen overflow-hidden bg-[#0b1220] text-[#f4f5ef]">
+    <main dir="rtl" className="relative min-h-screen overflow-hidden bg-[#0b1220] text-[#f4f5ef]">
+      <ParticleNetwork />
       <div className="site-grid pointer-events-none fixed inset-0 opacity-30" />
       <SiteHeader />
 
-      <section className="radman-hero relative isolate grid w-full min-h-[calc(100svh-112px)] max-w-none items-center gap-5 overflow-hidden px-5 py-7 sm:px-8 lg:grid-cols-[.95fr_1.05fr] lg:gap-6 lg:px-[clamp(3rem,6vw,7rem)] lg:py-5">
-        <div className="hero-bubbles pointer-events-none absolute inset-0" aria-hidden="true">
-          {Array.from({ length: 32 }, (_, i) => <span key={i} className={`bubble bubble-${i + 1}`} />)}
-        </div>
+      <section className="radman-hero relative isolate grid w-full min-h-[calc(100svh-112px)] max-w-none items-center gap-5 overflow-hidden px-5 py-7 sm:px-8 lg:grid-cols-2 lg:gap-10 lg:px-[clamp(2rem,5vw,5rem)] lg:py-5">
+        
         <div className="relative z-10">
           <div className="mb-4 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/[.07] px-4 py-2 text-xs text-[#E5C76B]"><span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_12px_#00d4ff]" /> شریک فناوری و تحول دیجیتال سازمان‌ها</div>
           <h1 className="max-w-2xl text-3xl font-black leading-[1.55] tracking-tight sm:text-[2.35rem] lg:text-[2.85rem]">طراحی تجربه‌های دیجیتال،<br /><span className="bg-gradient-to-l from-[#F0D47A] via-[#D4AF37] to-[#00D4FF] bg-clip-text text-transparent">تصمیم‌سازی هوشمند با داده.</span></h1>
@@ -34,7 +34,7 @@ export default function Home() {
             <div><p className="text-[13px] font-bold text-[#E5C76B]">آموزش</p><p className="mt-1 text-[10px] text-white/45">یادگیری مهارت‌محور</p></div>
           </div>
         </div>
-        <div className="hero-visual relative mx-auto flex aspect-square w-full max-w-[590px] items-center justify-center" aria-label="تصویر مفهومی شبکه‌ای از زیرساخت هوشمند">
+        <div className="hero-visual relative mx-auto flex aspect-square w-full max-w-[460px] items-center justify-center" aria-label="تصویر مفهومی شبکه‌ای از زیرساخت هوشمند">
           <div className="hero-visual-halo absolute inset-[8%] rounded-full" />
           <div className="hero-orbit hero-orbit-one absolute inset-[8%] rounded-full border border-[#00D4FF]/20" />
           <div className="hero-orbit hero-orbit-two absolute inset-[19%] rounded-full border border-dashed border-[#D4AF37]/25" />
