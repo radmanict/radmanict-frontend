@@ -34,12 +34,12 @@ function Field({ label, value, onChange, hint, multiline = false, dir }: {
 }
 
 const iconOptions = [
-  { value: "sparkles", label: "درخشش", glyph: "✦" }, { value: "code", label: "کدنویسی", glyph: "⌘" },
-  { value: "globe", label: "وب", glyph: "◎" }, { value: "shield", label: "امنیت", glyph: "⬡" },
-  { value: "network", label: "شبکه", glyph: "⌘" }, { value: "chart", label: "تحلیل داده", glyph: "▥" },
-  { value: "graduation", label: "آموزش", glyph: "✧" }, { value: "server", label: "سرور", glyph: "▤" },
-  { value: "camera", label: "نظارت تصویری", glyph: "◉" }, { value: "layers", label: "لایه‌ها", glyph: "▱" },
-  { value: "zap", label: "سرعت", glyph: "↯" }, { value: "briefcase", label: "سازمانی", glyph: "▣" },
+  { value: "✦", label: "درخشش", glyph: "✦" }, { value: "⌘", label: "کدنویسی", glyph: "⌘" },
+  { value: "◎", label: "وب", glyph: "◎" }, { value: "⬡", label: "امنیت", glyph: "⬡" },
+  { value: "⌁", label: "شبکه", glyph: "⌁" }, { value: "▥", label: "تحلیل داده", glyph: "▥" },
+  { value: "✧", label: "آموزش", glyph: "✧" }, { value: "▤", label: "سرور", glyph: "▤" },
+  { value: "◉", label: "نظارت تصویری", glyph: "◉" }, { value: "▱", label: "لایه‌ها", glyph: "▱" },
+  { value: "↯", label: "سرعت", glyph: "↯" }, { value: "▣", label: "سازمانی", glyph: "▣" },
 ];
 function IconPicker({ value, onChange }: { value: string; onChange: (value: string) => void }) {
   return <label className="block"><span className="text-[11px] font-semibold text-white">انتخاب آیکون</span><select value={value} onChange={(e) => onChange(e.target.value)} className="mt-2 w-full rounded-[13px] border border-white/15 bg-[#081421] px-3 py-3 text-sm text-white outline-none focus:border-[#D4AF37]">{iconOptions.map((item) => <option key={item.value} value={item.value}>{item.glyph} — {item.label}</option>)}</select></label>;
@@ -81,7 +81,7 @@ export default function ContentManagementPage({ section = "header" }: { section?
     setContent((current) => ({ ...current, hero: { ...current.hero, [group]: current.hero[group].map((card, i) => i === index ? { ...card, [key]: value } : card) } }));
   }
   function addHeroCard(group: "feature_cards" | "callout_cards") {
-    const card = { icon: "sparkles", title: "عنوان جدید", description: "توضیحات کوتاه", href: "/services", enabled: true, font_family: "IRANSans" };
+    const card = { icon: "✦", title: "عنوان جدید", description: "توضیحات کوتاه", href: "/services", enabled: true, font_family: "IRANSans" };
     setContent((current) => ({ ...current, hero: { ...current.hero, [group]: [...current.hero[group], card] } }));
   }
   function removeHeroCard(group: "feature_cards" | "callout_cards", index: number) {
