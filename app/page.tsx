@@ -19,23 +19,41 @@ export default function Home() {
       <div className="site-grid pointer-events-none fixed inset-0 opacity-30" />
       <SiteHeader />
 
-      <section className="relative mx-auto grid min-h-[650px] max-w-7xl items-center gap-10 px-5 pb-24 pt-16 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:pt-20">
-        <div className="relative z-10">
-          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/20 bg-[#D4AF37]/[.06] px-4 py-2 text-xs text-[#E5C76B]"><span className="h-1.5 w-1.5 rounded-full bg-[#D4AF37] shadow-[0_0_12px_#00d4ff]" /> فناوری، با نگاه راهبردی</div>
-          <h1 className="max-w-3xl text-4xl font-black leading-[1.5] tracking-tight sm:text-6xl lg:text-[4.25rem]">فناوری را به<br /><span className="text-[#D4AF37]">مزیت رقابتی</span> تبدیل کنید.</h1>
-          <p className="mt-7 max-w-xl text-base leading-9 text-white/55 sm:text-lg">رادمان؛ توسعه فناوری رادمان ایرانیان، همراه سازمان‌ها در طراحی زیرساخت‌های هوشمند، شبکه، امنیت و راهکارهای دیجیتال.</p>
-          <div className="mt-9 flex flex-wrap items-center gap-3"><a href="/services" className="rounded-full bg-[#D4AF37] px-7 py-4 text-sm font-bold text-white transition hover:bg-[#00d4ff]">مشاهده خدمات <span className="mr-3">←</span></a><a href="#about" className="rounded-full border border-white/15 px-7 py-4 text-sm text-white/75 transition hover:border-white/40">آشنایی با رادمان</a></div>
-          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-6 text-xs text-white/40"><span>01 / طراحی دقیق</span><span>02 / اجرای حرفه‌ای</span><span>03 / پشتیبانی پایدار</span></div>
+      <section className="radman-hero relative isolate mx-auto grid min-h-[690px] max-w-7xl items-center gap-10 overflow-hidden px-5 pb-24 pt-16 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:pt-20">
+        <div className="hero-bubbles pointer-events-none absolute inset-0" aria-hidden="true">
+          <span className="bubble bubble-a" /><span className="bubble bubble-b" /><span className="bubble bubble-c" /><span className="bubble bubble-d" /><span className="bubble bubble-e" /><span className="bubble bubble-f" /><span className="bubble bubble-g" /><span className="bubble bubble-h" /><span className="bubble bubble-i" /><span className="bubble bubble-j" /><span className="bubble bubble-k" /><span className="bubble bubble-l" />
         </div>
-        <div className="relative mx-auto flex aspect-square w-full max-w-[500px] items-center justify-center">
-          <div className="absolute inset-[5%] rounded-full border border-[#D4AF37]/10" />
-          <div className="absolute inset-[17%] rounded-full border border-dashed border-[#D4AF37]/20 orbit" />
-          <div className="absolute inset-[29%] rounded-full border border-white/10" />
-          <div className="absolute h-2/3 w-2/3 rounded-full bg-[#2563eb]/10 blur-[80px]" />
-          <div className="relative flex h-[52%] w-[52%] items-center justify-center rounded-[2.4rem] border border-[#2563eb]/25 bg-gradient-to-br from-[#1c2a1d] via-[#111a13] to-[#0b0e0b] shadow-[0_30px_100px_rgba(0,0,0,.55)]"><img src="/brand/radman-mark.svg" alt="نشان هندسی رادمان" className="h-[72%] w-[72%] object-contain drop-shadow-[0_12px_30px_rgba(0,102,255,.25)]" /><span className="absolute bottom-6 text-[9px] tracking-[.45em] text-white/40" dir="ltr">RADMAN ICT</span></div>
-          <span className="absolute right-0 top-[22%] rounded-xl border border-white/10 bg-[#121713]/90 px-4 py-3 text-[9px] tracking-wider text-[#E5C76B]" dir="ltr">SMART INFRASTRUCTURE</span>
-          <span className="absolute bottom-[17%] left-0 rounded-xl border border-white/10 bg-[#121713]/90 px-4 py-3 text-[9px] tracking-wider text-white/65" dir="ltr">DIGITAL SOLUTIONS</span>
-          <span className="absolute left-[17%] top-[12%] h-2 w-2 rounded-full bg-[#D4AF37] shadow-[0_0_18px_#00d4ff]" />
+        <div className="relative z-10">
+          <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/25 bg-[#D4AF37]/[.07] px-4 py-2 text-xs text-[#E5C76B]"><span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_12px_#00d4ff]" /> شریک فناوری و تحول دیجیتال سازمان‌ها</div>
+          <h1 className="max-w-3xl text-4xl font-black leading-[1.5] tracking-tight sm:text-6xl lg:text-[4.1rem]">زیرساختی هوشمند،<br /><span className="bg-gradient-to-l from-[#F0D47A] via-[#D4AF37] to-[#00D4FF] bg-clip-text text-transparent">آینده‌ای مطمئن.</span></h1>
+          <p className="mt-7 max-w-xl text-base leading-9 text-white/60 sm:text-lg">از طراحی و امن‌سازی زیرساخت تا توسعه راهکارهای دیجیتال؛ رادمان فناوری را یکپارچه، قابل اتکا و هم‌مسیر با اهداف راهبردی کسب‌وکار شما می‌سازد.</p>
+          <div className="mt-9 flex flex-wrap items-center gap-3"><a href="/services" className="rounded-full bg-gradient-to-l from-[#D4AF37] to-[#F0D47A] px-7 py-4 text-sm font-bold text-[#10140e] shadow-[0_12px_35px_rgba(212,175,55,.16)] transition hover:-translate-y-0.5 hover:shadow-[0_16px_40px_rgba(212,175,55,.25)]">کشف راهکارهای رادمان <span className="mr-3">←</span></a><a href="#about" className="rounded-full border border-white/15 bg-white/[.025] px-7 py-4 text-sm text-white/75 transition hover:border-[#00D4FF]/40 hover:text-[#00D4FF]">چرا رادمان؟</a></div>
+          <div className="mt-14 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6">
+            <div><p className="text-sm font-bold text-[#E5C76B]">یکپارچه</p><p className="mt-1 text-[11px] text-white/40">از مشاوره تا اجرا</p></div>
+            <div><p className="text-sm font-bold text-[#E5C76B]">امن و پایدار</p><p className="mt-1 text-[11px] text-white/40">با نگاه بلندمدت</p></div>
+            <div><p className="text-sm font-bold text-[#E5C76B]">متناسب شما</p><p className="mt-1 text-[11px] text-white/40">راهکار بر اساس نیاز</p></div>
+          </div>
+        </div>
+        <div className="hero-visual relative mx-auto flex aspect-square w-full max-w-[510px] items-center justify-center" aria-label="تصویر مفهومی شبکه‌ای از زیرساخت هوشمند">
+          <div className="hero-visual-halo absolute inset-[8%] rounded-full" />
+          <div className="hero-orbit hero-orbit-one absolute inset-[8%] rounded-full border border-[#00D4FF]/20" />
+          <div className="hero-orbit hero-orbit-two absolute inset-[19%] rounded-full border border-dashed border-[#D4AF37]/25" />
+          <div className="hero-orbit hero-orbit-three absolute inset-[31%] rounded-full border border-white/10" />
+          <div className="absolute inset-[18%] rounded-full bg-[#00D4FF]/[.055] blur-3xl" />
+          <svg className="hero-network absolute inset-[9%] h-[82%] w-[82%]" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+            <path d="M210 55 335 128 335 278 210 352 85 278 85 128Z M210 55V352 M85 128 335 278 M335 128 85 278" stroke="url(#netLine)" strokeWidth="1.2" strokeDasharray="4 8"/>
+            <path d="M210 55 260 155 335 128 M85 278 160 245 210 352 M335 278 260 245 210 55" stroke="#00D4FF" strokeOpacity=".35" strokeWidth="1"/>
+            {[["210","55"],["335","128"],["335","278"],["210","352"],["85","278"],["85","128"],["260","155"],["160","245"],["260","245"]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r={i<6?4:2.5} fill={i%2?"#D4AF37":"#00D4FF"} />)}
+            <defs><linearGradient id="netLine" x1="85" y1="55" x2="335" y2="352" gradientUnits="userSpaceOnUse"><stop stopColor="#00D4FF" stopOpacity=".8"/><stop offset="1" stopColor="#D4AF37" stopOpacity=".25"/></linearGradient></defs>
+          </svg>
+          <div className="hero-core relative z-10 flex h-[42%] w-[42%] items-center justify-center rounded-[2.6rem] border border-[#00D4FF]/30 bg-gradient-to-br from-[#1A3550]/95 via-[#101D30]/95 to-[#0A1423]/95 shadow-[0_35px_100px_rgba(0,0,0,.5),0_0_70px_rgba(0,212,255,.13)]">
+            <div className="hero-core-inner relative flex h-[68%] w-[68%] items-center justify-center rounded-[1.8rem] border border-[#D4AF37]/25 bg-[#0B1626]/80">
+              <svg viewBox="0 0 120 120" className="h-[72%] w-[72%]" fill="none" aria-hidden="true"><path d="M60 8 103 32v56L60 112 17 88V32L60 8Z" stroke="#00D4FF" strokeOpacity=".8" strokeWidth="1.5"/><path d="M60 8v48m43-24L60 56 17 32m86 56L60 56 17 88m43-32v56" stroke="#D4AF37" strokeOpacity=".8" strokeWidth="1.5"/><circle cx="60" cy="56" r="9" fill="#D4AF37"/><circle cx="60" cy="56" r="17" stroke="#00D4FF" strokeOpacity=".7"/></svg>
+            </div>
+            <span className="absolute -bottom-3 rounded-full border border-[#D4AF37]/30 bg-[#101A29] px-4 py-1.5 text-[9px] tracking-[.28em] text-[#E5C76B]" dir="ltr">INTELLIGENT SYSTEMS</span>
+          </div>
+          <div className="hero-float-card absolute right-0 top-[17%] rounded-2xl border border-white/10 bg-[#101D2D]/90 px-4 py-3 shadow-xl backdrop-blur-xl"><span className="block text-[9px] tracking-[.2em] text-[#00D4FF]" dir="ltr">SECURE NETWORK</span><span className="mt-1 block text-xs text-white/75">شبکه امن و یکپارچه</span></div>
+          <div className="hero-float-card hero-float-card-delay absolute bottom-[17%] left-0 rounded-2xl border border-white/10 bg-[#101D2D]/90 px-4 py-3 shadow-xl backdrop-blur-xl"><span className="block text-[9px] tracking-[.2em] text-[#E5C76B]" dir="ltr">DIGITAL GROWTH</span><span className="mt-1 block text-xs text-white/75">رشد در مسیر تحول دیجیتال</span></div>
         </div>
         <div className="absolute bottom-0 left-5 right-5 h-px bg-gradient-to-l from-transparent via-white/15 to-transparent sm:left-8 sm:right-8 lg:left-10 lg:right-10" />
       </section>
