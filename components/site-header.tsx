@@ -29,7 +29,7 @@ export default function SiteHeader() {
   }
 
   return (
-    <header data-site-header data-theme={theme} className="relative z-50 border-b border-white/10 bg-[#0D1B2A]/95 text-[#E5E7EB] shadow-[0_12px_36px_rgba(0,0,0,.18)] backdrop-blur-xl">
+    <header data-site-header data-theme={theme} className="relative z-50 mx-auto mt-4 w-[calc(100%-2rem)] max-w-7xl overflow-visible rounded-[28px] border border-white/[.12] bg-gradient-to-b from-[#0D1B2A]/95 via-[#0D1B2A]/75 to-[#0D1B2A]/10 text-[#E5E7EB] shadow-[0_18px_55px_rgba(0,0,0,.24)] backdrop-blur-2xl sm:mt-6 sm:w-[calc(100%-3rem)] lg:w-[calc(100%-5rem)]">
       <div className="mx-auto max-w-7xl px-4 sm:px-7 lg:px-10">
         <div className="flex min-h-[88px] flex-wrap items-center justify-between gap-4 py-4">
           <a href="/" aria-label="رادمان، صفحه اصلی" className="flex shrink-0 items-center gap-3">
