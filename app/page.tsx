@@ -1,6 +1,7 @@
 import SiteHeader from "@/components/site-header";
 import ParticleNetwork from "@/components/particle-network";
 import CurrentYear from "@/components/current-year";
+import HomeHeroText from "@/components/home-hero-text";
 const services = [
   { n: "01", icon: "⌘", title: "زیرساخت و شبکه", body: "طراحی، پیاده‌سازی و پشتیبانی شبکه‌های سازمانی، سرورها و زیرساخت ارتباطی." },
   { n: "02", icon: "◉", title: "امنیت و نظارت تصویری", body: "راهکارهای دوربین مداربسته، کنترل تردد و حفاظت هوشمند برای سازمان‌ها." },
@@ -25,10 +26,7 @@ export default function Home() {
       <section className="radman-hero relative mx-auto w-full max-w-7xl px-4 pb-8 pt-5 sm:px-6 lg:px-10 lg:pt-7">
         <div className="radman-hero-shell relative grid items-center gap-8 overflow-visible py-5 lg:grid-cols-[1.08fr_.92fr] lg:gap-10 lg:py-8">
           <div className="radman-hero-copy relative z-20 text-right">
-            <div className="mb-5 inline-flex items-center gap-2 text-[12px] font-bold text-[#1B50B2]"><span className="h-2 w-2 rounded-full bg-[#B9293A] shadow-[0_0_0_5px_rgba(185,41,58,.10)]"/> راهکارهای دیجیتال برای فردا</div>
-            <h1 className="max-w-xl text-[2rem] font-black leading-[1.55] tracking-tight text-[#342855] sm:text-[2.5rem] lg:text-[3rem]">فناوری را<br/><span className="text-[#1B50B2]">متفاوت تجربه کنید.</span></h1>
-            <p className="mt-4 max-w-lg text-sm leading-8 text-[#687287] sm:text-[15px]">از ایده تا اجرا؛ تجربه‌های دیجیتال می‌سازیم، داده‌ها را به بینش تبدیل می‌کنیم و مسیر یادگیری را هموار می‌کنیم.</p>
-            <div className="radman-hero-actions mt-6 flex flex-wrap items-center justify-start gap-3"><a href="/services" className="radman-primary-action"><span>شروع همکاری</span><span className="radman-action-arrow">↗</span></a><a href="#about" className="radman-secondary-action"><span className="radman-secondary-mark">✳</span><span>درباره رادمان</span></a></div>
+            <HomeHeroText />
             <div className="radman-feature-grid mt-8 grid max-w-[540px] grid-cols-2 gap-3 sm:grid-cols-4">
               <div className="radman-feature-card"><span className="radman-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2 2-2 2M12 13h5"/></svg></span><strong>طراحی وب</strong><small>تجربه دیجیتال</small></div>
               <div className="radman-feature-card"><span className="radman-feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/></svg></span><strong>علم داده</strong><small>تحلیل هوشمند</small></div>
