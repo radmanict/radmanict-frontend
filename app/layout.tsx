@@ -19,9 +19,6 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var m=localStorage.getItem("radman-theme-mode")||"auto";var h=m==="auto"?(new Date().getHours()>=7&&new Date().getHours()<19?"light":"dark"):m;document.documentElement.dataset.theme=h;document.documentElement.dataset.themeMode=m;document.documentElement.style.colorScheme=h;}catch(e){document.documentElement.dataset.theme="dark";}})();` }} />
-      </head>
       <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
