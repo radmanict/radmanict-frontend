@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,9 +17,27 @@ export const metadata: Metadata = {
   },
 };
 
+const themeBootstrap = `(function () {
+  try {
+    var saved = localStorage.getItem("radman-theme-mode");
+    var mode = saved === "light" || saved === "dark" || saved === "auto" ? saved : "auto";
+    var hour = new Date().getHours();
+    var resolved = mode === "auto" ? (hour >= 7 && hour < 19 ? "light" : "dark") : mode;
+    var root = document.documentElement;
+    root.dataset.theme = resolved;
+    root.dataset.themeMode = mode;
+    root.style.colorScheme = resolved;
+  } catch (_) {}
+})();`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
+      <head>
+        <Script id="radman-theme-bootstrap" strategy="beforeInteractive">
+          {themeBootstrap}
+        </Script>
+      </head>
       <body className="min-h-screen antialiased">{children}</body>
     </html>
   );
