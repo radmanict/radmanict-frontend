@@ -65,3 +65,36 @@ export async function adminLogout() {
     headers: token ? { "X-XSRF-TOKEN": token } : {},
   });
 }
+
+export type SiteContent = {
+  header: {
+    brand_name: string;
+    brand_subtitle: string;
+    logo: string;
+    menu: { label: string; href: string }[];
+  };
+  hero: {
+    eyebrow: string;
+    title_line1: string;
+    title_highlight: string;
+    description: string;
+    primary_label: string;
+    primary_href: string;
+    secondary_label: string;
+    secondary_href: string;
+  };
+};
+
+export async function getSiteContent() {
+  return request<{ data: SiteContent }>("/api/v1/site-content");
+}
+
+export async function updateSiteContent(content: SiteContent) {
+  await csrfCookie();
+  const token = readCookie("XSRF-TOKEN");
+  return request<{ message: string; data: SiteContent }>("/api/v1/admin/site-content", {
+    method: "PUT",
+    headers: token ? { "X-XSRF-TOKEN": token } : {},
+    body: JSON.stringify(content),
+  });
+}
