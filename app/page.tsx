@@ -61,10 +61,10 @@ export default function Home() {
               <path d="M110 265 143 265M448 135 482 135M486 250 525 250" stroke="#A37FC2" strokeWidth="2" strokeDasharray="4 7" strokeLinecap="round"/>
               <circle cx="110" cy="265" r="5" fill="#F80C1A"/><circle cx="482" cy="135" r="5" fill="#1B50B2"/><circle cx="525" cy="250" r="5" fill="#A37FC2"/>
             </svg>
-            <div className="radman-art-label radman-art-label-one"><span>01</span> WEB & SOFTWARE</div>
-            <div className="radman-art-label radman-art-label-two"><span>02</span> NETWORK & SECURITY</div>
-            <div className="radman-art-mini radman-art-mini-three"><span className="radman-art-mini-icon">▥</span><span><b>DATA SCIENCE</b><small>تحلیل و هوشمندسازی</small></span></div>
-            <div className="radman-art-mini radman-art-mini-four"><span className="radman-art-mini-icon">✳</span><span><b>ACADEMY</b><small>آموزش و توسعه مهارت</small></span></div>
+            <div className="radman-callout-card radman-callout-one"><span className="radman-callout-number">01</span><span className="radman-callout-copy"><b>WEB & SOFTWARE</b><small>طراحی وب و توسعه نرم‌افزار</small></span></div>
+            <div className="radman-callout-card radman-callout-two"><span className="radman-callout-number">02</span><span className="radman-callout-copy"><b>NETWORK & SECURITY</b><small>شبکه، زیرساخت و امنیت</small></span></div>
+            <div className="radman-callout-card radman-callout-three"><span className="radman-callout-number">03</span><span className="radman-callout-copy"><b>DATA SCIENCE</b><small>علم داده و هوشمندسازی</small></span></div>
+            <div className="radman-callout-card radman-callout-four"><span className="radman-callout-number">04</span><span className="radman-callout-copy"><b>ACADEMY</b><small>آموزش و توسعه مهارت</small></span></div>
           </div>
         </div>
       </section>
