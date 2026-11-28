@@ -82,7 +82,17 @@ export type SiteContent = {
     primary_href: string;
     secondary_label: string;
     secondary_href: string;
+    feature_cards: HeroCard[];
+    callout_cards: HeroCard[];
   };
+};
+
+export type HeroCard = {
+  icon: string;
+  title: string;
+  description: string;
+  href: string;
+  enabled: boolean;
 };
 
 export async function getSiteContent() {
