@@ -571,3 +571,70 @@ html[data-theme="dark"] .radman-art-mini {
 @media (prefers-reduced-motion:reduce) {
   .radman-art-label,.radman-art-mini { animation:none !important; will-change:auto; }
 }
+
+
+/* Final override: identical four numbered callouts with clearly visible floating motion */
+.radman-callout-card {
+  position:absolute;
+  z-index:25;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  width:224px;
+  min-height:68px;
+  box-sizing:border-box;
+  padding:11px 13px;
+  direction:rtl;
+  border:1px solid rgba(202,175,220,.62);
+  border-radius:16px;
+  background:rgba(253,251,252,.97);
+  box-shadow:0 13px 32px rgba(52,40,85,.14);
+  backdrop-filter:blur(12px);
+  animation:radman-callout-bob 3.2s ease-in-out infinite;
+  will-change:translate;
+}
+.radman-callout-number {
+  display:flex;
+  flex:0 0 36px;
+  width:36px;
+  height:36px;
+  align-items:center;
+  justify-content:center;
+  border-radius:11px;
+  background:linear-gradient(145deg,#342855,#1B50B2);
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.04em;
+}
+.radman-callout-copy { display:flex; min-width:0; flex-direction:column; gap:5px; }
+.radman-callout-copy b { color:#342855; font-size:9px; font-weight:900; letter-spacing:.035em; white-space:nowrap; }
+.radman-callout-copy small { color:#7E8798; font-size:9px; white-space:nowrap; }
+.radman-callout-one { top:9%; right:-1%; animation-delay:0s; }
+.radman-callout-two { top:34%; left:-2%; animation-delay:.8s; }
+.radman-callout-three { right:-1%; bottom:27%; animation-delay:1.6s; }
+.radman-callout-four { bottom:7%; left:1%; animation-delay:2.4s; }
+@keyframes radman-callout-bob {
+  0%,100% { translate:0 0; }
+  50% { translate:0 -7px; }
+}
+html[data-theme="dark"] .radman-callout-card {
+  background:rgba(25,34,52,.97);
+  border-color:rgba(202,175,220,.25);
+  box-shadow:0 13px 32px rgba(0,0,0,.3);
+}
+html[data-theme="dark"] .radman-callout-copy b { color:#F5F2FA; }
+html[data-theme="dark"] .radman-callout-copy small { color:#B8C2D2; }
+@media (max-width:640px) {
+  .radman-callout-card { width:190px; min-height:60px; padding:9px 10px; gap:8px; }
+  .radman-callout-number { width:31px; height:31px; flex-basis:31px; font-size:10px; }
+  .radman-callout-copy b { font-size:8px; }
+  .radman-callout-copy small { font-size:8px; }
+  .radman-callout-one { top:4%; right:-1%; }
+  .radman-callout-two { top:31%; left:-2%; }
+  .radman-callout-three { right:-1%; bottom:26%; }
+  .radman-callout-four { bottom:3%; left:1%; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .radman-callout-card { animation:none !important; will-change:auto; }
+}
