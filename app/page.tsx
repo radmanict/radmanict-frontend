@@ -1,3 +1,4 @@
+import SiteHeader from "@/components/site-header";
 const services = [
   { n: "01", icon: "⌘", title: "زیرساخت و شبکه", body: "طراحی، پیاده‌سازی و پشتیبانی شبکه‌های سازمانی، سرورها و زیرساخت ارتباطی." },
   { n: "02", icon: "◉", title: "امنیت و نظارت تصویری", body: "راهکارهای دوربین مداربسته، کنترل تردد و حفاظت هوشمند برای سازمان‌ها." },
@@ -16,19 +17,7 @@ export default function Home() {
   return (
     <main dir="rtl" className="min-h-screen overflow-hidden bg-[#0b1220] text-[#f4f5ef]">
       <div className="site-grid pointer-events-none fixed inset-0 opacity-30" />
-      <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
-        <a href="#" className="flex items-center gap-3" aria-label="رادمان، صفحه اصلی">
-          <img src="/brand/radman-mark.svg" alt="نشان رادمان" className="h-12 w-12 object-contain" />
-          <span className="leading-tight" dir="ltr"><b className="block text-lg tracking-[.2em]">RADMAN</b><small className="text-[9px] tracking-[.35em] text-white/40">ICT SOLUTIONS</small></span>
-        </a>
-        <nav className="hidden items-center gap-8 text-sm text-white/60 md:flex">
-          <a className="transition hover:text-[#2563eb]" href="/services">خدمات</a>
-          <a className="transition hover:text-[#D4AF37]" href="/about">درباره ما</a>
-          <a className="transition hover:text-[#D4AF37]" href="/solutions">راهکارهای سازمانی</a><a className="transition hover:text-[#D4AF37]" href="#process">رویکرد ما</a>
-          <a className="transition hover:text-[#D4AF37]" href="#contact">ارتباط با ما</a>
-        </nav>
-        <a href="#contact" className="rounded-full border border-[#2563eb]/40 px-4 py-2.5 text-xs font-semibold text-[#00d4ff] transition hover:bg-[#2563eb] hover:text-[#090c0a]">درخواست مشاوره <span className="mr-2">↖</span></a>
-      </header>
+      <SiteHeader />
 
       <section className="relative mx-auto grid min-h-[650px] max-w-7xl items-center gap-10 px-5 pb-24 pt-16 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-10 lg:pt-20">
         <div className="relative z-10">
