@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { fetchPublicSiteContent } from "@/lib/public-content";
 
-type Card = { icon: string; title: string; description: string; href: string; enabled: boolean };
+type Card = { icon: string; title: string; description: string; href: string; enabled: boolean; font_family?: "IRANSans" | "IRANYekan" | "Tahoma" | "Arial" };
 const featureFallback: Card[] = [
   { icon: "⌘", title: "طراحی وب", description: "تجربه دیجیتال", href: "/services", enabled: true },
   { icon: "◉", title: "علم داده", description: "تحلیل هوشمند", href: "/services", enabled: true },
