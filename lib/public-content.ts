@@ -1,9 +1,13 @@
+export type PublicMenuLink = { type: "link"; label: string; href: string };
+export type PublicMenuCategory = { type: "category"; label: string; href: string; children: PublicMenuLink[] };
+export type PublicMenuItem = PublicMenuLink | PublicMenuCategory;
+
 export type PublicSiteContent = {
   header: {
     brand_name: string;
     brand_subtitle: string;
     logo: string;
-    menu: { label: string; href: string }[];
+    menu: PublicMenuItem[];
   };
   hero: {
     eyebrow: string;
