@@ -16,8 +16,8 @@ const navigation = [
 ];
 
 const contentSections = [
-  { href: "/admin/content#header", label: "هدر و منوی اصلی", english: "HEADER", number: "01", icon: "⌑", active: true },
-  { href: "/admin/content#hero", label: "بخش اصلی صفحه", english: "HERO SECTION", number: "02", icon: "✧", active: true },
+  { href: "/admin/content/header", label: "هدر و منوی اصلی", english: "HEADER", number: "01", icon: "⌑", active: true },
+  { href: "/admin/content/hero", label: "بخش اصلی صفحه", english: "HERO SECTION", number: "02", icon: "✧", active: true },
 ];
 const comingSoon = ["خدمات و راهکارها", "درباره رادمان", "نمونه‌کارها و پروژه‌ها", "وبلاگ و مقالات", "تماس با ما"];
 
