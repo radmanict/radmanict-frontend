@@ -329,3 +329,54 @@ html[data-theme="light"] .radman-header { background-color: rgba(255,255,255,.62
 @media (min-width:1024px) {
   .radman-hero { min-height:calc(100svh - 112px); }
 }
+
+
+/* Final hero layout: keep all content inside the page frame directly below the header */
+.radman-hero {
+  width: min(100% - 2rem, 1280px);
+  margin-inline: auto;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.75rem);
+  padding: clamp(1.5rem, 4vh, 3rem) clamp(1rem, 2vw, 2rem);
+}
+.radman-hero > .relative.z-10 {
+  width: 100%;
+  max-width: 560px;
+  min-width: 0;
+  justify-self: center;
+}
+.radman-hero h1 {
+  max-width: 100%;
+  font-size: clamp(1.65rem, 2.35vw, 2.35rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.radman-hero > .relative.z-10 > p {
+  max-width: 100%;
+  font-size: clamp(.82rem, 1vw, .95rem);
+  line-height: 2;
+}
+.radman-hero .hero-visual {
+  width: min(100%, 410px);
+  max-width: 410px;
+  min-width: 0;
+  transform: none;
+  justify-self: center;
+}
+@media (max-width: 1023px) {
+  .radman-hero {
+    width: min(100% - 1.5rem, 720px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    padding: 1.5rem .75rem 2rem;
+  }
+  .radman-hero h1 { font-size: clamp(1.55rem, 5vw, 2rem); }
+  .radman-hero .hero-visual { width: min(82vw, 380px); max-width: 380px; }
+}
+@media (max-width: 520px) {
+  .radman-hero { width: calc(100% - 1rem); padding-inline: .5rem; }
+  .radman-hero h1 { font-size: 1.5rem; }
+  .radman-hero > .relative.z-10 > div:first-child { font-size: 10px; padding: .5rem .75rem; }
+}
