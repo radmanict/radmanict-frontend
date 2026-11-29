@@ -56,7 +56,17 @@ function SectionHeading({ number, eyebrow, title, description, icon }: { number:
   </div>;
 }
 
-export default function ContentManagementPage({ section = "header" }: { section?: "header" | "hero" }) {
+function createPageHref(label: string, existingMenu: MenuItem[]) {
+  const base = label.normalize("NFKC").trim().toLowerCase()
+    .replace(/[^\\p{L}\\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "category";
+  const used = new Set(existingMenu.filter((item) => item.type === "category").map((item) => item.href));
+  let slug = base;
+  let suffix = 2;
+  while (used.has("/pages/" + encodeURIComponent(slug))) slug = base + "-" + suffix++;
+  return "/pages/" + encodeURIComponent(slug);
+}
+
+export default function ContentManagementPage({ section = "header" }: { section?: "header" | "menu" | "hero" }) {
   const [content, setContent] = useState<SiteContent>(emptyContent);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -121,7 +131,7 @@ export default function ContentManagementPage({ section = "header" }: { section?
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-[.16]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)", backgroundSize: "34px 34px", maskImage: "linear-gradient(135deg,black,transparent 75%)" }} />
       <div className="pointer-events-none absolute -left-16 -top-20 -z-10 h-64 w-64 rounded-full border border-[#D4AF37]/10" /><div className="pointer-events-none absolute -left-8 -top-12 -z-10 h-48 w-48 rounded-full border border-[#D4AF37]/10" />
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <div className="max-w-2xl"><div className="flex items-center gap-2"><span className="h-px w-7 bg-[#D4AF37]" /><p className="text-[9px] font-bold tracking-[.25em] text-[#E8CD79]" dir="ltr">WEBSITE CONTENT STUDIO</p></div><h1 className="mt-4 text-2xl font-black leading-relaxed text-white sm:text-3xl">{section === "header" ? "مدیریت هدر و منو" : "مدیریت Hero و کارت‌ها"}</h1><p className="mt-2 max-w-xl text-[11px] leading-7 text-slate-400 sm:text-xs">تمام بخش‌های وب‌سایت را از یک فضای یکپارچه، دقیق و حرفه‌ای مدیریت کنید. تغییرات پس از ذخیره در پایگاه داده ثبت می‌شوند.</p></div>
+        <div className="max-w-2xl"><div className="flex items-center gap-2"><span className="h-px w-7 bg-[#D4AF37]" /><p className="text-[9px] font-bold tracking-[.25em] text-[#E8CD79]" dir="ltr">WEBSITE CONTENT STUDIO</p></div><h1 className="mt-4 text-2xl font-black leading-relaxed text-white sm:text-3xl">{section === "header" ? "مدیریت هویت و هدر" : section === "menu" ? "مدیریت منوی اصلی" : "مدیریت Hero و کارت‌ها"}</h1><p className="mt-2 max-w-xl text-[11px] leading-7 text-slate-400 sm:text-xs">تمام بخش‌های وب‌سایت را از یک فضای یکپارچه، دقیق و حرفه‌ای مدیریت کنید. تغییرات پس از ذخیره در پایگاه داده ثبت می‌شوند.</p></div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="rounded-2xl border border-white/[.09] bg-black/15 px-4 py-3"><p className="text-[8px] tracking-[.15em] text-slate-500" dir="ltr">ACTIVE SECTIONS</p><p className="mt-1 text-lg font-black text-white">02 <span className="text-[9px] font-medium text-slate-500">/ 07</span></p></div>
           <button onClick={save} disabled={saving} className="inline-flex items-center gap-2 rounded-[13px] bg-gradient-to-l from-[#D4AF37] to-[#F1D98A] px-5 py-3.5 text-[11px] font-black text-[#101820] shadow-[0_8px_24px_rgba(212,175,55,.16)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(212,175,55,.22)] disabled:cursor-wait disabled:opacity-60"><span className="text-base">↥</span>{saving ? "در حال ذخیره..." : "ذخیره همه تغییرات"}</button>
@@ -160,6 +170,9 @@ export default function ContentManagementPage({ section = "header" }: { section?
               </div>
             </div>
           </div>
+        </section>}
+        {section === "menu" && <section id="menu" className="overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
+          <SectionHeading number="02" eyebrow="DYNAMIC NAVIGATION" title="ساختار منوی اصلی" description="دسته‌ها و پیوندهای مستقل را مدیریت کنید؛ آدرس دسته‌ها به‌صورت خودکار ساخته می‌شود." icon="☷" />
           <div className="border-t border-white/[.06] bg-black/[.04] px-5 py-6 sm:px-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div><h3 className="text-[13px] font-black text-white">ساختار منوی اصلی</h3><p className="mt-1 text-[10px] leading-6 text-slate-400">منو را به‌صورت درختی بسازید؛ هر دسته می‌تواند چند پیوند زیرمجموعه داشته باشد.</p></div>
@@ -201,14 +214,15 @@ export default function ContentManagementPage({ section = "header" }: { section?
                 <div className="flex items-start justify-between gap-3"><div><p className="text-[9px] font-bold tracking-[.16em] text-teal-700" dir="ltr">MENU BUILDER</p><h3 id="menu-dialog-title" className="mt-1 text-base font-black">{menuModal.mode === "category" ? "ایجاد دسته جدید" : menuModal.mode === "child" ? "افزودن پیوند به زیرمنو" : menuModal.mode === "edit-root-link" || menuModal.mode === "edit-root-category" || menuModal.mode === "edit-child" ? "ویرایش مورد منو" : "افزودن پیوند مستقل"}</h3><p className="mt-1 text-[10px] leading-5 text-slate-500">{menuModal.mode === "category" ? "برای گروه‌بندی لینک‌ها یک عنوان و در صورت نیاز آدرس صفحه دسته را وارد کنید." : "عنوان و آدرس مقصد این پیوند را مشخص کنید."}</p></div><button type="button" onClick={() => setMenuModal(null)} className="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-100">✕</button></div>
                 <div className="mt-5 space-y-4">
                   <label className="block"><span className="text-[10px] font-bold text-slate-600">عنوان نمایشی</span><input autoFocus value={menuDraft.label} onChange={(e) => setMenuDraft({ ...menuDraft, label: e.target.value })} placeholder={menuModal.mode === "category" ? "مثلاً آموزش و آکادمی" : "مثلاً دوره‌های آموزشی"} className="mt-2 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs outline-none focus:border-teal-600 focus:bg-white" /></label>
-                  <label className="block"><span className="text-[10px] font-bold text-slate-600">{menuModal.mode === "category" ? "آدرس صفحه دسته (اختیاری)" : "آدرس مقصد"}</span><input dir="ltr" value={menuDraft.href} onChange={(e) => setMenuDraft({ ...menuDraft, href: e.target.value })} placeholder={menuModal.mode === "category" ? "/academy" : "/academy/courses"} className="mt-2 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-left text-xs outline-none focus:border-teal-600 focus:bg-white" /></label>
+                  <label className="block"><span className="text-[10px] font-bold text-slate-600">{menuModal.mode === "category" ? "آدرس صفحه دسته (خودکار ساخته می‌شود)" : "آدرس مقصد"}</span><input dir="ltr" value={menuDraft.href} onChange={(e) => setMenuDraft({ ...menuDraft, href: e.target.value })} placeholder={menuModal.mode === "category" ? "با عنوان دسته به‌صورت خودکار ساخته می‌شود" : "/academy/courses"} className="mt-2 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-left text-xs outline-none focus:border-teal-600 focus:bg-white" /></label>
                 </div>
                 <div className="mt-6 flex justify-end gap-2"><button type="button" onClick={() => setMenuModal(null)} className="rounded-lg border border-slate-200 px-4 py-2.5 text-[10px] font-bold text-slate-600">انصراف</button><button type="button" disabled={!menuDraft.label.trim() || (menuModal.mode !== "category" && menuModal.mode !== "edit-root-category" && !menuDraft.href.trim())} onClick={() => {
                   const label = menuDraft.label.trim(), href = menuDraft.href.trim();
-                  if (menuModal.mode === "category") updateHeader("menu", [...content.header.menu, { type: "category", label, href, children: [] }]);
+                  if (menuModal.mode === "category") updateHeader("menu", [...content.header.menu, { type: "category", label, href: createPageHref(label, content.header.menu), children: [] }]);
                   else if (menuModal.mode === "link") updateHeader("menu", [...content.header.menu, { type: "link", label, href }]);
                   else if (menuModal.mode === "child") updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex && entry.type === "category" ? { ...entry, children: [...entry.children, { type: "link", label, href }] } : entry));
-                  else if (menuModal.mode === "edit-root-link" || menuModal.mode === "edit-root-category") updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex ? { ...entry, label, href } : entry));
+                  else if (menuModal.mode === "edit-root-link") updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex ? { ...entry, label, href } : entry));
+                  else if (menuModal.mode === "edit-root-category") updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex && entry.type === "category" ? { ...entry, label, href: createPageHref(label, content.header.menu.filter((_, j) => j !== i)) } : entry));
                   else updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex && entry.type === "category" ? { ...entry, children: entry.children.map((child, j) => j === menuModal.childIndex ? { type: "link", label, href } : child) } : entry));
                   setMenuModal(null);
                 }} className="rounded-lg bg-teal-700 px-4 py-2.5 text-[10px] font-bold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40">افزودن به منو</button></div>
@@ -252,10 +266,9 @@ export default function ContentManagementPage({ section = "header" }: { section?
           <div className="rounded-[20px] border border-slate-200 bg-white p-4 shadow-sm">
             <p className="text-[8px] font-bold tracking-[.2em] text-slate-400" dir="ltr">QUICK NAVIGATION</p><p className="mt-2 text-[11px] font-bold text-slate-800">دسترسی سریع به بخش‌ها</p>
             {[
-              { href: "/admin/content/header", label: "هدر و منو", desc: "تنظیم هویت و ناوبری", icon: "⌑", number: "01", active: section === "header" },
-              { href: "/admin/content/hero", label: "بخش Hero", desc: "ویرایش محتوای صفحه نخست", icon: "✧", number: "02", active: section === "hero" },
-              { href: "/admin/content/hero", label: "۴ باکس زیر متن", desc: "کارت‌های خدمات و قابلیت‌ها", icon: "▦", number: "03", active: section === "hero" },
-              { href: "/admin/content/hero", label: "۴ باکس روی تصویر", desc: "کارت‌های شناور تصویر", icon: "✧", number: "04", active: section === "hero" },
+              { href: "/admin/content/header", label: "هویت و هدر", desc: "نام برند و لوگو", icon: "⌑", number: "01", active: section === "header" },
+              { href: "/admin/content/menu", label: "منوی اصلی", desc: "دسته‌ها و پیوندهای سایت", icon: "☷", number: "02", active: section === "menu" },
+              { href: "/admin/content/hero", label: "بخش Hero", desc: "محتوای اصلی و کارت‌ها", icon: "✧", number: "03", active: section === "hero" },
             ].map((item) => <a key={item.number} href={item.href} aria-current={item.active ? "page" : undefined} className={`mt-2 flex items-center gap-3 rounded-xl border p-3 transition ${item.active ? "border-teal-200 bg-teal-50 shadow-sm" : "border-slate-100 bg-slate-50 hover:border-slate-200 hover:bg-slate-100"}`}><span className={`grid h-8 w-8 place-items-center rounded-lg ${item.active ? "bg-teal-100 text-teal-800" : "bg-white text-slate-500"}`}>{item.icon}</span><span className="flex-1"><span className={`block text-[10px] font-bold ${item.active ? "text-teal-900" : "text-slate-700"}`}>{item.label}</span><span className="mt-1 block text-[8px] text-slate-500">{item.desc}</span></span><span className={`text-[9px] ${item.active ? "text-teal-700" : "text-slate-400"}`}>{item.number}</span></a>)}
           </div>
           <div className="rounded-[20px] border border-white/[.07] bg-gradient-to-br from-[#142A40] to-[#0B1725] p-4"><div className="flex items-center justify-between"><span className="text-[8px] tracking-[.16em] text-slate-500" dir="ltr">CONTENT STATUS</span><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /></div><p className="mt-3 text-2xl font-black text-white">02<span className="mr-1 text-[11px] text-slate-500">/ 07</span></p><p className="mt-1 text-[9px] text-slate-500">بخش آماده مدیریت</p><div className="mt-3 h-1 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full w-[28.5%] rounded-full bg-gradient-to-l from-[#D4AF37] to-[#F1D98A]" /></div></div>
