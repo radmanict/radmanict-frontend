@@ -33,6 +33,8 @@ export default function SiteHeader() {
   const [query, setQuery] = useState("");
   const [matches, setMatches] = useState<SearchResult[]>([]);
   const [searching, setSearching] = useState(false);
+  const [searchError, setSearchError] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(0);
   const [focused, setFocused] = useState(false);
   const [mode, setMode] = useState<"auto" | "light" | "dark">("auto");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
@@ -47,12 +49,17 @@ export default function SiteHeader() {
     if (normalized.length < 2) {
       setMatches([]);
       setSearching(false);
+      setSearchError(false);
+      setSelectedIndex(0);
       return;
     }
 
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       setSearching(true);
+      setSearchError(false);
+      setMatches([]);
+      setSelectedIndex(0);
       try {
         const response = await fetch(`${API_URL}/api/v1/search?q=${encodeURIComponent(normalized)}`, {
           signal: controller.signal,
@@ -61,9 +68,14 @@ export default function SiteHeader() {
         });
         if (!response.ok) throw new Error("Search request failed");
         const payload = await response.json();
-        setMatches(Array.isArray(payload.data) ? payload.data : []);
+        if (!Array.isArray(payload.data)) throw new Error("Invalid search response");
+        setMatches(payload.data);
+        setSelectedIndex(0);
       } catch (error) {
-        if (!(error instanceof DOMException && error.name === "AbortError")) setMatches([]);
+        if (!(error instanceof DOMException && error.name === "AbortError")) {
+          setMatches([]);
+          setSearchError(true);
+        }
       } finally {
         if (!controller.signal.aborted) setSearching(false);
       }
@@ -139,14 +151,15 @@ export default function SiteHeader() {
           </a>
 
           <div className="order-3 relative w-full flex-1 sm:order-none sm:max-w-[520px]">
-            <form onSubmit={(event) => { event.preventDefault(); if (visibleMatches[0]) window.location.href = visibleMatches[0].url; }} className="relative">
+            <form onSubmit={(event) => { event.preventDefault(); const selected = visibleMatches[selectedIndex] ?? visibleMatches[0]; if (selected) window.location.href = selected.url; }} className="relative">
               <span className={`rd-site-search-icon pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 ${theme === "dark" ? "text-[#00D4FF]/80" : "text-[#168AA5]"}`}><SearchIcon /></span>
-              <input value={query} onChange={(event) => setQuery(event.target.value)} onFocus={() => setFocused(true)} onBlur={() => window.setTimeout(() => setFocused(false), 140)} placeholder="در خدمات و راهکارهای رادمان جستجو کنید..." aria-label="جستجو در سایت" className={`rd-site-search-input h-[50px] w-full rounded-2xl border pr-12 pl-4 text-sm placeholder:text-[13px] outline-none transition-all duration-300 focus:ring-4 ${theme === "dark" ? "border-white/10 bg-[#07111F]/65 text-white placeholder:text-white/35 focus:border-[#00D4FF]/55 focus:ring-[#00D4FF]/[.08]" : "border-slate-200 bg-slate-100/80 text-slate-800 placeholder:text-slate-400 focus:border-cyan-600/50 focus:ring-cyan-600/[.08]"}`} />
+              <input value={query} onChange={(event) => { setQuery(event.target.value); setSelectedIndex(0); }} onKeyDown={(event) => { if (event.key === "ArrowDown" && visibleMatches.length) { event.preventDefault(); setSelectedIndex((current) => Math.min(current + 1, visibleMatches.length - 1)); } else if (event.key === "ArrowUp" && visibleMatches.length) { event.preventDefault(); setSelectedIndex((current) => Math.max(current - 1, 0)); } else if (event.key === "Escape") { setFocused(false); } }} onFocus={() => setFocused(true)} onBlur={() => window.setTimeout(() => setFocused(false), 140)} aria-expanded={focused} aria-controls="radman-search-results" aria-autocomplete="list" placeholder="در خدمات و راهکارهای رادمان جستجو کنید..." aria-label="جستجو در سایت" className={`rd-site-search-input h-[50px] w-full rounded-2xl border pr-12 pl-4 text-sm placeholder:text-[13px] outline-none transition-all duration-300 focus:ring-4 ${theme === "dark" ? "border-white/10 bg-[#07111F]/65 text-white placeholder:text-white/35 focus:border-[#00D4FF]/55 focus:ring-[#00D4FF]/[.08]" : "border-slate-200 bg-slate-100/80 text-slate-800 placeholder:text-slate-400 focus:border-cyan-600/50 focus:ring-cyan-600/[.08]"}`} />
             </form>
-            {focused && <div className={`absolute right-0 left-0 top-[calc(100%+10px)] z-50 overflow-hidden rounded-2xl border p-2 shadow-2xl backdrop-blur-2xl ${theme === "dark" ? "border-white/10 bg-[#101E30]/95" : "border-slate-200 bg-white/95"}`}>
+            {focused && <div id="radman-search-results" role="listbox" aria-label="نتایج جستجو" className={`absolute right-0 left-0 top-[calc(100%+10px)] z-50 overflow-hidden rounded-2xl border p-2 shadow-2xl backdrop-blur-2xl ${theme === "dark" ? "border-white/10 bg-[#101E30]/95" : "border-slate-200 bg-white/95"}`}>
               <p className={`px-3 py-2 text-[10px] ${theme === "dark" ? "text-white/35" : "text-slate-400"}`}>{query ? "نتایج پیشنهادی" : "دسترسی سریع"}</p>
-              {searching && <p className={`px-3 py-2 text-[10px] ${theme === "dark" ? "text-white/45" : "text-slate-400"}`}>در حال جستجو در تمام بخش‌های سایت…</p>}
-              {query.trim().length === 1 ? <p className="px-3 py-3 text-xs opacity-50">برای جستجو حداقل دو حرف وارد کنید.</p> : visibleMatches.length ? visibleMatches.map((item, index) => <a key={item.url + "-" + item.title + "-" + index} href={item.url} className={`group flex items-start justify-between gap-4 rounded-xl px-3 py-3 transition ${theme === "dark" ? "text-white/80 hover:bg-white/[.06]" : "text-slate-700 hover:bg-slate-100"}`}>
+              {searching && <p role="status" className={`px-3 py-2 text-[10px] ${theme === "dark" ? "text-white/45" : "text-slate-400"}`}>در حال جستجو در تمام بخش‌های سایت…</p>}
+              {searchError && !searching && <p role="alert" className="px-3 py-3 text-xs text-amber-500">ارتباط با سرویس جستجو برقرار نشد. کمی بعد دوباره تلاش کنید.</p>}
+              {query.trim().length === 1 ? <p className="px-3 py-3 text-xs opacity-50">برای جستجو حداقل دو حرف وارد کنید.</p> : visibleMatches.length ? visibleMatches.map((item, index) => <a key={item.url + "-" + item.title + "-" + index} href={item.url} role="option" aria-selected={selectedIndex === index} onMouseEnter={() => setSelectedIndex(index)} className={`group flex items-start justify-between gap-4 rounded-xl px-3 py-3 transition ${selectedIndex === index ? (theme === "dark" ? "bg-white/[.07]" : "bg-slate-100") : ""} ${theme === "dark" ? "text-white/80 hover:bg-white/[.06]" : "text-slate-700 hover:bg-slate-100"}`}>
                 <span className="min-w-0 flex-1">
                   <span className={`inline-flex w-fit max-w-full items-center rounded-md border px-2 py-1 text-[11px] font-bold leading-5 ${theme === "dark" ? "border-white/10 bg-white/[.055] text-white group-hover:border-[#00D4FF]/25 group-hover:text-[#69DCEB]" : "border-slate-200 bg-white text-slate-800 group-hover:border-cyan-200 group-hover:text-cyan-800"}`}>{item.title}</span>
                   {item.excerpt && <span className={`mt-1.5 block line-clamp-2 text-[10px] leading-5 ${theme === "dark" ? "text-white/45" : "text-slate-500"}`}>{item.excerpt}</span>}
