@@ -16,10 +16,10 @@ const navigation = [
 ];
 
 const contentSections = [
-  { href: "/admin/content/header", label: "هدر و منوی اصلی", english: "HEADER", number: "01", icon: "⌑", active: true },
-  { href: "/admin/content/hero", label: "بخش اصلی صفحه", english: "HERO SECTION", number: "02", icon: "✧", active: true },
+  { href: "/admin/content/header", label: "هویت و هدر", english: "BRAND & HEADER", number: "01", icon: "⌑" },
+  { href: "/admin/content/menu", label: "منوی اصلی", english: "NAVIGATION MENU", number: "02", icon: "☷" },
+  { href: "/admin/content/hero", label: "بخش Hero", english: "HOMEPAGE HERO", number: "03", icon: "✧" },
 ];
-const comingSoon = ["خدمات و راهکارها", "درباره رادمان", "نمونه‌کارها و پروژه‌ها", "وبلاگ و مقالات", "تماس با ما"];
 
 function BrandMark() {
   return <div className="relative grid h-12 w-12 place-items-center overflow-hidden rounded-[17px] border border-[#D4AF37]/35 bg-gradient-to-br from-[#29496A] via-[#142B43] to-[#081421] shadow-[0_8px_28px_rgba(0,0,0,.3)]"><span className="absolute inset-1 rounded-[12px] border border-white/[.07]" /><span className="relative text-[25px] font-black text-[#E8CD79]">R</span></div>;
@@ -111,10 +111,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
                       <span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold">{section.label}</span><span dir="ltr" className="mt-1 block text-[8px] tracking-[.13em] text-slate-500">{section.english}</span></span>
                       <span className="text-[9px] tabular-nums text-slate-500">{section.number}</span>
                     </Link>)}
-                    <div className="radman-admin-coming">
-                      <p className="px-3 pb-2 text-[9px] font-semibold text-slate-500">بخش‌های آینده</p>
-                      {comingSoon.map((label) => <div key={label} className="flex items-center gap-2.5 px-3 py-2 text-[10px] text-slate-500"><span className="text-[12px] text-slate-600">○</span><span className="flex-1">{label}</span><span className="text-[8px]">به‌زودی</span></div>)}
-                    </div>
+
                   </div>
                 </div>
               </div>
