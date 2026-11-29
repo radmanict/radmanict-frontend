@@ -54,6 +54,7 @@ export default function SiteHeader() {
   const [focused, setFocused] = useState(false);
   const [mode, setMode] = useState<"auto" | "light" | "dark">("auto");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [locale, setLocale] = useState<"fa" | "en">("fa");
   const quickMatches = useMemo<SearchResult[]>(() => siteLinks.flatMap((item) => {
     const own = [{ title: item.label, excerpt: "رفتن به بخش سایت", category: "دسترسی سریع", type: "menu", url: item.href }];
     const children = item.type === "category" ? item.children.map((child) => ({ title: child.label, excerpt: "زیرمجموعه " + item.label, category: item.label, type: "menu", url: child.href })) : [];
@@ -114,6 +115,13 @@ export default function SiteHeader() {
       setBrandSubtitle(data.header.brand_subtitle);
       setBrandLogo(data.header.logo);
     });
+    const savedLocale = window.localStorage.getItem("radman-locale");
+    const initialLocale = savedLocale === "en" ? "en" : "fa";
+    setLocale(initialLocale);
+    document.documentElement.lang = initialLocale;
+    document.documentElement.dir = initialLocale === "fa" ? "rtl" : "ltr";
+    document.documentElement.dataset.locale = initialLocale;
+
     const saved = window.localStorage.getItem("radman-theme-mode");
     const initialMode = saved === "light" || saved === "dark" || saved === "auto" ? saved : "auto";
     setMode(initialMode);
@@ -134,6 +142,15 @@ export default function SiteHeader() {
     }, 60_000);
     return () => { active = false; window.clearInterval(timer); };
   }, []);
+
+  function changeLocale() {
+    const nextLocale = locale === "fa" ? "en" : "fa";
+    setLocale(nextLocale);
+    window.localStorage.setItem("radman-locale", nextLocale);
+    document.documentElement.lang = nextLocale;
+    document.documentElement.dir = nextLocale === "fa" ? "rtl" : "ltr";
+    document.documentElement.dataset.locale = nextLocale;
+  }
 
   function changeTheme() {
     const nextMode = mode === "auto" ? "light" : mode === "light" ? "dark" : "auto";
@@ -187,7 +204,7 @@ export default function SiteHeader() {
           </div>
 
           <div className="order-2 flex shrink-0 items-center gap-2 sm:order-none">
-            <button type="button" onClick={changeTheme} aria-pressed={mode !== "auto"} aria-label={`پوسته فعلی: ${mode === "auto" ? "خودکار" : mode === "light" ? "روز" : "شب"}`} title={`پوسته: ${mode === "auto" ? "خودکار" : mode === "light" ? "روز" : "شب"} (برای تغییر کلیک کنید)`} className={`rd-theme-toggle group grid h-11 w-11 place-items-center rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 ${theme === "dark" ? "border-white/10 bg-white/[.05] text-[#F2C75C] hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10" : "border-slate-200 bg-slate-100 text-[#2563A6] hover:border-blue-300 hover:bg-blue-50"}`}>
+            <button type="button" onClick={changeLocale} aria-label={locale === "fa" ? "Switch language to English" : "تغییر زبان به فارسی"} title={locale === "fa" ? "English" : "فارسی"} className={`rd-language-toggle inline-flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-2xl border px-3 text-[11px] font-black tracking-wide transition-all duration-300 hover:-translate-y-0.5 ${theme === "dark" ? "border-white/10 bg-white/[.05] text-white/85 hover:border-[#00D4FF]/50 hover:text-[#69DCEB]" : "border-slate-200 bg-slate-100 text-slate-700 hover:border-cyan-600/40 hover:text-cyan-800"}`}><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>{locale === "fa" ? "EN" : "فا"}</span></button>\n            <button type="button" onClick={changeTheme} aria-pressed={mode !== "auto"} aria-label={`پوسته فعلی: ${mode === "auto" ? "خودکار" : mode === "light" ? "روز" : "شب"}`} title={`پوسته: ${mode === "auto" ? "خودکار" : mode === "light" ? "روز" : "شب"} (برای تغییر کلیک کنید)`} className={`rd-theme-toggle group grid h-11 w-11 place-items-center rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 ${theme === "dark" ? "border-white/10 bg-white/[.05] text-[#F2C75C] hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10" : "border-slate-200 bg-slate-100 text-[#2563A6] hover:border-blue-300 hover:bg-blue-50"}`}>
               {mode === "auto" ? <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z"/></svg> : theme === "light" ? <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform group-hover:rotate-45" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg> : <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform group-hover:-rotate-12" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>}
             </button>
             <a href="/login" className={`rd-auth-login inline-flex items-center gap-2 rounded-2xl border px-4 py-3 text-xs font-bold transition-all hover:-translate-y-0.5 ${theme === "dark" ? "border-white/10 text-white/75 hover:border-[#00D4FF]/50 hover:text-[#00D4FF]" : "border-slate-200 text-slate-700 hover:border-cyan-600/40 hover:text-cyan-700"}`}><UserIcon /> <span>ورود</span></a>
