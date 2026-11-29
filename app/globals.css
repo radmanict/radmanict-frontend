@@ -2376,3 +2376,8 @@ html body [data-site-header] .rd-primary-nav .rd-menu-link::after {
 /* Admin sidebar status contrast fix */
 [data-admin-ui] .radman-admin-sidebar-footer span { color:#d5dee8 !important; }
 [data-admin-ui] .radman-admin-sidebar-footer .text-slate-300 { color:#f1f5f9 !important; }
+
+
+/* Force legible secure-session status in admin sidebar */
+[data-admin-ui] .radman-admin-sidebar-footer div span { color:#F8FAFC !important; opacity:1 !important; }
+[data-admin-ui] .radman-admin-sidebar-footer div { color:#F8FAFC !important; }
