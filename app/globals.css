@@ -1452,3 +1452,160 @@ html[data-theme="light"] body main a[class*="bg-"] {
   background: #101B2B !important;
   color: #F4F1E8 !important;
 }
+
+
+/* =========================================================
+   RADMAN DESIGN SYSTEM — FINAL COLOR & TYPOGRAPHY NORMALIZATION
+   Palette: deep navy + warm ivory only. Tints are opacity steps.
+   ========================================================= */
+:root {
+  --radman-navy: #101B2B;
+  --radman-ivory: #F4F1E8;
+  --background: #101B2B;
+  --foreground: #F4F1E8;
+  --brand-navy: #101B2B;
+  --brand-blue: #101B2B;
+  --brand-gold: #F4F1E8;
+  --brand-cyan: #F4F1E8;
+  --brand-gray: #F4F1E8;
+  --brand-light: #F4F1E8;
+}
+html, html[data-theme="dark"] {
+  color-scheme: dark !important;
+  --background: #101B2B !important;
+  --foreground: #F4F1E8 !important;
+}
+html[data-theme="light"] {
+  color-scheme: light !important;
+  --background: #F4F1E8 !important;
+  --foreground: #101B2B !important;
+}
+html body {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  font-family: "IRANSans", "IRANYekan", Tahoma, Arial, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+html body :where(h1,h2,h3,h4,h5,h6,.font-heading) {
+  font-family: "IRANYekan", "IRANSans", Tahoma, Arial, sans-serif !important;
+  color: inherit;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+html body :where(p,li,label,input,textarea,select,button,a,small) {
+  font-family: "IRANSans", "IRANYekan", Tahoma, Arial, sans-serif;
+}
+/* Dark public theme: readable ivory typography on one navy canvas. */
+html[data-theme="dark"] body :where(main,section,article,footer) {
+  color: #F4F1E8 !important;
+}
+html[data-theme="dark"] body :where(p,li,label,small) {
+  color: rgba(244,241,232,.78) !important;
+}
+html[data-theme="dark"] body :where(h1,h2,h3,h4,h5,h6) {
+  color: #F4F1E8 !important;
+}
+/* Light public theme: exact inverse, without washed-out gray-on-gray text. */
+html[data-theme="light"] body :where(main,section,article,footer) {
+  background-color: #F4F1E8 !important;
+  color: #101B2B !important;
+}
+html[data-theme="light"] body :where(h1,h2,h3,h4,h5,h6,p,li,label,small) {
+  color: #101B2B !important;
+}
+html[data-theme="light"] body :where(main article,main section > article) {
+  border-color: rgba(16,27,43,.18) !important;
+  box-shadow: 0 12px 32px rgba(16,27,43,.06) !important;
+}
+/* Remove competing brand hues and gradients from legacy utility classes. */
+html body :where([class*="text-[#"],[class*="text-blue-"],[class*="text-cyan-"],[class*="text-teal-"],[class*="text-emerald-"],[class*="text-green-"],[class*="text-amber-"],[class*="text-yellow-"],[class*="text-orange-"],[class*="text-red-"],[class*="text-purple-"],[class*="text-pink-"],[class*="text-indigo-"]) {
+  color: inherit !important;
+}
+html[data-theme="dark"] body :where([class*="text-slate-400"],[class*="text-slate-500"],[class*="text-gray-400"],[class*="text-gray-500"]) {
+  color: rgba(244,241,232,.68) !important;
+}
+html[data-theme="light"] body :where([class*="text-white"],[class*="text-slate-"],[class*="text-gray-"],[class*="text-[#"]) {
+  color: #101B2B !important;
+}
+html body :where([class*="bg-blue-"],[class*="bg-cyan-"],[class*="bg-teal-"],[class*="bg-emerald-"],[class*="bg-green-"],[class*="bg-amber-"],[class*="bg-yellow-"],[class*="bg-orange-"],[class*="bg-red-"],[class*="bg-purple-"],[class*="bg-pink-"],[class*="bg-indigo-"]) {
+  background-color: rgba(244,241,232,.09) !important;
+  background-image: none !important;
+}
+html[data-theme="light"] body :where([class*="bg-blue-"],[class*="bg-cyan-"],[class*="bg-teal-"],[class*="bg-emerald-"],[class*="bg-green-"],[class*="bg-amber-"],[class*="bg-yellow-"],[class*="bg-orange-"],[class*="bg-red-"],[class*="bg-purple-"],[class*="bg-pink-"],[class*="bg-indigo-"]) {
+  background-color: rgba(16,27,43,.07) !important;
+}
+html body :where([class*="border-blue-"],[class*="border-cyan-"],[class*="border-teal-"],[class*="border-emerald-"],[class*="border-green-"],[class*="border-amber-"],[class*="border-yellow-"],[class*="border-orange-"],[class*="border-red-"],[class*="border-purple-"],[class*="border-pink-"],[class*="border-indigo-"]) {
+  border-color: rgba(244,241,232,.22) !important;
+}
+html[data-theme="light"] body :where([class*="border-blue-"],[class*="border-cyan-"],[class*="border-teal-"],[class*="border-emerald-"],[class*="border-green-"],[class*="border-amber-"],[class*="border-yellow-"],[class*="border-orange-"],[class*="border-red-"],[class*="border-purple-"],[class*="border-pink-"],[class*="border-indigo-"]) {
+  border-color: rgba(16,27,43,.2) !important;
+}
+/* Primary buttons are ivory on navy in both themes; secondary controls stay quiet. */
+html[data-theme="dark"] body :where(button,a[role="button"],input[type="submit"]) {
+  border-color: rgba(244,241,232,.24);
+}
+html[data-theme="dark"] body :where(button[class*="bg-[#D4AF37]"],button[class*="bg-[#E8CD79]"],button[class*="bg-blue-"],button[class*="bg-teal-"],button[class*="bg-cyan-"],a[class*="bg-[#D4AF37]"],a[class*="bg-blue-"],a[class*="bg-teal-"]) {
+  background: #F4F1E8 !important;
+  color: #101B2B !important;
+  border-color: #F4F1E8 !important;
+}
+html[data-theme="light"] body :where(button[class*="bg-[#D4AF37]"],button[class*="bg-[#E8CD79]"],button[class*="bg-blue-"],button[class*="bg-teal-"],button[class*="bg-cyan-"],a[class*="bg-[#D4AF37]"],a[class*="bg-blue-"],a[class*="bg-teal-"]) {
+  background: #101B2B !important;
+  color: #F4F1E8 !important;
+  border-color: #101B2B !important;
+}
+html body :where(button:hover,a[role="button"]:hover) {
+  filter: brightness(.94);
+}
+/* Header: no cyan/gold glows; a calm surface and clear navigation contrast. */
+html body [data-site-header] {
+  background: rgba(16,27,43,.96) !important;
+  color: #F4F1E8 !important;
+  border-color: rgba(244,241,232,.18) !important;
+  box-shadow: 0 16px 42px rgba(16,27,43,.14) !important;
+}
+html[data-theme="light"] body [data-site-header] {
+  background: rgba(244,241,232,.97) !important;
+  color: #101B2B !important;
+  border-color: rgba(16,27,43,.18) !important;
+}
+html body [data-site-header] :where(a,button,span,p,b) { color: inherit; }
+html body [data-site-header] [class*="bg-[#00D4FF]"],
+html body [data-site-header] [class*="bg-[#D4AF37]"] {
+  background: transparent !important;
+}
+/* Admin remains dark navy with ivory text, fields and actions. */
+[data-admin-ui] {
+  background: #101B2B !important;
+  color: #F4F1E8 !important;
+  color-scheme: dark !important;
+}
+[data-admin-ui] :where(aside,header,main,main section,main article,main aside > div) {
+  background-color: #101B2B !important;
+  color: #F4F1E8 !important;
+  border-color: rgba(244,241,232,.2) !important;
+  box-shadow: none !important;
+}
+[data-admin-ui] :where(h1,h2,h3,h4,h5,h6,p,li,label,small,span,strong,a,button) {
+  color: inherit;
+}
+[data-admin-ui] :where(input,textarea,select) {
+  background: rgba(244,241,232,.08) !important;
+  color: #F4F1E8 !important;
+  border: 1px solid rgba(244,241,232,.28) !important;
+  border-radius: 9px;
+}
+[data-admin-ui] :where(input,textarea)::placeholder {
+  color: rgba(244,241,232,.58) !important;
+}
+[data-admin-ui] :where(button[class*="bg-"],a[class*="bg-"]) {
+  background: #F4F1E8 !important;
+  color: #101B2B !important;
+  border-color: #F4F1E8 !important;
+}
+[data-admin-ui] :where(button[class*="border-"],a[class*="border-"]) {
+  border-color: rgba(244,241,232,.3) !important;
+}
+[data-admin-ui] :where(button:hover,a:hover) { filter: brightness(.94); }
+[data-admin-ui] :where(svg) { color: currentColor; }
