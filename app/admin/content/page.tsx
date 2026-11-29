@@ -90,19 +90,23 @@ export default function ContentManagementPage({ section = "header" }: { section?
     if (!selectedMenu.length) return;
     const selected = new Set(selectedMenu);
     const moved: MenuTrashItem[] = [];
-    const menu = content.header.menu.flatMap((entry, i) => {
+    const menu: MenuItem[] = content.header.menu.reduce<MenuItem[]>((acc, entry, i) => {
       if (selected.has("root:" + i)) {
         moved.push({ id: `bulk-menu-${Date.now()}-${i}`, deleted_at: new Date().toISOString(), parent_href: null, type: entry.type, label: entry.label, href: entry.href, ...(entry.type === "category" ? { children: entry.children } : {}) });
-        return [];
+        return acc;
       }
-      if (entry.type !== "category") return [entry];
+      if (entry.type === "link") {
+        acc.push(entry);
+        return acc;
+      }
       const children = entry.children.filter((child, j) => {
         if (!selected.has(`child:${i}:${j}`)) return true;
         moved.push({ id: `bulk-child-${Date.now()}-${i}-${j}`, deleted_at: new Date().toISOString(), parent_href: entry.href, type: "link", label: child.label, href: child.href });
         return false;
       });
-      return [{ ...entry, children }];
-    });
+      acc.push({ ...entry, children });
+      return acc;
+    }, []);
     if (!moved.length) return;
     setBulkBusy(true);
     await persistMenuChange({ ...content, header: { ...content.header, menu }, menu_trash: [...content.menu_trash, ...moved] }, "موارد انتخاب‌شده به سطل زباله منتقل شدند.");
