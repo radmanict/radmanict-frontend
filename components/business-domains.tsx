@@ -77,6 +77,15 @@ const accentStyles = {
   rose: "hover:border-rose-400/40 hover:bg-rose-400/[.045] group-hover:text-rose-200",
 } as const;
 
+const accentIconStyles = {
+  cyan: "text-cyan-300 group-hover:text-cyan-200 group-hover:border-cyan-300/40 group-hover:bg-cyan-300/10",
+  emerald: "text-emerald-300 group-hover:text-emerald-200 group-hover:border-emerald-300/40 group-hover:bg-emerald-300/10",
+  violet: "text-violet-300 group-hover:text-violet-200 group-hover:border-violet-300/40 group-hover:bg-violet-300/10",
+  blue: "text-blue-300 group-hover:text-blue-200 group-hover:border-blue-300/40 group-hover:bg-blue-300/10",
+  amber: "text-amber-300 group-hover:text-amber-100 group-hover:border-amber-300/40 group-hover:bg-amber-300/10",
+  rose: "text-rose-300 group-hover:text-rose-200 group-hover:border-rose-300/40 group-hover:bg-rose-300/10",
+} as const;
+
 function DomainIcon({ name }: { name: (typeof domains)[number]["icon"] }) {
   const common = {
     fill: "none",
@@ -140,7 +149,7 @@ export default function BusinessDomains() {
               <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
               <div aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
               <div className="relative flex items-start justify-between">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[.035] text-white/75 transition duration-500 group-hover:border-white/25 group-hover:bg-white/[.09] group-hover:text-white group-hover:shadow-[0_0_34px_rgba(255,255,255,.07)]">
+                <div className={`grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[.035] transition duration-500 group-hover:shadow-[0_0_34px_rgba(255,255,255,.09)] ${accentIconStyles[domain.accent]}`}>
                   <DomainIcon name={domain.icon} />
                 </div>
                 <div className="text-left">
