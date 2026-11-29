@@ -85,12 +85,12 @@ const accentStyles = {
 } as const;
 
 const accentIconStyles = {
-  cyan: "text-cyan-300 group-hover:text-cyan-200 group-hover:border-cyan-300/40 group-hover:bg-cyan-300/10",
-  emerald: "text-emerald-300 group-hover:text-emerald-200 group-hover:border-emerald-300/40 group-hover:bg-emerald-300/10",
-  violet: "text-violet-300 group-hover:text-violet-200 group-hover:border-violet-300/40 group-hover:bg-violet-300/10",
-  blue: "text-blue-300 group-hover:text-blue-200 group-hover:border-blue-300/40 group-hover:bg-blue-300/10",
-  amber: "text-amber-300 group-hover:text-amber-100 group-hover:border-amber-300/40 group-hover:bg-amber-300/10",
-  rose: "text-rose-300 group-hover:text-rose-200 group-hover:border-rose-300/40 group-hover:bg-rose-300/10",
+  cyan: "text-[#62DCEB] group-hover:text-[#8BEAF4]",
+  emerald: "text-[#62DCEB] group-hover:text-[#8BEAF4]",
+  violet: "text-[#62DCEB] group-hover:text-[#8BEAF4]",
+  blue: "text-[#62DCEB] group-hover:text-[#8BEAF4]",
+  amber: "text-[#62DCEB] group-hover:text-[#8BEAF4]",
+  rose: "text-[#62DCEB] group-hover:text-[#8BEAF4]",
 } as const;
 
 function DomainIcon({ name }: { name: (typeof domains)[number]["icon"] }) {
