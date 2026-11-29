@@ -3,6 +3,7 @@ import Link from "next/link";
 const domains = [
   {
     number: "01",
+    slug: "network-infrastructure",
     code: "INFRASTRUCTURE",
     title: "شبکه و زیرساخت",
     description: "طراحی و پیاده‌سازی زیرساخت‌های ارتباطی پایدار، شبکه‌های سازمانی و معماری امن برای جریان بی‌وقفه اطلاعات.",
@@ -13,6 +14,7 @@ const domains = [
   },
   {
     number: "02",
+    slug: "security-surveillance",
     code: "CYBER SECURITY",
     title: "امنیت و نظارت هوشمند",
     description: "راهکارهای یکپارچه حفاظت فیزیکی و دیجیتال؛ از دوربین‌های نظارتی تا کنترل دسترسی و پایش هوشمند.",
@@ -23,6 +25,7 @@ const domains = [
   },
   {
     number: "03",
+    slug: "software-web-development",
     code: "SOFTWARE & WEB",
     title: "توسعه نرم‌افزار و وب",
     description: "طراحی تجربه‌های دیجیتال و توسعه سامانه‌های اختصاصی متناسب با فرایندهای واقعی کسب‌وکار.",
@@ -32,6 +35,7 @@ const domains = [
   },
   {
     number: "04",
+    slug: "artificial-intelligence-data",
     code: "AI & DATA",
     title: "هوش مصنوعی و داده",
     description: "تبدیل داده به بینش کاربردی با تحلیل هوشمند، اتوماسیون و راهکارهای داده‌محور.",
@@ -41,6 +45,7 @@ const domains = [
   },
   {
     number: "05",
+    slug: "servers-datacenter",
     code: "SERVERS & CLOUD",
     title: "سرور و دیتاسنتر",
     description: "استقرار، نگهداری و بهینه‌سازی سرویس‌های حیاتی، سرورها و بسترهای ذخیره‌سازی سازمانی.",
@@ -50,6 +55,7 @@ const domains = [
   },
   {
     number: "06",
+    slug: "enterprise-it-consulting",
     code: "ENTERPRISE IT",
     title: "مشاوره و راهکار سازمانی",
     description: "همراهی در تصمیم‌های فناوری؛ از ارزیابی و نقشه راه تا انتخاب، استقرار و پشتیبانی راهکارها.",
@@ -59,6 +65,7 @@ const domains = [
   },
   {
     number: "07",
+    slug: "it-support-maintenance",
     code: "MANAGED IT SUPPORT",
     title: "پشتیبانی و نگهداری فناوری اطلاعات",
     description: "پشتیبانی تخصصی و مستمر برای حفظ پایداری تجهیزات و سرویس‌ها؛ از پاسخ‌گویی و عیب‌یابی تا نگهداری پیشگیرانه و پایش زیرساخت.",
@@ -143,7 +150,8 @@ export default function BusinessDomains() {
 
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-12">
           {domains.map((domain) => (
-            <article
+            <Link
+              href={`/services/${domain.slug}`}
               key={domain.number}
               className={`domain-card bd-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-gradient-to-br from-white/[.045] via-white/[.02] to-transparent p-6 shadow-[0_12px_40px_rgba(0,0,0,.10)] transition duration-500 ease-out hover:-translate-y-1 ${accentStyles[domain.accent]} hover:shadow-[0_20px_55px_rgba(0,0,0,.28)] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : domain.number === "06" || domain.number === "07" ? "xl:col-span-6" : "xl:col-span-4"}` }
             >
@@ -172,7 +180,7 @@ export default function BusinessDomains() {
                 ))}
               </div>
               <div aria-hidden="true" className="absolute bottom-0 right-7 h-[2px] w-10 bg-white/25 transition-all duration-500 group-hover:w-24 group-hover:bg-white/80" />
-            </article>
+            </Link>
           ))}
         </div>
 
