@@ -131,9 +131,9 @@ export default function SiteHeader() {
               {item.children.length > 0 && <div className={"invisible absolute right-0 top-full z-[70] min-w-[230px] translate-y-2 rounded-2xl border p-2 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-200 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 " + (theme === "dark" ? "border-white/10 bg-[#101E30]/[.97]" : "border-slate-200 bg-white/[.98]")}>
                 {item.children.map((child, childIndex) => <a key={"child-" + index + "-" + childIndex} href={child.href} className={"block rounded-xl px-3 py-3 text-[12px] transition " + (theme === "dark" ? "text-white/75 hover:bg-white/[.07] hover:text-[#55DDF4]" : "text-slate-700 hover:bg-slate-100 hover:text-cyan-800")}>{child.label}<span className="float-left opacity-40">↖</span></a>)}
               </div>}
-              {active && <span className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />}
+              {active && <span className="rd-menu-active-line absolute inset-x-3 bottom-0 h-[3px] rounded-full" />}
             </div>;
-            return <a key={"link-" + index} href={item.href} aria-current={active ? "page" : undefined} className={"group relative shrink-0 rounded-xl px-4 py-3 font-semibold transition-all duration-300 " + tone}>{item.label}{active && <span className="absolute inset-x-4 bottom-1 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent" />}</a>;
+            return <a key={"link-" + index} href={item.href} aria-current={active ? "page" : undefined} className={"group relative shrink-0 rounded-xl px-4 py-3 font-semibold transition-all duration-300 " + tone}>{item.label}{active && <span className="rd-menu-active-line absolute inset-x-3 bottom-0 h-[3px] rounded-full" />}</a>;
           })}
         </nav>
       </div>
