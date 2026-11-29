@@ -4,6 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 import { fetchPublicSiteContent, type PublicMenuItem } from "@/lib/public-content";
 
+type SearchResult = { title: string; excerpt: string; category: string; type: string; url: string; score?: number };
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");
+
 const links: PublicMenuItem[] = [
   { type: "link", label: "صفحه اصلی", href: "/" },
   { type: "category", label: "خدمات", href: "/services", children: [] },
@@ -28,15 +31,51 @@ export default function SiteHeader() {
   const [brandSubtitle, setBrandSubtitle] = useState("ICT SOLUTIONS");
   const [brandLogo, setBrandLogo] = useState("/brand/radman-mark.svg");
   const [query, setQuery] = useState("");
+  const [matches, setMatches] = useState<SearchResult[]>([]);
+  const [searching, setSearching] = useState(false);
   const [focused, setFocused] = useState(false);
   const [mode, setMode] = useState<"auto" | "light" | "dark">("auto");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const matches = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase("fa");
-    const allLinks = siteLinks.flatMap((item) => item.type === "category" ? [item, ...item.children] : [item]);
-    if (!q) return allLinks.slice(0, 4);
-    return allLinks.filter((item) => item.label.toLocaleLowerCase("fa").includes(q));
-  }, [query, siteLinks]);
+  const quickMatches = useMemo<SearchResult[]>(() => siteLinks.flatMap((item) => {
+    const own = [{ title: item.label, excerpt: "رفتن به بخش سایت", category: "دسترسی سریع", type: "menu", url: item.href }];
+    const children = item.type === "category" ? item.children.map((child) => ({ title: child.label, excerpt: "زیرمجموعه " + item.label, category: item.label, type: "menu", url: child.href })) : [];
+    return [...own, ...children];
+  }).slice(0, 5), [siteLinks]);
+
+  useEffect(() => {
+    const normalized = query.trim();
+    if (normalized.length < 2) {
+      setMatches([]);
+      setSearching(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(async () => {
+      setSearching(true);
+      try {
+        const response = await fetch(`${API_URL}/api/v1/search?q=${encodeURIComponent(normalized)}`, {
+          signal: controller.signal,
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        });
+        if (!response.ok) throw new Error("Search request failed");
+        const payload = await response.json();
+        setMatches(Array.isArray(payload.data) ? payload.data : []);
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "AbortError")) setMatches([]);
+      } finally {
+        if (!controller.signal.aborted) setSearching(false);
+      }
+    }, 220);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
+
+  const visibleMatches = query.trim().length >= 2 ? matches : quickMatches;
 
   useEffect(() => {
     let active = true;
@@ -100,13 +139,21 @@ export default function SiteHeader() {
           </a>
 
           <div className="order-3 relative w-full flex-1 sm:order-none sm:max-w-[520px]">
-            <form onSubmit={(event) => { event.preventDefault(); if (matches[0]) window.location.href = matches[0].href; }} className="relative">
+            <form onSubmit={(event) => { event.preventDefault(); if (visibleMatches[0]) window.location.href = visibleMatches[0].url; }} className="relative">
               <span className={`rd-site-search-icon pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 ${theme === "dark" ? "text-[#00D4FF]/80" : "text-[#168AA5]"}`}><SearchIcon /></span>
               <input value={query} onChange={(event) => setQuery(event.target.value)} onFocus={() => setFocused(true)} onBlur={() => window.setTimeout(() => setFocused(false), 140)} placeholder="در خدمات و راهکارهای رادمان جستجو کنید..." aria-label="جستجو در سایت" className={`rd-site-search-input h-[50px] w-full rounded-2xl border pr-12 pl-4 text-sm placeholder:text-[13px] outline-none transition-all duration-300 focus:ring-4 ${theme === "dark" ? "border-white/10 bg-[#07111F]/65 text-white placeholder:text-white/35 focus:border-[#00D4FF]/55 focus:ring-[#00D4FF]/[.08]" : "border-slate-200 bg-slate-100/80 text-slate-800 placeholder:text-slate-400 focus:border-cyan-600/50 focus:ring-cyan-600/[.08]"}`} />
             </form>
             {focused && <div className={`absolute right-0 left-0 top-[calc(100%+10px)] z-50 overflow-hidden rounded-2xl border p-2 shadow-2xl backdrop-blur-2xl ${theme === "dark" ? "border-white/10 bg-[#101E30]/95" : "border-slate-200 bg-white/95"}`}>
               <p className={`px-3 py-2 text-[10px] ${theme === "dark" ? "text-white/35" : "text-slate-400"}`}>{query ? "نتایج پیشنهادی" : "دسترسی سریع"}</p>
-              {matches.length ? matches.map((item) => <a key={item.href} href={item.href} className={`block rounded-xl px-3 py-2.5 text-sm transition ${theme === "dark" ? "text-white/75 hover:bg-white/[.06] hover:text-[#00D4FF]" : "text-slate-700 hover:bg-slate-100 hover:text-cyan-700"}`}>{item.label}<span className="float-left opacity-40">↖</span></a>) : <p className="px-3 py-3 text-xs opacity-50">نتیجه‌ای پیدا نشد.</p>}
+              {searching && <p className={`px-3 py-2 text-[10px] ${theme === "dark" ? "text-white/45" : "text-slate-400"}`}>در حال جستجو در تمام بخش‌های سایت…</p>}
+              {visibleMatches.length ? visibleMatches.map((item, index) => <a key={item.url + "-" + item.title + "-" + index} href={item.url} className={`group flex items-start justify-between gap-4 rounded-xl px-3 py-3 transition ${theme === "dark" ? "text-white/80 hover:bg-white/[.06]" : "text-slate-700 hover:bg-slate-100"}`}>
+                <span className="min-w-0 flex-1">
+                  <span className={`inline-flex w-fit max-w-full items-center rounded-md border px-2 py-1 text-[11px] font-bold leading-5 ${theme === "dark" ? "border-white/10 bg-white/[.055] text-white group-hover:border-[#00D4FF]/25 group-hover:text-[#69DCEB]" : "border-slate-200 bg-white text-slate-800 group-hover:border-cyan-200 group-hover:text-cyan-800"}`}>{item.title}</span>
+                  {item.excerpt && <span className={`mt-1.5 block line-clamp-2 text-[10px] leading-5 ${theme === "dark" ? "text-white/45" : "text-slate-500"}`}>{item.excerpt}</span>}
+                  <span className={`mt-1.5 inline-flex w-fit rounded-full px-2 py-0.5 text-[9px] ${theme === "dark" ? "bg-[#00D4FF]/10 text-[#69DCEB]" : "bg-cyan-50 text-cyan-800"}`}>{item.category}</span>
+                </span>
+                <span className="mt-1 shrink-0 text-xs opacity-40 transition group-hover:-translate-x-1">↖</span>
+              </a>) : query.trim().length >= 2 && !searching ? <p className="px-3 py-3 text-xs opacity-50">نتیجه‌ای پیدا نشد.</p> : null}
             </div>}
           </div>
 
