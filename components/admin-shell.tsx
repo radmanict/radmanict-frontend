@@ -19,6 +19,7 @@ const contentSections = [
   { href: "/admin/content/header", label: "هویت و هدر", english: "BRAND & HEADER", number: "01", icon: "⌑" },
   { href: "/admin/content/menu", label: "منوی اصلی", english: "NAVIGATION MENU", number: "02", icon: "☷" },
   { href: "/admin/content/hero", label: "بخش Hero", english: "HOMEPAGE HERO", number: "03", icon: "✧" },
+  { href: "/admin/content/trash", label: "سطل زباله", english: "RECYCLE BIN", number: "04", icon: "▣" },
 ];
 
 function BrandMark() {
