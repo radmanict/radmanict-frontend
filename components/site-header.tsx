@@ -17,6 +17,22 @@ const links: PublicMenuItem[] = [
   { type: "link", label: "ارتباط با ما", href: "/#contact" },
 ];
 
+const serviceMenuChildren: PublicMenuItem[] = [
+  { type: "link", label: "شبکه و زیرساخت", href: "/services/network-infrastructure" },
+  { type: "link", label: "امنیت و نظارت هوشمند", href: "/services/security-surveillance" },
+  { type: "link", label: "توسعه نرم‌افزار و وب", href: "/services/software-web-development" },
+  { type: "link", label: "هوش مصنوعی و داده", href: "/services/artificial-intelligence-data" },
+  { type: "link", label: "سرور و دیتاسنتر", href: "/services/servers-datacenter" },
+  { type: "link", label: "مشاوره و راهکار سازمانی", href: "/services/enterprise-it-consulting" },
+  { type: "link", label: "پشتیبانی و نگهداری IT", href: "/services/it-support-maintenance" },
+];
+
+function withServiceMenu(items: PublicMenuItem[]): PublicMenuItem[] {
+  return items.map((item) => item.type === "category" && item.label === "خدمات"
+    ? { ...item, href: "/services", children: [...serviceMenuChildren, ...item.children.filter((child) => !serviceMenuChildren.some((service) => service.href === child.href))] }
+    : item);
+}
+
 function UserIcon() { return <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.3 3.2-5 7-5s6.3 1.7 7 5"/></svg>; }
 function UserPlusIcon() { return <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.6-3.2 2.7-4.8 6.2-4.8 1.4 0 2.6.3 3.5.8M18 8v8m-4-4h8"/></svg>; }
 
@@ -93,7 +109,7 @@ export default function SiteHeader() {
     let active = true;
     fetchPublicSiteContent().then((data) => {
       if (!active || !data?.header) return;
-      setSiteLinks(data.header.menu);
+      setSiteLinks(withServiceMenu(data.header.menu));
       setBrandName(data.header.brand_name);
       setBrandSubtitle(data.header.brand_subtitle);
       setBrandLogo(data.header.logo);
