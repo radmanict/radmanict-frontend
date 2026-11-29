@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { getSiteContent, updateSiteContent, uploadBrandLogo } from "@/lib/admin-api";
-import type { HeroCard, MenuItem, SiteContent } from "@/lib/admin-api";
+import type { HeroCard, MenuItem, MenuTrashItem, SiteContent } from "@/lib/admin-api";
 
 const emptyContent: SiteContent = {
   header: { brand_name: "RADMAN", brand_subtitle: "ICT SOLUTIONS", logo: "/brand/radman-mark.svg", menu: [] },
+  menu_trash: [],
   hero: {
     eyebrow: "", title_line1: "", title_highlight: "", description: "",
     primary_label: "", primary_href: "", secondary_label: "", secondary_href: "",
@@ -67,7 +68,7 @@ function createPageHref(englishSlug: string, existingMenu: MenuItem[]) {
   return "/pages/" + slug;
 }
 
-export default function ContentManagementPage({ section = "header" }: { section?: "header" | "menu" | "hero" }) {
+export default function ContentManagementPage({ section = "header" }: { section?: "header" | "menu" | "hero" | "trash" }) {
   const [content, setContent] = useState<SiteContent>(emptyContent);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -76,6 +77,8 @@ export default function ContentManagementPage({ section = "header" }: { section?
   const [logoUploading, setLogoUploading] = useState(false);
   const [menuModal, setMenuModal] = useState<null | { mode: "category" | "link" | "child" | "edit-root-link" | "edit-root-category" | "edit-child"; parentIndex?: number; childIndex?: number }>(null);
   const [menuDraft, setMenuDraft] = useState({ label: "", href: "", englishSlug: "" });
+  const [dragRootIndex, setDragRootIndex] = useState<number | null>(null);
+  const [dragChild, setDragChild] = useState<{ parentIndex: number; childIndex: number } | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -127,12 +130,12 @@ export default function ContentManagementPage({ section = "header" }: { section?
 
   if (loading) return <div className="relative overflow-hidden rounded-[26px] border border-white/[.08] bg-[#0D1B2A] p-12 text-center"><div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-[#D4AF37]/20 border-t-[#D4AF37]" /><p className="text-xs text-slate-400">در حال دریافت محتوای ذخیره‌شده از سرور...</p></div>;
 
-  return <div className="space-y-6">
+  return <div className="radman-admin-content space-y-6">
     <section className="relative isolate overflow-hidden rounded-[28px] border border-white/[.09] bg-[radial-gradient(ellipse_at_82%_0%,rgba(212,175,55,.13),transparent_35%),linear-gradient(125deg,#142A40_0%,#0D1B2A_48%,#101A2B_100%)] p-6 shadow-[0_20px_65px_rgba(0,0,0,.18)] sm:p-8">
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-[.16]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px)", backgroundSize: "34px 34px", maskImage: "linear-gradient(135deg,black,transparent 75%)" }} />
       <div className="pointer-events-none absolute -left-16 -top-20 -z-10 h-64 w-64 rounded-full border border-[#D4AF37]/10" /><div className="pointer-events-none absolute -left-8 -top-12 -z-10 h-48 w-48 rounded-full border border-[#D4AF37]/10" />
       <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-        <div className="max-w-2xl"><div className="flex items-center gap-2"><span className="h-px w-7 bg-[#D4AF37]" /><p className="text-[9px] font-bold tracking-[.25em] text-[#E8CD79]" dir="ltr">WEBSITE CONTENT STUDIO</p></div><h1 className="mt-4 text-2xl font-black leading-relaxed text-white sm:text-3xl">{section === "header" ? "مدیریت هویت و هدر" : section === "menu" ? "مدیریت منوی اصلی" : "مدیریت Hero و کارت‌ها"}</h1><p className="mt-2 max-w-xl text-[11px] leading-7 text-slate-400 sm:text-xs">تمام بخش‌های وب‌سایت را از یک فضای یکپارچه، دقیق و حرفه‌ای مدیریت کنید. تغییرات پس از ذخیره در پایگاه داده ثبت می‌شوند.</p></div>
+        <div className="max-w-2xl"><div className="flex items-center gap-2"><span className="h-px w-7 bg-[#D4AF37]" /><p className="text-[9px] font-bold tracking-[.25em] text-[#E8CD79]" dir="ltr">WEBSITE CONTENT STUDIO</p></div><h1 className="mt-4 text-2xl font-black leading-relaxed text-white sm:text-3xl">{section === "header" ? "مدیریت هویت و هدر" : section === "menu" ? "مدیریت منوی اصلی" : section === "trash" ? "سطل زباله منو" : "مدیریت Hero و کارت‌ها"}</h1><p className="mt-2 max-w-xl text-[11px] leading-7 text-slate-400 sm:text-xs">تمام بخش‌های وب‌سایت را از یک فضای یکپارچه، دقیق و حرفه‌ای مدیریت کنید. تغییرات پس از ذخیره در پایگاه داده ثبت می‌شوند.</p></div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="rounded-2xl border border-white/[.09] bg-black/15 px-4 py-3"><p className="text-[8px] tracking-[.15em] text-slate-500" dir="ltr">ACTIVE SECTIONS</p><p className="mt-1 text-lg font-black text-white">03 <span className="text-[9px] font-medium text-slate-500">/ 07</span></p></div>
           <button onClick={save} disabled={saving} className="inline-flex items-center gap-2 rounded-[13px] bg-gradient-to-l from-[#D4AF37] to-[#F1D98A] px-5 py-3.5 text-[11px] font-black text-[#101820] shadow-[0_8px_24px_rgba(212,175,55,.16)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(212,175,55,.22)] disabled:cursor-wait disabled:opacity-60"><span className="text-base">↥</span>{saving ? "در حال ذخیره..." : "ذخیره همه تغییرات"}</button>
@@ -172,7 +175,7 @@ export default function ContentManagementPage({ section = "header" }: { section?
             </div>
           </div>
         </section>}
-        {section === "menu" && <section id="menu" className="overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
+        {(section === "menu" || section === "trash") && section === "menu" && <section id="menu" className="overflow-hidden rounded-[25px] border border-white/[.085] bg-gradient-to-br from-[#112236] to-[#0D1928] shadow-[0_16px_45px_rgba(0,0,0,.14)]">
           <SectionHeading number="02" eyebrow="DYNAMIC NAVIGATION" title="ساختار منوی اصلی" description="دسته‌ها و پیوندهای مستقل را مدیریت کنید؛ آدرس دسته‌ها به‌صورت خودکار ساخته می‌شود." icon="☷" />
           <div className="border-t border-white/[.06] bg-black/[.04] px-5 py-6 sm:px-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -184,28 +187,26 @@ export default function ContentManagementPage({ section = "header" }: { section?
             </div>
             <div className="mt-5 space-y-3">
               {content.header.menu.length === 0 && <div className="rounded-xl border border-dashed border-white/15 bg-white/[.02] px-4 py-8 text-center text-[11px] text-slate-400">هنوز موردی به منو اضافه نشده است. از «دسته جدید» یا «پیوند مستقل» شروع کنید.</div>}
-              {content.header.menu.map((item, index) => <div key={index} className="overflow-hidden rounded-2xl border border-white/[.08] bg-[#0B1928]/45 shadow-[0_8px_24px_rgba(0,0,0,.10)] transition-colors hover:border-white/[.13]">
-                <div className="flex flex-wrap items-center gap-3 p-3.5">
+              {content.header.menu.map((item, index) => <div key={index} draggable onDragStart={() => setDragRootIndex(index)} onDragOver={(e) => e.preventDefault()} onDrop={() => { if (dragRootIndex !== null && dragRootIndex !== index) { const next = [...content.header.menu]; const [moved] = next.splice(dragRootIndex, 1); next.splice(index, 0, moved); updateHeader("menu", next); } setDragRootIndex(null); }} onDragEnd={() => setDragRootIndex(null)} className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md ${dragRootIndex === index ? "opacity-50" : ""}`}>
+                <div className="flex flex-wrap items-center gap-3 p-4">
                   <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/[.06] text-sm text-teal-300">{item.type === "category" ? "▤" : "↗"}</span>
                   <div className="min-w-[120px] flex-1">
                     <div className="flex flex-wrap items-center gap-2"><span className="text-[12px] font-bold text-white">{item.label}</span><span className="rounded-md bg-white/[.06] px-2 py-1 text-[8px] text-slate-400">{item.type === "category" ? "دسته منو" : "پیوند مستقل"}</span></div>
                     <p dir="ltr" className="mt-1 truncate text-left text-[9px] text-slate-500">{item.href || (item.type === "category" ? "فقط عنوان دسته" : "")}</p>
                   </div>
                   {item.type === "category" && <button type="button" onClick={() => { setMenuDraft({ label: "", href: "", englishSlug: "" }); setMenuModal({ mode: "child", parentIndex: index }); }} className="rounded-lg border border-teal-500/20 px-3 py-2 text-[9px] font-bold text-teal-300 hover:bg-teal-500/10">+ افزودن زیرمنو</button>}
-                  <button type="button" disabled={index === 0} onClick={() => updateHeader("menu", content.header.menu.map((x, i, arr) => i === index ? arr[i - 1] : i === index - 1 ? arr[index] : x))} className="rounded-lg px-2 py-2 text-[10px] text-slate-400 hover:bg-white/5 disabled:opacity-20" title="انتقال به بالا">↑</button>
-                  <button type="button" disabled={index === content.header.menu.length - 1} onClick={() => updateHeader("menu", content.header.menu.map((x, i, arr) => i === index ? arr[i + 1] : i === index + 1 ? arr[index] : x))} className="rounded-lg px-2 py-2 text-[10px] text-slate-400 hover:bg-white/5 disabled:opacity-20" title="انتقال به پایین">↓</button>
-                  <button type="button" onClick={() => { setMenuDraft({ label: item.label, href: item.href, englishSlug: item.type === "category" ? item.href.split("/").filter(Boolean).at(-1) || "" : "" }); setMenuModal({ mode: item.type === "category" ? "edit-root-category" : "edit-root-link", parentIndex: index }); }} className="rounded-lg px-2 py-2 text-[10px] text-slate-300 hover:bg-white/5">ویرایش</button>
+                  <span title="برای تغییر ترتیب، بکشید و رها کنید" className="cursor-grab select-none rounded-md bg-slate-100 px-2 py-2 text-slate-400 active:cursor-grabbing">⠿</span>
+                  <button type="button" onClick={() => { setMenuDraft({ label: item.label, href: item.href, englishSlug: item.type === "category" ? item.href.split("/").filter(Boolean).at(-1) || "" : "" }); setMenuModal({ mode: item.type === "category" ? "edit-root-category" : "edit-root-link", parentIndex: index }); }} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700" aria-label="ویرایش منو" title="ویرایش"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg></button>
                   {item.type === "link" && <button type="button" onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index ? { type: "category", label: entry.label, href: entry.href, children: [] } : entry))} className="rounded-lg px-2 py-2 text-[9px] text-teal-300 hover:bg-teal-400/10">تبدیل به دسته</button>}
-                  <button type="button" onClick={() => updateHeader("menu", content.header.menu.filter((_, i) => i !== index))} className="rounded-lg px-2 py-2 text-[10px] text-rose-300 hover:bg-rose-400/10">حذف</button>
+                  <button type="button" onClick={() => setContent((current) => ({ ...current, header: { ...current.header, menu: current.header.menu.filter((_, i) => i !== index) }, menu_trash: [...current.menu_trash, { id: `menu-${Date.now()}-${index}`, deleted_at: new Date().toISOString(), parent_href: null, type: item.type, label: item.label, href: item.href, ...(item.type === "category" ? { children: item.children } : {}) }] }))} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-400 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600" aria-label="انتقال به سطل زباله" title="حذف"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v6m4-6v6"/></svg></button>
                 </div>
                 {item.type === "category" && <div className="border-t border-white/[.06] bg-black/[.12] px-3 py-3 sm:pl-5">
                   {(item.children || []).length === 0 && <p className="py-2 text-[9px] text-slate-500">زیرمنویی برای این دسته ثبت نشده است.</p>}
-                  {(item.children || []).map((child, childIndex) => <div key={childIndex} className="mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-white/[.06] bg-white/[.025] px-3 py-2.5 last:mb-0">
+                  {(item.children || []).map((child, childIndex) => <div key={childIndex} draggable onDragStart={(e) => { e.stopPropagation(); setDragChild({ parentIndex: index, childIndex }); }} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.stopPropagation(); if (dragChild && dragChild.parentIndex === index && dragChild.childIndex !== childIndex) { updateHeader("menu", content.header.menu.map((entry, i) => { if (i !== index || entry.type !== "category") return entry; const children = [...entry.children]; const [moved] = children.splice(dragChild.childIndex, 1); children.splice(childIndex, 0, moved); return { ...entry, children }; })); } setDragChild(null); }} onDragEnd={() => setDragChild(null)} className={`mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 last:mb-0 ${dragChild?.parentIndex === index && dragChild.childIndex === childIndex ? "opacity-50" : ""}`}>
                     <span className="text-teal-400">↳</span><div className="min-w-[110px] flex-1"><p className="text-[10px] font-semibold text-slate-200">{child.label}</p><p dir="ltr" className="mt-1 truncate text-left text-[9px] text-slate-500">{child.href}</p></div>
-                    <button type="button" disabled={childIndex === 0} onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.map((x, j, arr) => j === childIndex ? arr[j - 1] : j === childIndex - 1 ? arr[childIndex] : x) } : entry))} className="px-2 py-1 text-[10px] text-slate-400 disabled:opacity-20">↑</button>
-                    <button type="button" disabled={childIndex === item.children.length - 1} onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.map((x, j, arr) => j === childIndex ? arr[j + 1] : j === childIndex + 1 ? arr[childIndex] : x) } : entry))} className="px-2 py-1 text-[10px] text-slate-400 disabled:opacity-20">↓</button>
-                    <button type="button" onClick={() => { setMenuDraft({ label: child.label, href: child.href, englishSlug: child.href.split("/").filter(Boolean).at(-1) || "" }); setMenuModal({ mode: "edit-child", parentIndex: index, childIndex }); }} className="px-2 py-1 text-[10px] text-slate-300">ویرایش</button>
-                    <button type="button" onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.filter((_, j) => j !== childIndex) } : entry))} className="px-2 py-1 text-[10px] text-rose-300">حذف</button>
+                    <span title="برای تغییر ترتیب، بکشید و رها کنید" className="cursor-grab select-none px-2 text-slate-400">⠿</span>
+                    <button type="button" onClick={() => { setMenuDraft({ label: child.label, href: child.href, englishSlug: child.href.split("/").filter(Boolean).at(-1) || "" }); setMenuModal({ mode: "edit-child", parentIndex: index, childIndex }); }} className="grid h-8 w-8 place-items-center rounded-md border border-slate-200 text-slate-500 hover:bg-sky-50 hover:text-sky-700" aria-label="ویرایش زیرمنو" title="ویرایش"><svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg></button>
+                    <button type="button" onClick={() => setContent((current) => ({ ...current, header: { ...current.header, menu: current.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.filter((_, j) => j !== childIndex) } : entry) }, menu_trash: [...current.menu_trash, { id: `child-${Date.now()}-${childIndex}`, deleted_at: new Date().toISOString(), parent_href: item.href, type: "link", label: child.label, href: child.href }] }))} className="grid h-8 w-8 place-items-center rounded-md border border-slate-200 text-slate-400 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600" aria-label="انتقال زیرمنو به سطل زباله" title="حذف"><svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v6m4-6v6"/></svg></button>
                   </div>)}
                 </div>}
               </div>)}
@@ -229,6 +230,20 @@ export default function ContentManagementPage({ section = "header" }: { section?
                 }} className="rounded-lg bg-teal-700 px-4 py-2.5 text-[10px] font-bold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40">افزودن به منو</button></div>
               </div>
             </div>}
+          </div>
+        </section>}
+
+        {section === "trash" && <section className="adminlte-card overflow-hidden rounded-xl border shadow-sm">
+          <SectionHeading number="04" eyebrow="MENU RECYCLE BIN" title="سطل زباله منو و دسته‌بندی‌ها" description="موارد حذف‌شده را بازیابی کنید یا برای همیشه از پایگاه داده پاک کنید." icon="▣" />
+          <div className="space-y-3 p-5 sm:p-7">
+            {content.menu_trash.length === 0 && <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-10 text-center"><div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-slate-100 text-xl text-slate-400">▣</div><p className="mt-3 text-sm font-bold text-slate-700">سطل زباله خالی است</p><p className="mt-1 text-xs text-slate-500">مواردی که از منو حذف شوند اینجا نمایش داده می‌شوند.</p></div>}
+            {content.menu_trash.map((item) => <article key={item.id} className="flex flex-wrap items-center gap-3 rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+              <span className="grid h-10 w-10 place-items-center rounded-lg bg-slate-100 text-lg text-slate-500">▤</span>
+              <div className="min-w-[150px] flex-1"><div className="flex items-center gap-2"><p className="text-sm font-bold text-slate-800">{item.label}</p><span className="rounded bg-slate-100 px-2 py-1 text-[9px] text-slate-500">{item.type === "category" ? "دسته" : item.parent_href ? "زیرمنو" : "پیوند"}</span></div><p dir="ltr" className="mt-1 text-left text-[10px] text-slate-500">{item.href}</p><p className="mt-1 text-[9px] text-slate-400">حذف‌شده در {new Date(item.deleted_at).toLocaleString("fa-IR")}</p></div>
+              <button type="button" onClick={() => setContent((current) => { const restored = current.menu_trash.find((x) => x.id === item.id); if (!restored) return current; let menu = [...current.header.menu]; if (restored.parent_href) { const parent = menu.findIndex((x) => x.type === "category" && x.href === restored.parent_href); if (parent >= 0 && menu[parent].type === "category") menu[parent] = { ...menu[parent], children: [...menu[parent].children, { type: "link", label: restored.label, href: restored.href }] }; else menu.push({ type: "link", label: restored.label, href: restored.href }); } else if (restored.type === "category") menu.push({ type: "category", label: restored.label, href: restored.href, children: restored.children || [] }); else menu.push({ type: "link", label: restored.label, href: restored.href }); return { ...current, header: { ...current.header, menu }, menu_trash: current.menu_trash.filter((x) => x.id !== item.id) }; })} className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-[10px] font-bold text-emerald-700 hover:bg-emerald-100">بازیابی</button>
+              <button type="button" onClick={() => setContent((current) => ({ ...current, menu_trash: current.menu_trash.filter((x) => x.id !== item.id) }))} className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[10px] font-bold text-rose-700 hover:bg-rose-100">حذف دائمی</button>
+            </article>)}
+            {content.menu_trash.length > 0 && <div className="flex justify-end border-t border-slate-200 pt-4"><button type="button" onClick={() => { if (window.confirm("تمام موارد سطل زباله برای همیشه حذف شوند؟")) setContent((current) => ({ ...current, menu_trash: [] })); }} className="rounded-lg bg-rose-600 px-4 py-2.5 text-[10px] font-bold text-white hover:bg-rose-700">خالی کردن سطل زباله</button></div>}
           </div>
         </section>}
 
@@ -270,6 +285,7 @@ export default function ContentManagementPage({ section = "header" }: { section?
               { href: "/admin/content/header", label: "هویت و هدر", desc: "نام برند و لوگو", icon: "⌑", number: "01", active: section === "header" },
               { href: "/admin/content/menu", label: "منوی اصلی", desc: "دسته‌ها و پیوندهای سایت", icon: "☷", number: "02", active: section === "menu" },
               { href: "/admin/content/hero", label: "بخش Hero", desc: "محتوای اصلی و کارت‌ها", icon: "✧", number: "03", active: section === "hero" },
+              { href: "/admin/content/trash", label: "سطل زباله", desc: "بازیابی و حذف دائمی", icon: "▣", number: "04", active: section === "trash" },
             ].map((item) => <a key={item.number} href={item.href} aria-current={item.active ? "page" : undefined} className={`mt-2 flex items-center gap-3 rounded-xl border p-3 transition ${item.active ? "border-teal-200 bg-teal-50 shadow-sm" : "border-slate-100 bg-slate-50 hover:border-slate-200 hover:bg-slate-100"}`}><span className={`grid h-8 w-8 place-items-center rounded-lg ${item.active ? "bg-teal-100 text-teal-800" : "bg-white text-slate-500"}`}>{item.icon}</span><span className="flex-1"><span className={`block text-[10px] font-bold ${item.active ? "text-teal-900" : "text-slate-700"}`}>{item.label}</span><span className="mt-1 block text-[8px] text-slate-500">{item.desc}</span></span><span className={`text-[9px] ${item.active ? "text-teal-700" : "text-slate-400"}`}>{item.number}</span></a>)}
           </div>
           <div className="rounded-[20px] border border-white/[.07] bg-gradient-to-br from-[#142A40] to-[#0B1725] p-4"><div className="flex items-center justify-between"><span className="text-[8px] tracking-[.16em] text-slate-500" dir="ltr">CONTENT STATUS</span><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /></div><p className="mt-3 text-2xl font-black text-white">03<span className="mr-1 text-[11px] text-slate-500">/ 07</span></p><p className="mt-1 text-[9px] text-slate-500">بخش آماده مدیریت</p><div className="mt-3 h-1 overflow-hidden rounded-full bg-white/[.07]"><div className="h-full w-[42.85%] rounded-full bg-gradient-to-l from-[#D4AF37] to-[#F1D98A]" /></div></div>
