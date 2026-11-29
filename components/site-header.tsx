@@ -119,21 +119,23 @@ export default function SiteHeader() {
           </div>
         </div>
 
-        <nav aria-label="منوی اصلی" className={`relative flex min-h-[58px] flex-wrap items-center gap-1 overflow-visible border-t py-2 text-sm ${theme === "dark" ? "border-white/[.08]" : "border-slate-200/80"}`}>
+        <nav aria-label="منوی اصلی" className={`rd-primary-nav relative flex min-h-[62px] flex-wrap items-center gap-x-7 gap-y-1 overflow-visible border-t py-2 text-sm ${theme === "dark" ? "border-white/[.08]" : "border-slate-200/80"}`}>
           {siteLinks.map((item, index) => {
             const active = item.href === "/" ? pathname === "/" : !item.href.includes("#") && (pathname === item.href || pathname.startsWith(item.href + "/") || (item.type === "category" && item.children.some((child) => pathname === child.href || pathname.startsWith(child.href + "/"))));
-            const tone = active ? (theme === "dark" ? "text-[#F0D47A]" : "text-[#087E9A]") : (theme === "dark" ? "text-white/65 hover:text-[#55DDF4]" : "text-slate-600 hover:text-cyan-800");
-            if (item.type === "category") return <div key={"menu-" + index} className="group/menu relative shrink-0">
-              <div className={"rd-menu-item flex items-center rounded-xl " + tone}>
-                <a href={item.href || "#"} className="rd-menu-link rounded-l-xl px-4 py-3 font-semibold">{item.label}</a>
-                <button type="button" aria-label={"نمایش زیرمنوی " + item.label} aria-haspopup="true" className="rd-menu-trigger rounded-r-xl px-2 py-3 opacity-90 hover:opacity-100" ><svg viewBox="0 0 24 24" className="h-[17px] w-[17px] transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover/menu:rotate-180 group-focus-within/menu:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+            const tone = theme === "dark" ? "text-white/75" : "text-slate-700";
+            const activeTone = theme === "dark" ? "text-[#69DCEB]" : "text-[#087F9E]";
+            if (item.type === "category") return (
+              <div key={"menu-" + index} className={"rd-nav-entry group/menu relative flex shrink-0 items-center " + (active ? activeTone : tone)}>
+                <a href={item.href || "#"} aria-current={active ? "page" : undefined} className={"rd-nav-label " + (active ? "is-current" : "")}>{item.label}</a>
+                <button type="button" aria-label={"نمایش زیرمنوی " + item.label} aria-haspopup="true" className="rd-nav-chevron" >
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-[850ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/menu:rotate-180 group-focus-within/menu:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </button>
+                {item.children.length > 0 && <div className={"invisible absolute right-0 top-full z-[70] min-w-[230px] translate-y-2 rounded-2xl border p-2 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-300 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 " + (theme === "dark" ? "border-white/10 bg-[#101E30]/[.97]" : "border-slate-200 bg-white/[.98]")}>
+                  {item.children.map((child, childIndex) => <a key={"child-" + index + "-" + childIndex} href={child.href} className={"block rounded-xl px-3 py-3 text-[12px] transition-colors duration-200 " + (theme === "dark" ? "text-white/75 hover:bg-white/[.06] hover:text-[#69DCEB]" : "text-slate-700 hover:bg-slate-100 hover:text-[#087F9E]")}>{child.label}<span className="float-left opacity-40">↖</span></a>)}
+                </div>}
               </div>
-              {item.children.length > 0 && <div className={"invisible absolute right-0 top-full z-[70] min-w-[230px] translate-y-2 rounded-2xl border p-2 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-200 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 " + (theme === "dark" ? "border-white/10 bg-[#101E30]/[.97]" : "border-slate-200 bg-white/[.98]")}>
-                {item.children.map((child, childIndex) => <a key={"child-" + index + "-" + childIndex} href={child.href} className={"block rounded-xl px-3 py-3 text-[12px] transition " + (theme === "dark" ? "text-white/75 hover:bg-white/[.07] hover:text-[#55DDF4]" : "text-slate-700 hover:bg-slate-100 hover:text-cyan-800")}>{child.label}<span className="float-left opacity-40">↖</span></a>)}
-              </div>}
-              {active && <span className="rd-menu-active-line absolute inset-x-3 bottom-0 h-[3px] rounded-full" />}
-            </div>;
-            return <a key={"link-" + index} href={item.href} aria-current={active ? "page" : undefined} className={"rd-menu-link group relative shrink-0 rounded-xl px-4 py-3 font-semibold transition-all duration-300 " + tone + (active ? " is-active" : "")}>{item.label}{active && <span className="rd-menu-active-line absolute inset-x-3 bottom-0 h-[3px] rounded-full" />}</a>;
+            );
+            return <a key={"link-" + index} href={item.href} aria-current={active ? "page" : undefined} className={"rd-nav-entry rd-nav-label shrink-0 " + (active ? "is-current " + activeTone : tone)}>{item.label}</a>;
           })}
         </nav>
       </div>
