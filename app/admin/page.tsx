@@ -6,6 +6,7 @@ import Link from "next/link";
 const overview = [
   { label: "مدیریت هدر و منو", detail: "لوگو، لینک‌ها و دکمه‌های سربرگ", icon: "⌘", href: "/admin/content" },
   { label: "مدیریت بخش Hero", detail: "عنوان، توضیحات، تصاویر و کارت‌ها", icon: "✧", href: "/admin/content" },
+  { label: "مدیریت خدمات", detail: "افزودن، ویرایش و انتشار خدمات سایت", icon: "▦", href: "/admin/services" },
   { label: "کتابخانه رسانه", detail: "تصاویر و فایل‌های مورد استفاده سایت", icon: "▧", href: "/admin/media" },
 ];
 
