@@ -23,7 +23,6 @@ const themeBootstrap = `(function () {
     var mode = saved === "light" || saved === "dark" || saved === "auto" ? saved : "auto";
     var hour = new Date().getHours();
     var resolved = mode === "auto" ? (hour >= 7 && hour < 19 ? "light" : "dark") : mode;
-    var root = document.documentElement;
     root.dataset.theme = resolved;
     root.dataset.themeMode = mode;
     root.style.colorScheme = resolved;
