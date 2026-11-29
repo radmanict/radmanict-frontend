@@ -58,7 +58,7 @@ function SectionHeading({ number, eyebrow, title, description, icon }: { number:
 
 function createPageHref(label: string, existingMenu: MenuItem[]) {
   const base = label.normalize("NFKC").trim().toLowerCase()
-    .replace(/[^\\p{L}\\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "category";
+    .replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "category";
   const used = new Set(existingMenu.filter((item) => item.type === "category").map((item) => item.href));
   let slug = base;
   let suffix = 2;
