@@ -65,66 +65,75 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     <AdminUserContext.Provider value={user}>
       <div dir="rtl" data-admin-ui className="min-h-screen bg-[#080F1B] text-slate-200">
         {mobileOpen && <button aria-label="بستن منو" onClick={() => setMobileOpen(false)} className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden" />}
-        <aside className={`fixed inset-y-0 right-0 z-50 flex w-[290px] flex-col border-l border-white/[.07] bg-[#0B1726] shadow-[18px_0_60px_rgba(0,0,0,.18)] transition-transform duration-300 lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"}`}>
-          <div className="relative flex h-[98px] items-center gap-3 border-b border-white/[.07] px-6">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-[#D4AF37]/60 to-transparent" />
+        <aside className={`radman-admin-sidebar fixed inset-y-0 right-0 z-50 flex w-[278px] flex-col overflow-hidden transition-transform duration-300 lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"}`}>
+          <div className="radman-admin-brand flex h-[76px] shrink-0 items-center gap-3 px-5">
             <BrandMark />
-            <div dir="ltr"><p className="text-[15px] font-black tracking-[.2em] text-white">RADMAN ICT</p><p className="mt-1.5 text-[9px] tracking-[.3em] text-[#D4AF37]">CONTROL CENTER</p></div>
+            <div className="min-w-0" dir="ltr">
+              <p className="text-[14px] font-black tracking-[.19em] text-white">RADMAN ICT</p>
+              <p className="mt-1 text-[9px] font-semibold tracking-[.22em] text-slate-400">ADMIN CONTROL PANEL</p>
+            </div>
+            <button type="button" onClick={() => setMobileOpen(false)} aria-label="بستن منو" className="mr-auto grid h-8 w-8 place-items-center rounded-lg text-slate-400 transition hover:bg-white/10 hover:text-white lg:hidden">×</button>
           </div>
 
-          <div className="px-4 pt-7">
-            <p className="px-3 text-[9px] font-bold tracking-[.24em] text-slate-600">WORKSPACE</p>
-            <nav className="mt-3 grid gap-1.5">
-              {navigation.slice(0, 1).map((item) => {
-                const active = pathname === item.href;
-                return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`group flex items-center gap-3 rounded-[14px] px-4 py-3.5 text-[12px] transition-all duration-200 ${active ? "border border-[#D4AF37]/20 bg-gradient-to-l from-[#D4AF37]/[.13] to-[#D4AF37]/[.035] font-bold text-[#E8CD79] shadow-[inset_0_1px_0_rgba(255,255,255,.035)]" : "text-slate-400 hover:bg-white/[.045] hover:text-white"}`}>
-                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/[.045] text-base">{item.icon}</span>{item.label}
-                  {active && <span className="mr-auto h-1.5 w-1.5 rounded-full bg-[#E8CD79] shadow-[0_0_10px_#D4AF37]" />}
-                </Link>;
-              })}
+          <div className="radman-admin-user mx-3 mt-4 flex shrink-0 items-center gap-3 rounded-xl px-3 py-3">
+            <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/10 bg-slate-700/70 text-sm font-bold text-white">
+              {user.name.slice(0, 1).toUpperCase()}
+              <i className="absolute bottom-0 left-0 h-2.5 w-2.5 rounded-full border-2 border-[#17212D] bg-emerald-400" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[12px] font-bold text-white">{user.name}</p>
+              <p className="mt-1 truncate text-[10px] text-slate-400">{user.role === "admin" ? "مدیر سیستم" : "ویراستار محتوا"}</p>
+            </div>
+            <span className="text-[10px] text-slate-500">⌄</span>
+          </div>
 
-              <div className="overflow-hidden rounded-[16px] border border-transparent bg-transparent">
-                <button type="button" aria-expanded={contentOpen} onClick={() => setContentOpen((value) => !value)} className={`flex w-full items-center gap-3 rounded-[14px] px-4 py-3.5 text-right text-[12px] transition-all ${pathname.startsWith("/admin/content") ? "font-bold text-[#E8CD79]" : "text-slate-400 hover:bg-white/[.045] hover:text-white"}`}>
-                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/[.045] text-base">▤</span>
-                  <span className="flex-1">محتوای وب‌سایت</span>
-                  <span className={`text-[11px] transition-transform duration-300 ${contentOpen ? "rotate-180 text-[#D4AF37]" : "text-slate-500"}`}>⌄</span>
-                </button>
-                <div className={`grid transition-all duration-300 ${contentOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
-                  <div className="min-h-0 overflow-hidden">
-                    <div className="mr-[29px] mb-2 border-r border-white/[.06] pr-3">
-                      {contentSections.map((section) => {
-                        return <Link key={section.number} href={section.href} onClick={() => setMobileOpen(false)} className={`group mb-1 flex items-center gap-2.5 rounded-lg px-3 py-2 transition-all ${pathname === section.href ? "bg-white/[.07] text-[#E8CD79]" : "text-slate-400 hover:bg-white/[.035] hover:text-slate-100"}`}>
-                          <span className="grid h-6 w-6 place-items-center rounded-lg border border-white/[.07] bg-[#101F30] text-[13px]">{section.icon}</span>
-                          <span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold">{section.label}</span><span dir="ltr" className="mt-0.5 block text-[8px] tracking-[.16em] text-slate-600">{section.english}</span></span>
-                          <span className="text-[9px] tabular-nums text-slate-600">{section.number}</span>
-                        </Link>;
-                      })}
-                      <div className="mt-2 border-t border-white/[.06] pt-2">
-                        <p className="px-3 pb-2 text-[8px] font-bold tracking-[.16em] text-slate-600">COMING SOON</p>
-                        {comingSoon.map((label) => <div key={label} className="flex items-center gap-2.5 px-3 py-2 text-[10px] text-slate-600"><span className="grid h-6 w-6 place-items-center rounded-lg border border-white/[.04] text-[10px]">○</span><span className="flex-1">{label}</span><span className="text-[8px]">بعداً</span></div>)}
-                      </div>
+          <nav aria-label="منوی مدیریت" className="radman-admin-nav mt-5 min-h-0 flex-1 overflow-y-auto px-3 pb-4">
+            <p className="radman-admin-nav-heading">منوی اصلی</p>
+            {navigation.slice(0, 1).map((item) => {
+              const active = pathname === item.href;
+              return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`radman-admin-nav-link ${active ? "is-active" : ""}`}>
+                <span className="radman-admin-nav-icon">▦</span><span className="flex-1">{item.label}</span>
+                {active && <span className="radman-admin-active-dot" />}
+              </Link>;
+            })}
+
+            <p className="radman-admin-nav-heading mt-6">مدیریت وب‌سایت</p>
+            <div className="radman-admin-nav-group">
+              <button type="button" aria-expanded={contentOpen} onClick={() => setContentOpen((value) => !value)} className={`radman-admin-nav-link w-full ${pathname.startsWith("/admin/content") ? "is-active" : ""}`}>
+                <span className="radman-admin-nav-icon">▤</span><span className="flex-1 text-right">محتوای وب‌سایت</span>
+                <svg viewBox="0 0 20 20" className={`h-3.5 w-3.5 transition-transform duration-300 ${contentOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.7"><path d="m5 7.5 5 5 5-5" /></svg>
+              </button>
+              <div className={`grid transition-all duration-300 ${contentOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                <div className="min-h-0 overflow-hidden">
+                  <div className="radman-admin-subnav">
+                    {contentSections.map((section) => <Link key={section.number} href={section.href} onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname === section.href ? "is-active" : ""}`}>
+                      <span className="radman-admin-subnav-marker" />
+                      <span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold">{section.label}</span><span dir="ltr" className="mt-1 block text-[8px] tracking-[.13em] text-slate-500">{section.english}</span></span>
+                      <span className="text-[9px] tabular-nums text-slate-500">{section.number}</span>
+                    </Link>)}
+                    <div className="radman-admin-coming">
+                      <p className="px-3 pb-2 text-[9px] font-semibold text-slate-500">بخش‌های آینده</p>
+                      {comingSoon.map((label) => <div key={label} className="flex items-center gap-2.5 px-3 py-2 text-[10px] text-slate-500"><span className="text-[12px] text-slate-600">○</span><span className="flex-1">{label}</span><span className="text-[8px]">به‌زودی</span></div>)}
                     </div>
                   </div>
                 </div>
               </div>
-
-              {navigation.slice(1).map((item) => {
-                const active = pathname.startsWith(item.href);
-                return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`group flex items-center gap-3 rounded-[14px] px-4 py-3.5 text-[12px] transition-all ${active ? "border border-[#D4AF37]/15 bg-[#D4AF37]/[.08] font-bold text-[#E8CD79]" : "text-slate-400 hover:bg-white/[.045] hover:text-white"}`}>
-                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-white/[.045] text-base">{item.icon}</span>{item.label}
-                  {active && <span className="mr-auto h-1.5 w-1.5 rounded-full bg-[#D4AF37]" />}
-                </Link>;
-              })}
-            </nav>
-          </div>
-
-          <div className="mt-auto p-4">
-            <div className="relative overflow-hidden rounded-[18px] border border-white/[.08] bg-gradient-to-br from-[#142A40] to-[#0A1522] p-4">
-              <div className="pointer-events-none absolute -left-8 -top-10 h-24 w-24 rounded-full bg-[#D4AF37]/[.07] blur-2xl" />
-              <div className="relative flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl border border-[#D4AF37]/20 bg-[#D4AF37]/10 text-sm font-bold text-[#E8CD79]">{user.name.slice(0, 1).toUpperCase()}</span><div className="min-w-0"><p className="truncate text-xs font-bold text-slate-100">{user.name}</p><p className="mt-1 truncate text-[10px] text-slate-500">{user.email}</p></div></div>
-              <div className="relative mt-4 flex items-center justify-between border-t border-white/[.07] pt-3"><span className="text-[10px] text-slate-500">{user.role === "admin" ? "مدیر کل" : "ویراستار"}</span><button disabled={signingOut} onClick={logout} className="text-[11px] text-rose-300 transition hover:text-rose-200 disabled:opacity-50">{signingOut ? "..." : "خروج از حساب"}</button></div>
             </div>
-            <p className="mt-4 text-center text-[8px] tracking-[.2em] text-slate-700" dir="ltr">RADMAN ICT · ADMIN 1.1</p>
+
+            {navigation.slice(1).map((item) => {
+              const active = pathname.startsWith(item.href);
+              return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`radman-admin-nav-link ${active ? "is-active" : ""}`}>
+                <span className="radman-admin-nav-icon">{item.icon}</span><span className="flex-1">{item.label}</span>{active && <span className="radman-admin-active-dot" />}
+              </Link>;
+            })}
+          </nav>
+
+          <div className="radman-admin-sidebar-footer shrink-0 p-3">
+            <div className="flex items-center justify-between rounded-xl border border-white/[.07] bg-white/[.035] px-3 py-3">
+              <div className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.65)]" /><span className="text-[10px] text-slate-400">اتصال امن برقرار است</span></div>
+              <button disabled={signingOut} onClick={logout} className="text-[10px] font-semibold text-slate-300 transition hover:text-white disabled:opacity-50">{signingOut ? "..." : "خروج"}</button>
+            </div>
+            <p className="mt-3 text-center text-[8px] tracking-[.18em] text-slate-600" dir="ltr">RADMAN ICT · ADMIN 1.2</p>
           </div>
         </aside>
 
