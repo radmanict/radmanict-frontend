@@ -75,7 +75,7 @@ export default function SiteHeader() {
     };
   }, [query]);
 
-  const visibleMatches = query.trim().length >= 2 ? matches : quickMatches;
+  const visibleMatches = query.trim().length === 0 ? quickMatches : query.trim().length >= 2 ? matches : [];
 
   useEffect(() => {
     let active = true;
@@ -146,7 +146,7 @@ export default function SiteHeader() {
             {focused && <div className={`absolute right-0 left-0 top-[calc(100%+10px)] z-50 overflow-hidden rounded-2xl border p-2 shadow-2xl backdrop-blur-2xl ${theme === "dark" ? "border-white/10 bg-[#101E30]/95" : "border-slate-200 bg-white/95"}`}>
               <p className={`px-3 py-2 text-[10px] ${theme === "dark" ? "text-white/35" : "text-slate-400"}`}>{query ? "نتایج پیشنهادی" : "دسترسی سریع"}</p>
               {searching && <p className={`px-3 py-2 text-[10px] ${theme === "dark" ? "text-white/45" : "text-slate-400"}`}>در حال جستجو در تمام بخش‌های سایت…</p>}
-              {visibleMatches.length ? visibleMatches.map((item, index) => <a key={item.url + "-" + item.title + "-" + index} href={item.url} className={`group flex items-start justify-between gap-4 rounded-xl px-3 py-3 transition ${theme === "dark" ? "text-white/80 hover:bg-white/[.06]" : "text-slate-700 hover:bg-slate-100"}`}>
+              {query.trim().length === 1 ? <p className="px-3 py-3 text-xs opacity-50">برای جستجو حداقل دو حرف وارد کنید.</p> : visibleMatches.length ? visibleMatches.map((item, index) => <a key={item.url + "-" + item.title + "-" + index} href={item.url} className={`group flex items-start justify-between gap-4 rounded-xl px-3 py-3 transition ${theme === "dark" ? "text-white/80 hover:bg-white/[.06]" : "text-slate-700 hover:bg-slate-100"}`}>
                 <span className="min-w-0 flex-1">
                   <span className={`inline-flex w-fit max-w-full items-center rounded-md border px-2 py-1 text-[11px] font-bold leading-5 ${theme === "dark" ? "border-white/10 bg-white/[.055] text-white group-hover:border-[#00D4FF]/25 group-hover:text-[#69DCEB]" : "border-slate-200 bg-white text-slate-800 group-hover:border-cyan-200 group-hover:text-cyan-800"}`}>{item.title}</span>
                   {item.excerpt && <span className={`mt-1.5 block line-clamp-2 text-[10px] leading-5 ${theme === "dark" ? "text-white/45" : "text-slate-500"}`}>{item.excerpt}</span>}
