@@ -2753,7 +2753,7 @@ html[data-theme="light"] body main .bd-section .bd-card:hover .bd-icon {
 /* The hero fills only the viewport space remaining below the complete header. */
 @media (min-width: 1024px) {
   .radman-hero {
-    height: calc(100svh - 14.5rem);
+    height: calc(100svh - 11.5rem);
     min-height: 0;
   }
 }
