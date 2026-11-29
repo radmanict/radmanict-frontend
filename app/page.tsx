@@ -13,7 +13,7 @@ const steps = [
 
 export default function Home() {
   return (
-    <main dir="rtl" className="relative min-h-screen overflow-hidden bg-[#0b1220] text-[#f4f5ef]">
+    <main className="relative min-h-screen overflow-hidden bg-[#0b1220] text-[#f4f5ef]">
       <ParticleNetwork />
       <div className="site-grid pointer-events-none fixed inset-0 opacity-30" />
       <SiteHeader />
