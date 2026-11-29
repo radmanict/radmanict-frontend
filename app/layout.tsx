@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 const themeBootstrap = `(function () {
   try {
     var savedLocale = localStorage.getItem("radman-locale");
-    var locale = savedLocale === "en" || savedLocale === "ar" ? savedLocale : "fa";\n    var root = document.documentElement;\n    root.lang = locale;\n    root.dir = locale === "en" ? "ltr" : "rtl";\n    root.dataset.locale = locale;\n    var saved = localStorage.getItem("radman-theme-mode");
+    var locale = savedLocale === "en" ? "en" : "fa";\n    var root = document.documentElement;\n    root.lang = locale;\n    root.dir = locale === "en" ? "ltr" : "rtl";\n    root.dataset.locale = locale;\n    var saved = localStorage.getItem("radman-theme-mode");
     var mode = saved === "light" || saved === "dark" || saved === "auto" ? saved : "auto";
     var hour = new Date().getHours();
     var resolved = mode === "auto" ? (hour >= 7 && hour < 19 ? "light" : "dark") : mode;
