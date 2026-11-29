@@ -56,14 +56,15 @@ function SectionHeading({ number, eyebrow, title, description, icon }: { number:
   </div>;
 }
 
-function createPageHref(label: string, existingMenu: MenuItem[]) {
-  const base = label.normalize("NFKC").trim().toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "") || "category";
+function slugifyEnglish(value: string) {
+  return value.trim().toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function createPageHref(englishSlug: string, existingMenu: MenuItem[]) {
+  const base = slugifyEnglish(englishSlug) || "category";
   const used = new Set(existingMenu.filter((item) => item.type === "category").map((item) => item.href));
-  let slug = base;
-  let suffix = 2;
-  while (used.has("/pages/" + encodeURIComponent(slug))) slug = base + "-" + suffix++;
-  return "/pages/" + encodeURIComponent(slug);
+  let slug = base, suffix = 2;
+  while (used.has("/pages/" + slug)) slug = base + "-" + suffix++;
+  return "/pages/" + slug;
 }
 
 export default function ContentManagementPage({ section = "header" }: { section?: "header" | "menu" | "hero" }) {
@@ -74,7 +75,7 @@ export default function ContentManagementPage({ section = "header" }: { section?
   const [success, setSuccess] = useState("");
   const [logoUploading, setLogoUploading] = useState(false);
   const [menuModal, setMenuModal] = useState<null | { mode: "category" | "link" | "child" | "edit-root-link" | "edit-root-category" | "edit-child"; parentIndex?: number; childIndex?: number }>(null);
-  const [menuDraft, setMenuDraft] = useState({ label: "", href: "" });
+  const [menuDraft, setMenuDraft] = useState({ label: "", href: "", englishSlug: "" });
 
   useEffect(() => {
     let alive = true;
@@ -177,23 +178,23 @@ export default function ContentManagementPage({ section = "header" }: { section?
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div><h3 className="text-[13px] font-black text-white">ساختار منوی اصلی</h3><p className="mt-1 text-[10px] leading-6 text-slate-400">منو را به‌صورت درختی بسازید؛ هر دسته می‌تواند چند پیوند زیرمجموعه داشته باشد.</p></div>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => { setMenuDraft({ label: "", href: "" }); setMenuModal({ mode: "link" }); }} className="rounded-lg border border-white/10 bg-white/[.04] px-3 py-2.5 text-[10px] font-bold text-slate-200 hover:bg-white/[.08]">+ پیوند مستقل</button>
-                <button type="button" onClick={() => { setMenuDraft({ label: "", href: "" }); setMenuModal({ mode: "category" }); }} className="rounded-lg bg-teal-700 px-3.5 py-2.5 text-[10px] font-bold text-white hover:bg-teal-600">+ دسته جدید</button>
+                <button type="button" onClick={() => { setMenuDraft({ label: "", href: "", englishSlug: "" }); setMenuModal({ mode: "link" }); }} className="rounded-lg border border-white/10 bg-white/[.04] px-3 py-2.5 text-[10px] font-bold text-slate-200 hover:bg-white/[.08]">+ پیوند مستقل</button>
+                <button type="button" onClick={() => { setMenuDraft({ label: "", href: "", englishSlug: "" }); setMenuModal({ mode: "category" }); }} className="rounded-lg bg-teal-700 px-3.5 py-2.5 text-[10px] font-bold text-white hover:bg-teal-600">+ دسته جدید</button>
               </div>
             </div>
             <div className="mt-5 space-y-3">
               {content.header.menu.length === 0 && <div className="rounded-xl border border-dashed border-white/15 bg-white/[.02] px-4 py-8 text-center text-[11px] text-slate-400">هنوز موردی به منو اضافه نشده است. از «دسته جدید» یا «پیوند مستقل» شروع کنید.</div>}
-              {content.header.menu.map((item, index) => <div key={index} className="overflow-hidden rounded-xl border border-white/[.09] bg-[#0B1928]/70">
+              {content.header.menu.map((item, index) => <div key={index} className="overflow-hidden rounded-2xl border border-white/[.08] bg-[#0B1928]/45 shadow-[0_8px_24px_rgba(0,0,0,.10)] transition-colors hover:border-white/[.13]">
                 <div className="flex flex-wrap items-center gap-3 p-3.5">
                   <span className="grid h-8 w-8 place-items-center rounded-lg bg-white/[.06] text-sm text-teal-300">{item.type === "category" ? "▤" : "↗"}</span>
                   <div className="min-w-[120px] flex-1">
                     <div className="flex flex-wrap items-center gap-2"><span className="text-[12px] font-bold text-white">{item.label}</span><span className="rounded-md bg-white/[.06] px-2 py-1 text-[8px] text-slate-400">{item.type === "category" ? "دسته منو" : "پیوند مستقل"}</span></div>
                     <p dir="ltr" className="mt-1 truncate text-left text-[9px] text-slate-500">{item.href || (item.type === "category" ? "فقط عنوان دسته" : "")}</p>
                   </div>
-                  {item.type === "category" && <button type="button" onClick={() => { setMenuDraft({ label: "", href: "" }); setMenuModal({ mode: "child", parentIndex: index }); }} className="rounded-lg border border-teal-500/20 px-3 py-2 text-[9px] font-bold text-teal-300 hover:bg-teal-500/10">+ افزودن زیرمنو</button>}
+                  {item.type === "category" && <button type="button" onClick={() => { setMenuDraft({ label: "", href: "", englishSlug: "" }); setMenuModal({ mode: "child", parentIndex: index }); }} className="rounded-lg border border-teal-500/20 px-3 py-2 text-[9px] font-bold text-teal-300 hover:bg-teal-500/10">+ افزودن زیرمنو</button>}
                   <button type="button" disabled={index === 0} onClick={() => updateHeader("menu", content.header.menu.map((x, i, arr) => i === index ? arr[i - 1] : i === index - 1 ? arr[index] : x))} className="rounded-lg px-2 py-2 text-[10px] text-slate-400 hover:bg-white/5 disabled:opacity-20" title="انتقال به بالا">↑</button>
                   <button type="button" disabled={index === content.header.menu.length - 1} onClick={() => updateHeader("menu", content.header.menu.map((x, i, arr) => i === index ? arr[i + 1] : i === index + 1 ? arr[index] : x))} className="rounded-lg px-2 py-2 text-[10px] text-slate-400 hover:bg-white/5 disabled:opacity-20" title="انتقال به پایین">↓</button>
-                  <button type="button" onClick={() => { setMenuDraft({ label: item.label, href: item.href }); setMenuModal({ mode: item.type === "category" ? "edit-root-category" : "edit-root-link", parentIndex: index }); }} className="rounded-lg px-2 py-2 text-[10px] text-slate-300 hover:bg-white/5">ویرایش</button>
+                  <button type="button" onClick={() => { setMenuDraft({ label: item.label, href: item.href, englishSlug: item.type === "category" ? item.href.split("/").filter(Boolean).at(-1) || "" : "" }); setMenuModal({ mode: item.type === "category" ? "edit-root-category" : "edit-root-link", parentIndex: index }); }} className="rounded-lg px-2 py-2 text-[10px] text-slate-300 hover:bg-white/5">ویرایش</button>
                   {item.type === "link" && <button type="button" onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index ? { type: "category", label: entry.label, href: entry.href, children: [] } : entry))} className="rounded-lg px-2 py-2 text-[9px] text-teal-300 hover:bg-teal-400/10">تبدیل به دسته</button>}
                   <button type="button" onClick={() => updateHeader("menu", content.header.menu.filter((_, i) => i !== index))} className="rounded-lg px-2 py-2 text-[10px] text-rose-300 hover:bg-rose-400/10">حذف</button>
                 </div>
@@ -203,27 +204,27 @@ export default function ContentManagementPage({ section = "header" }: { section?
                     <span className="text-teal-400">↳</span><div className="min-w-[110px] flex-1"><p className="text-[10px] font-semibold text-slate-200">{child.label}</p><p dir="ltr" className="mt-1 truncate text-left text-[9px] text-slate-500">{child.href}</p></div>
                     <button type="button" disabled={childIndex === 0} onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.map((x, j, arr) => j === childIndex ? arr[j - 1] : j === childIndex - 1 ? arr[childIndex] : x) } : entry))} className="px-2 py-1 text-[10px] text-slate-400 disabled:opacity-20">↑</button>
                     <button type="button" disabled={childIndex === item.children.length - 1} onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.map((x, j, arr) => j === childIndex ? arr[j + 1] : j === childIndex + 1 ? arr[childIndex] : x) } : entry))} className="px-2 py-1 text-[10px] text-slate-400 disabled:opacity-20">↓</button>
-                    <button type="button" onClick={() => { setMenuDraft({ label: child.label, href: child.href }); setMenuModal({ mode: "edit-child", parentIndex: index, childIndex }); }} className="px-2 py-1 text-[10px] text-slate-300">ویرایش</button>
+                    <button type="button" onClick={() => { setMenuDraft({ label: child.label, href: child.href, englishSlug: child.href.split("/").filter(Boolean).at(-1) || "" }); setMenuModal({ mode: "edit-child", parentIndex: index, childIndex }); }} className="px-2 py-1 text-[10px] text-slate-300">ویرایش</button>
                     <button type="button" onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.filter((_, j) => j !== childIndex) } : entry))} className="px-2 py-1 text-[10px] text-rose-300">حذف</button>
                   </div>)}
                 </div>}
               </div>)}
             </div>
             {menuModal && <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="menu-dialog-title">
-              <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-slate-800 shadow-2xl sm:p-6">
-                <div className="flex items-start justify-between gap-3"><div><p className="text-[9px] font-bold tracking-[.16em] text-teal-700" dir="ltr">MENU BUILDER</p><h3 id="menu-dialog-title" className="mt-1 text-base font-black">{menuModal.mode === "category" ? "ایجاد دسته جدید" : menuModal.mode === "child" ? "افزودن پیوند به زیرمنو" : menuModal.mode === "edit-root-link" || menuModal.mode === "edit-root-category" || menuModal.mode === "edit-child" ? "ویرایش مورد منو" : "افزودن پیوند مستقل"}</h3><p className="mt-1 text-[10px] leading-5 text-slate-500">{menuModal.mode === "category" ? "برای گروه‌بندی لینک‌ها یک عنوان و در صورت نیاز آدرس صفحه دسته را وارد کنید." : "عنوان و آدرس مقصد این پیوند را مشخص کنید."}</p></div><button type="button" onClick={() => setMenuModal(null)} className="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-100">✕</button></div>
+              <div className="w-full max-w-lg rounded-[22px] border border-slate-200/80 bg-white p-6 text-slate-800 shadow-[0_24px_80px_rgba(2,8,23,.32)] sm:p-7">
+                <div className="flex items-start justify-between gap-3"><div><p className="text-[9px] font-bold tracking-[.16em] text-teal-700" dir="ltr">MENU BUILDER</p><h3 id="menu-dialog-title" className="mt-1 text-base font-black">{menuModal.mode === "category" ? "ایجاد دسته جدید" : menuModal.mode === "child" ? "افزودن پیوند به زیرمنو" : menuModal.mode === "edit-root-link" || menuModal.mode === "edit-root-category" || menuModal.mode === "edit-child" ? "ویرایش مورد منو" : "افزودن پیوند مستقل"}</h3><p className="mt-1 text-[10px] leading-5 text-slate-500">{menuModal.mode === "category" ? "عنوان فارسی و شناسه انگلیسی دسته را وارد کنید؛ مسیر صفحه خودکار ساخته می‌شود." : menuModal.mode.includes("child") ? "برای زیرمنو عنوان و شناسه انگلیسی وارد کنید؛ لینک به‌صورت خودکار ساخته می‌شود." : "عنوان و آدرس مقصد این پیوند را مشخص کنید."}</p></div><button type="button" onClick={() => setMenuModal(null)} className="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-100">✕</button></div>
                 <div className="mt-5 space-y-4">
                   <label className="block"><span className="text-[10px] font-bold text-slate-600">عنوان نمایشی</span><input autoFocus value={menuDraft.label} onChange={(e) => setMenuDraft({ ...menuDraft, label: e.target.value })} placeholder={menuModal.mode === "category" ? "مثلاً آموزش و آکادمی" : "مثلاً دوره‌های آموزشی"} className="mt-2 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-xs outline-none focus:border-teal-600 focus:bg-white" /></label>
-                  <label className="block"><span className="text-[10px] font-bold text-slate-600">{menuModal.mode === "category" ? "آدرس صفحه دسته (خودکار ساخته می‌شود)" : "آدرس مقصد"}</span><input dir="ltr" disabled={menuModal.mode === "category" || menuModal.mode === "edit-root-category"} value={menuDraft.href} onChange={(e) => setMenuDraft({ ...menuDraft, href: e.target.value })} placeholder={menuModal.mode === "category" || menuModal.mode === "edit-root-category" ? "با عنوان دسته به‌صورت خودکار ساخته می‌شود" : "/academy/courses"} className="mt-2 h-10 w-full rounded-lg border border-slate-200 bg-slate-50 px-3 text-left text-xs outline-none transition focus:border-teal-600 focus:bg-white disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-500" /></label>
+                  {(menuModal.mode === "category" || menuModal.mode === "edit-root-category" || menuModal.mode.includes("child")) && <label className="block"><span className="text-[10px] font-bold text-slate-600">شناسه انگلیسی برای لینک خودکار</span><input dir="ltr" value={menuDraft.englishSlug} onChange={(e) => setMenuDraft({ ...menuDraft, englishSlug: slugifyEnglish(e.target.value) })} placeholder={menuModal.mode.includes("child") ? "web-development" : "academy"} className="mt-2 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-left text-xs text-slate-800 outline-none focus:border-teal-600 focus:bg-white" /><span dir="ltr" className="mt-1.5 block text-[9px] text-slate-400">{menuModal.mode.includes("child") ? "آدرس زیرمنو به مسیر دسته اضافه می‌شود" : "/pages/" + (menuDraft.englishSlug || "your-category")}</span></label>}{!menuModal.mode.includes("child") && menuModal.mode !== "category" && menuModal.mode !== "edit-root-category" && <label className="block"><span className="text-[10px] font-bold text-slate-600">آدرس مقصد</span><input dir="ltr" value={menuDraft.href} onChange={(e) => setMenuDraft({ ...menuDraft, href: e.target.value })} placeholder="/academy/courses" className="mt-2 h-10 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-left text-xs text-slate-800 outline-none focus:border-teal-600 focus:bg-white" /></label>}
                 </div>
-                <div className="mt-6 flex justify-end gap-2"><button type="button" onClick={() => setMenuModal(null)} className="rounded-lg border border-slate-200 px-4 py-2.5 text-[10px] font-bold text-slate-600">انصراف</button><button type="button" disabled={!menuDraft.label.trim() || (menuModal.mode !== "category" && menuModal.mode !== "edit-root-category" && !menuDraft.href.trim())} onClick={() => {
-                  const label = menuDraft.label.trim(), href = menuDraft.href.trim();
-                  if (menuModal.mode === "category") updateHeader("menu", [...content.header.menu, { type: "category", label, href: createPageHref(label, content.header.menu), children: [] }]);
+                <div className="mt-6 flex justify-end gap-2"><button type="button" onClick={() => setMenuModal(null)} className="rounded-lg border border-slate-200 px-4 py-2.5 text-[10px] font-bold text-slate-600">انصراف</button><button type="button" disabled={!menuDraft.label.trim() || ((menuModal.mode === "category" || menuModal.mode === "edit-root-category" || menuModal.mode.includes("child")) && !menuDraft.englishSlug.trim()) || (!menuModal.mode.includes("child") && menuModal.mode !== "category" && menuModal.mode !== "edit-root-category" && !menuDraft.href.trim())} onClick={() => {
+                  const label = menuDraft.label.trim(), href = menuDraft.href.trim(), slug = slugifyEnglish(menuDraft.englishSlug);
+                  if (menuModal.mode === "category") updateHeader("menu", [...content.header.menu, { type: "category", label, href: createPageHref(slug, content.header.menu), children: [] }]);
                   else if (menuModal.mode === "link") updateHeader("menu", [...content.header.menu, { type: "link", label, href }]);
-                  else if (menuModal.mode === "child") updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex && entry.type === "category" ? { ...entry, children: [...entry.children, { type: "link", label, href }] } : entry));
+                  else if (menuModal.mode === "child") updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex && entry.type === "category" ? { ...entry, children: [...entry.children, { type: "link", label, href: entry.href + "/" + slug }] } : entry));
                   else if (menuModal.mode === "edit-root-link") updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex ? { ...entry, label, href } : entry));
-                  else if (menuModal.mode === "edit-root-category") updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex && entry.type === "category" ? { ...entry, label, href: createPageHref(label, content.header.menu.filter((_, j) => j !== i)) } : entry));
-                  else updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex && entry.type === "category" ? { ...entry, children: entry.children.map((child, j) => j === menuModal.childIndex ? { type: "link", label, href } : child) } : entry));
+                  else if (menuModal.mode === "edit-root-category") updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex && entry.type === "category" ? { ...entry, label, href: createPageHref(slug, content.header.menu.filter((_, j) => j !== i)) } : entry));
+                  else updateHeader("menu", content.header.menu.map((entry, i) => i === menuModal.parentIndex && entry.type === "category" ? { ...entry, children: entry.children.map((child, j) => j === menuModal.childIndex ? { type: "link", label, href: entry.href + "/" + slug } : child) } : entry));
                   setMenuModal(null);
                 }} className="rounded-lg bg-teal-700 px-4 py-2.5 text-[10px] font-bold text-white hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-40">افزودن به منو</button></div>
               </div>
