@@ -8,6 +8,7 @@ const domains = [
     description: "طراحی و پیاده‌سازی زیرساخت‌های ارتباطی پایدار، شبکه‌های سازمانی و معماری امن برای جریان بی‌وقفه اطلاعات.",
     services: ["طراحی شبکه", "امنیت زیرساخت", "پشتیبانی سازمانی"],
     icon: "network",
+    accent: "cyan",
     featured: true,
   },
   {
@@ -17,6 +18,7 @@ const domains = [
     description: "راهکارهای یکپارچه حفاظت فیزیکی و دیجیتال؛ از دوربین‌های نظارتی تا کنترل دسترسی و پایش هوشمند.",
     services: ["CCTV", "کنترل تردد", "مانیتورینگ"],
     icon: "shield",
+    accent: "emerald",
     featured: true,
   },
   {
@@ -26,6 +28,7 @@ const domains = [
     description: "طراحی تجربه‌های دیجیتال و توسعه سامانه‌های اختصاصی متناسب با فرایندهای واقعی کسب‌وکار.",
     services: ["طراحی وب‌سایت", "سامانه اختصاصی", "توسعه API"],
     icon: "code",
+    accent: "violet",
   },
   {
     number: "04",
@@ -34,6 +37,7 @@ const domains = [
     description: "تبدیل داده به بینش کاربردی با تحلیل هوشمند، اتوماسیون و راهکارهای داده‌محور.",
     services: ["تحلیل داده", "هوش مصنوعی", "اتوماسیون"],
     icon: "data",
+    accent: "blue",
   },
   {
     number: "05",
@@ -42,6 +46,7 @@ const domains = [
     description: "استقرار، نگهداری و بهینه‌سازی سرویس‌های حیاتی، سرورها و بسترهای ذخیره‌سازی سازمانی.",
     services: ["مجازی‌سازی", "ذخیره‌سازی", "پایش سرویس"],
     icon: "server",
+    accent: "amber",
   },
   {
     number: "06",
@@ -50,6 +55,16 @@ const domains = [
     description: "همراهی در تصمیم‌های فناوری؛ از ارزیابی و نقشه راه تا انتخاب، استقرار و پشتیبانی راهکارها.",
     services: ["مشاوره IT", "نقشه راه فناوری", "مدیریت پروژه"],
     icon: "compass",
+    accent: "violet",
+  },
+  {
+    number: "07",
+    code: "MANAGED IT SUPPORT",
+    title: "پشتیبانی و نگهداری فناوری اطلاعات",
+    description: "پشتیبانی تخصصی و مستمر برای حفظ پایداری تجهیزات و سرویس‌ها؛ از پاسخ‌گویی و عیب‌یابی تا نگهداری پیشگیرانه و پایش زیرساخت.",
+    services: ["Help Desk", "نگهداری پیشگیرانه", "پایش و پشتیبانی"],
+    icon: "support",
+    accent: "rose",
   },
 ] as const;
 
@@ -70,16 +85,17 @@ function DomainIcon({ name }: { name: (typeof domains)[number]["icon"] }) {
       {name === "data" && <g {...common}><path d="M7 38V10M7 38h35" /><path d="m12 31 8-9 7 4 12-15" /><circle cx="20" cy="22" r="2" /><circle cx="27" cy="26" r="2" /><circle cx="39" cy="11" r="2" /></g>}
       {name === "server" && <g {...common}><rect x="7" y="6" width="34" height="11" rx="2.5" /><rect x="7" y="21" width="34" height="11" rx="2.5" /><rect x="7" y="36" width="34" height="7" rx="2" /><path d="M13 11.5h.1M13 26.5h.1M13 39.5h.1M19 11.5h15M19 26.5h15" strokeWidth="2.4" /></g>}
       {name === "compass" && <g {...common}><circle cx="24" cy="24" r="18" /><path d="m30 18-4 10-10 4 4-10 10-4Z" /><circle cx="24" cy="24" r="2" /></g>}
+      {name === "support" && <g {...common}><path d="M8 25v-3a16 16 0 0 1 32 0v3" /><rect x="6" y="23" width="8" height="13" rx="3" /><rect x="34" y="23" width="8" height="13" rx="3" /><path d="M38 36c-2 4-6 6-12 6h-3M23 42h-3" /></g>}
     </svg>
   );
 }
 
 export default function BusinessDomains() {
   return (
-    <section id="services" aria-labelledby="business-domains-title" className="business-domains relative isolate overflow-hidden border-y border-white/[.06] bg-[#0a1422]">
+    <section id="services" aria-labelledby="business-domains-title" className="business-domains relative isolate overflow-hidden border-y border-white/[.06] bg-[#091321]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-[#D4AF37]/[.045] blur-[120px]" />
-        <div className="absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-cyan-400/[.035] blur-[120px]" />
+        <div className="absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-cyan-400/[.055] blur-[120px]" />
+        <div className="absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-violet-400/[.035] blur-[120px]" />
         <div className="absolute inset-0 opacity-[.13]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "linear-gradient(to bottom, transparent, black 18%, black 82%, transparent)" }} />
       </div>
 
@@ -94,11 +110,11 @@ export default function BusinessDomains() {
               تخصص‌های ما، <span className="text-white/35">زیرساخت آینده شما</span>
             </h2>
             <p className="mt-5 max-w-2xl text-sm leading-9 text-white/50 sm:text-[15px]">
-              شش حوزه تخصصی، یک نگاه یکپارچه؛ رادمان فناوری را به راهکاری قابل اتکا برای رشد و تحول سازمان‌ها تبدیل می‌کند.
+              هفت حوزه تخصصی، یک نگاه یکپارچه؛ رادمان فناوری را به راهکاری قابل اتکا برای رشد و تحول سازمان‌ها تبدیل می‌کند.
             </p>
           </div>
           <div className="flex items-center gap-4 border-t border-white/10 pt-5 lg:border-r lg:border-t-0 lg:pr-7 lg:pt-0">
-            <span dir="ltr" className="text-5xl font-light tracking-[-.08em] text-white/90">06</span>
+            <span dir="ltr" className="text-5xl font-light tracking-[-.08em] text-white/90">07</span>
             <div>
               <p className="text-xs font-semibold text-white/75">حوزه تخصصی</p>
               <p dir="ltr" className="mt-1 text-[9px] tracking-[.2em] text-white/30">ONE CONNECTED VISION</p>
@@ -110,16 +126,16 @@ export default function BusinessDomains() {
           {domains.map((domain) => (
             <article
               key={domain.number}
-              className={`domain-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-white/[.025] p-6 transition duration-500 ease-out hover:-translate-y-1 hover:border-[#D4AF37]/35 hover:bg-[#D4AF37]/[.045] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : "xl:col-span-4"}`}
+              className={`domain-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-gradient-to-br from-white/[.045] via-white/[.02] to-transparent p-6 shadow-[0_12px_40px_rgba(0,0,0,.10)] transition duration-500 ease-out hover:-translate-y-1 hover:border-${domain.accent}-400/35 hover:shadow-[0_20px_55px_rgba(0,0,0,.28)] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : domain.number === "06" || domain.number === "07" ? "xl:col-span-6" : "xl:col-span-4"}` }
             >
               <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
               <div aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
               <div className="relative flex items-start justify-between">
-                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-[#D4AF37]/20 bg-[#D4AF37]/[.055] text-[#D4AF37] transition duration-500 group-hover:border-[#D4AF37]/45 group-hover:bg-[#D4AF37]/[.12] group-hover:shadow-[0_0_34px_rgba(212,175,55,.10)]">
+                <div className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[.035] text-white/75 transition duration-500 group-hover:border-white/25 group-hover:bg-white/[.09] group-hover:text-white group-hover:shadow-[0_0_34px_rgba(255,255,255,.07)]">
                   <DomainIcon name={domain.icon} />
                 </div>
                 <div className="text-left">
-                  <span dir="ltr" className="block text-[11px] font-semibold tracking-[.2em] text-[#D4AF37]/75">{domain.number}</span>
+                  <span dir="ltr" className="block text-[11px] font-semibold tracking-[.2em] text-white/65">{domain.number}</span>
                   <span dir="ltr" className="mt-2 block text-[8px] font-medium tracking-[.18em] text-white/25">{domain.code}</span>
                 </div>
               </div>
@@ -131,10 +147,10 @@ export default function BusinessDomains() {
 
               <div className="relative mt-auto flex flex-wrap gap-2 pt-6">
                 {domain.services.map((service) => (
-                  <span key={service} className="rounded-full border border-white/[.08] bg-black/10 px-3 py-1.5 text-[9px] text-white/45 transition group-hover:border-[#D4AF37]/15 group-hover:text-white/65">{service}</span>
+                  <span key={service} className="rounded-full border border-white/[.09] bg-white/[.025] px-3 py-1.5 text-[9px] text-white/45 transition group-hover:border-white/20 group-hover:bg-white/[.07] group-hover:text-white/75">{service}</span>
                 ))}
               </div>
-              <div aria-hidden="true" className="absolute bottom-0 right-7 h-[2px] w-10 bg-[#D4AF37]/55 transition-all duration-500 group-hover:w-24 group-hover:bg-[#D4AF37]" />
+              <div aria-hidden="true" className="absolute bottom-0 right-7 h-[2px] w-10 bg-white/25 transition-all duration-500 group-hover:w-24 group-hover:bg-white/80" />
             </article>
           ))}
         </div>
