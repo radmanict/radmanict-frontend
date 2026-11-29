@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { fetchPublicSiteContent, type PublicMenuItem } from "@/lib/public-content";
 
 type SearchResult = { title: string; excerpt: string; category: string; type: string; url: string; score?: number };
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");
+const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
 
 const links: PublicMenuItem[] = [
   { type: "link", label: "صفحه اصلی", href: "/" },
