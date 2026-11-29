@@ -110,7 +110,7 @@ export default function BusinessDomains() {
           {domains.map((domain) => (
             <article
               key={domain.number}
-              className={`domain-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-white/[.025] p-6 transition duration-500 ease-out hover:-translate-y-1 hover:border-[#D4AF37]/35 hover:bg-[#D4AF37]/[.045] sm:p-7 ${domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : "xl:col-span-4"}`}
+              className={`domain-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-white/[.025] p-6 transition duration-500 ease-out hover:-translate-y-1 hover:border-[#D4AF37]/35 hover:bg-[#D4AF37]/[.045] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : "xl:col-span-4"}`}
             >
               <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
               <div aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
