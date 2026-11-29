@@ -79,6 +79,42 @@ export default function ContentManagementPage({ section = "header" }: { section?
   const [menuDraft, setMenuDraft] = useState({ label: "", href: "", englishSlug: "" });
   const [dragRootIndex, setDragRootIndex] = useState<number | null>(null);
   const [dragChild, setDragChild] = useState<{ parentIndex: number; childIndex: number } | null>(null);
+  const [heroOpen, setHeroOpen] = useState({ main: true, features: false, callouts: false });
+
+  async function persistMenuChange(next: SiteContent, message: string) {
+    setContent(next);
+    setError(""); setSuccess("");
+    try {
+      const result = await updateSiteContent(next);
+      setContent(result.data);
+      setSuccess(message);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "ذخیره تغییرات منو انجام نشد.");
+    }
+  }
+  function moveRootToTrash(index: number) {
+    const item = content.header.menu[index];
+    if (!item) return;
+    const next: SiteContent = {
+      ...content,
+      header: { ...content.header, menu: content.header.menu.filter((_, i) => i !== index) },
+      menu_trash: [...content.menu_trash, { id: `menu-${Date.now()}-${index}`, deleted_at: new Date().toISOString(), parent_href: null, type: item.type, label: item.label, href: item.href, ...(item.type === "category" ? { children: item.children } : {}) }],
+    };
+    void persistMenuChange(next, "آیتم منو به سطل زباله منتقل و در سرور ذخیره شد.");
+  }
+  function moveChildToTrash(parentIndex: number, childIndex: number) {
+    const parent = content.header.menu[parentIndex];
+    if (!parent || parent.type !== "category") return;
+    const child = parent.children[childIndex];
+    if (!child) return;
+    const next: SiteContent = {
+      ...content,
+      header: { ...content.header, menu: content.header.menu.map((entry, i) => i === parentIndex && entry.type === "category" ? { ...entry, children: entry.children.filter((_, j) => j !== childIndex) } : entry) },
+      menu_trash: [...content.menu_trash, { id: `child-${Date.now()}-${childIndex}`, deleted_at: new Date().toISOString(), parent_href: parent.href, type: "link", label: child.label, href: child.href }],
+    };
+    void persistMenuChange(next, "زیرمنو به سطل زباله منتقل و در سرور ذخیره شد.");
+  }
+
 
   useEffect(() => {
     let alive = true;
@@ -177,12 +213,12 @@ export default function ContentManagementPage({ section = "header" }: { section?
         </section>}
         {(section === "menu" || section === "trash") && section === "menu" && <section id="menu" className="adminlte-card overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
           <SectionHeading number="02" eyebrow="DYNAMIC NAVIGATION" title="ساختار منوی اصلی" description="دسته‌ها و پیوندهای مستقل را مدیریت کنید؛ آدرس دسته‌ها به‌صورت خودکار ساخته می‌شود." icon="☷" />
-          <div className="border-t border-slate-200 bg-black/[.04] px-5 py-6 sm:px-8">
+          <div className="border-t border-slate-200 bg-slate-50 px-5 py-6 sm:px-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div><h3 className="text-[13px] font-black text-white">ساختار منوی اصلی</h3><p className="mt-1 text-[10px] leading-6 text-slate-400">منو را به‌صورت درختی بسازید؛ هر دسته می‌تواند چند پیوند زیرمجموعه داشته باشد.</p></div>
+              <div><h3 className="text-[13px] font-black text-slate-800">ساختار منوی اصلی</h3><p className="mt-1 text-[10px] leading-6 text-slate-500">منو را به‌صورت درختی بسازید؛ هر دسته می‌تواند چند پیوند زیرمجموعه داشته باشد.</p><a href="/admin/content/trash" className="mt-3 inline-flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-[10px] font-bold text-rose-700 transition hover:border-rose-300 hover:bg-rose-100">▣ سطل زباله <span className="rounded-full bg-rose-200 px-2 py-0.5 text-[9px]">{content.menu_trash.length}</span></a></div>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => { setMenuDraft({ label: "", href: "", englishSlug: "" }); setMenuModal({ mode: "link" }); }} className="rounded-lg border border-white/10 bg-white/[.04] px-3 py-2.5 text-[10px] font-bold text-slate-200 hover:bg-white/[.08]">+ پیوند مستقل</button>
-                <button type="button" onClick={() => { setMenuDraft({ label: "", href: "", englishSlug: "" }); setMenuModal({ mode: "category" }); }} className="rounded-lg bg-teal-700 px-3.5 py-2.5 text-[10px] font-bold text-white hover:bg-teal-600">+ دسته جدید</button>
+                <button type="button" onClick={() => { setMenuDraft({ label: "", href: "", englishSlug: "" }); setMenuModal({ mode: "link" }); }} className="rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-[10px] font-bold text-slate-700 shadow-sm transition hover:border-sky-300 hover:bg-sky-50 hover:text-sky-800">+ پیوند مستقل</button>
+                <button type="button" onClick={() => { setMenuDraft({ label: "", href: "", englishSlug: "" }); setMenuModal({ mode: "category" }); }} className="rounded-lg border border-sky-700 bg-sky-700 px-3.5 py-2.5 text-[10px] font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-sky-800 hover:shadow-md">+ دسته جدید</button>
               </div>
             </div>
             <div className="mt-5 space-y-3">
@@ -198,15 +234,15 @@ export default function ContentManagementPage({ section = "header" }: { section?
                   <span title="برای تغییر ترتیب، بکشید و رها کنید" className="cursor-grab select-none rounded-md bg-slate-100 px-2 py-2 text-slate-400 active:cursor-grabbing">⠿</span>
                   <button type="button" onClick={() => { setMenuDraft({ label: item.label, href: item.href, englishSlug: item.type === "category" ? item.href.split("/").filter(Boolean).at(-1) || "" : "" }); setMenuModal({ mode: item.type === "category" ? "edit-root-category" : "edit-root-link", parentIndex: index }); }} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-700" aria-label="ویرایش منو" title="ویرایش"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg></button>
                   {item.type === "link" && <button type="button" onClick={() => updateHeader("menu", content.header.menu.map((entry, i) => i === index ? { type: "category", label: entry.label, href: entry.href, children: [] } : entry))} className="rounded-lg px-2 py-2 text-[9px] text-teal-300 hover:bg-teal-400/10">تبدیل به دسته</button>}
-                  <button type="button" onClick={() => setContent((current) => ({ ...current, header: { ...current.header, menu: current.header.menu.filter((_, i) => i !== index) }, menu_trash: [...current.menu_trash, { id: `menu-${Date.now()}-${index}`, deleted_at: new Date().toISOString(), parent_href: null, type: item.type, label: item.label, href: item.href, ...(item.type === "category" ? { children: item.children } : {}) }] }))} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-400 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600" aria-label="انتقال به سطل زباله" title="حذف"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v6m4-6v6"/></svg></button>
+                  <button type="button" onClick={() => moveRootToTrash(index)} className="grid h-9 w-9 place-items-center rounded-lg border border-slate-200 text-slate-400 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600" aria-label="انتقال به سطل زباله" title="حذف"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v6m4-6v6"/></svg></button>
                 </div>
-                {item.type === "category" && <div className="border-t border-slate-200 bg-black/[.12] px-3 py-3 sm:pl-5">
+                {item.type === "category" && <div className="border-t border-slate-200 bg-slate-50 px-3 py-3 sm:pl-5">
                   {(item.children || []).length === 0 && <p className="py-2 text-[9px] text-slate-500">زیرمنویی برای این دسته ثبت نشده است.</p>}
                   {(item.children || []).map((child, childIndex) => <div key={childIndex} draggable onDragStart={(e) => { e.stopPropagation(); setDragChild({ parentIndex: index, childIndex }); }} onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.stopPropagation(); if (dragChild && dragChild.parentIndex === index && dragChild.childIndex !== childIndex) { updateHeader("menu", content.header.menu.map((entry, i) => { if (i !== index || entry.type !== "category") return entry; const children = [...entry.children]; const [moved] = children.splice(dragChild.childIndex, 1); children.splice(childIndex, 0, moved); return { ...entry, children }; })); } setDragChild(null); }} onDragEnd={() => setDragChild(null)} className={`mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 last:mb-0 ${dragChild?.parentIndex === index && dragChild.childIndex === childIndex ? "opacity-50" : ""}`}>
-                    <span className="text-teal-400">↳</span><div className="min-w-[110px] flex-1"><p className="text-[10px] font-semibold text-slate-200">{child.label}</p><p dir="ltr" className="mt-1 truncate text-left text-[9px] text-slate-500">{child.href}</p></div>
+                    <span className="text-sky-600">↳</span><div className="min-w-[110px] flex-1"><p className="text-[10px] font-semibold text-slate-700">{child.label}</p><p dir="ltr" className="mt-1 truncate text-left text-[9px] text-slate-500">{child.href}</p></div>
                     <span title="برای تغییر ترتیب، بکشید و رها کنید" className="cursor-grab select-none px-2 text-slate-400">⠿</span>
                     <button type="button" onClick={() => { setMenuDraft({ label: child.label, href: child.href, englishSlug: child.href.split("/").filter(Boolean).at(-1) || "" }); setMenuModal({ mode: "edit-child", parentIndex: index, childIndex }); }} className="grid h-8 w-8 place-items-center rounded-md border border-slate-200 text-slate-500 hover:bg-sky-50 hover:text-sky-700" aria-label="ویرایش زیرمنو" title="ویرایش"><svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="m14 5 5 5M4 20l4.2-.8L19 8.4a2.1 2.1 0 0 0-3-3L5.2 16.2 4 20Z"/></svg></button>
-                    <button type="button" onClick={() => setContent((current) => ({ ...current, header: { ...current.header, menu: current.header.menu.map((entry, i) => i === index && entry.type === "category" ? { ...entry, children: entry.children.filter((_, j) => j !== childIndex) } : entry) }, menu_trash: [...current.menu_trash, { id: `child-${Date.now()}-${childIndex}`, deleted_at: new Date().toISOString(), parent_href: item.href, type: "link", label: child.label, href: child.href }] }))} className="grid h-8 w-8 place-items-center rounded-md border border-slate-200 text-slate-400 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600" aria-label="انتقال زیرمنو به سطل زباله" title="حذف"><svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v6m4-6v6"/></svg></button>
+                    <button type="button" onClick={() => moveChildToTrash(index, childIndex)} className="grid h-8 w-8 place-items-center rounded-md border border-slate-200 text-slate-400 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600" aria-label="انتقال زیرمنو به سطل زباله" title="حذف"><svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 3v6m4-6v6"/></svg></button>
                   </div>)}
                 </div>}
               </div>)}
