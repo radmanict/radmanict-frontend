@@ -110,32 +110,33 @@ function DomainIcon({ name }: { name: (typeof domains)[number]["icon"] }) {
 
 export default function BusinessDomains() {
   return (
-    <section id="services" aria-labelledby="business-domains-title" className="business-domains relative isolate overflow-hidden border-y border-white/[.06] bg-[#091321]">
+    <section id="services" aria-labelledby="business-domains-title" className="business-domains bd-section relative isolate overflow-hidden border-y border-white/[.06] bg-[#091321]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-cyan-400/[.055] blur-[120px]" />
-        <div className="absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-violet-400/[.035] blur-[120px]" />
+        <div className="absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-cyan-400/[.09] blur-[120px]" />
+        <div className="absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-violet-400/[.075] blur-[120px]" />
+        <div className="absolute right-[18%] top-[42%] h-64 w-64 rounded-full bg-amber-300/[.025] blur-[100px]" />
         <div className="absolute inset-0 opacity-[.13]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "linear-gradient(to bottom, transparent, black 18%, black 82%, transparent)" }} />
       </div>
 
       <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
         <div className="mb-14 grid gap-8 lg:mb-16 lg:grid-cols-[1fr_auto] lg:items-end">
           <div className="max-w-3xl">
-            <div className="mb-5 flex items-center gap-3">
+            <div className="bd-kicker mb-5 flex items-center gap-3">
               <span className="h-px w-9 bg-[#D4AF37]" />
               <p dir="ltr" className="text-[10px] font-bold tracking-[.34em] text-[#D4AF37]">RADMAN BUSINESS DOMAINS</p>
             </div>
-            <h2 id="business-domains-title" className="text-3xl font-bold leading-[1.65] tracking-tight text-white sm:text-4xl lg:text-[2.8rem]">
-              تخصص‌های ما، <span className="text-white/35">زیرساخت آینده شما</span>
+            <h2 id="business-domains-title" className="bd-heading text-3xl font-bold leading-[1.65] tracking-tight text-white sm:text-4xl lg:text-[2.8rem]">
+              تخصص‌های ما، <span className="bd-heading-muted">زیرساخت آینده شما</span>
             </h2>
-            <p className="mt-5 max-w-2xl text-sm leading-9 text-white/50 sm:text-[15px]">
+            <p className="bd-intro mt-5 max-w-2xl text-sm leading-9 text-white/50 sm:text-[15px]">
               هفت حوزه تخصصی، یک نگاه یکپارچه؛ رادمان فناوری را به راهکاری قابل اتکا برای رشد و تحول سازمان‌ها تبدیل می‌کند.
             </p>
           </div>
-          <div className="flex items-center gap-4 border-t border-white/10 pt-5 lg:border-r lg:border-t-0 lg:pr-7 lg:pt-0">
-            <span dir="ltr" className="text-5xl font-light tracking-[-.08em] text-white/90">07</span>
+          <div className="bd-count flex items-center gap-4 border-t border-white/10 pt-5 lg:border-r lg:border-t-0 lg:pr-7 lg:pt-0">
+            <span dir="ltr" className="bd-count-number text-5xl font-light tracking-[-.08em] text-white/90">07</span>
             <div>
-              <p className="text-xs font-semibold text-white/75">حوزه تخصصی</p>
-              <p dir="ltr" className="mt-1 text-[9px] tracking-[.2em] text-white/30">ONE CONNECTED VISION</p>
+              <p className="bd-count-label text-xs font-semibold text-white/75">حوزه تخصصی</p>
+              <p dir="ltr" className="bd-count-note mt-1 text-[9px] tracking-[.2em] text-white/30">ONE CONNECTED VISION</p>
             </div>
           </div>
         </div>
@@ -144,12 +145,14 @@ export default function BusinessDomains() {
           {domains.map((domain) => (
             <article
               key={domain.number}
-              className={`domain-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-gradient-to-br from-white/[.045] via-white/[.02] to-transparent p-6 shadow-[0_12px_40px_rgba(0,0,0,.10)] transition duration-500 ease-out hover:-translate-y-1 ${accentStyles[domain.accent]} hover:shadow-[0_20px_55px_rgba(0,0,0,.28)] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : domain.number === "06" || domain.number === "07" ? "xl:col-span-6" : "xl:col-span-4"}` }
+              className={`domain-card bd-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-gradient-to-br from-white/[.045] via-white/[.02] to-transparent p-6 shadow-[0_12px_40px_rgba(0,0,0,.10)] transition duration-500 ease-out hover:-translate-y-1 ${accentStyles[domain.accent]} hover:shadow-[0_20px_55px_rgba(0,0,0,.28)] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : domain.number === "06" || domain.number === "07" ? "xl:col-span-6" : "xl:col-span-4"}` }
             >
+              <div aria-hidden="true" className="bd-card-glow pointer-events-none absolute -left-10 -top-12 h-52 w-52 rounded-full transition duration-700 group-hover:scale-125" />
+              <span aria-hidden="true" className="bd-watermark pointer-events-none absolute bottom-12 left-6 select-none text-[5.5rem] font-black leading-none tracking-[-.1em]">{domain.number}</span>
               <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
               <div aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
               <div className="relative flex items-start justify-between">
-                <div className={`grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[.035] transition duration-500 group-hover:shadow-[0_0_34px_rgba(255,255,255,.09)] ${accentIconStyles[domain.accent]}`}>
+                <div className={`bd-icon grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[.035] transition duration-500 group-hover:shadow-[0_0_34px_rgba(255,255,255,.09)] ${accentIconStyles[domain.accent]}`}>
                   <DomainIcon name={domain.icon} />
                 </div>
                 <div className="text-left">
@@ -159,13 +162,13 @@ export default function BusinessDomains() {
               </div>
 
               <div className="relative mt-8">
-                <h3 className="text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{domain.title}</h3>
-                <p className="mt-3 max-w-2xl text-[12px] leading-8 text-white/45 sm:text-[13px]">{domain.description}</p>
+                <h3 className="bd-card-title text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{domain.title}</h3>
+                <p className="bd-card-copy mt-3 max-w-2xl text-[12px] leading-8 text-white/45 sm:text-[13px]">{domain.description}</p>
               </div>
 
               <div className="relative mt-auto flex flex-wrap gap-2 pt-6">
                 {domain.services.map((service) => (
-                  <span key={service} className="rounded-full border border-white/[.09] bg-white/[.025] px-3 py-1.5 text-[9px] text-white/45 transition group-hover:border-white/20 group-hover:bg-white/[.07] group-hover:text-white/75">{service}</span>
+                  <span key={service} className="bd-chip rounded-full border border-white/[.09] bg-white/[.025] px-3 py-1.5 text-[9px] text-white/45 transition group-hover:border-white/20 group-hover:bg-white/[.07] group-hover:text-white/75">{service}</span>
                 ))}
               </div>
               <div aria-hidden="true" className="absolute bottom-0 right-7 h-[2px] w-10 bg-white/25 transition-all duration-500 group-hover:w-24 group-hover:bg-white/80" />
@@ -173,9 +176,9 @@ export default function BusinessDomains() {
           ))}
         </div>
 
-        <div className="mt-9 flex flex-col gap-5 rounded-2xl border border-white/[.07] bg-white/[.018] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="text-xs leading-7 text-white/45 sm:text-sm">برای هر چالش، یک راهکار متناسب؛ از مشاوره اولیه تا اجرا و پشتیبانی در کنار شما هستیم.</p>
-          <Link href="#contact" className="inline-flex w-fit shrink-0 items-center gap-3 text-xs font-bold text-[#D4AF37] transition hover:gap-5 hover:text-[#E8CD78]">
+        <div className="bd-cta mt-9 flex flex-col gap-5 rounded-2xl border border-white/[.07] bg-white/[.018] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="bd-cta-copy text-xs leading-7 text-white/45 sm:text-sm">برای هر چالش، یک راهکار متناسب؛ از مشاوره اولیه تا اجرا و پشتیبانی در کنار شما هستیم.</p>
+          <Link href="#contact" className="bd-cta-link inline-flex w-fit shrink-0 items-center gap-3 text-xs font-bold text-[#D4AF37] transition hover:gap-5 hover:text-[#E8CD78]">
             گفتگو درباره نیاز سازمان شما <span aria-hidden="true" className="text-lg">←</span>
           </Link>
         </div>
