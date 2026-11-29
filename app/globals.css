@@ -1900,3 +1900,121 @@ html[data-theme="light"] body [data-site-header] .rd-menu-active-line {
 @media (prefers-reduced-motion: reduce) {
   html body [data-site-header] .rd-menu-active-line { animation: none !important; }
 }
+
+
+/* Navigation refresh: refined active marker, tactile hover, slower chevron. */
+html body [data-site-header] .rd-menu-trigger svg {
+  transition: transform .72s cubic-bezier(.22,1,.36,1), color .35s ease !important;
+}
+html body [data-site-header] nav .rd-menu-link,
+html body [data-site-header] nav .rd-menu-item {
+  position: relative;
+  isolation: isolate;
+  transition: color .32s ease, background-color .32s ease, transform .32s ease !important;
+}
+html body [data-site-header] nav > a.rd-menu-link,
+html body [data-site-header] nav .rd-menu-item > div > a {
+  border-radius: 12px !important;
+}
+html body [data-site-header] nav > a.rd-menu-link::before,
+html body [data-site-header] nav .rd-menu-item > div::before {
+  content: "";
+  position: absolute;
+  inset: 5px 7px;
+  z-index: -1;
+  border-radius: 10px;
+  background: linear-gradient(135deg,rgba(8,157,184,.105),rgba(8,157,184,.025));
+  opacity: 0;
+  transform: translateY(3px) scale(.97);
+  transition: opacity .32s ease, transform .42s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+html body [data-site-header] nav > a.rd-menu-link:hover::before,
+html body [data-site-header] nav .rd-menu-item:hover > div::before {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+html body [data-site-header] nav > a.rd-menu-link:hover,
+html body [data-site-header] nav .rd-menu-item:hover > div {
+  color: #079DB8 !important;
+  transform: translateY(-1px);
+}
+html[data-theme="dark"] body [data-site-header] nav > a.rd-menu-link:hover,
+html[data-theme="dark"] body [data-site-header] nav .rd-menu-item:hover > div {
+  color: #70E3F3 !important;
+}
+html body [data-site-header] nav > a.rd-menu-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 3px;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg,transparent,#17AFC5 22%,#79E5E9 50%,#17AFC5 78%,transparent);
+  box-shadow: 0 0 12px rgba(23,175,197,.28);
+}
+html body [data-site-header] nav .rd-menu-item > .rd-menu-active-line,
+html body [data-site-header] nav > a.rd-menu-link > .rd-menu-active-line {
+  height: 2px !important;
+  left: 22% !important;
+  right: 22% !important;
+  bottom: 3px !important;
+  border-radius: 99px !important;
+  background: linear-gradient(90deg,transparent,#17AFC5 22%,#79E5E9 50%,#17AFC5 78%,transparent) !important;
+  box-shadow: 0 0 12px rgba(23,175,197,.28) !important;
+}
+html[data-theme="light"] body [data-site-header] nav > a.rd-menu-link.is-active::after,
+html[data-theme="light"] body [data-site-header] nav .rd-menu-active-line {
+  background: linear-gradient(90deg,transparent,#138AA4 22%,#54C8D2 50%,#138AA4 78%,transparent) !important;
+  box-shadow: 0 0 10px rgba(19,138,164,.2) !important;
+}
+html body [data-site-header] nav .rd-menu-item > div > a,
+html body [data-site-header] nav .rd-menu-item > div > button {
+  position: relative;
+  z-index: 1;
+}
+html body [data-site-header] nav .rd-menu-item > div > button:hover {
+  color: inherit !important;
+  transform: none !important;
+}
+html body [data-site-header] .rd-auth-login,
+html body [data-site-header] .rd-auth-register {
+  min-height: 44px !important;
+  border-radius: 999px !important;
+  font-weight: 800 !important;
+}
+html body [data-site-header] .rd-auth-login {
+  padding-inline: 19px !important;
+  border-color: rgba(31,67,91,.15) !important;
+  background: #fff !important;
+  color: #19364D !important;
+  box-shadow: 0 4px 12px rgba(18,45,68,.08), inset 0 1px 0 #fff !important;
+}
+html body [data-site-header] .rd-auth-register {
+  margin-inline-start: -15px !important;
+  padding-inline: 22px 19px !important;
+  border: 1px solid rgba(8,139,164,.35) !important;
+  background: linear-gradient(135deg,#29B7CD 0%,#087F9E 100%) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 17px rgba(8,127,158,.24), inset 0 1px 0 rgba(255,255,255,.35) !important;
+  z-index: 2 !important;
+}
+html[data-theme="dark"] body [data-site-header] .rd-auth-login {
+  border-color: rgba(255,255,255,.16) !important;
+  background: rgba(255,255,255,.075) !important;
+  color: #F1F5F9 !important;
+}
+html[data-theme="dark"] body [data-site-header] .rd-auth-register {
+  background: linear-gradient(135deg,#39C5D8 0%,#087F9E 100%) !important;
+  color: #fff !important;
+}
+html body [data-site-header] .rd-auth-register:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 9px 22px rgba(8,127,158,.32), inset 0 1px 0 rgba(255,255,255,.42) !important;
+}
+@media (max-width: 640px) {
+  html body [data-site-header] .rd-auth-register { margin-inline-start: -11px !important; }
+  html body [data-site-header] .rd-auth-login,
+  html body [data-site-header] .rd-auth-register { padding-inline: 14px !important; }
+}
