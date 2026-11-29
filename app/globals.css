@@ -2371,3 +2371,9 @@ html body [data-site-header] .rd-primary-nav .rd-menu-link::after {
 @media (max-width:1023px) {
   [data-admin-ui] .radman-admin-sidebar { box-shadow:-24px 0 60px rgba(0,0,0,.35); }
 }
+
+
+/* Admin sidebar status contrast fix */
+[data-admin-ui] .radman-admin-sidebar-footer .text-\\[10px\\].text-slate-400,
+[data-admin-ui] .radman-admin-sidebar-footer span { color:#d5dee8 !important; }
+[data-admin-ui] .radman-admin-sidebar-footer .text-slate-300 { color:#f1f5f9 !important; }
