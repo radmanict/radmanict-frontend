@@ -2455,3 +2455,157 @@ html body [data-site-header] .rd-primary-nav .rd-menu-link::after {
 [data-admin-ui] .radman-admin-content .radman-menu-icon-edit:hover { color:#172b3d !important; background:#edf3f8 !important; border-color:#7890a6 !important; transform:translateY(-2px) !important; }
 [data-admin-ui] .radman-admin-content .radman-menu-icon-delete { color:#b33b36 !important; border-color:#f0d0ce !important; }
 [data-admin-ui] .radman-admin-content .radman-menu-icon-delete:hover { color:#fff !important; background:#b33b36 !important; border-color:#b33b36 !important; transform:translateY(-2px) !important; }
+
+
+/* Refined menu actions: distinct, tactile controls for hierarchy operations. */
+[data-admin-ui] .radman-admin-content .radman-menu-child-button,
+[data-admin-ui] .radman-admin-content .radman-menu-convert-button {
+  display:inline-flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  gap:8px !important;
+  min-height:39px !important;
+  padding:0 14px !important;
+  border-radius:11px !important;
+  font-size:10px !important;
+  font-weight:850 !important;
+  line-height:1 !important;
+  white-space:nowrap !important;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease,color .2s ease !important;
+}
+[data-admin-ui] .radman-admin-content .radman-menu-child-button {
+  color:#fff !important;
+  border:1px solid #087f9e !important;
+  background:linear-gradient(135deg,#13a6bd 0%,#087f9e 100%) !important;
+  box-shadow:0 5px 13px rgba(8,127,158,.18),inset 0 1px 0 rgba(255,255,255,.25) !important;
+}
+[data-admin-ui] .radman-admin-content .radman-menu-child-button::before { content:"＋"; font-size:14px; font-weight:500; }
+[data-admin-ui] .radman-admin-content .radman-menu-child-button:hover {
+  background:linear-gradient(135deg,#22bfd2 0%,#08718e 100%) !important;
+  box-shadow:0 8px 18px rgba(8,127,158,.26) !important;
+  transform:translateY(-2px) !important;
+}
+[data-admin-ui] .radman-admin-content .radman-menu-convert-button {
+  color:#795b17 !important;
+  border:1px solid #e7d39b !important;
+  background:linear-gradient(135deg,#fffdf6 0%,#f7edcf 100%) !important;
+  box-shadow:0 4px 11px rgba(121,91,23,.09),inset 0 1px 0 #fff !important;
+}
+[data-admin-ui] .radman-admin-content .radman-menu-convert-button::before { content:"▤"; font-size:13px; }
+[data-admin-ui] .radman-admin-content .radman-menu-convert-button:hover {
+  color:#5f4510 !important;
+  border-color:#c8a951 !important;
+  background:linear-gradient(135deg,#fff7df 0%,#f0dfad 100%) !important;
+  box-shadow:0 7px 16px rgba(121,91,23,.15) !important;
+  transform:translateY(-2px) !important;
+}
+
+/* Quick navigation: premium dark panel with clear cyan active state. */
+[data-admin-ui] .radman-admin-content .radman-quick-nav {
+  overflow:hidden;
+  padding:15px;
+  border:1px solid rgba(31,58,79,.14);
+  border-radius:19px;
+  background:radial-gradient(ellipse at 90% 0%,rgba(22,166,190,.13),transparent 42%),linear-gradient(145deg,#172d42 0%,#102337 58%,#0d1b2b 100%);
+  box-shadow:0 12px 28px rgba(15,35,52,.16),inset 0 1px 0 rgba(255,255,255,.07);
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-heading {
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:6px 10px;
+  padding:1px 2px 13px;
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-kicker {
+  color:#6bd3df;
+  font-size:8px;
+  font-weight:850;
+  letter-spacing:.19em;
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-heading p {
+  grid-column:1;
+  color:#f1f5f9;
+  font-size:11px;
+  font-weight:850;
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-count {
+  grid-column:2;
+  grid-row:1 / span 2;
+  padding:5px 8px;
+  border:1px solid rgba(103,211,223,.2);
+  border-radius:8px;
+  background:rgba(22,166,190,.1);
+  color:#8ce3eb;
+  font-size:8px;
+  font-weight:800;
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-item {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-height:58px;
+  margin-top:8px;
+  padding:9px 10px;
+  border:1px solid rgba(255,255,255,.065);
+  border-radius:12px;
+  background:rgba(255,255,255,.045);
+  text-decoration:none;
+  transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-item:hover {
+  border-color:rgba(103,211,223,.28);
+  background:rgba(255,255,255,.085);
+  transform:translateX(-2px);
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-item.is-active {
+  border-color:rgba(91,211,224,.48);
+  background:linear-gradient(105deg,rgba(13,148,166,.28),rgba(17,58,76,.62));
+  box-shadow:inset -3px 0 0 #54d0df,0 5px 15px rgba(0,0,0,.12);
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-icon {
+  display:grid;
+  width:35px;
+  height:35px;
+  flex:0 0 35px;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:10px;
+  background:rgba(255,255,255,.08);
+  color:#b9c9d6;
+  font-size:16px;
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-item.is-active .radman-quick-nav-icon {
+  border-color:rgba(111,225,235,.35);
+  background:rgba(39,184,199,.18);
+  color:#8be8ef;
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-label {
+  display:block;
+  color:#edf4f8;
+  font-size:10px;
+  font-weight:850;
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-description {
+  display:block;
+  margin-top:4px;
+  color:#9aabba;
+  font-size:8px;
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-number {
+  margin-inline-start:auto;
+  color:#8b9cac;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+[data-admin-ui] .radman-admin-content .radman-quick-nav-item.is-active .radman-quick-nav-number { color:#80e0e8; }
+[data-admin-ui] .radman-admin-content .radman-content-status {
+  padding:15px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:18px;
+  background:radial-gradient(ellipse at 90% 0%,rgba(212,175,55,.12),transparent 46%),linear-gradient(145deg,#172d42,#0d1b2b);
+  box-shadow:0 10px 24px rgba(15,35,52,.13),inset 0 1px 0 rgba(255,255,255,.06);
+}
