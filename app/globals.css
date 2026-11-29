@@ -1384,3 +1384,42 @@ html body :where(.radman-feature-card small,.radman-callout-copy small,.radman-a
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Final component-level pass: arbitrary brand utilities must not leak legacy colors. */
+html body main :where([class*="bg-[#"],[class*="from-[#"],[class*="via-[#"],[class*="to-[#"]) {
+  background-color: var(--rd-surface-soft) !important;
+  background-image: none !important;
+}
+html body main :where([class*="border-[#"]) { border-color: var(--rd-border) !important; }
+html body main :where(button[class*="bg-[#"],a[class*="bg-[#"],input[type="submit"][class*="bg-[#"]) {
+  background: var(--rd-primary) !important;
+  color: var(--rd-primary-text) !important;
+  border-color: var(--rd-primary) !important;
+}
+html body [data-admin-ui] :where(
+  [class*="bg-white"],[class*="bg-slate-"],[class*="bg-gray-"],
+  [class*="bg-[#"],[class*="bg-gradient"],[class*="bg-cyan-"],[class*="bg-blue-"],
+  [class*="bg-amber-"],[class*="bg-rose-"],[class*="bg-emerald-"]
+) {
+  background-color: var(--rd-surface) !important;
+  background-image: none !important;
+}
+html body [data-admin-ui] :where(
+  [class*="text-[#"],[class*="text-blue-"],[class*="text-cyan-"],
+  [class*="text-teal-"],[class*="text-amber-"],[class*="text-yellow-"],
+  [class*="text-emerald-"],[class*="text-rose-"],[class*="text-red-"]
+) { color: var(--rd-text) !important; }
+html body [data-admin-ui] :where([class*="border-[#"],[class*="border-rose-"],[class*="border-red-"]) {
+  border-color: var(--rd-border) !important;
+}
+html body [data-admin-ui] :where(button[class*="bg-"],a[class*="bg-"]) {
+  background: var(--rd-primary) !important;
+  color: var(--rd-primary-text) !important;
+  border-color: var(--rd-primary) !important;
+}
+html body [data-admin-ui] :where([role="alert"]) {
+  background: var(--rd-surface) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+}
