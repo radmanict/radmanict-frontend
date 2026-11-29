@@ -1180,459 +1180,294 @@ html[data-theme="dark"] .radman-feature-card:hover {
   }
 }
 
-/* Admin workspace: keep all editor labels and helper copy high-contrast white. */
-[data-admin-ui] .text-slate-300,
-[data-admin-ui] .text-slate-400,
-[data-admin-ui] .text-slate-500,
-[data-admin-ui] .text-slate-600,
-[data-admin-ui] .text-slate-700 { color: #FFFFFF !important; }
-[data-admin-ui] input,
-[data-admin-ui] textarea,
-[data-admin-ui] select { color: #FFFFFF !important; }
-[data-admin-ui] input::placeholder,
-[data-admin-ui] textarea::placeholder { color: rgba(255,255,255,.62) !important; }
-
-/* Admin workspace refresh: calm slate + teal, intentionally independent from the public brand palette. */
-[data-admin-ui] { background:#F3F6FA !important; color:#243447 !important; color-scheme:light; }
-[data-admin-ui] aside { background:#172B3A !important; border-color:rgba(255,255,255,.09) !important; box-shadow:12px 0 42px rgba(15,35,52,.12) !important; }
-[data-admin-ui] header { background:rgba(255,255,255,.92) !important; border-color:#E2E8F0 !important; box-shadow:0 1px 3px rgba(15,23,42,.035); }
-[data-admin-ui] main { color:#243447 !important; }
-[data-admin-ui] main > div > section:first-child { background:linear-gradient(125deg,#FFFFFF 0%,#F7FAFC 65%,#EDF5F5 100%) !important; border:1px solid #E1E8EF !important; box-shadow:0 12px 35px rgba(31,52,73,.055) !important; }
-[data-admin-ui] main > div > section:first-child h1 { color:#172B3A !important; }
-[data-admin-ui] main > div > section:first-child p { color:#64748B !important; }
-[data-admin-ui] main > div > section:first-child [class*="bg-black"] { background:#F1F5F9 !important; border-color:#E2E8F0 !important; }
-[data-admin-ui] main > div > section:first-child [class*="text-white"], 
-[data-admin-ui] main > div > section:first-child [class*="text-slate-200"] { color:#334155 !important; }
-[data-admin-ui] main > div > section:first-child [class*="text-[#D4AF37]"],
-[data-admin-ui] main > div > section:first-child [class*="text-[#E8CD79]"] { color:#0F766E !important; }
-[data-admin-ui] main section:not(:first-child),
-[data-admin-ui] main article,
-[data-admin-ui] main aside > div { border-color:#E2E8F0 !important; }
-[data-admin-ui] main [class*="bg-[#0D1B2A]"],
-[data-admin-ui] main [class*="bg-[#101E2E]"],
-[data-admin-ui] main [class*="bg-[#0B1725]"],
-[data-admin-ui] main [class*="bg-[#142A40]"],
-[data-admin-ui] main [class*="bg-[#081421]"],
-[data-admin-ui] main [class*="bg-[#0B1B2C]"] { background:#FFFFFF !important; }
-[data-admin-ui] main [class*="bg-gradient-to-br"],
-[data-admin-ui] main [class*="bg-gradient-to-l"],
-[data-admin-ui] main [class*="bg-[radial-gradient"] { background:#FFFFFF !important; }
-[data-admin-ui] main [class*="text-white"],
-[data-admin-ui] main [class*="text-slate-100"],
-[data-admin-ui] main [class*="text-slate-200"],
-[data-admin-ui] main [class*="text-slate-300"] { color:#243447 !important; }
-[data-admin-ui] main [class*="text-slate-400"],
-[data-admin-ui] main [class*="text-slate-500"],
-[data-admin-ui] main [class*="text-slate-600"] { color:#64748B !important; }
-[data-admin-ui] main [class*="border-white"] { border-color:#E2E8F0 !important; }
-[data-admin-ui] main input,
-[data-admin-ui] main textarea,
-[data-admin-ui] main select { background:#F8FAFC !important; color:#1E293B !important; border-color:#DCE4EC !important; }
-[data-admin-ui] main input::placeholder,
-[data-admin-ui] main textarea::placeholder { color:#94A3B8 !important; }
-[data-admin-ui] main [class*="text-[#D4AF37]"],
-[data-admin-ui] main [class*="text-[#E8CD79]"] { color:#0F766E !important; }
-[data-admin-ui] main [class*="border-[#D4AF37]"] { border-color:#B8DCD7 !important; }
-[data-admin-ui] main button[class*="bg-[#D4AF37]"],
-[data-admin-ui] main button[class*="from-[#D4AF37]"] { background:#0F766E !important; color:#FFFFFF !important; }
-[data-admin-ui] main button[class*="bg-gradient-to-l"] { background:#0F766E !important; color:#FFFFFF !important; }
-[data-admin-ui] main [class*="bg-[#D4AF37]/"] { background:#E6F3F1 !important; }
-[data-admin-ui] main [class*="shadow-"] { box-shadow:0 8px 24px rgba(31,52,73,.055) !important; }
-[data-admin-ui] main [class*="bg-white/[.02]"],
-[data-admin-ui] main [class*="bg-white/[.025]"],
-[data-admin-ui] main [class*="bg-white/[.04]"] { background:#F8FAFC !important; }
-@media (max-width:1023px) {
-  [data-admin-ui] aside { box-shadow:12px 0 42px rgba(15,35,52,.2) !important; }
-}
-
-
-/* Admin workspace refinement — scoped, calm and compact */
-[data-admin-ui] {
-  --admin-bg: #f4f6f9;
-  --admin-panel: #ffffff;
-  --admin-line: #e6eaf0;
-  --admin-ink: #263548;
-  --admin-muted: #748195;
-}
-[data-admin-ui] main {
-  color: var(--admin-ink) !important;
-}
-[data-admin-ui] main > div:first-child {
-  color: var(--admin-ink);
-}
-[data-admin-ui] main section:not([data-admin-hero]) {
-  border-color: var(--admin-line) !important;
-}
-[data-admin-ui] main input:not([type="checkbox"]),
-[data-admin-ui] main textarea,
-[data-admin-ui] main select {
-  min-height: 38px !important;
-  border: 1px solid #dfe5ec !important;
-  border-radius: 9px !important;
-  background: #f8fafc !important;
-  color: #263548 !important;
-  padding: 8px 11px !important;
-  font-size: 12px !important;
-  line-height: 1.65 !important;
-  box-shadow: none !important;
-}
-[data-admin-ui] main textarea { min-height: 88px !important; }
-[data-admin-ui] main input:focus,
-[data-admin-ui] main textarea:focus,
-[data-admin-ui] main select:focus {
-  border-color: #80aaa5 !important;
-  background: #fff !important;
-  outline: 0 !important;
-  box-shadow: 0 0 0 3px rgba(15,118,110,.08) !important;
-}
-[data-admin-ui] main label > span,
-[data-admin-ui] main label {
-  color: #526176;
-}
-[data-admin-ui] main article {
-  border-color: #e7ebf0 !important;
-  background: #fbfcfd !important;
-  border-radius: 13px !important;
-}
-[data-admin-ui] main section.rounded-\[25px\] {
-  border-radius: 16px !important;
-  background: #fff !important;
-  box-shadow: 0 3px 14px rgba(25,42,62,.035) !important;
-}
-[data-admin-ui] main section.rounded-\[25px\] > div.border-b {
-  border-color: #edf0f4 !important;
-}
-[data-admin-ui] main section.rounded-\[25px\] > div.grid {
-  padding: 18px !important;
-}
-[data-admin-ui] main button {
-  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
-}
-[data-admin-ui] main button:not([disabled]) {
-  cursor: pointer;
-}
-[data-admin-ui] aside .bg-\[\#D4AF37\]\/\[\.035\] {
-  background: transparent !important;
-}
-@media (max-width: 640px) {
-  [data-admin-ui] main { padding-inline: 12px !important; }
-  [data-admin-ui] main section.rounded-\[25px\] > div.grid { padding: 14px !important; }
-}
-
-
-/* RADMAN TWO-COLOR SYSTEM — one ink, one paper; no competing accent colors */
-:root {
-  color-scheme: dark;
-  --background: #101B2B;
-  --foreground: #F4F1E8;
-  --radman-ink: #101B2B;
-  --radman-paper: #F4F1E8;
-}
-html, html[data-theme="dark"] {
-  color-scheme: dark !important;
-  --background: #101B2B !important;
-  --foreground: #F4F1E8 !important;
-}
-html[data-theme="light"] {
-  color-scheme: light !important;
-  --background: #F4F1E8 !important;
-  --foreground: #101B2B !important;
-}
-body {
-  background: var(--background) !important;
-  color: var(--foreground) !important;
-}
-/* Remove colorful gradients, glows and decorative accents from the public site. */
-body :where([class*="bg-gradient"], [class*="from-["], [class*="via-["], [class*="to-["]) {
-  background-image: none !important;
-}
-body :where([class*="text-[#"], [class*="text-blue-"], [class*="text-cyan-"], [class*="text-teal-"], [class*="text-emerald-"], [class*="text-green-"], [class*="text-amber-"], [class*="text-yellow-"], [class*="text-orange-"], [class*="text-red-"], [class*="text-purple-"], [class*="text-pink-"], [class*="text-indigo-"]) {
-  color: var(--foreground) !important;
-}
-body :where([class*="bg-[#"], [class*="bg-blue-"], [class*="bg-cyan-"], [class*="bg-teal-"], [class*="bg-emerald-"], [class*="bg-green-"], [class*="bg-amber-"], [class*="bg-yellow-"], [class*="bg-orange-"], [class*="bg-red-"], [class*="bg-purple-"], [class*="bg-pink-"], [class*="bg-indigo-"]) {
-  background-color: color-mix(in srgb, var(--foreground) 7%, var(--background)) !important;
-}
-body :where([class*="border-[#"], [class*="border-blue-"], [class*="border-cyan-"], [class*="border-teal-"], [class*="border-emerald-"], [class*="border-green-"], [class*="border-amber-"], [class*="border-yellow-"], [class*="border-orange-"], [class*="border-red-"], [class*="border-purple-"], [class*="border-pink-"], [class*="border-indigo-"]) {
-  border-color: color-mix(in srgb, var(--foreground) 22%, transparent) !important;
-}
-body :where(button, a[role="button"], [class*="rounded"]):where([class*="bg-[#D4AF37]"], [class*="bg-blue-"], [class*="bg-cyan-"], [class*="bg-teal-"], [class*="bg-purple-"]) {
-  background: var(--foreground) !important;
-  color: var(--background) !important;
-}
-/* Single restrained highlight treatment for the hero and navigation. */
-.site-grid, .hero-bubbles, .hero-visual-halo { opacity: .16 !important; }
-.hero-bubbles, .hero-visual-halo { background: none !important; }
-.bubble, .bubble:nth-child(4n) {
-  background: var(--foreground) !important;
-  box-shadow: none !important;
-}
-.radman-callout-icon, .radman-feature-icon {
-  background: var(--foreground) !important;
-  color: var(--background) !important;
-  box-shadow: none !important;
-}
-.radman-callout-card, .radman-feature-card {
-  border-color: color-mix(in srgb, var(--foreground) 20%, transparent) !important;
-  box-shadow: 0 12px 30px rgba(0,0,0,.12) !important;
-}
-/* Admin uses the same two colors as the public site. */
-[data-admin-ui] {
-  --admin-bg: #101B2B !important;
-  --admin-panel: #101B2B !important;
-  --admin-line: rgba(244,241,232,.2) !important;
-  --admin-ink: #F4F1E8 !important;
-  --admin-muted: rgba(244,241,232,.68) !important;
-  background: #101B2B !important;
-  color: #F4F1E8 !important;
-  color-scheme: dark !important;
-}
-[data-admin-ui] aside,
-[data-admin-ui] header,
-[data-admin-ui] main,
-[data-admin-ui] main section,
-[data-admin-ui] main article,
-[data-admin-ui] main aside > div,
-[data-admin-ui] main section {
-  background: #101B2B !important;
-  color: #F4F1E8 !important;
-  border-color: rgba(244,241,232,.2) !important;
-  box-shadow: none !important;
-}
-[data-admin-ui] main :where(h1,h2,h3,h4,p,label,span,strong,small,a,button,svg) {
-  color: inherit;
-}
-[data-admin-ui] main input,
-[data-admin-ui] main textarea,
-[data-admin-ui] main select {
-  background: rgba(244,241,232,.07) !important;
-  color: #F4F1E8 !important;
-  border-color: rgba(244,241,232,.24) !important;
-}
-[data-admin-ui] main input::placeholder,
-[data-admin-ui] main textarea::placeholder {
-  color: rgba(244,241,232,.58) !important;
-}
-[data-admin-ui] main button[class*="bg-"],
-[data-admin-ui] main a[class*="bg-"] {
-  background: #F4F1E8 !important;
-  color: #101B2B !important;
-  border-color: #F4F1E8 !important;
-}
-[data-admin-ui] main [class*="text-slate-400"],
-[data-admin-ui] main [class*="text-slate-500"],
-[data-admin-ui] main [class*="text-slate-600"],
-[data-admin-ui] main [class*="text-gray-400"],
-[data-admin-ui] main [class*="text-gray-500"] {
-  color: rgba(244,241,232,.68) !important;
-}
-
-
-/* Keep legacy light-theme component overrides inside the same two-color palette. */
-html[data-theme="light"] body main,
-html[data-theme="light"] body main section,
-html[data-theme="light"] body main article,
-html[data-theme="light"] [data-site-header] {
-  background-color: #F4F1E8 !important;
-  color: #101B2B !important;
-  border-color: rgba(16,27,43,.2) !important;
-}
-html[data-theme="light"] body main [class*="bg-"] {
-  background-color: rgba(16,27,43,.055) !important;
-  background-image: none !important;
-}
-html[data-theme="light"] body main [class*="text-"],
-html[data-theme="light"] [data-site-header] :where(a,button,span,p) {
-  color: #101B2B !important;
-}
-html[data-theme="light"] body main [class*="border-"] {
-  border-color: rgba(16,27,43,.2) !important;
-}
-html[data-theme="light"] body main button[class*="bg-"],
-html[data-theme="light"] body main a[class*="bg-"] {
-  background: #101B2B !important;
-  color: #F4F1E8 !important;
-}
 
 
 /* =========================================================
-   RADMAN DESIGN SYSTEM — FINAL COLOR & TYPOGRAPHY NORMALIZATION
-   Palette: deep navy + warm ivory only. Tints are opacity steps.
+   RADMAN ICT — UNIFIED DESIGN SYSTEM
+   One brand palette, consistent typography and controls.
+   The public theme may invert; the admin workspace stays dark.
    ========================================================= */
+
 :root {
-  --radman-navy: #101B2B;
-  --radman-ivory: #F4F1E8;
-  --background: #101B2B;
-  --foreground: #F4F1E8;
-  --brand-navy: #101B2B;
-  --brand-blue: #101B2B;
-  --brand-gold: #F4F1E8;
-  --brand-cyan: #F4F1E8;
-  --brand-gray: #F4F1E8;
-  --brand-light: #F4F1E8;
+  --rd-ink: #101B2B;
+  --rd-paper: #F4F1E8;
+  --rd-ink-rgb: 16,27,43;
+  --rd-paper-rgb: 244,241,232;
+  --rd-radius-sm: 10px;
+  --rd-radius-md: 16px;
+  --rd-radius-lg: 22px;
+  --rd-control-height: 46px;
+  --rd-font-body: "IRANSans", "IRANYekan", Tahoma, Arial, sans-serif;
+  --rd-font-heading: "IRANYekan", "IRANSans", Tahoma, Arial, sans-serif;
+  --rd-ease: 180ms ease;
 }
 html, html[data-theme="dark"] {
-  color-scheme: dark !important;
-  --background: #101B2B !important;
-  --foreground: #F4F1E8 !important;
+  color-scheme: dark;
+  --background: var(--rd-ink);
+  --foreground: var(--rd-paper);
+  --rd-canvas: #101B2B;
+  --rd-surface: #162438;
+  --rd-surface-raised: #1B2B40;
+  --rd-surface-soft: rgba(244,241,232,.055);
+  --rd-text: #F4F1E8;
+  --rd-text-muted: rgba(244,241,232,.70);
+  --rd-border: rgba(244,241,232,.16);
+  --rd-border-strong: rgba(244,241,232,.28);
+  --rd-primary: #F4F1E8;
+  --rd-primary-text: #101B2B;
+  --rd-hover: rgba(244,241,232,.09);
+  --rd-focus: rgba(244,241,232,.28);
 }
 html[data-theme="light"] {
-  color-scheme: light !important;
-  --background: #F4F1E8 !important;
-  --foreground: #101B2B !important;
+  color-scheme: light;
+  --background: var(--rd-paper);
+  --foreground: var(--rd-ink);
+  --rd-canvas: #F4F1E8;
+  --rd-surface: #FFFFFF;
+  --rd-surface-raised: #FFFFFF;
+  --rd-surface-soft: rgba(16,27,43,.045);
+  --rd-text: #101B2B;
+  --rd-text-muted: rgba(16,27,43,.68);
+  --rd-border: rgba(16,27,43,.14);
+  --rd-border-strong: rgba(16,27,43,.25);
+  --rd-primary: #101B2B;
+  --rd-primary-text: #F4F1E8;
+  --rd-hover: rgba(16,27,43,.055);
+  --rd-focus: rgba(16,27,43,.22);
 }
+html { background: var(--rd-canvas); }
 html body {
-  background-color: var(--background) !important;
-  color: var(--foreground) !important;
-  font-family: "IRANSans", "IRANYekan", Tahoma, Arial, sans-serif !important;
+  min-height: 100vh;
+  background: var(--rd-canvas) !important;
+  color: var(--rd-text) !important;
+  font-family: var(--rd-font-body) !important;
+  font-size: 14px;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
 html body :where(h1,h2,h3,h4,h5,h6,.font-heading) {
-  font-family: "IRANYekan", "IRANSans", Tahoma, Arial, sans-serif !important;
-  color: inherit;
+  color: var(--rd-text);
+  font-family: var(--rd-font-heading) !important;
   font-weight: 700;
   letter-spacing: -.025em;
+  line-height: 1.55;
 }
-html body :where(p,li,label,input,textarea,select,button,a,small) {
-  font-family: "IRANSans", "IRANYekan", Tahoma, Arial, sans-serif;
+html body :where(p,li,label,small,input,textarea,select,button,a) {
+  font-family: var(--rd-font-body);
 }
-/* Dark public theme: readable ivory typography on one navy canvas. */
-html[data-theme="dark"] body :where(main,section,article,footer) {
-  color: #F4F1E8 !important;
+html body :where(p,li) { color: var(--rd-text-muted); }
+html body :where(a) { text-decoration-color: transparent; transition: color var(--rd-ease), background-color var(--rd-ease), border-color var(--rd-ease), opacity var(--rd-ease); }
+html body :where(a:hover) { text-decoration-color: currentColor; }
+::selection { background: var(--rd-text); color: var(--rd-canvas); }
+
+/* Remove the legacy multicolor accent system without flattening imagery. */
+html body :where(
+  [class*="text-[#"],[class*="text-blue-"],[class*="text-cyan-"],
+  [class*="text-teal-"],[class*="text-emerald-"],[class*="text-green-"],
+  [class*="text-amber-"],[class*="text-yellow-"],[class*="text-orange-"],
+  [class*="text-red-"],[class*="text-purple-"],[class*="text-pink-"],
+  [class*="text-indigo-"]
+) { color: inherit !important; }
+html body :where(
+  [class*="border-blue-"],[class*="border-cyan-"],[class*="border-teal-"],
+  [class*="border-emerald-"],[class*="border-green-"],[class*="border-amber-"],
+  [class*="border-yellow-"],[class*="border-orange-"],[class*="border-red-"],
+  [class*="border-purple-"],[class*="border-pink-"],[class*="border-indigo-"]
+) { border-color: var(--rd-border) !important; }
+html body :where(
+  [class*="bg-blue-"],[class*="bg-cyan-"],[class*="bg-teal-"],
+  [class*="bg-emerald-"],[class*="bg-green-"],[class*="bg-amber-"],
+  [class*="bg-yellow-"],[class*="bg-orange-"],[class*="bg-red-"],
+  [class*="bg-purple-"],[class*="bg-pink-"],[class*="bg-indigo-"]
+) { background-color: var(--rd-surface-soft) !important; background-image: none !important; }
+
+/* Site canvas and content surfaces. */
+html[data-theme="dark"] body :where(main,footer) { color: var(--rd-text); }
+html[data-theme="light"] body :where(main,footer) { color: var(--rd-text); }
+html[data-theme="light"] body :where(main section,main article,main aside) { color: var(--rd-text); }
+html[data-theme="light"] body main :where([class*="bg-[#0"],[class*="bg-[#1"],[class*="bg-[#"]) {
+  background-color: var(--rd-surface) !important;
 }
-html[data-theme="dark"] body :where(p,li,label,small) {
-  color: rgba(244,241,232,.78) !important;
+html[data-theme="light"] body main :where([class*="text-white"],[class*="text-slate-"],[class*="text-gray-"],[class*="text-[#"]) {
+  color: var(--rd-text) !important;
 }
-html[data-theme="dark"] body :where(h1,h2,h3,h4,h5,h6) {
-  color: #F4F1E8 !important;
+html[data-theme="light"] body main :where([class*="border-white"],[class*="border-[#"]) {
+  border-color: var(--rd-border) !important;
 }
-/* Light public theme: exact inverse, without washed-out gray-on-gray text. */
-html[data-theme="light"] body :where(main,section,article,footer) {
-  background-color: #F4F1E8 !important;
-  color: #101B2B !important;
+html[data-theme="dark"] body main :where([class*="bg-white/[.0"],[class*="bg-white/[.1"]) {
+  background-color: var(--rd-surface-soft);
 }
-html[data-theme="light"] body :where(h1,h2,h3,h4,h5,h6,p,li,label,small) {
-  color: #101B2B !important;
+html[data-theme="light"] body main :where([class*="bg-white/[.0"],[class*="bg-white/[.1"]) {
+  background-color: var(--rd-surface-soft);
 }
-html[data-theme="light"] body :where(main article,main section > article) {
-  border-color: rgba(16,27,43,.18) !important;
-  box-shadow: 0 12px 32px rgba(16,27,43,.06) !important;
-}
-/* Remove competing brand hues and gradients from legacy utility classes. */
-html body :where([class*="text-[#"],[class*="text-blue-"],[class*="text-cyan-"],[class*="text-teal-"],[class*="text-emerald-"],[class*="text-green-"],[class*="text-amber-"],[class*="text-yellow-"],[class*="text-orange-"],[class*="text-red-"],[class*="text-purple-"],[class*="text-pink-"],[class*="text-indigo-"]) {
-  color: inherit !important;
-}
-html[data-theme="dark"] body :where([class*="text-slate-400"],[class*="text-slate-500"],[class*="text-gray-400"],[class*="text-gray-500"]) {
-  color: rgba(244,241,232,.68) !important;
-}
-html[data-theme="light"] body :where([class*="text-white"],[class*="text-slate-"],[class*="text-gray-"],[class*="text-[#"]) {
-  color: #101B2B !important;
-}
-html body :where([class*="bg-blue-"],[class*="bg-cyan-"],[class*="bg-teal-"],[class*="bg-emerald-"],[class*="bg-green-"],[class*="bg-amber-"],[class*="bg-yellow-"],[class*="bg-orange-"],[class*="bg-red-"],[class*="bg-purple-"],[class*="bg-pink-"],[class*="bg-indigo-"]) {
-  background-color: rgba(244,241,232,.09) !important;
-  background-image: none !important;
-}
-html[data-theme="light"] body :where([class*="bg-blue-"],[class*="bg-cyan-"],[class*="bg-teal-"],[class*="bg-emerald-"],[class*="bg-green-"],[class*="bg-amber-"],[class*="bg-yellow-"],[class*="bg-orange-"],[class*="bg-red-"],[class*="bg-purple-"],[class*="bg-pink-"],[class*="bg-indigo-"]) {
-  background-color: rgba(16,27,43,.07) !important;
-}
-html body :where([class*="border-blue-"],[class*="border-cyan-"],[class*="border-teal-"],[class*="border-emerald-"],[class*="border-green-"],[class*="border-amber-"],[class*="border-yellow-"],[class*="border-orange-"],[class*="border-red-"],[class*="border-purple-"],[class*="border-pink-"],[class*="border-indigo-"]) {
-  border-color: rgba(244,241,232,.22) !important;
-}
-html[data-theme="light"] body :where([class*="border-blue-"],[class*="border-cyan-"],[class*="border-teal-"],[class*="border-emerald-"],[class*="border-green-"],[class*="border-amber-"],[class*="border-yellow-"],[class*="border-orange-"],[class*="border-red-"],[class*="border-purple-"],[class*="border-pink-"],[class*="border-indigo-"]) {
-  border-color: rgba(16,27,43,.2) !important;
-}
-/* Primary buttons are ivory on navy in both themes; secondary controls stay quiet. */
-html[data-theme="dark"] body :where(button,a[role="button"],input[type="submit"]) {
-  border-color: rgba(244,241,232,.24);
-}
-html[data-theme="dark"] body :where(button[class*="bg-[#D4AF37]"],button[class*="bg-[#E8CD79]"],button[class*="bg-blue-"],button[class*="bg-teal-"],button[class*="bg-cyan-"],a[class*="bg-[#D4AF37]"],a[class*="bg-blue-"],a[class*="bg-teal-"]) {
-  background: #F4F1E8 !important;
-  color: #101B2B !important;
-  border-color: #F4F1E8 !important;
-}
-html[data-theme="light"] body :where(button[class*="bg-[#D4AF37]"],button[class*="bg-[#E8CD79]"],button[class*="bg-blue-"],button[class*="bg-teal-"],button[class*="bg-cyan-"],a[class*="bg-[#D4AF37]"],a[class*="bg-blue-"],a[class*="bg-teal-"]) {
-  background: #101B2B !important;
-  color: #F4F1E8 !important;
-  border-color: #101B2B !important;
-}
-html body :where(button:hover,a[role="button"]:hover) {
-  filter: brightness(.94);
-}
-/* Header: no cyan/gold glows; a calm surface and clear navigation contrast. */
+
+/* Header/navigation: consistent contrast in both modes. */
 html body [data-site-header] {
-  background: rgba(16,27,43,.96) !important;
-  color: #F4F1E8 !important;
-  border-color: rgba(244,241,232,.18) !important;
-  box-shadow: 0 16px 42px rgba(16,27,43,.14) !important;
+  background: var(--rd-canvas) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
+  box-shadow: 0 14px 36px rgba(16,27,43,.12) !important;
 }
-html[data-theme="light"] body [data-site-header] {
-  background: rgba(244,241,232,.97) !important;
-  color: #101B2B !important;
-  border-color: rgba(16,27,43,.18) !important;
+html body [data-site-header] :where(a,button,span,p,b,small) { color: inherit; }
+html body [data-site-header] input {
+  background: var(--rd-surface-soft) !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border) !important;
 }
-html body [data-site-header] :where(a,button,span,p,b) { color: inherit; }
-html body [data-site-header] [class*="bg-[#00D4FF]"],
-html body [data-site-header] [class*="bg-[#D4AF37]"] {
-  background: transparent !important;
+html body [data-site-header] input::placeholder { color: var(--rd-text-muted) !important; }
+html body [data-site-header] nav { border-color: var(--rd-border) !important; }
+html body [data-site-header] nav a[aria-current="page"] { color: var(--rd-text) !important; }
+
+/* Buttons — primary, secondary, quiet and destructive controls. */
+html body :where(button,a[role="button"],input[type="submit"],input[type="button"]) {
+  min-height: 38px;
+  border-radius: var(--rd-radius-sm);
+  font-weight: 650;
+  transition: transform var(--rd-ease), background-color var(--rd-ease), color var(--rd-ease), border-color var(--rd-ease), box-shadow var(--rd-ease), opacity var(--rd-ease);
 }
-/* Admin remains dark navy with ivory text, fields and actions. */
-[data-admin-ui] {
-  background: #101B2B !important;
-  color: #F4F1E8 !important;
+html body :where(button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible) {
+  outline: 2px solid var(--rd-text) !important;
+  outline-offset: 3px;
+}
+html body :where(button:hover:not(:disabled),a[role="button"]:hover) { transform: translateY(-1px); }
+html body :where(button:disabled,input:disabled,select:disabled,textarea:disabled) { cursor: not-allowed; opacity: .48; }
+html[data-theme="dark"] body :where(button[class*="bg-[#D4AF37]"],button[class*="bg-[#E8CD79]"],button[class*="bg-blue-"],button[class*="bg-cyan-"],button[class*="bg-teal-"],a[class*="bg-[#D4AF37]"],a[class*="bg-blue-"],a[class*="bg-cyan-"],a[class*="bg-teal-"]) {
+  background: var(--rd-primary) !important; color: var(--rd-primary-text) !important; border-color: var(--rd-primary) !important; box-shadow: none !important;
+}
+html[data-theme="light"] body :where(button[class*="bg-[#D4AF37]"],button[class*="bg-[#E8CD79]"],button[class*="bg-blue-"],button[class*="bg-cyan-"],button[class*="bg-teal-"],a[class*="bg-[#D4AF37]"],a[class*="bg-blue-"],a[class*="bg-cyan-"],a[class*="bg-teal-"]) {
+  background: var(--rd-primary) !important; color: var(--rd-primary-text) !important; border-color: var(--rd-primary) !important; box-shadow: none !important;
+}
+
+/* Form controls: labels, fields, helper text, validation and placeholders. */
+html body :where(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),textarea,select) {
+  min-height: var(--rd-control-height);
+  border: 1px solid var(--rd-border) !important;
+  border-radius: var(--rd-radius-sm) !important;
+  background: var(--rd-surface) !important;
+  color: var(--rd-text) !important;
+  padding: 10px 13px;
+  font-size: 13px;
+  line-height: 1.7;
+  box-shadow: none;
+  transition: border-color var(--rd-ease), box-shadow var(--rd-ease), background-color var(--rd-ease);
+}
+html body textarea { min-height: 104px; resize: vertical; }
+html body :where(input,textarea,select)::placeholder { color: var(--rd-text-muted) !important; opacity: .78; }
+html body :where(input,textarea,select):focus {
+  border-color: var(--rd-border-strong) !important;
+  box-shadow: 0 0 0 3px var(--rd-focus) !important;
+  outline: none;
+}
+html body :where(label) { color: var(--rd-text); font-size: 12px; font-weight: 600; }
+html body :where(input[type="checkbox"],input[type="radio"]) { accent-color: var(--rd-text); }
+
+/* Tables: calm header, readable rows and subtle separators. */
+html body table { width: 100%; border-collapse: separate; border-spacing: 0; color: var(--rd-text); font-size: 12px; }
+html body :where(th,td) { padding: 12px 14px; border-bottom: 1px solid var(--rd-border); text-align: right; vertical-align: middle; }
+html body th { background: var(--rd-surface); color: var(--rd-text); font-weight: 700; white-space: nowrap; }
+html body tbody tr { background: transparent; transition: background-color var(--rd-ease); }
+html body tbody tr:hover { background: var(--rd-hover); }
+html body tbody tr:last-child td { border-bottom: 0; }
+
+/* Cards, panels, dropdowns and separators. */
+html body :where([class*="rounded-"][class*="border"]) { border-color: var(--rd-border); }
+html body :where(hr) { border-color: var(--rd-border); }
+html body :where([role="dialog"],[role="menu"],[role="listbox"]) {
+  border-color: var(--rd-border);
+  background: var(--rd-surface);
+  color: var(--rd-text);
+}
+html body :where([class*="shadow-"]) { --tw-shadow-color: rgba(16,27,43,.10); }
+
+/* Admin is a fixed dark workspace regardless of the public light/dark switch. */
+html body [data-admin-ui] {
   color-scheme: dark !important;
+  --rd-canvas: #101B2B;
+  --rd-surface: #162438;
+  --rd-surface-raised: #1B2B40;
+  --rd-surface-soft: rgba(244,241,232,.055);
+  --rd-text: #F4F1E8;
+  --rd-text-muted: rgba(244,241,232,.68);
+  --rd-border: rgba(244,241,232,.15);
+  --rd-border-strong: rgba(244,241,232,.28);
+  --rd-primary: #F4F1E8;
+  --rd-primary-text: #101B2B;
+  --rd-hover: rgba(244,241,232,.075);
+  --rd-focus: rgba(244,241,232,.2);
+  background: var(--rd-canvas) !important;
+  color: var(--rd-text) !important;
+  font-family: var(--rd-font-body) !important;
 }
-[data-admin-ui] :where(aside,header,main,main section,main article,main aside > div) {
-  background-color: #101B2B !important;
-  color: #F4F1E8 !important;
-  border-color: rgba(244,241,232,.2) !important;
-  box-shadow: none !important;
+html body [data-admin-ui] :where(aside,header,main) {
+  color: var(--rd-text);
 }
-[data-admin-ui] :where(h1,h2,h3,h4,h5,h6,p,li,label,small,span,strong,a,button) {
-  color: inherit;
+html body [data-admin-ui] aside {
+  background: #0D1726 !important;
+  border-color: var(--rd-border) !important;
 }
-[data-admin-ui] :where(input,textarea,select) {
-  background: rgba(244,241,232,.08) !important;
-  color: #F4F1E8 !important;
-  border: 1px solid rgba(244,241,232,.28) !important;
-  border-radius: 9px;
+html body [data-admin-ui] header {
+  background: rgba(16,27,43,.94) !important;
+  border-color: var(--rd-border) !important;
+  color: var(--rd-text) !important;
 }
-[data-admin-ui] :where(input,textarea)::placeholder {
-  color: rgba(244,241,232,.58) !important;
+html body [data-admin-ui] main { background: transparent !important; color: var(--rd-text) !important; }
+html body [data-admin-ui] main :where(h1,h2,h3,h4,h5,h6,strong,b) { color: var(--rd-text) !important; }
+html body [data-admin-ui] main :where(p,small,label,span,li) { color: inherit; }
+html body [data-admin-ui] main :where(.text-slate-400,.text-slate-500,.text-slate-600,.text-slate-700,.text-gray-400,.text-gray-500) { color: var(--rd-text-muted) !important; }
+html body [data-admin-ui] main :where(section,article,[class*="rounded-"][class*="border"]) {
+  border-color: var(--rd-border);
 }
-[data-admin-ui] :where(button[class*="bg-"],a[class*="bg-"]) {
-  background: #F4F1E8 !important;
-  color: #101B2B !important;
-  border-color: #F4F1E8 !important;
+html body [data-admin-ui] main :where(section,article) {
+  box-shadow: 0 8px 26px rgba(0,0,0,.10);
 }
-[data-admin-ui] :where(button[class*="border-"],a[class*="border-"]) {
-  border-color: rgba(244,241,232,.3) !important;
+html body [data-admin-ui] main :where([class*="bg-white"],[class*="bg-slate-"],[class*="bg-gray-"],[class*="bg-[#"]) {
+  background-color: var(--rd-surface) !important;
+  background-image: none !important;
 }
-[data-admin-ui] :where(button:hover,a:hover) { filter: brightness(.94); }
-[data-admin-ui] :where(svg) { color: currentColor; }
+html body [data-admin-ui] main :where([class*="text-[#"],[class*="text-blue-"],[class*="text-cyan-"],[class*="text-teal-"],[class*="text-amber-"],[class*="text-yellow-"],[class*="text-emerald-"]) {
+  color: var(--rd-text) !important;
+}
+html body [data-admin-ui] main :where(button,a[role="button"],input[type="submit"]) {
+  border-radius: 10px;
+  font-weight: 650;
+}
+html body [data-admin-ui] main :where(button[class*="bg-"],a[class*="bg-"]) {
+  background: var(--rd-primary) !important;
+  color: var(--rd-primary-text) !important;
+  border-color: var(--rd-primary) !important;
+}
+html body [data-admin-ui] main :where(button:not([class*="bg-"]),a[role="button"]:not([class*="bg-"])) {
+  background: var(--rd-surface) !important;
+  color: var(--rd-text) !important;
+  border: 1px solid var(--rd-border) !important;
+}
+html body [data-admin-ui] main :where(input:not([type="checkbox"]):not([type="radio"]),textarea,select) {
+  background: #142237 !important;
+  color: var(--rd-text) !important;
+  border-color: var(--rd-border-strong) !important;
+}
+html body [data-admin-ui] main :where(input,textarea)::placeholder { color: var(--rd-text-muted) !important; }
+html body [data-admin-ui] main :where(th) { background: #1B2B40 !important; color: var(--rd-text) !important; }
+html body [data-admin-ui] main :where(td) { color: var(--rd-text); border-color: var(--rd-border) !important; }
+html body [data-admin-ui] main :where(a:hover,button:hover:not(:disabled)) { filter: brightness(1.08); }
+html body [data-admin-ui] :where(svg) { color: currentColor; }
 
-
-/* Normalize arbitrary hex utility backgrounds too; photos and background images remain untouched. */
-html[data-theme="dark"] body main :where([class*="bg-[#"],[class*="from-[#"],[class*="via-[#"],[class*="to-[#"]) {
-  background-color: rgba(244,241,232,.055) !important;
-  background-image: none !important;
+/* The site hero retains its motion and layout, but uses the same two-tone identity. */
+html body .hero-bubbles,
+html body .hero-visual-halo { opacity: .34; }
+html body :where(.radman-feature-card,.radman-callout-card,.radman-art-label,.radman-art-mini) {
+  background-color: var(--rd-surface) !important;
+  border-color: var(--rd-border) !important;
+  color: var(--rd-text) !important;
 }
-html[data-theme="light"] body main :where([class*="bg-[#"],[class*="from-[#"],[class*="via-[#"],[class*="to-[#"]) {
-  background-color: rgba(16,27,43,.055) !important;
-  background-image: none !important;
-}
-html body main :where([class*="shadow-[0_0_"] ,[class*="shadow-[0_8px_"],[class*="shadow-[0_12px_"]) {
-  box-shadow: 0 10px 28px rgba(16,27,43,.08) !important;
-}
-html[data-theme="dark"] body main :where([class*="border-[#"]) {
-  border-color: rgba(244,241,232,.2) !important;
-}
-html[data-theme="light"] body main :where([class*="border-[#"]) {
-  border-color: rgba(16,27,43,.2) !important;
-}
-[data-admin-ui] :where([class*="bg-[#"],[class*="from-[#"],[class*="via-[#"],[class*="to-[#"]) {
-  background-color: rgba(244,241,232,.06) !important;
-  background-image: none !important;
-}
-[data-admin-ui] :where([class*="text-[#"],[class*="text-blue-"],[class*="text-teal-"],[class*="text-cyan-"],[class*="text-amber-"],[class*="text-yellow-"]) {
-  color: #F4F1E8 !important;
+html body :where(.radman-feature-card strong,.radman-callout-copy b,.radman-art-mini b) { color: var(--rd-text) !important; }
+html body :where(.radman-feature-card small,.radman-callout-copy small,.radman-art-mini small) { color: var(--rd-text-muted) !important; }
+@media (prefers-reduced-motion: reduce) {
+  html body *,html body *::before,html body *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
