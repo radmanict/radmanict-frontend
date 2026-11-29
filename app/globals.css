@@ -1609,3 +1609,30 @@ html body [data-site-header] [class*="bg-[#D4AF37]"] {
 }
 [data-admin-ui] :where(button:hover,a:hover) { filter: brightness(.94); }
 [data-admin-ui] :where(svg) { color: currentColor; }
+
+
+/* Normalize arbitrary hex utility backgrounds too; photos and background images remain untouched. */
+html[data-theme="dark"] body main :where([class*="bg-[#"],[class*="from-[#"],[class*="via-[#"],[class*="to-[#"]) {
+  background-color: rgba(244,241,232,.055) !important;
+  background-image: none !important;
+}
+html[data-theme="light"] body main :where([class*="bg-[#"],[class*="from-[#"],[class*="via-[#"],[class*="to-[#"]) {
+  background-color: rgba(16,27,43,.055) !important;
+  background-image: none !important;
+}
+html body main :where([class*="shadow-[0_0_"] ,[class*="shadow-[0_8px_"],[class*="shadow-[0_12px_"]) {
+  box-shadow: 0 10px 28px rgba(16,27,43,.08) !important;
+}
+html[data-theme="dark"] body main :where([class*="border-[#"]) {
+  border-color: rgba(244,241,232,.2) !important;
+}
+html[data-theme="light"] body main :where([class*="border-[#"]) {
+  border-color: rgba(16,27,43,.2) !important;
+}
+[data-admin-ui] :where([class*="bg-[#"],[class*="from-[#"],[class*="via-[#"],[class*="to-[#"]) {
+  background-color: rgba(244,241,232,.06) !important;
+  background-image: none !important;
+}
+[data-admin-ui] :where([class*="text-[#"],[class*="text-blue-"],[class*="text-teal-"],[class*="text-cyan-"],[class*="text-amber-"],[class*="text-yellow-"]) {
+  color: #F4F1E8 !important;
+}
