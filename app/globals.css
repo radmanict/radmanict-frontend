@@ -2707,3 +2707,44 @@ html[data-theme="light"] body main .bd-section .bd-cta-link:hover { color:#74570
 @media (prefers-reduced-motion: reduce) {
   .bd-card,.bd-card::before,.bd-card-glow,.bd-watermark { transition:none !important; }
 }
+
+/* Final homepage refinements: consistent icon contrast in both themes and full-screen hero. */
+.radman-hero {
+  height: 100vh;
+  height: 100svh;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.radman-hero-shell {
+  width: 100%;
+  flex: 1;
+  align-content: center;
+}
+.bd-section .bd-icon {
+  color: #62DCEB !important;
+  border-color: rgba(98,220,235,.30) !important;
+  background: linear-gradient(145deg,rgba(98,220,235,.13),rgba(255,255,255,.035)) !important;
+}
+.bd-section .bd-icon svg {
+  color: inherit !important;
+  stroke: currentColor;
+}
+.bd-section .bd-card:hover .bd-icon {
+  color: #A0F0F6 !important;
+  border-color: rgba(98,220,235,.52) !important;
+  background: rgba(98,220,235,.16) !important;
+}
+html[data-theme="light"] body main .bd-section .bd-icon {
+  color: #087F91 !important;
+  border-color: rgba(8,127,145,.24) !important;
+  background: linear-gradient(145deg,#E2F7F8,#F5FAFC) !important;
+  box-shadow: inset 0 1px 0 #fff,0 8px 20px rgba(8,82,102,.08) !important;
+}
+html[data-theme="light"] body main .bd-section .bd-card:hover .bd-icon {
+  color: #056779 !important;
+  border-color: rgba(8,127,145,.42) !important;
+  background: linear-gradient(145deg,#D4F1F4,#EAF8FA) !important;
+}
