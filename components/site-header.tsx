@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { fetchPublicSiteContent, type PublicMenuItem } from "@/lib/public-content";
+import { fetchPublicSiteContent, type PublicMenuItem, type PublicMenuLink } from "@/lib/public-content";
 
 type SearchResult = { title: string; excerpt: string; category: string; type: string; url: string; score?: number };
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -17,7 +17,7 @@ const links: PublicMenuItem[] = [
   { type: "link", label: "ارتباط با ما", href: "/#contact" },
 ];
 
-const serviceMenuChildren: PublicMenuItem[] = [
+const serviceMenuChildren: PublicMenuLink[] = [
   { type: "link", label: "شبکه و زیرساخت", href: "/services/network-infrastructure" },
   { type: "link", label: "امنیت و نظارت هوشمند", href: "/services/security-surveillance" },
   { type: "link", label: "توسعه نرم‌افزار و وب", href: "/services/software-web-development" },
