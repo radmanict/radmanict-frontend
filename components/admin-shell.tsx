@@ -127,7 +127,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
           <div className="radman-admin-sidebar-footer shrink-0 p-3">
             <div className="flex items-center justify-between rounded-xl border border-white/[.07] bg-white/[.035] px-3 py-3">
-              <div className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.65)]" /><span className="text-[10px] text-slate-400">اتصال امن برقرار است</span></div>
+              <div className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.65)]" /><span className="!text-[#F8FAFC] text-[10px] font-bold" style={{ color: "#F8FAFC", opacity: 1 }}>اتصال امن برقرار است</span></div>
               <button disabled={signingOut} onClick={logout} className="text-[10px] font-semibold text-slate-300 transition hover:text-white disabled:opacity-50">{signingOut ? "..." : "خروج"}</button>
             </div>
             <p className="mt-3 text-center text-[8px] tracking-[.18em] text-slate-600" dir="ltr">RADMAN ICT · ADMIN 1.2</p>
