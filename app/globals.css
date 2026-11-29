@@ -2426,3 +2426,32 @@ html body [data-site-header] .rd-primary-nav .rd-menu-link::after {
 @media(max-width:640px) {
   [data-admin-ui] .radman-admin-content { padding:10px; border-radius:10px; }
 }
+
+
+/* Dedicated menu builder controls: intentionally isolated from AdminLTE button defaults. */
+[data-admin-ui] .radman-admin-content .radman-menu-action {
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  gap:8px !important; min-height:42px !important; padding:0 16px !important;
+  border-radius:12px !important; border:1px solid transparent !important;
+  font-size:11px !important; font-weight:800 !important; line-height:1.2 !important;
+  box-shadow:0 4px 12px rgba(15,23,42,.08) !important;
+  transition:all .22s ease !important; cursor:pointer !important;
+}
+[data-admin-ui] .radman-menu-action:disabled { opacity:.4 !important; cursor:not-allowed !important; transform:none !important; }
+[data-admin-ui] .radman-menu-action-primary { color:#fff !important; background:linear-gradient(135deg,#243b53,#102438) !important; border-color:#243b53 !important; }
+[data-admin-ui] .radman-menu-action-primary:hover:not(:disabled) { background:linear-gradient(135deg,#35536f,#1b344c) !important; box-shadow:0 8px 20px rgba(16,36,56,.2) !important; transform:translateY(-2px) !important; }
+[data-admin-ui] .radman-menu-action-secondary { color:#243b53 !important; background:#fff !important; border-color:#cbd5e1 !important; }
+[data-admin-ui] .radman-menu-action-secondary:hover:not(:disabled) { color:#172b3d !important; background:#f1f5f9 !important; border-color:#64748b !important; transform:translateY(-2px) !important; }
+[data-admin-ui] .radman-menu-action-danger { color:#fff !important; background:linear-gradient(135deg,#c2413b,#922f2b) !important; border-color:#a63833 !important; }
+[data-admin-ui] .radman-menu-action-danger:hover:not(:disabled) { background:linear-gradient(135deg,#dc5149,#a8322d) !important; box-shadow:0 8px 20px rgba(153,43,39,.2) !important; transform:translateY(-2px) !important; }
+[data-admin-ui] .radman-admin-content .radman-menu-icon-action {
+  display:inline-grid !important; place-items:center !important; flex:0 0 auto !important;
+  width:40px !important; height:40px !important; padding:0 !important;
+  border-radius:12px !important; border:1px solid #dbe2ea !important;
+  background:#fff !important; color:#334155 !important;
+  box-shadow:0 3px 9px rgba(15,23,42,.07) !important; transition:all .2s ease !important;
+}
+[data-admin-ui] .radman-admin-content .radman-menu-icon-small { width:34px !important; height:34px !important; border-radius:10px !important; }
+[data-admin-ui] .radman-admin-content .radman-menu-icon-edit:hover { color:#172b3d !important; background:#edf3f8 !important; border-color:#7890a6 !important; transform:translateY(-2px) !important; }
+[data-admin-ui] .radman-admin-content .radman-menu-icon-delete { color:#b33b36 !important; border-color:#f0d0ce !important; }
+[data-admin-ui] .radman-admin-content .radman-menu-icon-delete:hover { color:#fff !important; background:#b33b36 !important; border-color:#b33b36 !important; transform:translateY(-2px) !important; }
