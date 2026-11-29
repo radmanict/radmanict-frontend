@@ -68,6 +68,15 @@ const domains = [
   },
 ] as const;
 
+const accentStyles = {
+  cyan: "hover:border-cyan-400/40 hover:bg-cyan-400/[.045] group-hover:text-cyan-200",
+  emerald: "hover:border-emerald-400/40 hover:bg-emerald-400/[.045] group-hover:text-emerald-200",
+  violet: "hover:border-violet-400/40 hover:bg-violet-400/[.045] group-hover:text-violet-200",
+  blue: "hover:border-blue-400/40 hover:bg-blue-400/[.045] group-hover:text-blue-200",
+  amber: "hover:border-amber-300/40 hover:bg-amber-300/[.045] group-hover:text-amber-100",
+  rose: "hover:border-rose-400/40 hover:bg-rose-400/[.045] group-hover:text-rose-200",
+} as const;
+
 function DomainIcon({ name }: { name: (typeof domains)[number]["icon"] }) {
   const common = {
     fill: "none",
@@ -126,7 +135,7 @@ export default function BusinessDomains() {
           {domains.map((domain) => (
             <article
               key={domain.number}
-              className={`domain-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-gradient-to-br from-white/[.045] via-white/[.02] to-transparent p-6 shadow-[0_12px_40px_rgba(0,0,0,.10)] transition duration-500 ease-out hover:-translate-y-1 hover:border-${domain.accent}-400/35 hover:shadow-[0_20px_55px_rgba(0,0,0,.28)] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : domain.number === "06" || domain.number === "07" ? "xl:col-span-6" : "xl:col-span-4"}` }
+              className={`domain-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-gradient-to-br from-white/[.045] via-white/[.02] to-transparent p-6 shadow-[0_12px_40px_rgba(0,0,0,.10)] transition duration-500 ease-out hover:-translate-y-1 ${accentStyles[domain.accent]} hover:shadow-[0_20px_55px_rgba(0,0,0,.28)] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : domain.number === "06" || domain.number === "07" ? "xl:col-span-6" : "xl:col-span-4"}` }
             >
               <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
               <div aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
