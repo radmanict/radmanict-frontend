@@ -69,6 +69,15 @@ export async function adminLogout() {
 export type MenuLink = { type: "link"; label: string; href: string };
 export type MenuCategory = { type: "category"; label: string; href: string; children: MenuLink[] };
 export type MenuItem = MenuLink | MenuCategory;
+export type MenuTrashItem = {
+  id: string;
+  deleted_at: string;
+  parent_href: string | null;
+  type: "link" | "category";
+  label: string;
+  href: string;
+  children?: MenuLink[];
+};
 
 export type SiteContent = {
   header: {
@@ -77,6 +86,7 @@ export type SiteContent = {
     logo: string;
     menu: MenuItem[];
   };
+  menu_trash: MenuTrashItem[];
   hero: {
     eyebrow: string;
     title_line1: string;
