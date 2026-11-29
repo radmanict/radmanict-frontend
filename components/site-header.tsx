@@ -54,7 +54,7 @@ export default function SiteHeader() {
   const [focused, setFocused] = useState(false);
   const [mode, setMode] = useState<"auto" | "light" | "dark">("auto");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
-  const [locale, setLocale] = useState<"fa" | "en" | "ar">("fa");
+  const [locale, setLocale] = useState<"fa" | "en">("fa");
   const quickMatches = useMemo<SearchResult[]>(() => siteLinks.flatMap((item) => {
     const own = [{ title: item.label, excerpt: "رفتن به بخش سایت", category: "دسترسی سریع", type: "menu", url: item.href }];
     const children = item.type === "category" ? item.children.map((child) => ({ title: child.label, excerpt: "زیرمجموعه " + item.label, category: item.label, type: "menu", url: child.href })) : [];
@@ -116,7 +116,7 @@ export default function SiteHeader() {
       setBrandLogo(data.header.logo);
     });
     const savedLocale = window.localStorage.getItem("radman-locale");
-    const initialLocale = savedLocale === "en" || savedLocale === "ar" ? savedLocale : "fa";
+    const initialLocale = savedLocale === "en" ? "en" : "fa";
     setLocale(initialLocale);
     document.documentElement.lang = initialLocale;
     document.documentElement.dir = initialLocale === "en" ? "ltr" : "rtl";
@@ -143,7 +143,7 @@ export default function SiteHeader() {
     return () => { active = false; window.clearInterval(timer); };
   }, []);
 
-  function changeLocale(nextLocale: "fa" | "en" | "ar") {
+  function changeLocale(nextLocale: "fa" | "en") {
     setLocale(nextLocale);
     window.localStorage.setItem("radman-locale", nextLocale);
     document.documentElement.lang = nextLocale;
@@ -204,9 +204,9 @@ export default function SiteHeader() {
 
           <div className="order-2 flex shrink-0 items-center gap-2 sm:order-none">
             <details className="rd-language-menu relative">
-              <summary aria-label="انتخاب زبان سایت" title="تغییر زبان" className={`rd-language-toggle inline-flex h-9 min-w-10 cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl border px-2 transition-all duration-200 [&::-webkit-details-marker]:hidden ${theme === "dark" ? "border-white/[.09] bg-white/[.035] text-white/80 hover:border-white/20 hover:bg-white/[.07]" : "border-slate-200/80 bg-white/70 text-slate-700 hover:border-slate-300 hover:bg-white"}`}><span className="text-[17px] leading-none">{locale === "fa" ? "🇮🇷" : locale === "en" ? "🇬🇧" : "🇸🇦"}</span><svg viewBox="0 0 24 24" className="h-3 w-3 opacity-45" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
+              <summary aria-label="انتخاب زبان سایت" title="تغییر زبان" className={`rd-language-toggle inline-flex h-9 min-w-10 cursor-pointer list-none items-center justify-center gap-1.5 rounded-xl border px-2 transition-all duration-200 [&::-webkit-details-marker]:hidden ${theme === "dark" ? "border-white/[.09] bg-white/[.035] text-white/80 hover:border-white/20 hover:bg-white/[.07]" : "border-slate-200/80 bg-white/70 text-slate-700 hover:border-slate-300 hover:bg-white"}`}><span className="text-[17px] leading-none">{locale === "fa" ? "FA" : "EN"}</span><svg viewBox="0 0 24 24" className="h-3 w-3 opacity-45" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></summary>
               <div className={`absolute left-0 top-[calc(100%+7px)] z-[90] min-w-[142px] overflow-hidden rounded-xl border p-1 shadow-xl backdrop-blur-2xl ${theme === "dark" ? "border-white/[.10] bg-[#101E30]/95" : "border-slate-200/90 bg-white/95"}`}>
-                {([{code:"fa",flag:"🇮🇷",label:"فارسی"},{code:"en",flag:"🇬🇧",label:"English"},{code:"ar",flag:"🇸🇦",label:"العربية"}] as const).map((option) => <button key={option.code} type="button" onClick={(event) => { changeLocale(option.code); event.currentTarget.closest("details")?.removeAttribute("open"); }} className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-right text-[11px] transition-colors duration-150 ${locale === option.code ? (theme === "dark" ? "bg-white/[.08] text-white" : "bg-slate-100 text-slate-900") : (theme === "dark" ? "text-white/70 hover:bg-white/[.055] hover:text-white" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900")}`}><span className="text-sm leading-none">{option.flag}</span><span className="flex-1">{option.label}</span>{locale === option.code && <span aria-hidden="true" className="text-[10px] opacity-60">✓</span>}</button>)}
+                {([{code:"fa",flag:"🇮🇷",label:"FA"},{code:"en",flag:"🇬🇧",label:"EN"}] as const).map((option) => <button key={option.code} type="button" onClick={(event) => { changeLocale(option.code); event.currentTarget.closest("details")?.removeAttribute("open"); }} className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-right text-[11px] transition-colors duration-150 ${locale === option.code ? (theme === "dark" ? "bg-white/[.08] text-white" : "bg-slate-100 text-slate-900") : (theme === "dark" ? "text-white/70 hover:bg-white/[.055] hover:text-white" : "text-slate-600 hover:bg-slate-50 hover:text-slate-900")}`}><span className="text-sm leading-none">{option.flag}</span><span className="flex-1">{option.label}</span>{locale === option.code && <span aria-hidden="true" className="text-[10px] opacity-60">✓</span>}</button>)}
               </div>
             </details>
             <button type="button" onClick={changeTheme} aria-pressed={mode !== "auto"} aria-label={`پوسته فعلی: ${mode === "auto" ? "خودکار" : mode === "light" ? "روز" : "شب"}`} title={`پوسته: ${mode === "auto" ? "خودکار" : mode === "light" ? "روز" : "شب"} (برای تغییر کلیک کنید)`} className={`rd-theme-toggle group grid h-11 w-11 place-items-center rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 ${theme === "dark" ? "border-white/10 bg-white/[.05] text-[#F2C75C] hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10" : "border-slate-200 bg-slate-100 text-[#2563A6] hover:border-blue-300 hover:bg-blue-50"}`}>
