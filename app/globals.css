@@ -1695,3 +1695,153 @@ html body [data-site-header] .rd-auth-register:hover {
   html body [data-site-header] .rd-auth-login,
   html body [data-site-header] .rd-auth-register { padding-inline: 11px !important; }
 }
+
+
+/* Header refinement: icon-only submenu control, quiet search, premium auth actions. */
+html body [data-site-header] .rd-menu-trigger,
+html[data-theme="dark"] body [data-site-header] .rd-menu-trigger {
+  width: 30px !important;
+  height: 34px !important;
+  min-height: 34px !important;
+  margin-inline-start: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: currentColor !important;
+  opacity: .68 !important;
+}
+html body [data-site-header] .rd-menu-trigger:hover,
+html[data-theme="dark"] body [data-site-header] .rd-menu-trigger:hover {
+  background: transparent !important;
+  color: #079DB8 !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+html body [data-site-header] .rd-menu-trigger svg {
+  transition: transform .24s ease, color .2s ease;
+}
+html body [data-site-header] .rd-site-search-input {
+  height: 46px !important;
+  padding-inline-start: 16px !important;
+  padding-inline-end: 46px !important;
+  border-radius: 15px !important;
+  border: 1px solid rgba(100,116,139,.19) !important;
+  background: rgba(245,248,251,.78) !important;
+  color: #17263A !important;
+  box-shadow: 0 2px 8px rgba(20,40,60,.035), inset 0 1px 0 rgba(255,255,255,.9) !important;
+  font-size: 13px !important;
+}
+html body [data-site-header] .rd-site-search-input::placeholder {
+  color: #8290A0 !important;
+  opacity: 1 !important;
+}
+html body [data-site-header] .rd-site-search-input:focus {
+  background: #FFFFFF !important;
+  border-color: rgba(7,157,184,.48) !important;
+  box-shadow: 0 0 0 3px rgba(7,157,184,.08), 0 5px 16px rgba(20,40,60,.055) !important;
+  outline: none !important;
+}
+html[data-theme="dark"] body [data-site-header] .rd-site-search-input {
+  background: rgba(255,255,255,.045) !important;
+  color: #F1F5F9 !important;
+  border-color: rgba(255,255,255,.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045) !important;
+}
+html[data-theme="dark"] body [data-site-header] .rd-site-search-input::placeholder { color: rgba(226,232,240,.42) !important; }
+html[data-theme="dark"] body [data-site-header] .rd-site-search-input:focus {
+  background: rgba(255,255,255,.075) !important;
+  border-color: rgba(66,211,235,.48) !important;
+  box-shadow: 0 0 0 3px rgba(66,211,235,.09), 0 6px 18px rgba(0,0,0,.14) !important;
+}
+html body [data-site-header] .rd-site-search-icon {
+  right: 15px !important;
+  color: #718096 !important;
+  transition: color .2s ease, transform .2s ease;
+}
+html body [data-site-header] .rd-site-search-input:focus ~ .rd-site-search-icon { color: #079DB8 !important; }
+html[data-theme="dark"] body [data-site-header] .rd-site-search-icon { color: #8EA2B7 !important; }
+html[data-theme="dark"] body [data-site-header] .rd-site-search-input:focus ~ .rd-site-search-icon { color: #55DDF4 !important; }
+
+html body [data-site-header] .rd-auth-login,
+html body [data-site-header] .rd-auth-register {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+  min-height: 42px !important;
+  border-radius: 13px !important;
+  transition: transform .22s ease, background .22s ease, border-color .22s ease, box-shadow .22s ease, color .22s ease !important;
+}
+html body [data-site-header] .rd-auth-login::before,
+html body [data-site-header] .rd-auth-register::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: linear-gradient(110deg,transparent 15%,rgba(255,255,255,.34) 48%,transparent 78%);
+  transform: translateX(-120%);
+  transition: transform .55s ease, opacity .2s ease;
+}
+html body [data-site-header] .rd-auth-login:hover,
+html body [data-site-header] .rd-auth-register:hover {
+  transform: translateY(-1px) !important;
+}
+html body [data-site-header] .rd-auth-login:hover::before,
+html body [data-site-header] .rd-auth-register:hover::before {
+  opacity: 1;
+  transform: translateX(120%);
+}
+html body [data-site-header] .rd-auth-login {
+  border: 1px solid rgba(23,38,58,.14) !important;
+  background: #FFFFFF !important;
+  color: #20364C !important;
+  box-shadow: 0 2px 7px rgba(23,38,58,.045), inset 0 1px 0 #FFFFFF !important;
+}
+html body [data-site-header] .rd-auth-login:hover {
+  border-color: rgba(7,157,184,.38) !important;
+  background: #F2FBFD !important;
+  color: #087F98 !important;
+  box-shadow: 0 5px 14px rgba(7,127,152,.10), inset 0 1px 0 #FFFFFF !important;
+}
+html[data-theme="dark"] body [data-site-header] .rd-auth-login {
+  border-color: rgba(255,255,255,.13) !important;
+  background: rgba(255,255,255,.055) !important;
+  color: #E7EDF4 !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.07) !important;
+}
+html[data-theme="dark"] body [data-site-header] .rd-auth-login:hover {
+  border-color: rgba(75,211,235,.42) !important;
+  background: rgba(39,180,205,.12) !important;
+  color: #75E4F5 !important;
+  box-shadow: 0 5px 16px rgba(0,160,190,.12), inset 0 1px 0 rgba(255,255,255,.09) !important;
+}
+html body [data-site-header] .rd-auth-register {
+  border: 1px solid rgba(7,130,157,.28) !important;
+  background: linear-gradient(135deg,#62D6E4 0%,#27B7CF 48%,#168FAF 100%) !important;
+  color: #082A3A !important;
+  box-shadow: 0 4px 12px rgba(13,145,171,.18), inset 0 1px 0 rgba(255,255,255,.58), inset 0 -1px 0 rgba(4,79,105,.12) !important;
+}
+html body [data-site-header] .rd-auth-register:hover {
+  border-color: rgba(7,130,157,.48) !important;
+  background: linear-gradient(135deg,#83E5ED 0%,#43C9DA 48%,#20A5C3 100%) !important;
+  color: #062638 !important;
+  box-shadow: 0 7px 18px rgba(13,145,171,.24), inset 0 1px 0 rgba(255,255,255,.72), inset 0 -1px 0 rgba(4,79,105,.10) !important;
+}
+html[data-theme="dark"] body [data-site-header] .rd-auth-register {
+  border-color: rgba(85,221,244,.32) !important;
+  background: linear-gradient(135deg,#78E1E9 0%,#35BDD1 48%,#168EAD 100%) !important;
+  color: #062638 !important;
+  box-shadow: 0 5px 15px rgba(0,155,190,.20), inset 0 1px 0 rgba(255,255,255,.48), inset 0 -1px 0 rgba(0,60,85,.18) !important;
+}
+html[data-theme="dark"] body [data-site-header] .rd-auth-register:hover {
+  background: linear-gradient(135deg,#A0F0F0 0%,#59D5E1 48%,#24A9C6 100%) !important;
+  box-shadow: 0 8px 20px rgba(0,170,205,.27), inset 0 1px 0 rgba(255,255,255,.62) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body [data-site-header] .rd-auth-login,
+  html body [data-site-header] .rd-auth-register,
+  html body [data-site-header] .rd-auth-login::before,
+  html body [data-site-header] .rd-auth-register::before { transition: none !important; }
+}
