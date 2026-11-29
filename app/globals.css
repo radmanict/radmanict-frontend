@@ -2748,3 +2748,18 @@ html[data-theme="light"] body main .bd-section .bd-card:hover .bd-icon {
   border-color: rgba(8,127,145,.42) !important;
   background: linear-gradient(145deg,#D4F1F4,#EAF8FA) !important;
 }
+
+
+/* The hero fills only the viewport space remaining below the complete header. */
+@media (min-width: 1024px) {
+  .radman-hero {
+    height: calc(100svh - 14.5rem);
+    min-height: 0;
+  }
+}
+@media (max-width: 1023px) {
+  .radman-hero {
+    height: auto;
+    min-height: 0;
+  }
+}
