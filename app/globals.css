@@ -1845,3 +1845,58 @@ html[data-theme="dark"] body [data-site-header] .rd-auth-register:hover {
   html body [data-site-header] .rd-auth-login::before,
   html body [data-site-header] .rd-auth-register::before { transition: none !important; }
 }
+
+
+/* Final header polish: correct RTL icon clearance, sculpted active rule,
+   and intentionally overlapping account actions. */
+html body [data-site-header] .rd-site-search-input {
+  padding-right: 3.25rem !important;
+  padding-left: 1rem !important;
+  text-indent: 0 !important;
+  direction: rtl !important;
+}
+html body [data-site-header] .rd-site-search-icon {
+  right: 1rem !important;
+  width: 22px;
+  height: 22px;
+  z-index: 2;
+}
+html body [data-site-header] .rd-site-search-input:focus + .rd-site-search-icon {
+  color: #079DB8 !important;
+}
+html body [data-site-header] .rd-auth-login {
+  position: relative !important;
+  z-index: 1 !important;
+}
+html body [data-site-header] .rd-auth-register {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-inline-start: -13px !important;
+  padding-inline-start: 20px !important;
+  box-shadow: 0 5px 16px rgba(13,145,171,.22), inset 0 1px 0 rgba(255,255,255,.62) !important;
+}
+html body [data-site-header] .rd-auth-register:hover {
+  z-index: 3 !important;
+}
+html body [data-site-header] .rd-menu-active-line {
+  height: 3px !important;
+  bottom: 1px !important;
+  background: linear-gradient(90deg, transparent 0%, #18B9D0 18%, #70E0E9 50%, #18B9D0 82%, transparent 100%) !important;
+  box-shadow: 0 0 9px rgba(24,185,208,.26), 0 1px 3px rgba(24,185,208,.18) !important;
+  transform-origin: center;
+  animation: rd-menu-line-in .28s ease-out both;
+}
+html[data-theme="light"] body [data-site-header] .rd-menu-active-line {
+  background: linear-gradient(90deg, transparent 0%, #168FA8 18%, #39BFD0 50%, #168FA8 82%, transparent 100%) !important;
+  box-shadow: 0 0 8px rgba(22,143,168,.20) !important;
+}
+@keyframes rd-menu-line-in {
+  from { opacity: 0; transform: scaleX(.55); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+@media (max-width: 640px) {
+  html body [data-site-header] .rd-auth-register { margin-inline-start: -9px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body [data-site-header] .rd-menu-active-line { animation: none !important; }
+}
