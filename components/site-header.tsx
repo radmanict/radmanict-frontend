@@ -203,7 +203,7 @@ export default function SiteHeader() {
           </div>
 
           <div className="order-2 flex shrink-0 items-center gap-2 sm:order-none">
-            <button type="button" onClick={() => changeLocale(locale === "fa" ? "en" : "fa")} aria-label={locale === "fa" ? "Switch language to English" : "تغییر زبان به فارسی"} title={locale === "fa" ? "English" : "فارسی"} className={`rd-language-toggle inline-flex h-9 items-center gap-1 rounded-xl p-1.5 transition-colors duration-200 ${theme === "dark" ? "bg-white/[.035] text-white/75 hover:bg-white/[.07]" : "bg-white/70 text-slate-600 hover:bg-white"}`}>
+            <button type="button" onClick={() => changeLocale(locale === "fa" ? "en" : "fa")} aria-label={locale === "fa" ? "Switch language to English" : "تغییر زبان به فارسی"} title={locale === "fa" ? "English" : "فارسی"} className={`rd-language-toggle inline-flex h-9 items-center gap-1 rounded-xl border-0 bg-transparent p-1.5 transition-colors duration-200 ${theme === "dark" ? "text-white/65 hover:text-white" : "text-slate-500 hover:text-slate-900"}`}>
               <span className="text-[13px] leading-none" aria-hidden="true">{locale === "fa" ? "🇬🇧" : "🇮🇷"}</span>
               <span className="text-[8px] font-medium tracking-[.04em] opacity-70">{locale === "fa" ? "EN" : "FA"}</span>
             </button>
