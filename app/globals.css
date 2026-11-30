@@ -2929,3 +2929,23 @@ html[data-theme="light"] .home-enterprise-tag { color:#526579; border-color:rgba
 @media (prefers-reduced-motion:reduce) {
   .home-enterprise-section *, .home-enterprise-section *::before, .home-enterprise-section *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
 }
+
+
+/* Enterprise homepage layout: one full-width lead panel + four equal sector cards. */
+.home-enterprise-grid { align-items:stretch; }
+.home-enterprise-feature { min-height:0; }
+.home-enterprise-card { min-height:100%; align-items:stretch; }
+.home-enterprise-card-title { min-height:3.5rem; }
+.home-enterprise-card-copy { min-height:5.25rem; }
+.home-enterprise-card-bottom { color:var(--he-cyan); border-color:var(--he-line); }
+.home-enterprise-card:hover .home-enterprise-card-bottom { color:var(--he-gold); }
+@media (min-width:1280px) {
+  .home-enterprise-card { min-height:330px; }
+}
+@media (min-width:640px) and (max-width:1279px) {
+  .home-enterprise-card { min-height:310px; }
+}
+@media (max-width:639px) {
+  .home-enterprise-card { min-height:0; }
+  .home-enterprise-card-title,.home-enterprise-card-copy { min-height:0; }
+}
