@@ -57,8 +57,8 @@ export default function AcademySection() {
             <div className="mb-5 flex items-center gap-3 text-[10px] font-bold tracking-[.22em] text-[#D4AF37]" dir="ltr">
               <span className="h-px w-8 bg-current" /> RADMAN ACADEMY <span className="text-white/30">—</span> LEARN & GROW
             </div>
-            <h2 className="keep-heading-layout max-w-[720px] text-3xl font-semibold leading-[1.55] tracking-[-.04em] text-white sm:text-4xl lg:text-[3.15rem]">
-              یادگیری هدفمند، <span className="text-[#D4B77B]">پیشرفت واقعی.</span>
+            <h2 className="academy-home-title whitespace-nowrap text-[clamp(1.15rem,3.15vw,2.65rem)] font-bold leading-[1.45] tracking-tight text-white">
+              یادگیری هدفمند، <span className="text-[#00D4FF]">پیشرفت واقعی.</span>
             </h2>
             <p className="mt-4 max-w-[640px] text-sm leading-8 text-white/60 sm:text-[15px]">
               آکادمی رادمان؛ نقطه اتصال دانش تخصصی، تجربه عملی و فرصت‌های تازه برای رشد فردی و سازمانی.
