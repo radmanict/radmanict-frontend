@@ -174,3 +174,22 @@ export async function deleteAdminService(id: string) {
     headers: token ? { "X-XSRF-TOKEN": token } : {},
   });
 }
+
+export type AdminSolution = {
+  id: string; slug: string; title: string; english_title: string; lead: string;
+  description: string; services: string[]; outcomes: string[]; icon: string;
+  enabled: boolean; sort_order: number;
+};
+export async function getAdminSolutions() {
+  return request<{data:AdminSolution[]}>("/api/v1/admin/solutions");
+}
+export async function saveAdminSolution(solution: Partial<AdminSolution> & Pick<AdminSolution,"slug"|"title"|"lead"|"description"|"services"|"outcomes">, id?:string) {
+  await csrfCookie(); const token=readCookie("XSRF-TOKEN");
+  return request<{message:string;data:AdminSolution}>(id?"/api/v1/admin/solutions/"+encodeURIComponent(id):"/api/v1/admin/solutions",{
+    method:id?"PUT":"POST",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(solution)
+  });
+}
+export async function deleteAdminSolution(id:string) {
+  await csrfCookie(); const token=readCookie("XSRF-TOKEN");
+  return request<{message:string}>("/api/v1/admin/solutions/"+encodeURIComponent(id),{method:"DELETE",headers:token?{"X-XSRF-TOKEN":token}:{}});
+}
