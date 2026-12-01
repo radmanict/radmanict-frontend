@@ -152,7 +152,7 @@ export default function ContentIndex({ kind }: { kind: ContentKind }) {
         ) : filtered.length ? (
           <div>
             {filtered.map((item, index) => (
-              <div key={item.id} className="group grid grid-cols-[28px_minmax(0,1fr)] items-center gap-3 border-t border-white/[.055] px-4 py-4 transition hover:bg-white/[.025] sm:grid-cols-[52px_minmax(0,1fr)_130px_112px] sm:gap-4 sm:px-6">
+              <div key={item.id} className="group grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-3 border-t border-white/[.055] px-4 py-4 transition hover:bg-white/[.025] sm:grid-cols-[52px_minmax(0,1fr)_130px_112px] sm:gap-4 sm:px-6">
                 <span className="text-[10px] tabular-nums text-slate-600">{String(index + 1).padStart(2, "0")}</span>
                 <Link href={basePath + "/" + item.id} className="flex min-w-0 items-center gap-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/60">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#D4AF37]/10 bg-[#D4AF37]/[.06] text-lg text-[#E8CD79]">{item.icon || "◈"}</span>
@@ -161,11 +161,11 @@ export default function ContentIndex({ kind }: { kind: ContentKind }) {
                     <span dir="ltr" className="mt-1 block truncate text-left text-[10px] text-slate-500">{item.slug}</span>
                   </span>
                 </Link>
-                <span className="col-start-2 row-start-2 mr-[52px] inline-flex w-fit items-center gap-1.5 text-[10px] sm:col-start-auto sm:row-start-auto sm:mr-0">
+                <span className="col-start-2 row-start-2 inline-flex w-fit items-center gap-1.5 text-[10px] sm:col-start-3 sm:row-start-1">
                   <i className={`h-1.5 w-1.5 rounded-full ${item.enabled ? "bg-emerald-400" : "bg-slate-500"}`}/>
                   <span className={item.enabled ? "text-emerald-300" : "text-slate-500"}>{item.enabled ? "منتشرشده" : "پیش‌نویس"}</span>
                 </span>
-                <div className="col-start-2 row-start-1 flex items-center justify-end gap-1 sm:col-start-auto sm:row-start-auto sm:justify-center">
+                <div className="col-start-3 row-start-1 flex items-center justify-end gap-1 sm:col-start-4 sm:justify-center">
                   <Link href={publicPath + item.slug} target="_blank" rel="noreferrer" title="مشاهده صفحه عمومی" aria-label={`مشاهده صفحه ${item.title}`} className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 transition hover:bg-cyan-300/10 hover:text-cyan-200"><ExternalIcon/></Link>
                   <Link href={basePath + "/" + item.id} title="ویرایش محتوا" aria-label={`ویرایش ${item.title}`} className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 transition hover:bg-[#D4AF37]/10 hover:text-[#E8CD79]"><EditIcon/></Link>
                   <button type="button" onClick={() => void remove(item)} disabled={busyId === item.id} title="حذف صفحه" aria-label={`حذف ${item.title}`} className="grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition hover:bg-rose-400/10 hover:text-rose-300 disabled:opacity-40"><TrashIcon/></button>
