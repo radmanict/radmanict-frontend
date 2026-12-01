@@ -62,7 +62,23 @@ export default function ContentIndex({ kind }: { kind: ContentKind }) {
     }
   }, [isServices]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => {
+    let active = true;
+
+    async function fetchInitialItems() {
+      try {
+        const response = isServices ? await getAdminServices() : await getAdminSolutions();
+        if (active) setItems(response.data);
+      } catch (cause) {
+        if (active) setError(cause instanceof Error ? cause.message : "دریافت اطلاعات با خطا مواجه شد.");
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void fetchInitialItems();
+    return () => { active = false; };
+  }, [isServices]);
 
   const counts = useMemo(() => ({
     all: items.length,
