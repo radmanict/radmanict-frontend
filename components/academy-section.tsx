@@ -23,18 +23,18 @@ export default function AcademySection() {
             <h2 className="text-3xl font-black leading-[1.65] text-white sm:text-4xl lg:text-5xl">دانش را به <span className="text-[#D4AF37]">مهارت</span> تبدیل کنید.</h2>
             <p className="mt-5 max-w-xl text-sm leading-8 text-white/50 sm:text-base">یادگیری هدفمند فناوری، از آموزش‌های تخصصی آنلاین تا دوره‌های ویدیویی فصل‌بندی‌شده؛ مسیری روشن برای رشد فردی و سازمانی.</p>
           </div>
-          <a href="/academy" className="inline-flex w-fit items-center gap-3 rounded-full border border-white/15 px-5 py-3 text-xs font-bold text-white/75 transition hover:border-[#D4AF37]/50 hover:text-[#E8CD79]">ورود به آکادمی <span aria-hidden="true">←</span></a>
+          <a href="#academy-courses" className="inline-flex w-fit items-center gap-3 rounded-full border border-white/15 px-5 py-3 text-xs font-bold text-white/75 transition hover:border-[#D4AF37]/50 hover:text-[#E8CD79]">ورود به آکادمی <span aria-hidden="true">←</span></a>
         </div>
 
         <div className="grid gap-4 lg:grid-cols-2">
-          <a href="/academy/online" className="group relative isolate min-h-[260px] overflow-hidden rounded-[1.7rem] border border-[#D4AF37]/20 bg-gradient-to-br from-[#1C2937] via-[#172333] to-[#101B29] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/50 hover:shadow-[0_24px_70px_rgba(0,0,0,.25)] sm:p-9">
+          <a href="#academy-courses" className="group relative isolate min-h-[260px] overflow-hidden rounded-[1.7rem] border border-[#D4AF37]/20 bg-gradient-to-br from-[#1C2937] via-[#172333] to-[#101B29] p-7 transition duration-300 hover:-translate-y-1 hover:border-[#D4AF37]/50 hover:shadow-[0_24px_70px_rgba(0,0,0,.25)] sm:p-9">
             <div aria-hidden="true" className="absolute -left-12 -top-16 -z-10 h-64 w-64 rounded-full border border-[#D4AF37]/10 transition duration-500 group-hover:scale-110" /><div aria-hidden="true" className="absolute -left-2 -top-7 -z-10 h-44 w-44 rounded-full border border-[#D4AF37]/10" />
             <div className="flex h-full flex-col justify-between gap-10">
               <div className="flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#D4AF37]/20 bg-[#D4AF37]/10 text-[#E8CD79]"><AcademyMark type="online" /></span><span className="rounded-full border border-emerald-300/20 bg-emerald-300/[.07] px-3 py-1.5 text-[10px] font-bold text-emerald-200">یادگیری تعاملی</span></div>
               <div><p className="mb-2 text-[10px] font-semibold tracking-[.22em] text-[#D4AF37]" dir="ltr">LIVE LEARNING</p><h3 className="text-2xl font-black text-white">آموزش آنلاین</h3><p className="mt-3 max-w-md text-sm leading-7 text-white/50">در کلاس‌های آنلاین شرکت کنید، با مدرس در ارتباط باشید و مهارت‌ها را در مسیر یادگیری تعاملی توسعه دهید.</p><span className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-[#E8CD79]">مشاهده کلاس‌ها <span className="transition group-hover:-translate-x-1">←</span></span></div>
             </div>
           </a>
-          <a href="/academy/video" className="group relative isolate min-h-[260px] overflow-hidden rounded-[1.7rem] border border-sky-300/15 bg-gradient-to-br from-[#172B3B] via-[#142536] to-[#101B29] p-7 transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:shadow-[0_24px_70px_rgba(0,0,0,.25)] sm:p-9">
+          <a href="#academy-courses" className="group relative isolate min-h-[260px] overflow-hidden rounded-[1.7rem] border border-sky-300/15 bg-gradient-to-br from-[#172B3B] via-[#142536] to-[#101B29] p-7 transition duration-300 hover:-translate-y-1 hover:border-sky-300/40 hover:shadow-[0_24px_70px_rgba(0,0,0,.25)] sm:p-9">
             <div aria-hidden="true" className="absolute -left-12 -top-16 -z-10 h-64 w-64 rounded-full border border-sky-300/10 transition duration-500 group-hover:scale-110" /><div aria-hidden="true" className="absolute -left-2 -top-7 -z-10 h-44 w-44 rounded-full border border-sky-300/10" />
             <div className="flex h-full flex-col justify-between gap-10">
               <div className="flex items-center justify-between"><span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-300/20 bg-sky-300/10 text-sky-200"><AcademyMark type="video" /></span><span className="rounded-full border border-sky-300/20 bg-sky-300/[.07] px-3 py-1.5 text-[10px] font-bold text-sky-200">یادگیری با زمان دلخواه</span></div>
@@ -43,9 +43,9 @@ export default function AcademySection() {
           </a>
         </div>
 
-        <div className="mb-7 mt-20 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div id="academy-courses" className="mb-7 mt-20 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div><p className="mb-3 text-[10px] font-semibold tracking-[.28em] text-[#D4AF37]" dir="ltr">CURATED FOR YOUR NEXT STEP</p><h3 className="text-2xl font-black text-white sm:text-3xl">آخرین دوره‌ها</h3><p className="mt-2 text-xs leading-6 text-white/40">منتخب آموزش‌های تخصصی آکادمی رادمان</p></div>
-          <a href="/academy/courses" className="inline-flex w-fit items-center gap-2 text-xs font-bold text-[#E8CD79] transition hover:text-white">مشاهده همه دوره‌ها <span>←</span></a>
+          <a href="#academy-courses" className="inline-flex w-fit items-center gap-2 text-xs font-bold text-[#E8CD79] transition hover:text-white">مشاهده همه دوره‌ها <span>←</span></a>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -60,7 +60,7 @@ export default function AcademySection() {
               <div className="p-5 sm:p-6">
                 <div className="flex items-center justify-between gap-3 text-[10px] text-white/45"><span>{course.format}</span><span>{course.level}</span></div>
                 <h4 className="mt-4 text-lg font-extrabold leading-8 text-white transition group-hover:text-[#E8CD79]">{course.title}</h4>
-                <div className="mt-5 flex items-center justify-between border-t border-white/[.07] pt-4"><span className="text-[11px] text-white/40">{course.lessons}</span><a href="/academy/courses" className="inline-flex items-center gap-2 text-xs font-bold text-[#E8CD79]">جزئیات دوره <span>←</span></a></div>
+                <div className="mt-5 flex items-center justify-between border-t border-white/[.07] pt-4"><span className="text-[11px] text-white/40">{course.lessons}</span><a href="#academy-courses" className="inline-flex items-center gap-2 text-xs font-bold text-[#E8CD79]">جزئیات دوره <span>←</span></a></div>
               </div>
             </article>
           ))}
