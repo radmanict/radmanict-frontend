@@ -2979,3 +2979,20 @@ html[data-theme="light"] .home-enterprise-tag { color:#526579; border-color:rgba
 @media (prefers-reduced-motion: reduce) {
   #services a, #enterprise-solutions a, #services a *, #enterprise-solutions a * { transition-duration: .01ms !important; }
 }
+
+
+/* Consistent one-line hierarchy for section and card headings site-wide. */
+main h2:not(.keep-heading-layout), main h3:not(.keep-heading-layout) {
+  font-size: clamp(.95rem, 1.55vw, 1.45rem);
+  line-height: 1.55;
+  font-weight: 750;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: -.025em;
+}
+main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
+@media (max-width: 640px) {
+  main h2:not(.keep-heading-layout) { font-size: 1rem; }
+  main h3:not(.keep-heading-layout) { font-size: .9rem; }
+}
