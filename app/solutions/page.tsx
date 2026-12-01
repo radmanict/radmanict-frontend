@@ -16,7 +16,7 @@ const stages = [
 ];
 
 export default async function SolutionsPage() {
-  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");
+  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   const apiSolutions = await fetch(apiUrl + "/api/v1/solutions", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
   const liveSectors = Array.isArray(apiSolutions?.data) ? apiSolutions.data : null;
   const visibleSectors = liveSectors ? liveSectors.map((item: any, index: number) => ({ n: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || "ENTERPRISE", title: item.title, desc: item.description, tags: item.services || [], mark: item.icon || "◈" })) : sectors;
