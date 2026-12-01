@@ -10,6 +10,7 @@ export default function PublicPageSections({ sections }: { sections?: PageSectio
         <div><span className="text-xs text-[#D4AF37]">{String(index+1).padStart(2,"0")} / RADMAN CONTENT</span><h2 className="mt-4 text-2xl font-black leading-[1.7] text-white sm:text-3xl">{section.title}</h2></div>
         <div>
           {section.type==="stats"&&<div className="mb-4"><strong className="text-5xl font-black text-cyan-200">{section.value}</strong><p className="mt-2 text-sm text-slate-400">{section.label}</p></div>}
+          {section.type==="gallery"&&section.items?.length?<div className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{section.items.map((src,i)=><img key={i} src={src} alt={section.title+" "+(i+1)} loading="lazy" className="h-48 w-full rounded-2xl object-cover"/> )}</div>:null}
           {section.type==="image"&&section.image&&<img src={section.image} alt={section.title} loading="lazy" className="mb-5 max-h-[440px] w-full rounded-2xl object-cover"/>}
           {section.body&&<p className={"text-sm leading-9 text-slate-300 "+(section.type==="quote"?"border-r-2 border-[#D4AF37] pr-5 text-lg font-semibold text-white":"")}>{section.body}</p>}
           {section.items?.length ? <ul className="mt-4 grid gap-3 sm:grid-cols-2">{section.items.map((item,i)=><li key={i} className="flex items-start gap-3 rounded-xl border border-white/[.07] bg-white/[.025] p-4 text-sm leading-7 text-slate-200"><span className="text-[#D4AF37]">✦</span>{item}</li>)}</ul>:null}
