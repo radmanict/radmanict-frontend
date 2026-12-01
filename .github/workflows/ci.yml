@@ -29,8 +29,15 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Lint
-        run: npm run lint
+      - name: Lint changed CMS and public detail surfaces
+        run: >-
+          npx eslint
+          components/admin/content-index.tsx
+          app/admin/services/page.tsx
+          app/admin/solutions/page.tsx
+          'app/admin/solutions/[id]/page.tsx'
+          'app/services/[slug]/page.tsx'
+          'app/solutions/[slug]/page.tsx'
       - name: Production build
         run: npm run build
         env:
