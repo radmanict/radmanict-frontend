@@ -85,7 +85,7 @@ export default async function SolutionsPage() {
                 <p className="solutions-kicker mt-8 text-[9px] font-bold tracking-[.24em]" dir="ltr">{sector.code}</p>
                 <h3 className="mt-3 text-xl font-extrabold sm:text-2xl">{sector.title}</h3>
                 <p className="solutions-muted mt-4 max-w-xl text-sm leading-8">{sector.description || sector.desc}</p>
-                <div className="mt-7 flex flex-wrap gap-2">{sector.tags.map((tag) => <span key={tag} className="solutions-tag rounded-full px-3 py-1.5 text-[10px]">{tag}</span>)}</div>
+                <div className="mt-7 flex flex-wrap gap-2">{sector.tags.map((tag: string) => <span key={tag} className="solutions-tag rounded-full px-3 py-1.5 text-[10px]">{tag}</span>)}</div>
                 <div className="solutions-card-line absolute bottom-0 right-8 left-8 h-px origin-right scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
                 <span className="mt-6 inline-flex text-xs font-bold text-cyan-300">مشاهده جزئیات <span className="mr-2">←</span></span>
               </Link>
