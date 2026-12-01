@@ -81,7 +81,7 @@ async function ServiceDetailContent({ params }: { params: Promise<{ slug: string
           <div className="rounded-[2rem] border border-white/10 bg-white/[.035] p-8 backdrop-blur-xl">
             <span dir="ltr" className="text-7xl font-extralight tracking-[-.08em] text-white/15">{service.number}</span>
             <p className="mt-5 text-xs leading-8 text-white/55">از شناخت نیاز تا طراحی، اجرا و پشتیبانی؛ یک مسیر یکپارچه برای زیرساخت فناوری سازمان شما.</p>
-            <Link href="/#contact" className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-[#D4AF37]">درخواست مشاوره <span>←</span></a>
+            <Link href="/#contact" className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-[#D4AF37]">درخواست مشاوره <span>←</span></Link>
           </div>
         </div>
       </div>
