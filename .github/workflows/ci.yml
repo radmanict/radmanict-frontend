@@ -46,6 +46,8 @@ jobs:
           app/academy/layout.tsx
           app/academy/page.tsx
           'app/academy/[...slug]/page.tsx'
+          'app/academy/course/[slug]/page.tsx'
+          components/academy-course-actions.tsx
           components/academy-section.tsx
       - name: Production build
         run: npm run build
