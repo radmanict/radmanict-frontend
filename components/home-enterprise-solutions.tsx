@@ -44,7 +44,6 @@ export default function HomeEnterpriseSolutions() {
               <span aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
               <div className="flex items-center justify-between gap-3">
                 <span className="home-enterprise-card-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl border text-lg transition">{item.icon}</span>
-                <span dir="ltr" className="home-enterprise-card-number text-[10px] tracking-[.16em]">{item.n}</span>
               </div>
               <div className="mt-5 flex-1">
                 <span dir="ltr" className="home-enterprise-card-en block text-[8px] font-semibold tracking-[.16em]">{item.en}</span>
