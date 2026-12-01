@@ -8,6 +8,7 @@ export default function AcademyCourseActions({ courseId, initialLikes = 42, comp
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
   const [likes, setLikes] = useState(initialLikes);
+  const [shareMessage, setShareMessage] = useState("");
 
   useEffect(() => {
     try {
@@ -36,7 +37,7 @@ export default function AcademyCourseActions({ courseId, initialLikes = 42, comp
     }
   }
 
-  const base = compact
+  async function shareCourse() {\n    const url = `${window.location.origin}/academy/course/${courseId}`;\n    try {\n      if (navigator.share) await navigator.share({ title: "دوره آکادمی رادمان", url });\n      else { await navigator.clipboard.writeText(url); setShareMessage("لینک دوره کپی شد"); }\n    } catch { setShareMessage("اشتراک‌گذاری انجام نشد"); }\n  }\n\n  const base = compact
     ? "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10px] font-bold transition"
     : "inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-extrabold transition";
 
