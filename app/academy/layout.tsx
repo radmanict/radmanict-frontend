@@ -43,7 +43,7 @@ export default function AcademyLayout({ children }: Readonly<{ children: React.R
           <div><h2 className="text-xs font-extrabold text-white">دسترسی سریع</h2><div className="mt-4 flex flex-col gap-3 text-xs text-white/55"><Link href="/academy/courses">همه دوره‌ها</Link><Link href="/academy/online">کلاس‌های آنلاین</Link><Link href="/academy/teach">همکاری با ما به‌عنوان مدرس</Link></div></div>
           <div><h2 className="text-xs font-extrabold text-white">ارتباط با آکادمی</h2><a href="mailto:academy@radmanict.ir" className="mt-4 inline-block text-xs text-[#D2A66B]" dir="ltr">academy@radmanict.ir</a><p className="mt-3 text-[10px] text-white/40">بخشی از خانواده Radman ICT</p></div>
         </div>
-        <div className="border-t border-white/10 px-5 py-5 text-center text-[10px] text-white/35">© {new Date().getFullYear()} Radman Academy. All rights reserved.</div>
+        <div className="border-t border-white/10 px-5 py-5 text-center text-[10px] text-white/35">© 2026 Radman Academy. All rights reserved.</div>
       </footer>
     </div>
   );
