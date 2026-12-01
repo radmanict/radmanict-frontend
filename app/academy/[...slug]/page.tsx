@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+export const instant = false;
+
 const pages: Record<string, { eyebrow: string; title: string; description: string; points: string[] }> = {
   courses: { eyebrow: "COURSE CATALOG", title: "دوره‌ای برای قدم بعدی مسیرت پیدا کن.", description: "دوره‌های تخصصی آکادمی در حوزه فناوری، برنامه‌نویسی، شبکه، داده و مدیریت؛ با جست‌وجو و فیلتر بر اساس سطح و شیوه یادگیری.", points: ["دوره‌های ویدیویی فصل‌بندی‌شده", "کلاس‌های آنلاین و تعاملی", "مسیرهای یادگیری تخصصی"] },
   online: { eyebrow: "LIVE LEARNING", title: "یادگیری زنده، همراه با مدرس.", description: "در کلاس‌های آنلاین شرکت کن، سؤال بپرس و با همراهی مدرس و دیگر فراگیران مهارت‌های تازه بساز.", points: ["جلسات زنده و تعاملی", "تقویم و زمان‌بندی کلاس‌ها", "ظرفیت و وضعیت ثبت‌نام"] },
