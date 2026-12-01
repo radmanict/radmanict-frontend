@@ -33,6 +33,9 @@ jobs:
         run: >-
           npx eslint
           components/admin/content-index.tsx
+          components/admin-shell.tsx
+          components/admin/editor-ui.tsx
+          'app/admin/services/[id]/page.tsx'
           app/admin/services/page.tsx
           app/admin/solutions/page.tsx
           'app/admin/solutions/[id]/page.tsx'
