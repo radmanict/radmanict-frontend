@@ -27,6 +27,20 @@ const serviceMenuChildren: PublicMenuLink[] = [
   { type: "link", label: "پشتیبانی و نگهداری IT", href: "/services/it-support-maintenance" },
 ];
 
+
+const solutionMenuChildren: PublicMenuLink[] = [
+  { type: "link", label: "شهرداری‌ها و سازمان‌های عمومی", href: "/solutions/public-sector" },
+  { type: "link", label: "شرکت‌ها و کسب‌وکارها", href: "/solutions/enterprise" },
+  { type: "link", label: "مراکز آموزشی و درمانی", href: "/solutions/education-health" },
+  { type: "link", label: "پروژه‌های زیرساختی", href: "/solutions/infrastructure-projects" },
+];
+
+function withSolutionMenu(items: PublicMenuItem[]): PublicMenuItem[] {
+  return items.map((item) => item.label === "راهکارهای سازمانی"
+    ? { type: "category", label: item.label, href: "/solutions", children: [...solutionMenuChildren, ...(item.type === "category" ? item.children.filter((child) => !solutionMenuChildren.some((solution) => solution.href === child.href)) : [])] }
+    : item);
+}
+
 function withServiceMenu(items: PublicMenuItem[]): PublicMenuItem[] {
   return items.map((item) => item.type === "category" && item.label === "خدمات"
     ? { ...item, href: "/services", children: [...serviceMenuChildren, ...item.children.filter((child) => !serviceMenuChildren.some((service) => service.href === child.href))] }
@@ -110,7 +124,7 @@ export default function SiteHeader() {
     let active = true;
     fetchPublicSiteContent().then((data) => {
       if (!active || !data?.header) return;
-      setSiteLinks(withServiceMenu(data.header.menu));
+      setSiteLinks(withSolutionMenu(withServiceMenu(data.header.menu)));
       setBrandName(data.header.brand_name);
       setBrandSubtitle(data.header.brand_subtitle);
       setBrandLogo(data.header.logo);
@@ -226,8 +240,8 @@ export default function SiteHeader() {
                 <button type="button" aria-label={"نمایش زیرمنوی " + item.label} aria-haspopup="true" className="rd-nav-chevron" >
                   <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-[850ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/menu:rotate-180 group-focus-within/menu:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                 </button>
-                {item.children.length > 0 && <div className={"invisible absolute right-0 top-full z-[70] min-w-[230px] translate-y-2 rounded-2xl border p-2 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-300 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 " + (theme === "dark" ? "border-white/10 bg-[#101E30]/[.97]" : "border-slate-200 bg-white/[.98]")}>
-                  {item.children.map((child, childIndex) => <a key={"child-" + index + "-" + childIndex} href={child.href} className={"block rounded-xl px-3 py-3 text-[12px] transition-colors duration-200 " + (theme === "dark" ? "text-white/75 hover:bg-white/[.06] hover:text-[#69DCEB]" : "text-slate-700 hover:bg-slate-100 hover:text-[#087F9E]")}>{child.label}<span className="float-left opacity-40">↖</span></a>)}
+                {item.children.length > 0 && <div className={"invisible absolute right-0 top-full z-[70] min-w-[230px] translate-y-2 rounded-2xl border p-2 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 " + (theme === "dark" ? "border-white/10 bg-[#101E30]/[.97]" : "border-slate-200 bg-white/[.98]")}>
+                  {item.children.map((child, childIndex) => <a key={"child-" + index + "-" + childIndex} href={child.href} className={"block rounded-xl px-3 py-3 text-[12px] transition-all duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] " + (theme === "dark" ? "text-white/75 hover:bg-white/[.06] hover:text-[#69DCEB]" : "text-slate-700 hover:bg-slate-100 hover:text-[#087F9E]")}>{child.label}<span className="float-left opacity-40">↖</span></a>)}
                 </div>}
               </div>
             );
