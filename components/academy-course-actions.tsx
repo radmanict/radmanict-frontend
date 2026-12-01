@@ -48,6 +48,7 @@ export default function AcademyCourseActions({ courseId, initialLikes = 42, comp
   }
 
   async function shareCourse() {
+    setShared(true);
     const url = `${window.location.origin}/academy/course/${courseId}`;
     try {
       if (navigator.share) await navigator.share({ title: "دوره آکادمی رادمان", url });
@@ -68,7 +69,7 @@ export default function AcademyCourseActions({ courseId, initialLikes = 42, comp
       <button type="button" aria-pressed={saved} aria-label={saved ? "حذف از نشان‌شده‌ها" : "ذخیره دوره"} title={saved ? "ذخیره‌شده" : "ذخیره دوره"} onClick={() => toggleList("radman-academy-saved")} className={button + (compact ? " " + buttonSmall : "") + (saved ? " border-[#9B6A2D]/30 bg-[#F4EEE5] text-[#9B6A2D]" : " border-[#171918]/10 bg-white text-[#7D8782] hover:border-[#9B6A2D]/40 hover:text-[#9B6A2D]")}>
         <BookmarkIcon active={saved}/><span className="sr-only">ذخیره دوره</span>
       </button>
-      <button type="button" aria-label="اشتراک‌گذاری دوره" title="اشتراک‌گذاری" onClick={shareCourse} className={button + (compact ? " " + buttonSmall : "") + (shared ? " border-[#9B6A2D]/30 bg-[#F4EEE5] text-[#9B6A2D]" : " border-[#171918]/10 bg-white text-[#7D8782] hover:border-[#9B6A2D]/40 hover:text-[#9B6A2D]")}>
+      <button type="button" aria-pressed={shared} aria-label={shared ? "لینک دوره به اشتراک گذاشته شد" : "اشتراک‌گذاری دوره"} title={shared ? "اشتراک‌گذاری انجام شد" : "اشتراک‌گذاری"} onClick={shareCourse} className={button + (compact ? " " + buttonSmall : "") + (shared ? " border-[#9B6A2D]/30 bg-[#F4EEE5] text-[#9B6A2D]" : " border-[#171918]/10 bg-white text-[#7D8782] hover:border-[#9B6A2D]/40 hover:text-[#9B6A2D]")}>
         <ShareIcon active={shared}/><span className="sr-only">اشتراک‌گذاری</span>
       </button>
       {shareMessage && <span role="status" className="text-[10px] text-[#8A5E29]">{shareMessage}</span>}
