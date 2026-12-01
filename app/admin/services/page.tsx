@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { deleteAdminService, getAdminServices, saveAdminService, type AdminService } from "@/lib/admin-api";
 
-const blank = { slug: "", title: "", english_title: "", description: "", icon: "✧", enabled: true };
+const blank = { slug: "", title: "", english_title: "", description: "", lead: "", content: "", features: [] as string[], outcomes: [] as string[], seo_title: "", seo_description: "", icon: "✧", enabled: true };
 const inputClass = "mt-2 w-full rounded-xl border border-white/10 bg-[#0B1726] px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-[#D4AF37]/60 focus:ring-2 focus:ring-[#D4AF37]/10";
 
 export default function AdminServicesPage() {
@@ -26,7 +26,7 @@ export default function AdminServicesPage() {
 
   function startEdit(item: AdminService) {
     setEditing(item.id);
-    setDraft({ slug: item.slug, title: item.title, english_title: item.english_title || "", description: item.description, icon: item.icon || "✧", enabled: item.enabled });
+    setDraft({ slug: item.slug, title: item.title, english_title: item.english_title || "", description: item.description, lead: item.lead || "", content: item.content || "", features: item.features || [], outcomes: item.outcomes || [], seo_title: item.seo_title || "", seo_description: item.seo_description || "", icon: item.icon || "✧", enabled: item.enabled });
     setNotice("");
   }
   function reset() { setEditing(null); setDraft(blank); }
@@ -49,7 +49,7 @@ export default function AdminServicesPage() {
 
   async function toggle(item: AdminService) {
     try {
-      await saveAdminService({ slug: item.slug, title: item.title, english_title: item.english_title, description: item.description, icon: item.icon, enabled: !item.enabled, sort_order: item.sort_order }, item.id);
+      await saveAdminService({ slug: item.slug, title: item.title, english_title: item.english_title, description: item.description, lead:item.lead, content:item.content, features:item.features, outcomes:item.outcomes, seo_title:item.seo_title, seo_description:item.seo_description, icon: item.icon, enabled: !item.enabled, sort_order: item.sort_order }, item.id);
       await refresh();
     } catch (e) { setError(e instanceof Error ? e.message : "تغییر وضعیت انجام نشد."); }
   }
@@ -80,6 +80,12 @@ export default function AdminServicesPage() {
           <label className="block text-[11px] font-semibold text-slate-300">شناسه انگلیسی (Slug)<input required pattern="[A-Za-z0-9-]+" maxLength={100} dir="ltr" value={draft.slug} onChange={e => setDraft(v => ({...v,slug:e.target.value.toLowerCase()}))} className={inputClass} placeholder="network-infrastructure" /></label>
           <label className="block text-[11px] font-semibold text-slate-300">عنوان انگلیسی<input maxLength={120} dir="ltr" value={draft.english_title} onChange={e => setDraft(v => ({...v,english_title:e.target.value}))} className={inputClass} /></label>
           <label className="block text-[11px] font-semibold text-slate-300">توضیحات<textarea required maxLength={1000} rows={4} value={draft.description} onChange={e => setDraft(v => ({...v,description:e.target.value}))} className={inputClass + " resize-y leading-7"} /></label>
+          <label className="block text-[11px] font-semibold text-slate-300">تیتر اصلی صفحه تخصص<input maxLength={300} value={draft.lead} onChange={e => setDraft(v => ({...v,lead:e.target.value}))} className={inputClass} /></label>
+          <label className="block text-[11px] font-semibold text-slate-300">محتوای تفصیلی صفحه<textarea rows={5} maxLength={3000} value={draft.content} onChange={e => setDraft(v => ({...v,content:e.target.value}))} className={inputClass + " resize-y leading-7"} /></label>
+          <label className="block text-[11px] font-semibold text-slate-300">ویژگی‌ها و خدمات (هر مورد در یک خط)<textarea rows={4} value={draft.features.join("\\n")} onChange={e => setDraft(v => ({...v,features:e.target.value.split("\\n").map(x=>x.trim()).filter(Boolean)}))} className={inputClass + " resize-y leading-7"} /></label>
+          <label className="block text-[11px] font-semibold text-slate-300">دستاوردها (هر مورد در یک خط)<textarea rows={3} value={draft.outcomes.join("\\n")} onChange={e => setDraft(v => ({...v,outcomes:e.target.value.split("\\n").map(x=>x.trim()).filter(Boolean)}))} className={inputClass + " resize-y leading-7"} /></label>
+          <label className="block text-[11px] font-semibold text-slate-300">عنوان SEO<input maxLength={160} value={draft.seo_title} onChange={e => setDraft(v => ({...v,seo_title:e.target.value}))} className={inputClass} /></label>
+          <label className="block text-[11px] font-semibold text-slate-300">توضیحات SEO<textarea rows={2} maxLength={320} value={draft.seo_description} onChange={e => setDraft(v => ({...v,seo_description:e.target.value}))} className={inputClass + " leading-7"} /></label>
           <label className="block text-[11px] font-semibold text-slate-300">آیکون<input maxLength={12} value={draft.icon} onChange={e => setDraft(v => ({...v,icon:e.target.value}))} className={inputClass} /></label>
           <label className="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" checked={draft.enabled} onChange={e => setDraft(v => ({...v,enabled:e.target.checked}))} className="h-4 w-4 accent-[#D4AF37]" />نمایش در وب‌سایت</label>
           <div className="flex gap-2 pt-2"><button disabled={saving} className="flex-1 rounded-xl bg-[#D4AF37] px-4 py-3 text-xs font-black text-[#101820] disabled:opacity-50">{saving ? "در حال ذخیره..." : editing ? "ثبت تغییرات" : "افزودن خدمت"}</button>{editing && <button type="button" onClick={reset} className="rounded-xl border border-white/10 px-4 py-3 text-xs text-slate-300">انصراف</button>}</div>
