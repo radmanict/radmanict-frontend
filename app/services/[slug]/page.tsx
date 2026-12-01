@@ -81,7 +81,7 @@ async function ServiceDetailContent({ params }: { params: Promise<{ slug: string
           <div className="rounded-[2rem] border border-white/10 bg-white/[.035] p-8 backdrop-blur-xl">
             <span dir="ltr" className="text-7xl font-extralight tracking-[-.08em] text-white/15">{service.number}</span>
             <p className="mt-5 text-xs leading-8 text-white/55">از شناخت نیاز تا طراحی، اجرا و پشتیبانی؛ یک مسیر یکپارچه برای زیرساخت فناوری سازمان شما.</p>
-            <a href="/#contact" className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-[#D4AF37]">درخواست مشاوره <span>←</span></a>
+            <Link href="/#contact" className="mt-7 inline-flex items-center gap-3 text-sm font-bold text-[#D4AF37]">درخواست مشاوره <span>←</span></a>
           </div>
         </div>
       </div>
@@ -90,7 +90,7 @@ async function ServiceDetailContent({ params }: { params: Promise<{ slug: string
       <div><p dir="ltr" className="mb-4 text-[10px] font-bold tracking-[.3em] text-[#D4AF37]">WHAT WE DELIVER</p><h2 className="text-3xl font-bold leading-[1.7]">خدمات این حوزه</h2><p className="mt-5 text-sm leading-8 text-white/45">راهکارها متناسب با مقیاس، اولویت‌ها و الزامات عملیاتی هر مجموعه انتخاب و اجرا می‌شوند.</p></div>
       <div className="grid gap-3 sm:grid-cols-2">{service.items.map((item: string,index: number)=><div key={item} className="flex min-h-28 items-start gap-4 rounded-2xl border border-white/[.09] bg-white/[.025] p-5 transition hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-cyan-300/[.04]"><span dir="ltr" className="pt-1 text-xs text-[#D4AF37]">0{index+1}</span><p className="text-sm font-semibold leading-8 text-white/80">{item}</p></div>)}</div>
     </section>
-    <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8"><div className="rounded-[2rem] border border-[#D4AF37]/20 bg-gradient-to-l from-[#172637] to-[#101a29] p-8 sm:p-12"><p dir="ltr" className="text-[10px] font-bold tracking-[.3em] text-[#D4AF37]">THE RADMAN APPROACH</p><h2 className="mt-5 text-2xl font-bold">نتیجه‌ای که دنبال می‌کنیم</h2><p className="mt-4 text-sm leading-8 text-white/65">{service.outcome}</p><a href="/#contact" className="mt-8 inline-flex rounded-full bg-[#D4AF37] px-6 py-3 text-sm font-bold text-[#101820] transition hover:bg-[#efd477]">شروع گفتگو با رادمان</a></div></section>
+    <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8"><div className="rounded-[2rem] border border-[#D4AF37]/20 bg-gradient-to-l from-[#172637] to-[#101a29] p-8 sm:p-12"><p dir="ltr" className="text-[10px] font-bold tracking-[.3em] text-[#D4AF37]">THE RADMAN APPROACH</p><h2 className="mt-5 text-2xl font-bold">نتیجه‌ای که دنبال می‌کنیم</h2><p className="mt-4 text-sm leading-8 text-white/65">{service.outcome}</p><Link href="/#contact" className="mt-8 inline-flex rounded-full bg-[#D4AF37] px-6 py-3 text-sm font-bold text-[#101820] transition hover:bg-[#efd477]">شروع گفتگو با رادمان</Link></div></section>
     <PublicPageSections sections={service.page_sections} />
     <footer className="border-t border-white/10 px-5 py-8 text-center text-xs text-white/35">© <CurrentYear /> Radman ICT — شرکت توسعه فناوری رادمان ایرانیان</footer>
   </main>;
