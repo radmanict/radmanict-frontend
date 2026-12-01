@@ -1,60 +1,57 @@
 import Link from "next/link";
 
-const promos = [
-  { id: "01", type: "featured", eyebrow: "FEATURED COURSES", title: "مهارتت را به سطح بعدی ببر.", text: "دوره‌های تخصصی و پروژه‌محور رادمان؛ از برنامه‌نویسی و هوش مصنوعی تا شبکه و مدیریت فناوری.", href: "/academy/courses", action: "کشف دوره‌های آموزشی", tag: "دوره‌های منتخب", icon: "play" },
-  { id: "02", type: "instructor", eyebrow: "BECOME AN INSTRUCTOR", title: "مدرس آکادمی رادمان شو.", text: "تجربه و تخصصت را به یک فرصت حرفه‌ای تبدیل کن؛ درخواست همکاری ثبت کن تا پس از ارزیابی، مسیر انتشار دوره‌ات آغاز شود.", href: "/academy/teach", action: "درخواست همکاری مدرس", tag: "ویژه متخصصان", icon: "cap" },
-  { id: "03", type: "live", eyebrow: "LIVE LEARNING", title: "در کلاس، فقط تماشاچی نباش.", text: "در کلاس‌های آنلاین تعاملی شرکت کن، سؤال بپرس و با راهنمایی مدرس پیش برو.", href: "/academy/online", action: "مشاهده آموزش آنلاین", tag: "تعامل زنده", icon: "live" },
-  { id: "04", type: "enterprise", eyebrow: "CORPORATE ACADEMY", title: "توسعه مهارت در مقیاس سازمان.", text: "برای تیم و سازمان خود مسیر آموزشی اختصاصی، محتوای هدفمند و برنامه توانمندسازی طراحی کنید.", href: "/academy/corporate", action: "درخواست آموزش سازمانی", tag: "ویژه سازمان‌ها", icon: "building" },
+const programs = [
+  { id: "01", kind: "courses", eyebrow: "LEARN WITH RADMAN", title: "یادگیری عمیق؛ برای کار واقعی.", description: "دوره‌های تخصصی و پروژه‌محور در برنامه‌نویسی، هوش مصنوعی، شبکه و مدیریت فناوری.", href: "/academy/courses", link: "مشاهده دوره‌ها", icon: "↗", featured: true },
+  { id: "02", kind: "instructors", eyebrow: "TEACH WITH US", title: "دانشت را به تجربه‌ای ماندگار تبدیل کن.", description: "اگر در حوزه تخصصی خود تجربه داری، برای تدریس و انتشار دوره در آکادمی رادمان درخواست همکاری ثبت کن.", href: "/academy/teach", link: "همکاری به‌عنوان مدرس", icon: "＋" },
+  { id: "03", kind: "live", eyebrow: "LIVE CLASSROOM", title: "آموزش زنده و تعاملی", description: "در کلاس‌های آنلاین شرکت کن؛ بپرس، تمرین کن و همراه مدرس پیش برو.", href: "/academy/online", link: "برنامه کلاس‌ها", icon: "↗" },
+  { id: "04", kind: "enterprise", eyebrow: "FOR ORGANIZATIONS", title: "یادگیری متناسب با سازمان شما", description: "مسیرهای آموزشی اختصاصی برای توسعه مهارت و توانمندسازی تیم‌ها.", href: "/academy/corporate", link: "راهکارهای سازمانی", icon: "↗" },
 ];
-
-function PromoIcon({ name }: { name: string }) {
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.65, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
-  if (name === "play") return <svg viewBox="0 0 24 24" className="h-6 w-6" {...common}><rect x="3" y="4" width="18" height="16" rx="4"/><path d="m10 8 6 4-6 4V8Z" fill="currentColor" stroke="none"/></svg>;
-  if (name === "cap") return <svg viewBox="0 0 24 24" className="h-6 w-6" {...common}><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M21.5 9v6"/></svg>;
-  if (name === "live") return <svg viewBox="0 0 24 24" className="h-6 w-6" {...common}><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9ZM7 2v3M17 2v3"/></svg>;
-  return <svg viewBox="0 0 24 24" className="h-6 w-6" {...common}><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M8 9h.01M16 9h.01M8 12h.01M16 12h.01"/></svg>;
-}
 
 export default function AcademySection() {
   return (
-    <section id="academy" dir="rtl" className="relative isolate overflow-hidden border-y border-white/[.08] bg-[#080F19] py-20 text-white sm:py-28 lg:py-32">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 82% 14%, rgba(196,154,101,.2), transparent 34%), radial-gradient(ellipse at 8% 92%, rgba(32,94,126,.19), transparent 38%)" }} />
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.07]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.2) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.2) 1px, transparent 1px)", backgroundSize: "52px 52px", maskImage: "linear-gradient(to bottom, black, transparent 92%)" }} />
-      <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div className="max-w-3xl">
-            <div className="mb-5 flex items-center gap-3 text-[10px] font-black tracking-[.24em] text-[#D2AD7D]" dir="ltr"><span className="h-px w-9 bg-[#D2AD7D]"/> RADMAN ACADEMY <span className="text-white/25">/</span> LEARN · BUILD · LEAD</div>
-            <h2 className="text-3xl font-black leading-[1.7] tracking-tight sm:text-4xl lg:text-[3.15rem]">دانش، سرمایه‌ای برای <span className="bg-gradient-to-l from-[#E8CDA9] to-[#B58149] bg-clip-text text-transparent">ساختن آینده.</span></h2>
-            <p className="mt-4 max-w-2xl text-sm leading-8 text-[#A7B0B9] sm:text-[15px]">آکادمی رادمان؛ پیوند آموزش تخصصی، تجربه حرفه‌ای و فرصت رشد. چه به‌دنبال یادگیری باشی، چه بخواهی آموزش بدهی یا توانمندی تیم سازمانت را توسعه دهی.</p>
+    <section id="academy" dir="rtl" className="academy-home relative isolate overflow-hidden bg-[#0B1118] py-20 text-white sm:py-24 lg:py-28">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(ellipse at 82% 18%, rgba(181,137,83,.12), transparent 36%), linear-gradient(115deg, transparent 48%, rgba(255,255,255,.018) 48.1%, transparent 48.3%)" }}/>
+      <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+        <div className="flex flex-col justify-between gap-7 border-b border-white/[.12] pb-9 lg:flex-row lg:items-end lg:pb-11">
+          <div className="max-w-[760px]">
+            <div className="mb-5 flex items-center gap-3 text-[9px] font-bold tracking-[.25em] text-[#C6A477]" dir="ltr"><span className="h-px w-8 bg-[#C6A477]"/> RADMAN ACADEMY</div>
+            <h2 className="keep-heading-layout max-w-[700px] text-3xl font-semibold leading-[1.65] tracking-[-.04em] text-white sm:text-4xl lg:text-[3.25rem]">دانش را به <span className="text-[#C6A477]">توانمندی</span> تبدیل کنید.</h2>
+            <p className="mt-4 max-w-[620px] text-[13px] leading-8 text-[#A3ADB7] sm:text-sm">فضایی برای یادگیری تخصصی، انتقال تجربه و رشد حرفه‌ای؛ برای افراد و سازمان‌هایی که به آینده فکر می‌کنند.</p>
           </div>
-          <Link href="/academy" className="group inline-flex w-fit shrink-0 items-center gap-4 rounded-full border border-[#D2AD7D]/45 bg-[#D2AD7D] px-6 py-3.5 text-xs font-extrabold text-[#171918] shadow-[0_12px_40px_rgba(155,106,45,.18)] transition hover:-translate-y-1 hover:bg-[#E8CDA9]">ورود به آکادمی مستقل <span className="text-lg transition group-hover:-translate-x-1">←</span></Link>
+          <Link href="/academy" className="group inline-flex w-fit items-center gap-5 border-b border-[#C6A477]/60 pb-3 text-xs font-bold text-[#E1C49B] transition hover:border-white hover:text-white">ورود به آکادمی <span className="text-lg transition-transform group-hover:-translate-x-1">←</span></Link>
         </div>
 
-        <div className="mt-12 grid gap-4 lg:grid-cols-12">
-          {promos.map((item) => (
-            <Link key={item.id} href={item.href} className={`group relative flex min-h-[285px] flex-col overflow-hidden rounded-[26px] border p-6 transition duration-500 hover:-translate-y-1.5 sm:p-8 ${item.type === "featured" ? "border-[#D2AD7D]/35 bg-gradient-to-br from-[#29271F] via-[#1B2226] to-[#111A25] lg:col-span-6" : "border-white/[.09] bg-[#111C29]/80 hover:border-[#D2AD7D]/45 hover:bg-[#172433] lg:col-span-2"}`}>
-              <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full border border-white/[.06] transition duration-700 group-hover:scale-125 group-hover:border-[#D2AD7D]/25"/>
-              {item.type === "featured" && <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 h-40 w-2/3 opacity-30" style={{ background: "radial-gradient(ellipse at bottom left, rgba(210,173,125,.42), transparent 70%)" }}/>}
+        <div className="mt-8 grid gap-3 lg:grid-cols-12 lg:gap-4">
+          {programs.map((item) => (
+            <Link key={item.id} href={item.href} className={`academy-home-card group relative flex min-h-[220px] flex-col justify-between overflow-hidden border border-white/[.10] p-6 transition duration-500 hover:border-[#C6A477]/55 sm:p-8 ${item.featured ? "min-h-[330px] bg-[#171F27] lg:col-span-7 lg:row-span-2 lg:min-h-[465px] lg:p-10" : "bg-[#101922] lg:col-span-5"}`}>
+              {item.featured && <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-[390px] w-[390px] rounded-full border border-[#C6A477]/10 transition duration-700 group-hover:scale-105"/ >}
+              {item.featured && <div aria-hidden="true" className="pointer-events-none absolute -left-5 top-8 select-none text-[170px] font-black leading-none tracking-[-.12em] text-white/[.025] sm:text-[230px]" dir="ltr">RA</div>}
               <div className="relative flex items-center justify-between gap-3">
-                <span className="text-[9px] font-black tracking-[.17em] text-[#D2AD7D]" dir="ltr">{item.eyebrow}</span>
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-white/10 bg-white/[.045] text-[#DCC09A] transition duration-300 group-hover:border-[#D2AD7D]/45 group-hover:bg-[#D2AD7D] group-hover:text-[#171918]"><PromoIcon name={item.icon}/></span>
+                <span className="text-[9px] font-bold tracking-[.2em] text-[#C6A477]" dir="ltr">{item.eyebrow}</span>
+                <span className="text-[11px] font-medium text-white/35" dir="ltr">{item.id} / 04</span>
               </div>
-              <div className="relative mt-auto pt-9">
-                <span className="inline-flex rounded-full border border-white/10 bg-white/[.04] px-2.5 py-1 text-[9px] font-bold text-white/55">{item.tag}</span>
-                <span className="mr-2 text-[9px] font-bold text-white/25" dir="ltr">{item.id} / 04</span>
-                <h3 className={`mt-4 font-black leading-[1.8] text-white ${item.type === "featured" ? "text-2xl sm:text-[27px]" : "text-lg"}`}>{item.title}</h3>
-                <p className="mt-2 text-[11px] leading-7 text-[#A7B0B9]">{item.text}</p>
-                <div className="mt-6 flex items-center gap-2 text-[11px] font-extrabold text-[#DCC09A]">{item.action}<span className="transition group-hover:-translate-x-1">←</span></div>
+              <div className="relative mt-12 max-w-[580px] lg:mt-auto">
+                <h3 className={`keep-heading-layout font-semibold leading-[1.8] tracking-[-.025em] text-white ${item.featured ? "text-2xl sm:text-3xl lg:text-[2.15rem]" : "text-lg sm:text-xl"}`}>{item.title}</h3>
+                <p className="mt-3 max-w-[520px] text-[11px] leading-7 text-[#A5AFB8] sm:text-xs sm:leading-8">{item.description}</p>
+                <div className="mt-7 flex items-center justify-between border-t border-white/[.10] pt-4 text-[11px] font-semibold text-[#D8B88C]">
+                  <span>{item.link}</span><span className="text-base transition-transform duration-300 group-hover:-translate-x-1">{item.icon}</span>
+                </div>
               </div>
             </Link>
           ))}
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[.08] bg-white/[.025] px-5 py-4 sm:px-7">
-          <div className="flex flex-wrap items-center gap-x-7 gap-y-3 text-[10px] font-semibold text-[#A7B0B9]"><span><b className="ml-2 text-[#D2AD7D]">01</b> دوره‌های ویدیویی فصل‌بندی‌شده</span><span><b className="ml-2 text-[#D2AD7D]">02</b> آموزش زنده و آنلاین</span><span><b className="ml-2 text-[#D2AD7D]">03</b> فرصت تدریس و همکاری</span><span><b className="ml-2 text-[#D2AD7D]">04</b> آموزش اختصاصی سازمانی</span></div>
-          <span className="text-[9px] font-bold tracking-[.18em] text-white/30" dir="ltr">A PLACE TO GROW</span>
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 text-[9px] font-medium text-white/40">
+          <span>آموزش ویدیویی فصل‌بندی‌شده <span className="mx-2 text-[#C6A477]">/</span> کلاس آنلاین <span className="mx-2 text-[#C6A477]">/</span> همکاری مدرس <span className="mx-2 text-[#C6A477]">/</span> آموزش سازمانی</span>
+          <span className="tracking-[.2em]" dir="ltr">LEARN · SHARE · GROW</span>
         </div>
       </div>
+      <style>{`
+        .academy-home-card { box-shadow: inset 0 1px 0 rgba(255,255,255,.025); }
+        .academy-home-card:hover { background-color: #18232d; transform: translateY(-3px); }
+        .academy-home-card:focus-visible { outline: 2px solid #C6A477; outline-offset: 4px; }
+        @media (prefers-reduced-motion: reduce) { .academy-home-card { transition-duration: .01ms !important; } }
+      `}</style>
     </section>
   );
 }
