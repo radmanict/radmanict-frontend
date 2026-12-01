@@ -141,7 +141,7 @@ export async function updateSiteContent(content: SiteContent) {
 }
 
 
-export type PageSection = { id:string; type:"text"|"list"|"stats"|"image"|"quote"|"cta"; eyebrow?:string; title:string; body?:string; items?:string[]; image?:string; value?:string; label?:string; button_label?:string; button_href?:string; };
+export type PageSection = { id:string; type:"text"|"list"|"stats"|"image"|"gallery"|"quote"|"cta"; eyebrow?:string; title:string; body?:string; items?:string[]; image?:string; value?:string; label?:string; button_label?:string; button_href?:string; };
 
 export type AdminService = {
   id: string;
