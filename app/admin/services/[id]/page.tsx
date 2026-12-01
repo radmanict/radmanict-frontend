@@ -2,7 +2,7 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import {useParams,useRouter} from "next/navigation";
-import {getAdminServices,saveAdminService,type AdminService} from "@/lib/admin-api";
+import {getAdminServices,saveAdminService} from "@/lib/admin-api";
 import PageBuilder,{type PageSection} from "@/components/admin/page-builder";
 const blank={slug:"",title:"",english_title:"",description:"",lead:"",content:"",features:[] as string[],outcomes:[] as string[],seo_title:"",seo_description:"",icon:"✧",enabled:true};
 const field="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100 dark:border-slate-600 dark:bg-[#0B1726] dark:text-slate-100";
