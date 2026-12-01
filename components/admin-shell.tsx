@@ -36,6 +36,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [loading, setLoading] = useState(!isLogin);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [contentOpen, setContentOpen] = useState(pathname.startsWith("/admin/content"));
+  const [pagesOpen, setPagesOpen] = useState(pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions"));
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
@@ -50,6 +51,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   useEffect(() => {
     if (pathname.startsWith("/admin/content")) setContentOpen(true);
+    if (pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions")) setPagesOpen(true);
   }, [pathname]);
 
   async function logout() {
@@ -120,6 +122,19 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               </div>
             </div>
 
+            <div className="mt-4">
+              <button type="button" aria-expanded={pagesOpen} onClick={() => setPagesOpen(v => !v)} className={`radman-admin-nav-link w-full ${pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions") ? "is-active" : ""}`}>
+                <span className="radman-admin-nav-icon">▣</span><span className="flex-1 text-right">مدیریت صفحات سایت</span>
+                <svg viewBox="0 0 20 20" className={`h-3.5 w-3.5 transition-transform duration-300 ${pagesOpen ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="1.7"><path d="m5 7.5 5 5 5-5" /></svg>
+              </button>
+              <div className={`grid transition-all duration-300 ${pagesOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}>
+                <div className="min-h-0 overflow-hidden"><div className="radman-admin-subnav">
+                  <Link href="/admin/services" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/services") ? "is-active" : ""}`}><span className="radman-admin-subnav-marker"/><span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold">حوزه‌های تخصصی</span><span dir="ltr" className="mt-1 block text-[8px] tracking-[.13em] text-slate-500">SERVICES & DOMAINS</span></span><span className="text-[9px] text-slate-500">05</span></Link>
+                  <Link href="/admin/solutions" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/solutions") ? "is-active" : ""}`}><span className="radman-admin-subnav-marker"/><span className="min-w-0 flex-1"><span className="block text-[11px] font-semibold">راهکارهای سازمانی</span><span dir="ltr" className="mt-1 block text-[8px] tracking-[.13em] text-slate-500">ENTERPRISE SOLUTIONS</span></span><span className="text-[9px] text-slate-500">06</span></Link>
+                </div></div>
+              </div>
+            </div>
+
             {navigation.slice(1).map((item) => {
               const active = pathname.startsWith(item.href);
               return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`radman-admin-nav-link ${active ? "is-active" : ""}`}>
@@ -139,7 +154,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
         <div className="min-h-screen lg:mr-[290px]">
           <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-white/[.07] bg-[#080F1B]/85 px-4 backdrop-blur-2xl sm:px-7 lg:px-9">
-            <div className="flex items-center gap-3"><button onClick={() => setMobileOpen(true)} className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-300 lg:hidden" aria-label="باز کردن منو">☰</button><div><p className="text-[9px] tracking-[.22em] text-slate-600" dir="ltr">RADMAN / ADMIN</p><p className="mt-1 text-sm font-bold text-slate-100">{pathname === "/admin" ? "داشبورد مدیریت" : pathname.startsWith("/admin/content") ? "استودیوی محتوای وب‌سایت" : "مدیریت رادمان"}</p></div></div>
+            <div className="flex items-center gap-3"><button onClick={() => setMobileOpen(true)} className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-300 lg:hidden" aria-label="باز کردن منو">☰</button><div><p className="text-[9px] tracking-[.22em] text-slate-600" dir="ltr">RADMAN / ADMIN</p><p className="mt-1 text-sm font-bold text-slate-100">{pathname === "/admin" ? "داشبورد مدیریت" : pathname.startsWith("/admin/content") ? "استودیوی محتوای وب‌سایت" : pathname.startsWith("/admin/services") ? "مدیریت حوزه‌های تخصصی" : pathname.startsWith("/admin/solutions") ? "مدیریت راهکارهای سازمانی" : "مدیریت رادمان"}</p></div></div>
             <div className="flex items-center gap-2 sm:gap-4"><span className="hidden items-center gap-2 text-[10px] text-slate-500 sm:flex"><i className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.7)]" /> نشست امن فعال</span><Link href="/" target="_blank" className="rounded-xl border border-white/10 bg-white/[.025] px-3.5 py-2.5 text-[10px] text-slate-300 transition hover:border-[#D4AF37]/40 hover:text-[#E8CD79]">مشاهده سایت <span className="mr-1">↗</span></Link></div>
           </header>
           <main className="mx-auto max-w-[1580px] px-4 py-6 sm:px-7 sm:py-8 lg:px-9"><div className="mb-7 flex items-center justify-between"><div><p className="text-[9px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">MANAGEMENT CONSOLE</p><p className="mt-2 text-[11px] text-slate-500">فضای مدیریت و کنترل هوشمند وب‌سایت رادمان</p></div><div className="hidden items-center gap-2 rounded-full border border-white/[.08] bg-white/[.02] px-3.5 py-2 text-[9px] text-slate-500 sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> نسخه ۱.۱ · محیط توسعه</div></div>{children}</main>
