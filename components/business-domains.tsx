@@ -156,7 +156,7 @@ export default async function BusinessDomains() {
         </div>
 
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-12">
-          {visibleDomains.map((domain: (typeof domains)[number]) => (
+          {visibleDomains.map((domain) => (
             <Link
               href={`/services/${domain.slug}`}
               key={domain.number}
