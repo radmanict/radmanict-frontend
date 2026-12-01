@@ -1,0 +1,84 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import AcademyCourseActions from "@/components/academy-course-actions";
+
+const courses = {
+  "laravel-from-zero-to-product": {
+    title: "آموزش جامع Laravel؛ از پایه تا ساخت محصول واقعی",
+    category: "برنامه‌نویسی وب", teacher: "تیم آموزشی رادمان", level: "متوسط", lessons: "۴۸ جلسه", duration: "۱۸ ساعت", price: "۱٬۴۹۰٬۰۰۰", oldPrice: "۱٬۹۹۰٬۰۰۰", rating: "۴.۹", students: "۲۴۸", badge: "پرفروش", cover: "cover-laravel", intro: "از مفاهیم پایه تا طراحی و پیاده‌سازی یک محصول واقعی با Laravel؛ همراه با تمرین‌های مرحله‌ای، معماری تمیز و تجربه نزدیک به پروژه‌های سازمانی.", outcomes: ["ساخت API امن و استاندارد", "طراحی ساختار حرفه‌ای پروژه", "کار با احراز هویت، دیتابیس و صف‌ها", "استقرار و آماده‌سازی محصول"], chapters: ["شروع مسیر و آماده‌سازی محیط", "مبانی Laravel و معماری پروژه", "پایگاه داده، مدل‌ها و روابط", "احراز هویت و طراحی API", "ساخت یک محصول واقعی", "تست، امنیت و استقرار"]
+  },
+  "enterprise-network-engineering": {
+    title: "مهندسی شبکه و پیاده‌سازی زیرساخت سازمانی",
+    category: "شبکه و زیرساخت", teacher: "دپارتمان شبکه رادمان", level: "پیشرفته", lessons: "۳۲ جلسه", duration: "۱۲ ساعت", price: "۱٬۸۹۰٬۰۰۰", oldPrice: "", rating: "۴.۸", students: "۱۶۲", badge: "پروژه‌محور", cover: "cover-network", intro: "طراحی و پیاده‌سازی زیرساخت شبکه سازمانی را با نگاه عملیاتی، مستندسازی و سناریوهای واقعی یاد بگیرید.", outcomes: ["طراحی توپولوژی شبکه سازمانی", "تقسیم‌بندی و مدیریت VLAN", "پایش، عیب‌یابی و مستندسازی", "اصول امنیت و پایداری زیرساخت"], chapters: ["مبانی طراحی شبکه سازمانی", "سوئیچینگ و مسیریابی", "VLAN و سرویس‌های شبکه", "امنیت و کنترل دسترسی", "مانیتورینگ و عیب‌یابی"]
+  },
+  "ai-data-for-managers": {
+    title: "هوش مصنوعی و تحلیل داده برای مدیران",
+    category: "هوش مصنوعی", teacher: "آکادمی رادمان", level: "مقدماتی", lessons: "۲۴ جلسه", duration: "۹ ساعت", price: "۹۹۰٬۰۰۰", oldPrice: "", rating: "۴.۹", students: "۳۱۹", badge: "جدید", cover: "cover-ai", intro: "با مفاهیم هوش مصنوعی، تحلیل داده و کاربردهای مدیریتی آن آشنا شوید و تصمیم‌گیری داده‌محور را وارد کسب‌وکار کنید.", outcomes: ["شناخت کاربردهای AI در سازمان", "تحلیل داده برای تصمیم‌گیری", "طراحی شاخص‌ها و داشبورد مدیریتی", "ارزیابی فرصت‌های تحول دیجیتال"], chapters: ["نگاه مدیریتی به هوش مصنوعی", "مبانی داده و تحلیل", "کاربردهای هوش مصنوعی", "داشبورد و تصمیم‌گیری داده‌محور"]
+  }
+} as const;
+
+type CourseSlug = keyof typeof courses;
+
+export default async function AcademyCoursePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  if (!(slug in courses)) notFound();
+  const course = courses[slug as CourseSlug];
+
+  return (
+    <div className="bg-[#F7F7F4]">
+      <div className="mx-auto max-w-[1320px] px-5 pb-16 pt-8 sm:px-8 lg:pb-24">
+        <nav aria-label="مسیر صفحه" className="mb-8 flex flex-wrap items-center gap-2 text-[10px] font-semibold text-[#8A928E]">
+          <Link href="/academy" className="hover:text-[#9B6A2D]">آکادمی</Link><span>/</span><Link href="/academy/courses" className="hover:text-[#9B6A2D]">دوره‌ها</Link><span>/</span><span className="text-[#9B6A2D]">{course.category}</span>
+        </nav>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+          <div className="min-w-0">
+            <div className={`relative flex min-h-[280px] items-end overflow-hidden rounded-[26px] p-7 sm:min-h-[390px] sm:p-10 ${course.cover}`}>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#101614]/90 via-[#101614]/25 to-[#101614]/10"/>
+              <div className="relative z-10 max-w-3xl text-white">
+                <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[10px] font-bold backdrop-blur">{course.badge} · {course.category}</span>
+                <h1 className="mt-5 text-2xl font-black leading-[1.8] sm:text-4xl">{course.title}</h1>
+                <p className="mt-3 max-w-2xl text-xs leading-8 text-white/75 sm:text-sm">{course.intro}</p>
+              </div>
+              <span className="absolute left-6 top-6 text-[9px] font-black tracking-[.2em] text-white/65" dir="ltr">RADMAN ACADEMY</span>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#171918]/[.07] bg-white p-4 sm:px-6">
+              <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#EAE5DC] font-black text-[#9B6A2D]">ر</span><div><p className="text-[9px] text-[#929A95]">مدرس دوره</p><p className="mt-1 text-xs font-extrabold text-[#303835]">{course.teacher}</p></div></div>
+              <div className="flex items-center gap-4 text-[10px] text-[#737D78]"><span>★ <b className="text-[#9B6A2D]">{course.rating}</b></span><span>{course.students} دانشجو</span><span>{course.level}</span></div>
+            </div>
+
+            <section className="mt-8 rounded-2xl border border-[#171918]/[.07] bg-white p-6 sm:p-8">
+              <p className="academy-overline">ABOUT THIS COURSE</p><h2 className="mt-3 text-xl font-black text-[#202624]">در این دوره چه چیزی یاد می‌گیرید؟</h2>
+              <p className="mt-4 text-sm leading-9 text-[#68716F]">{course.intro}</p>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">{course.outcomes.map((item, index) => <div key={item} className="flex items-center gap-3 rounded-xl bg-[#F7F7F4] p-3 text-xs font-semibold text-[#414A46]"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#E9E0D3] text-[10px] font-black text-[#9B6A2D]">✓</span>{item}</div>)}</div>
+            </section>
+
+            <section className="mt-6 rounded-2xl border border-[#171918]/[.07] bg-white p-6 sm:p-8">
+              <p className="academy-overline">COURSE CURRICULUM</p><h2 className="mt-3 text-xl font-black text-[#202624]">سرفصل‌ها و محتوای دوره</h2>
+              <p className="mt-2 text-xs leading-7 text-[#8A928E]">ساختار دوره به‌صورت فصل‌بندی‌شده طراحی شده تا مسیر یادگیری روشن و قابل پیگیری باشد.</p>
+              <div className="mt-6 divide-y divide-[#171918]/[.07]">{course.chapters.map((chapter, index) => <div key={chapter} className="flex items-center gap-4 py-4"><span className="text-[10px] font-black text-[#B18A5A]">۰{index + 1}</span><span className="flex-1 text-xs font-bold text-[#3A433F]">{chapter}</span><span className="text-[10px] text-[#A0A7A3]">فصل {index + 1}</span></div>)}</div>
+            </section>
+
+            <section className="mt-6 rounded-2xl border border-[#171918]/[.07] bg-white p-6 sm:p-8">
+              <p className="academy-overline">YOUR LEARNING LIST</p><h2 className="mt-3 text-xl font-black text-[#202624]">این دوره را به علاقه‌مندی‌هایت اضافه کن</h2><p className="mt-2 text-xs leading-7 text-[#818B85]">برای دسترسی سریع‌تر، دوره را نشان‌گذاری کن یا اگر برایت مفید است آن را لایک کن.</p>
+              <div className="mt-5"><AcademyCourseActions courseId={slug} initialLikes={Number(course.students) + 38}/></div>
+            </section>
+          </div>
+
+          <aside className="lg:sticky lg:top-28">
+            <div className="rounded-[22px] border border-[#171918]/[.07] bg-white p-6 shadow-[0_18px_55px_rgba(23,25,24,.06)]">
+              <div className="flex items-center justify-between"><span className="rounded-full bg-[#F1E9DD] px-3 py-1.5 text-[9px] font-extrabold text-[#8A5E29]">{course.badge}</span><span className="text-[10px] text-[#9B6A2D]">★ {course.rating} / ۵</span></div>
+              <div className="mt-6">{course.oldPrice && <del className="text-xs text-[#A6ACA8]">{course.oldPrice} تومان</del>}<p className="mt-1 text-2xl font-black text-[#202624]">{course.price}<span className="mr-2 text-[10px] font-semibold text-[#89918D]">تومان</span></p></div>
+              <button type="button" disabled className="mt-6 w-full cursor-not-allowed rounded-xl bg-[#171918] px-5 py-4 text-xs font-extrabold text-white opacity-80">ثبت‌نام و خرید دوره · به‌زودی</button>
+              <p className="mt-3 text-center text-[9px] leading-6 text-[#9AA19D]">درگاه پرداخت و ثبت‌نام پس از اتصال بک‌اند فعال خواهد شد.</p>
+              <div className="my-6 h-px bg-[#171918]/[.08]"/>
+              <h2 className="text-xs font-black text-[#303835]">جزئیات دوره</h2>
+              <div className="mt-4 space-y-4 text-[11px] text-[#707975]"><div className="flex justify-between"><span>تعداد جلسات</span><b className="text-[#303835]">{course.lessons}</b></div><div className="flex justify-between"><span>مدت آموزش</span><b className="text-[#303835]">{course.duration}</b></div><div className="flex justify-between"><span>سطح دوره</span><b className="text-[#303835]">{course.level}</b></div><div className="flex justify-between"><span>تعداد دانشجو</span><b className="text-[#303835]">{course.students}</b></div><div className="flex justify-between"><span>شیوه ارائه</span><b className="text-[#303835]">ویدیویی و آنلاین</b></div></div>
+              <div className="mt-6 rounded-xl bg-[#F7F7F4] p-4 text-[10px] leading-7 text-[#77817B]">پس از خرید، دسترسی به فصل‌ها و جلسه‌های دوره در پنل کاربری شما قرار می‌گیرد.</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+}
