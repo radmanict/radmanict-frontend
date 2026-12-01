@@ -20,8 +20,6 @@ const contentSections = [
   { href: "/admin/content/menu", label: "منوی اصلی", english: "NAVIGATION MENU", number: "02", icon: "☷" },
   { href: "/admin/content/hero", label: "بخش Hero", english: "HOMEPAGE HERO", number: "03", icon: "✧" },
   { href: "/admin/content/trash", label: "سطل زباله", english: "RECYCLE BIN", number: "04", icon: "▣" },
-  { href: "/admin/services", label: "حوزه‌های تخصصی", english: "SERVICE DOMAINS CMS", number: "05", icon: "◈" },
-  { href: "/admin/solutions", label: "راهکارهای سازمانی", english: "ENTERPRISE SOLUTIONS CMS", number: "06", icon: "⌘" },
 ];
 
 function BrandMark() {
