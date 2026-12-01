@@ -14,12 +14,13 @@ export default function AcademyCourseActions({ courseId, initialLikes = 42, comp
       const likedIds = JSON.parse(localStorage.getItem("radman-academy-liked") || "[]") as string[];
       const savedIds = JSON.parse(localStorage.getItem("radman-academy-saved") || "[]") as string[];
       setLiked(likedIds.includes(courseId));
+      setLikes(initialLikes + (likedIds.includes(courseId) ? 1 : 0));
       setSaved(savedIds.includes(courseId));
     } catch {
       setLiked(false);
       setSaved(false);
     }
-  }, [courseId]);
+  }, [courseId, initialLikes]);
 
   function toggleList(key: string, active: boolean, setter: (value: boolean) => void, countLikes = false) {
     try {
