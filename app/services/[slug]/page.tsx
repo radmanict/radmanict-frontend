@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
+import PublicPageSections from "@/components/public-page-sections";
 import CurrentYear from "@/components/current-year";
 
 const services = {
@@ -39,7 +40,7 @@ async function ServiceDetailContent({ params }: { params: Promise<{ slug: string
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   const payload = await fetch(apiUrl + "/api/v1/services", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
   const live = Array.isArray(payload?.data) ? payload.data.find((entry: {slug:string}) => entry.slug === slug) : null;
-  const service: { number: string; code: string; title: string; lead: string; description: string; items: readonly string[]; outcome: string } | undefined = live ? { number: String(live.sort_order || "01").padStart(2,"0"), code: live.english_title || "RADMAN SERVICE", title: live.title, lead: live.lead || fallback?.lead || live.description, description: live.content || live.description, items: live.features?.length ? live.features : fallback?.items || [], outcome: live.outcomes?.join("، ") || fallback?.outcome || "" } : fallback;
+  const service: { number: string; code: string; title: string; lead: string; description: string; items: readonly string[]; outcome: string; page_sections?: import("@/lib/admin-api").PageSection[] } | undefined = live ? { number: String(live.sort_order || "01").padStart(2,"0"), code: live.english_title || "RADMAN SERVICE", title: live.title, lead: live.lead || fallback?.lead || live.description, description: live.content || live.description, items: live.features?.length ? live.features : fallback?.items || [], outcome: live.outcomes?.join("، ") || fallback?.outcome || "", page_sections: live.page_sections || [] } : fallback;
   if (!service) return <main dir="rtl" className="min-h-screen bg-[#0b1220] text-white"><SiteHeader/><div className="mx-auto max-w-4xl px-6 py-32"><h1 className="text-3xl font-bold">صفحه موردنظر پیدا نشد</h1><Link className="mt-8 inline-block text-[#D4AF37]" href="/services">بازگشت به خدمات</Link></div></main>;
 
   return <main dir="rtl" className="min-h-screen overflow-hidden bg-[#0b1220] text-[#edf2f7]">
@@ -70,6 +71,7 @@ async function ServiceDetailContent({ params }: { params: Promise<{ slug: string
       <div className="grid gap-3 sm:grid-cols-2">{service.items.map((item: string,index: number)=><div key={item} className="flex min-h-28 items-start gap-4 rounded-2xl border border-white/[.09] bg-white/[.025] p-5 transition hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-cyan-300/[.04]"><span dir="ltr" className="pt-1 text-xs text-[#D4AF37]">0{index+1}</span><p className="text-sm font-semibold leading-8 text-white/80">{item}</p></div>)}</div>
     </section>
     <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8"><div className="rounded-[2rem] border border-[#D4AF37]/20 bg-gradient-to-l from-[#172637] to-[#101a29] p-8 sm:p-12"><p dir="ltr" className="text-[10px] font-bold tracking-[.3em] text-[#D4AF37]">THE RADMAN APPROACH</p><h2 className="mt-5 text-2xl font-bold">نتیجه‌ای که دنبال می‌کنیم</h2><p className="mt-4 text-sm leading-8 text-white/65">{service.outcome}</p><a href="/#contact" className="mt-8 inline-flex rounded-full bg-[#D4AF37] px-6 py-3 text-sm font-bold text-[#101820] transition hover:bg-[#efd477]">شروع گفتگو با رادمان</a></div></section>
+    <PublicPageSections sections={service.page_sections} />
     <footer className="border-t border-white/10 px-5 py-8 text-center text-xs text-white/35">© <CurrentYear /> Radman ICT — شرکت توسعه فناوری رادمان ایرانیان</footer>
   </main>;
 }
