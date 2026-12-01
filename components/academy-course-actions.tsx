@@ -54,7 +54,10 @@ export default function AcademyCourseActions({ courseId, initialLikes = 42, comp
       if (navigator.share) await navigator.share({ title: "دوره آکادمی رادمان", url });
       else { await navigator.clipboard.writeText(url); setShareMessage("لینک دوره کپی شد"); }
       setShared(true);
-    } catch { setShareMessage("اشتراک‌گذاری انجام نشد"); }
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") return;
+      setShareMessage("اشتراک‌گذاری انجام نشد");
+    }
   }
 
   const button = "group inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B6A2D]";
