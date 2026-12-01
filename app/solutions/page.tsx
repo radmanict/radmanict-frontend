@@ -1,4 +1,4 @@
-import SiteHeader from "@/components/site-header";
+import SiteHeader from "@/components/site-header";\nimport Link from "next/link";
 import CurrentYear from "@/components/current-year";
 
 const sectors = [
@@ -14,7 +14,7 @@ const stages = [
   ["04", "تحویل و پشتیبانی", "مستندسازی، انتقال دانش و پشتیبانی برای تداوم عملکرد."],
 ];
 
-export default function SolutionsPage() {
+export default async function SolutionsPage() {\n  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");\n  const apiSolutions = await fetch(apiUrl + "/api/v1/solutions", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);\n  const liveSectors = Array.isArray(apiSolutions?.data) ? apiSolutions.data : null;\n  const visibleSectors = liveSectors || sectors;
   return (
     <main dir="rtl" className="solutions-page min-h-screen overflow-hidden bg-[#091321] text-[#EAF0F6]">
       <SiteHeader />
@@ -71,15 +71,15 @@ export default function SolutionsPage() {
             <p className="solutions-muted max-w-lg text-sm leading-8">نسخه یکسانی برای همه وجود ندارد. راهکار از مسئله و اولویت‌های واقعی هر مجموعه آغاز می‌شود.</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
-            {sectors.map((sector) => (
-              <article key={sector.n} className="solutions-sector-card group relative overflow-hidden rounded-[26px] border p-7 transition-all duration-300 hover:-translate-y-1.5 sm:p-9">
+            {visibleSectors.map((sector: any) => (
+              <Link href={"/solutions/" + (sector.slug || sector.n)} key={sector.id || sector.n} className="solutions-sector-card group relative block overflow-hidden rounded-[26px] border p-7 transition-all duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 sm:p-9">
                 <div className="flex items-start justify-between gap-4">
                   <span className="solutions-sector-mark grid h-12 w-12 place-items-center rounded-2xl text-2xl">{sector.mark}</span>
                   <span className="solutions-number text-sm font-semibold tracking-[.18em]" dir="ltr">{sector.n} / 04</span>
                 </div>
                 <p className="solutions-kicker mt-8 text-[9px] font-bold tracking-[.24em]" dir="ltr">{sector.code}</p>
                 <h3 className="mt-3 text-xl font-extrabold sm:text-2xl">{sector.title}</h3>
-                <p className="solutions-muted mt-4 max-w-xl text-sm leading-8">{sector.desc}</p>
+                <p className="solutions-muted mt-4 max-w-xl text-sm leading-8">{sector.description || sector.desc}</p>
                 <div className="mt-7 flex flex-wrap gap-2">{sector.tags.map((tag) => <span key={tag} className="solutions-tag rounded-full px-3 py-1.5 text-[10px]">{tag}</span>)}</div>
                 <div className="solutions-card-line absolute bottom-0 right-8 left-8 h-px origin-right scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
               </article>
