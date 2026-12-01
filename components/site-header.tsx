@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import { fetchPublicSiteContent, type PublicMenuItem } from "@/lib/public-content";
+import { fetchPublicSiteContent, type PublicMenuItem, type PublicMenuLink } from "@/lib/public-content";
 
 type SearchResult = { title: string; excerpt: string; category: string; type: string; url: string; score?: number };
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -16,6 +16,36 @@ const links: PublicMenuItem[] = [
   { type: "link", label: "وبلاگ", href: "/blog" },
   { type: "link", label: "ارتباط با ما", href: "/#contact" },
 ];
+
+const serviceMenuChildren: PublicMenuLink[] = [
+  { type: "link", label: "شبکه و زیرساخت", href: "/services/network-infrastructure" },
+  { type: "link", label: "امنیت و نظارت هوشمند", href: "/services/security-surveillance" },
+  { type: "link", label: "توسعه نرم‌افزار و وب", href: "/services/software-web-development" },
+  { type: "link", label: "هوش مصنوعی و داده", href: "/services/artificial-intelligence-data" },
+  { type: "link", label: "سرور و دیتاسنتر", href: "/services/servers-datacenter" },
+  { type: "link", label: "مشاوره و راهکار سازمانی", href: "/services/enterprise-it-consulting" },
+  { type: "link", label: "پشتیبانی و نگهداری IT", href: "/services/it-support-maintenance" },
+];
+
+
+const solutionMenuChildren: PublicMenuLink[] = [
+  { type: "link", label: "شهرداری‌ها و سازمان‌های عمومی", href: "/solutions/public-sector" },
+  { type: "link", label: "شرکت‌ها و کسب‌وکارها", href: "/solutions/enterprise" },
+  { type: "link", label: "مراکز آموزشی و درمانی", href: "/solutions/education-health" },
+  { type: "link", label: "پروژه‌های زیرساختی", href: "/solutions/infrastructure-projects" },
+];
+
+function withSolutionMenu(items: PublicMenuItem[]): PublicMenuItem[] {
+  return items.map((item) => item.label === "راهکارهای سازمانی"
+    ? { type: "category", label: item.label, href: "/solutions", children: [...solutionMenuChildren, ...(item.type === "category" ? item.children.filter((child) => !solutionMenuChildren.some((solution) => solution.href === child.href)) : [])] }
+    : item);
+}
+
+function withServiceMenu(items: PublicMenuItem[]): PublicMenuItem[] {
+  return items.map((item) => item.type === "category" && item.label === "خدمات"
+    ? { ...item, href: "/services", children: [...serviceMenuChildren, ...item.children.filter((child) => !serviceMenuChildren.some((service) => service.href === child.href))] }
+    : item);
+}
 
 function UserIcon() { return <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.3 3.2-5 7-5s6.3 1.7 7 5"/></svg>; }
 function UserPlusIcon() { return <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.6-3.2 2.7-4.8 6.2-4.8 1.4 0 2.6.3 3.5.8M18 8v8m-4-4h8"/></svg>; }
@@ -38,6 +68,7 @@ export default function SiteHeader() {
   const [focused, setFocused] = useState(false);
   const [mode, setMode] = useState<"auto" | "light" | "dark">("auto");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [locale, setLocale] = useState<"fa" | "en">("fa");
   const quickMatches = useMemo<SearchResult[]>(() => siteLinks.flatMap((item) => {
     const own = [{ title: item.label, excerpt: "رفتن به بخش سایت", category: "دسترسی سریع", type: "menu", url: item.href }];
     const children = item.type === "category" ? item.children.map((child) => ({ title: child.label, excerpt: "زیرمجموعه " + item.label, category: item.label, type: "menu", url: child.href })) : [];
@@ -93,11 +124,18 @@ export default function SiteHeader() {
     let active = true;
     fetchPublicSiteContent().then((data) => {
       if (!active || !data?.header) return;
-      setSiteLinks(data.header.menu);
+      setSiteLinks(withSolutionMenu(withServiceMenu(data.header.menu)));
       setBrandName(data.header.brand_name);
       setBrandSubtitle(data.header.brand_subtitle);
       setBrandLogo(data.header.logo);
     });
+    const savedLocale = window.localStorage.getItem("radman-locale");
+    const initialLocale = savedLocale === "en" ? "en" : "fa";
+    setLocale(initialLocale);
+    document.documentElement.lang = initialLocale;
+    document.documentElement.dir = initialLocale === "en" ? "ltr" : "rtl";
+    document.documentElement.dataset.locale = initialLocale;
+
     const saved = window.localStorage.getItem("radman-theme-mode");
     const initialMode = saved === "light" || saved === "dark" || saved === "auto" ? saved : "auto";
     setMode(initialMode);
@@ -118,6 +156,14 @@ export default function SiteHeader() {
     }, 60_000);
     return () => { active = false; window.clearInterval(timer); };
   }, []);
+
+  function changeLocale(nextLocale: "fa" | "en") {
+    setLocale(nextLocale);
+    window.localStorage.setItem("radman-locale", nextLocale);
+    document.documentElement.lang = nextLocale;
+    document.documentElement.dir = nextLocale === "en" ? "ltr" : "rtl";
+    document.documentElement.dataset.locale = nextLocale;
+  }
 
   function changeTheme() {
     const nextMode = mode === "auto" ? "light" : mode === "light" ? "dark" : "auto";
@@ -171,6 +217,10 @@ export default function SiteHeader() {
           </div>
 
           <div className="order-2 flex shrink-0 items-center gap-2 sm:order-none">
+            <button type="button" onClick={() => changeLocale(locale === "fa" ? "en" : "fa")} aria-label={locale === "fa" ? "Switch language to English" : "تغییر زبان به فارسی"} title={locale === "fa" ? "English" : "فارسی"} className={`rd-language-toggle inline-flex h-9 items-center gap-1 rounded-xl border-0 bg-transparent p-1.5 transition-colors duration-200 ${theme === "dark" ? "text-white/65 hover:text-white" : "text-slate-500 hover:text-slate-900"}`}>
+              <span className="text-[13px] leading-none" aria-hidden="true">{locale === "fa" ? "🇬🇧" : "🇮🇷"}</span>
+              <span className="text-[8px] font-medium tracking-[.04em] opacity-70">{locale === "fa" ? "EN" : "FA"}</span>
+            </button>
             <button type="button" onClick={changeTheme} aria-pressed={mode !== "auto"} aria-label={`پوسته فعلی: ${mode === "auto" ? "خودکار" : mode === "light" ? "روز" : "شب"}`} title={`پوسته: ${mode === "auto" ? "خودکار" : mode === "light" ? "روز" : "شب"} (برای تغییر کلیک کنید)`} className={`rd-theme-toggle group grid h-11 w-11 place-items-center rounded-2xl border transition-all duration-300 hover:-translate-y-0.5 ${theme === "dark" ? "border-white/10 bg-white/[.05] text-[#F2C75C] hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10" : "border-slate-200 bg-slate-100 text-[#2563A6] hover:border-blue-300 hover:bg-blue-50"}`}>
               {mode === "auto" ? <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18Z"/></svg> : theme === "light" ? <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform group-hover:rotate-45" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg> : <svg viewBox="0 0 24 24" className="h-5 w-5 transition-transform group-hover:-rotate-12" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg>}
             </button>
@@ -190,8 +240,8 @@ export default function SiteHeader() {
                 <button type="button" aria-label={"نمایش زیرمنوی " + item.label} aria-haspopup="true" className="rd-nav-chevron" >
                   <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-[850ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/menu:rotate-180 group-focus-within/menu:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                 </button>
-                {item.children.length > 0 && <div className={"invisible absolute right-0 top-full z-[70] min-w-[230px] translate-y-2 rounded-2xl border p-2 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-300 group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 " + (theme === "dark" ? "border-white/10 bg-[#101E30]/[.97]" : "border-slate-200 bg-white/[.98]")}>
-                  {item.children.map((child, childIndex) => <a key={"child-" + index + "-" + childIndex} href={child.href} className={"block rounded-xl px-3 py-3 text-[12px] transition-colors duration-200 " + (theme === "dark" ? "text-white/75 hover:bg-white/[.06] hover:text-[#69DCEB]" : "text-slate-700 hover:bg-slate-100 hover:text-[#087F9E]")}>{child.label}<span className="float-left opacity-40">↖</span></a>)}
+                {item.children.length > 0 && <div className={"invisible absolute right-0 top-full z-[70] min-w-[230px] translate-y-2 rounded-2xl border p-2 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 " + (theme === "dark" ? "border-white/10 bg-[#101E30]/[.97]" : "border-slate-200 bg-white/[.98]")}>
+                  {item.children.map((child, childIndex) => <a key={"child-" + index + "-" + childIndex} href={child.href} className={"block rounded-xl px-3 py-3 text-[12px] transition-all duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] " + (theme === "dark" ? "text-white/75 hover:bg-white/[.06] hover:text-[#69DCEB]" : "text-slate-700 hover:bg-slate-100 hover:text-[#087F9E]")}>{child.label}<span className="float-left opacity-40">↖</span></a>)}
                 </div>}
               </div>
             );

@@ -1,5 +1,139 @@
+import { Suspense } from "react";
 import SiteHeader from "@/components/site-header";
+import Link from "next/link";
 import CurrentYear from "@/components/current-year";
-const sectors=[["شهرداری‌ها و سازمان‌های عمومی","زیرساخت ارتباطی، شبکه امن، نظارت تصویری، خدمات پشتیبانی و سامانه‌های متناسب با فرایندهای سازمانی."],["شرکت‌ها و کسب‌وکارها","طراحی و نگهداری شبکه، امنیت اطلاعات، وب‌سایت و نرم‌افزارهای اختصاصی برای بهبود عملیات."],["مراکز آموزشی و درمانی","شبکه پایدار، کنترل دسترسی، نظارت تصویری و خدمات فناوری متناسب با حساسیت محیط."],["پروژه‌های زیرساختی","مشاوره، طراحی معماری، تأمین و اجرا، مستندسازی و برنامه پشتیبانی در چرخه عمر پروژه."]];
-const stages=["جلسه شناخت و بازدید","تحلیل وضع موجود و نیازها","ارائه پیشنهاد فنی و اجرایی","اجرا، تحویل و پشتیبانی"];
-export default function SolutionsPage(){return <main dir="rtl" className="min-h-screen bg-[#0B1220] text-[#E5E7EB]"><SiteHeader /><section className="mx-auto max-w-7xl px-5 pb-16 pt-16 sm:px-8"><p className="mb-5 text-xs tracking-[.3em] text-[#D4AF37]" dir="ltr">ORGANIZATIONAL SOLUTIONS</p><h1 className="max-w-4xl text-4xl font-black leading-[1.6] sm:text-6xl">راهکارهایی برای<br/><span className="text-[#D4AF37]">سازمان‌های در حال تحول.</span></h1><p className="mt-7 max-w-2xl text-sm leading-9 text-white/55 sm:text-base">نیاز هر سازمان متفاوت است. ما راهکار را بر اساس مقیاس، اولویت، زیرساخت موجود و الزامات عملیاتی همان مجموعه طراحی می‌کنیم.</p></section><section className="mx-auto grid max-w-7xl gap-4 px-5 pb-20 sm:grid-cols-2 sm:px-8">{sectors.map(([t,d],i)=><article key={t} className="rounded-2xl border border-white/10 bg-white/[.025] p-8"><span className="text-sm text-[#D4AF37]">0{i+1} / RADMAN</span><h2 className="mt-8 text-xl font-bold">{t}</h2><p className="mt-4 text-sm leading-8 text-white/50">{d}</p></article>)}</section><section className="border-y border-white/10 bg-[#0D1B2A]"><div className="mx-auto max-w-7xl px-5 py-20 sm:px-8"><p className="text-xs tracking-[.3em] text-[#D4AF37]" dir="ltr">PROJECT FRAMEWORK</p><h2 className="mt-4 text-3xl font-bold">مسیر همکاری</h2><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{stages.map((s,i)=><div key={s} className="border-t border-[#D4AF37]/40 pt-5"><span className="text-xs text-[#D4AF37]">0{i+1}</span><p className="mt-5 font-semibold">{s}</p></div>)}</div></div></section><section className="mx-auto max-w-7xl px-5 py-20 sm:px-8"><div className="flex flex-col justify-between gap-6 rounded-3xl border border-[#D4AF37]/20 bg-[#111D2D] p-8 sm:flex-row sm:items-center sm:p-12"><div><h2 className="text-2xl font-bold">نیاز سازمان شما چیست؟</h2><p className="mt-3 text-sm leading-8 text-white/50">برای بررسی اولیه و دریافت پیشنهاد متناسب، با ما در ارتباط باشید.</p></div><a href="/#contact" className="w-fit rounded-full bg-[#D4AF37] px-7 py-3 text-sm font-bold text-[#0B1220]">درخواست جلسه ↖</a></div></section><footer className="border-t border-white/10 px-5 py-8 text-center text-xs text-white/35">© <CurrentYear /> Radman ICT</footer></main>}
+
+const sectors = [
+  { n: "01", code: "PUBLIC SECTOR", title: "شهرداری‌ها و سازمان‌های عمومی", desc: "زیرساخت ارتباطی امن، نظارت تصویری یکپارچه و سامانه‌های فناوری متناسب با فرایندهای خدمات شهری و سازمانی.", tags: ["شبکه و ارتباطات", "نظارت هوشمند", "پشتیبانی مستمر"], mark: "◈" },
+  { n: "02", code: "ENTERPRISE", title: "شرکت‌ها و کسب‌وکارها", desc: "فناوری را به مزیت عملیاتی تبدیل می‌کنیم؛ از شبکه و امنیت اطلاعات تا توسعه نرم‌افزارهای اختصاصی و بسترهای دیجیتال.", tags: ["زیرساخت IT", "امنیت اطلاعات", "تحول دیجیتال"], mark: "⌘" },
+  { n: "03", code: "EDUCATION & HEALTH", title: "مراکز آموزشی و درمانی", desc: "راهکارهای پایدار و قابل اتکا برای محیط‌هایی که دسترس‌پذیری، امنیت و تداوم خدمت در آن‌ها اهمیت حیاتی دارد.", tags: ["شبکه پایدار", "کنترل دسترسی", "نظارت تصویری"], mark: "＋" },
+  { n: "04", code: "INFRASTRUCTURE", title: "پروژه‌های زیرساختی", desc: "از امکان‌سنجی و معماری تا تأمین، اجرا، مستندسازی و نگهداری؛ همراهی فنی در تمام چرخه عمر پروژه.", tags: ["طراحی معماری", "اجرا و یکپارچه‌سازی", "نگهداری"], mark: "⌁" },
+];
+const stages = [
+  ["01", "شناخت و کشف", "گفت‌وگو با ذی‌نفعان، بازدید و شناخت دقیق اهداف و محدودیت‌ها."],
+  ["02", "تحلیل و طراحی", "ارزیابی وضع موجود و تدوین معماری و نقشه راه متناسب با نیاز."],
+  ["03", "اجرا و یکپارچه‌سازی", "پیاده‌سازی مرحله‌ای، کنترل کیفیت و هماهنگی اجزای راهکار."],
+  ["04", "تحویل و پشتیبانی", "مستندسازی، انتقال دانش و پشتیبانی برای تداوم عملکرد."],
+];
+
+async function SolutionsContent() {
+  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+  const apiSolutions = await fetch(apiUrl + "/api/v1/solutions", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  const liveSectors = Array.isArray(apiSolutions?.data) ? apiSolutions.data : null;
+  const visibleSectors = liveSectors ? liveSectors.map((item: any, index: number) => ({ n: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || "ENTERPRISE", title: item.title, desc: item.description, tags: item.services || [], mark: item.icon || "◈" })) : sectors;
+  return (
+    <main dir="rtl" className="solutions-page min-h-screen overflow-hidden bg-[#091321] text-[#EAF0F6]">
+      <SiteHeader />
+      <section className="solutions-hero relative mx-auto max-w-[1320px] px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:px-12 lg:pb-28">
+        <div className="solutions-glow pointer-events-none absolute -left-24 top-8 h-[420px] w-[420px] rounded-full blur-[110px]" />
+        <div className="relative grid items-center gap-14 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
+          <div>
+            <div className="mb-7 inline-flex items-center gap-3 text-[10px] font-semibold tracking-[.28em] text-[#69D5E7]" dir="ltr">
+              <span className="h-px w-9 bg-[#69D5E7]" /> RADMAN / ENTERPRISE SOLUTIONS
+            </div>
+            <h1 className="max-w-3xl text-[2.55rem] font-black leading-[1.55] tracking-tight sm:text-5xl lg:text-[4.15rem]">
+              فناوری، وقتی ارزشمند است که
+              <span className="solutions-accent block">مسئله‌ای واقعی را حل کند.</span>
+            </h1>
+            <p className="solutions-muted mt-7 max-w-2xl text-sm leading-9 sm:text-base sm:leading-10">
+              راهکارهای سازمانی رادمان، ترکیبی از شناخت کسب‌وکار، مهندسی زیرساخت و اجرای دقیق است؛
+              برای سازمان‌هایی که به فناوری قابل اتکا، امن و توسعه‌پذیر نیاز دارند.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a href="/#contact" className="solutions-primary inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-bold transition hover:-translate-y-1">
+                درخواست مشاوره <span aria-hidden="true">↖</span>
+              </a>
+              <a href="#sectors" className="solutions-secondary inline-flex items-center gap-2 rounded-full px-5 py-4 text-sm transition hover:gap-3">
+                بررسی حوزه‌ها <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <div className="mt-14 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-6">
+              <div><strong className="block text-2xl font-black text-[#D8BD70]">360°</strong><span className="solutions-muted mt-2 block text-[11px]">نگاه یکپارچه</span></div>
+              <div><strong className="block text-2xl font-black text-[#D8BD70]">E2E</strong><span className="solutions-muted mt-2 block text-[11px]">از طراحی تا پشتیبانی</span></div>
+              <div><strong className="block text-2xl font-black text-[#D8BD70]">IT</strong><span className="solutions-muted mt-2 block text-[11px]">مهندسی فناوری</span></div>
+            </div>
+          </div>
+          <div className="solutions-blueprint relative mx-auto aspect-square w-full max-w-[510px]">
+            <div className="solutions-blueprint-ring absolute inset-[5%] rounded-full border border-dashed border-[#53C8DC]/25" />
+            <div className="solutions-blueprint-ring solutions-ring-two absolute inset-[17%] rounded-full border border-[#D8BD70]/25" />
+            <div className="absolute inset-[29%] rounded-full border border-[#53C8DC]/20 bg-[#53C8DC]/[.035] shadow-[0_0_100px_rgba(47,184,207,.12)]" />
+            <div className="solutions-core absolute inset-[36%] grid place-items-center rounded-full border border-[#75D9E7]/30 bg-gradient-to-br from-[#17364B] to-[#0B1B2B] shadow-[0_25px_90px_rgba(0,0,0,.35)]">
+              <div className="text-center"><span className="block text-4xl font-black tracking-[.16em] text-white">R</span><span className="mt-2 block text-[8px] tracking-[.32em] text-[#79D9E8]" dir="ltr">RADMAN ICT</span></div>
+            </div>
+            <div className="solutions-node absolute right-[8%] top-[17%]"><span>01</span><b>INFRASTRUCTURE</b></div>
+            <div className="solutions-node absolute bottom-[16%] right-[4%]"><span>02</span><b>SECURITY</b></div>
+            <div className="solutions-node absolute bottom-[13%] left-[5%]"><span>03</span><b>SOFTWARE</b></div>
+            <div className="solutions-node absolute left-[7%] top-[18%]"><span>04</span><b>SUPPORT</b></div>
+            <span className="absolute left-1/2 top-[1%] h-2 w-2 rounded-full bg-[#D8BD70] shadow-[0_0_18px_#D8BD70]" />
+            <span className="absolute bottom-[2%] left-1/2 h-1.5 w-1.5 rounded-full bg-[#53C8DC] shadow-[0_0_16px_#53C8DC]" />
+          </div>
+        </div>
+      </section>
+
+      <section id="sectors" className="solutions-sector-section border-y border-white/[.07] py-20 sm:py-28">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+          <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div><p className="solutions-kicker text-[10px] font-bold tracking-[.28em]" dir="ltr">WHO WE WORK WITH</p><h2 className="mt-4 text-3xl font-black sm:text-4xl">برای هر سازمان، <span className="solutions-accent">راهکار متناسب</span></h2></div>
+            <p className="solutions-muted max-w-lg text-sm leading-8">نسخه یکسانی برای همه وجود ندارد. راهکار از مسئله و اولویت‌های واقعی هر مجموعه آغاز می‌شود.</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-2">
+            {visibleSectors.map((sector: any) => (
+              <Link href={"/solutions/" + (sector.slug || sector.n)} key={sector.id || sector.n} className="solutions-sector-card group relative block overflow-hidden rounded-[26px] border p-7 transition-all duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 sm:p-9">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="solutions-sector-mark grid h-12 w-12 place-items-center rounded-2xl text-2xl">{sector.mark}</span>
+                  <span className="solutions-number text-sm font-semibold tracking-[.18em]" dir="ltr">{sector.n} / 04</span>
+                </div>
+                <p className="solutions-kicker mt-8 text-[9px] font-bold tracking-[.24em]" dir="ltr">{sector.code}</p>
+                <h3 className="mt-3 text-xl font-extrabold sm:text-2xl">{sector.title}</h3>
+                <p className="solutions-muted mt-4 max-w-xl text-sm leading-8">{sector.description || sector.desc}</p>
+                <div className="mt-7 flex flex-wrap gap-2">{sector.tags.map((tag: string) => <span key={tag} className="solutions-tag rounded-full px-3 py-1.5 text-[10px]">{tag}</span>)}</div>
+                <div className="solutions-card-line absolute bottom-0 right-8 left-8 h-px origin-right scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
+                <span className="mt-6 inline-flex text-xs font-bold text-cyan-300">مشاهده جزئیات <span className="mr-2">←</span></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="solutions-process-section py-20 sm:py-28">
+        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+          <div className="max-w-2xl"><p className="solutions-kicker text-[10px] font-bold tracking-[.28em]" dir="ltr">HOW WE DELIVER</p><h2 className="mt-4 text-3xl font-black sm:text-4xl">از مسئله تا <span className="solutions-accent">راهکار پایدار</span></h2><p className="solutions-muted mt-5 text-sm leading-8">فرایندی شفاف و مرحله‌ای که کیفیت، امنیت و قابلیت توسعه را در تمام مسیر در نظر می‌گیرد.</p></div>
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {stages.map(([n,title,desc]) => <div key={n} className="solutions-stage relative border-t pt-6"><span className="solutions-number text-xs tracking-[.2em]" dir="ltr">{n}</span><h3 className="mt-7 text-lg font-bold">{title}</h3><p className="solutions-muted mt-3 text-xs leading-8">{desc}</p></div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1320px] px-5 pb-20 sm:px-8 sm:pb-28 lg:px-12">
+        <div className="solutions-cta relative overflow-hidden rounded-[30px] border p-8 sm:p-12 lg:p-16">
+          <div className="solutions-cta-glow pointer-events-none absolute -left-10 -top-24 h-72 w-72 rounded-full blur-[90px]" />
+          <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
+            <div><p className="solutions-kicker text-[10px] font-bold tracking-[.25em]" dir="ltr">LET'S BUILD WHAT'S NEXT</p><h2 className="mt-4 text-2xl font-black sm:text-3xl">بیایید زیرساخت آینده را درست طراحی کنیم.</h2><p className="solutions-muted mt-4 max-w-2xl text-sm leading-8">برای بررسی نیازها و تعریف مسیر مناسب، گفت‌وگو را از یک جلسه شناخت آغاز کنیم.</p></div>
+            <a href="/#contact" className="solutions-primary inline-flex shrink-0 items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-bold transition hover:-translate-y-1">شروع گفت‌وگو <span aria-hidden="true">↖</span></a>
+          </div>
+        </div>
+      </section>
+      <footer className="solutions-footer border-t px-5 py-8 text-center text-[10px] sm:text-xs">© <CurrentYear /> Radman ICT <span className="mx-2 opacity-40">·</span> مهندسی فناوری برای دنیای واقعی</footer>
+    </main>
+  );
+}
+
+export default function SolutionsPage() {
+  return (
+    <Suspense fallback={
+      <main dir="rtl" className="solutions-page min-h-screen bg-[#091321] text-[#EAF0F6]">
+        <SiteHeader />
+        <section className="mx-auto max-w-[1320px] animate-pulse px-5 py-24 sm:px-8 lg:px-12">
+          <div className="h-3 w-56 rounded bg-white/10" />
+          <div className="mt-8 h-14 max-w-2xl rounded-xl bg-white/[.06]" />
+          <div className="mt-6 h-5 max-w-xl rounded bg-white/[.05]" />
+          <div className="mt-16 grid gap-4 md:grid-cols-2">
+            {Array.from({ length: 4 }, (_, index) => <div key={index} className="h-64 rounded-[26px] border border-white/[.06] bg-white/[.025]" />)}
+          </div>
+        </section>
+      </main>
+    }>
+      <SolutionsContent />
+    </Suspense>
+  );
+}
