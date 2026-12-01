@@ -1,10 +1,10 @@
 import Link from "next/link";
 
 const solutions = [
-  { n:"01", title:"شهرداری‌ها و سازمان‌های عمومی", en:"PUBLIC SECTOR", text:"زیرساخت ارتباطی امن، نظارت تصویری یکپارچه و سامانه‌های متناسب با فرایندهای خدمات شهری و سازمانی.", tags:["شبکه امن","نظارت تصویری","سامانه‌های سازمانی"], icon:"⌘" },
-  { n:"02", title:"شرکت‌ها و کسب‌وکارها", en:"BUSINESS & ENTERPRISE", text:"فناوری قابل اتکا برای چابکی عملیات، امنیت اطلاعات و رشد هوشمند کسب‌وکار.", tags:["زیرساخت IT","امنیت اطلاعات","تحول دیجیتال"], icon:"↗" },
-  { n:"03", title:"مراکز آموزشی و درمانی", en:"EDUCATION & HEALTH", text:"راهکارهای پایدار برای محیط‌هایی که دسترس‌پذیری، امنیت و تداوم خدمت در آن‌ها حیاتی است.", tags:["شبکه پایدار","کنترل دسترسی","پشتیبانی"], icon:"✳" },
-  { n:"04", title:"پروژه‌های زیرساختی", en:"INFRASTRUCTURE PROJECTS", text:"از امکان‌سنجی و طراحی معماری تا اجرا، یکپارچه‌سازی و نگهداری بلندمدت.", tags:["طراحی مهندسی","اجرا","نگهداری"], icon:"⌁" },
+  { n:"01", href:"/solutions/public-sector", title:"شهرداری‌ها و سازمان‌های عمومی", en:"PUBLIC SECTOR", text:"زیرساخت ارتباطی امن، نظارت تصویری یکپارچه و سامانه‌های متناسب با فرایندهای خدمات شهری و سازمانی.", tags:["شبکه امن","نظارت تصویری","سامانه‌های سازمانی"], icon:"⌘" },
+  { n:"02", href:"/solutions/enterprise", title:"شرکت‌ها و کسب‌وکارها", en:"BUSINESS & ENTERPRISE", text:"فناوری قابل اتکا برای چابکی عملیات، امنیت اطلاعات و رشد هوشمند کسب‌وکار.", tags:["زیرساخت IT","امنیت اطلاعات","تحول دیجیتال"], icon:"↗" },
+  { n:"03", href:"/solutions/education-health", title:"مراکز آموزشی و درمانی", en:"EDUCATION & HEALTH", text:"راهکارهای پایدار برای محیط‌هایی که دسترس‌پذیری، امنیت و تداوم خدمت در آن‌ها حیاتی است.", tags:["شبکه پایدار","کنترل دسترسی","پشتیبانی"], icon:"✳" },
+  { n:"04", href:"/solutions/infrastructure-projects", title:"پروژه‌های زیرساختی", en:"INFRASTRUCTURE PROJECTS", text:"از امکان‌سنجی و طراحی معماری تا اجرا، یکپارچه‌سازی و نگهداری بلندمدت.", tags:["طراحی مهندسی","اجرا","نگهداری"], icon:"⌁" },
 ];
 
 export default function HomeEnterpriseSolutions() {
@@ -39,7 +39,7 @@ export default function HomeEnterpriseSolutions() {
 
         <div className="home-enterprise-grid grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {solutions.map((item) => (
-            <Link href="/solutions" key={item.n} className="home-enterprise-card group relative flex min-w-0 flex-col overflow-hidden rounded-[22px] border p-5 transition duration-300 hover:-translate-y-1 sm:p-6">
+            <Link href={item.href} key={item.n} className="home-enterprise-card group relative flex min-w-0 flex-col overflow-hidden rounded-[22px] border p-5 transition duration-300 hover:-translate-y-1 sm:p-6">
               <div className="flex items-center justify-between gap-3">
                 <span className="home-enterprise-card-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl border text-lg transition">{item.icon}</span>
                 <span dir="ltr" className="home-enterprise-card-number text-[10px] tracking-[.16em]">{item.n}</span>
