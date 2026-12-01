@@ -173,7 +173,6 @@ export default async function BusinessDomains() {
                   <DomainIcon name={domain.icon} />
                 </div>
                 <div className="text-left">
-                  <span dir="ltr" className="block text-[11px] font-semibold tracking-[.2em] text-white/65">{domain.number}</span>
                   <span dir="ltr" className="mt-2 block text-[8px] font-medium tracking-[.18em] text-white/25">{domain.code}</span>
                 </div>
               </div>
