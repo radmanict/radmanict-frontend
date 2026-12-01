@@ -99,14 +99,14 @@ export default function AcademySection() {
       <style>{`
         .academy-home {
           --academy-bg:#101d2b;
-          --academy-panel:#17283a;
+          --academy-panel:#142436;
           --academy-panel-raised:#1c3043;
           --academy-text:#f2f6fa;
           --academy-muted:#b1bfce;
           --academy-soft:#8fa2b5;
           --academy-line:rgba(193,211,228,.16);
-          --academy-cyan:#78d5df;
-          --academy-gold:#d7bd78;
+          --academy-cyan:#00d4ff;
+          --academy-gold:#D4AF37;
           background:
             radial-gradient(ellipse at 82% 10%,rgba(48,151,170,.13),transparent 35%),
             radial-gradient(ellipse at 8% 90%,rgba(215,189,120,.075),transparent 32%),
@@ -129,7 +129,7 @@ export default function AcademySection() {
         }
         .academy-home-enter:hover {
           transform:translateY(-3px);color:#101d2b;border-color:var(--academy-cyan);
-          background:var(--academy-cyan);box-shadow:0 12px 30px rgba(120,213,223,.15);
+          background:var(--academy-cyan);box-shadow:0 12px 30px rgba(0,212,255,.15);
         }
         .academy-home-tile {
           min-width:0;border-color:var(--academy-line);
@@ -147,7 +147,7 @@ export default function AcademySection() {
         }
         .academy-home-tile:hover {
           transform:translate3d(0,-6px,0);border-color:rgba(120,213,223,.48);
-          background:linear-gradient(135deg,#20394c 0%,#192e41 60%,#17283a 100%);
+          background:linear-gradient(135deg,#1b3045 0%,#172b40 60%,#17283a 100%);
           box-shadow:0 24px 55px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);
         }
         .academy-home-tile:hover::before { opacity:1; }
