@@ -12,7 +12,7 @@ export function generateStaticParams() { return Object.keys(pages).map((slug) =>
 export default async function SolutionDetailPage({ params }: { params: Promise<{slug:string}> }) {
   const {slug}=await params;
   const fallback=pages[slug as keyof typeof pages];
-  const apiUrl=(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");
+  const apiUrl=(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   const payload=await fetch(apiUrl+"/api/v1/solutions",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const live=Array.isArray(payload?.data)?payload.data.find((entry:{slug:string})=>entry.slug===slug):null;
   const item=live ? {number:String(live.sort_order||"01").padStart(2,"0"),code:live.english_title||"ENTERPRISE SOLUTION",title:live.title,lead:live.lead,intro:live.description,services:live.services||[],outcomes:live.outcomes||[]} : fallback;
