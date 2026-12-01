@@ -47,11 +47,6 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     return () => { active = false; };
   }, [isLogin, router]);
 
-  useEffect(() => {
-    if (pathname.startsWith("/admin/content")) setContentOpen(true);
-    if (pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions")) setPagesOpen(true);
-  }, [pathname]);
-
   async function logout() {
     setSigningOut(true);
     try { await adminLogout(); } catch { /* Session may already have expired. */ }
