@@ -78,7 +78,6 @@ export default function AcademySection() {
                 <span className="academy-home-icon grid h-11 w-11 place-items-center rounded-xl border text-lg transition">
                   <ProgramIcon type={item.type} />
                 </span>
-                <span className="academy-home-number text-[10px] font-semibold tracking-[.16em]" dir="ltr">{item.number}</span>
               </div>
               <div className="mt-auto pt-12">
                 <p className="academy-home-eyebrow text-[9px] font-semibold tracking-[.17em]" dir="ltr">{item.eyebrow}</p>
