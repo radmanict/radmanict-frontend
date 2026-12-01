@@ -11,7 +11,11 @@ const pages = {
 export function generateStaticParams() { return Object.keys(pages).map((slug) => ({ slug })); }
 export default async function SolutionDetailPage({ params }: { params: Promise<{slug:string}> }) {
   const {slug}=await params;
-  const fallback=pages[slug as keyof typeof pages];\n  const apiUrl=(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");\n  const payload=await fetch(apiUrl+"/api/v1/solutions",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);\n  const live=Array.isArray(payload?.data)?payload.data.find((entry:{slug:string})=>entry.slug===slug):null;\n  const item=live ? {number:String(live.sort_order||"01").padStart(2,"0"),code:live.english_title||"ENTERPRISE SOLUTION",title:live.title,lead:live.lead,intro:live.description,services:live.services||[],outcomes:live.outcomes||[]} : fallback;
+  const fallback=pages[slug as keyof typeof pages];
+  const apiUrl=(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");
+  const payload=await fetch(apiUrl+"/api/v1/solutions",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const live=Array.isArray(payload?.data)?payload.data.find((entry:{slug:string})=>entry.slug===slug):null;
+  const item=live ? {number:String(live.sort_order||"01").padStart(2,"0"),code:live.english_title||"ENTERPRISE SOLUTION",title:live.title,lead:live.lead,intro:live.description,services:live.services||[],outcomes:live.outcomes||[]} : fallback;
   if(!item) return <main className="min-h-screen bg-[#0b1220] text-white"><SiteHeader/><div className="mx-auto max-w-4xl px-6 py-28 text-center"><h1 className="text-3xl font-bold">صفحه موردنظر پیدا نشد</h1><Link href="/solutions" className="mt-8 inline-block text-cyan-300">بازگشت به راهکارهای سازمانی</Link></div></main>;
   return <main dir="rtl" className="min-h-screen bg-[#0b1220] text-slate-100"><SiteHeader/>
     <section className="mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 lg:px-10 lg:pt-24">
