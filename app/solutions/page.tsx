@@ -16,7 +16,7 @@ const stages = [
   ["04", "تحویل و پشتیبانی", "مستندسازی، انتقال دانش و پشتیبانی برای تداوم عملکرد."],
 ];
 
-function SolutionsContent() {
+async function SolutionsContent() {
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   const apiSolutions = await fetch(apiUrl + "/api/v1/solutions", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
   const liveSectors = Array.isArray(apiSolutions?.data) ? apiSolutions.data : null;
