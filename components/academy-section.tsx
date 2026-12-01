@@ -210,7 +210,7 @@ export default function AcademySection() {
         @media (prefers-reduced-motion:reduce) {
           .academy-home *, .academy-home *::before, .academy-home *::after { transition-duration:.01ms !important; }
         }
-      `}</style>>
+      `}</style>
     </section>
   );
 }
