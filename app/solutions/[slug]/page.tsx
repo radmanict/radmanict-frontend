@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 
@@ -9,7 +10,7 @@ const pages = {
 } as const;
 
 export function generateStaticParams() { return Object.keys(pages).map((slug) => ({ slug })); }
-export default async function SolutionDetailPage({ params }: { params: Promise<{slug:string}> }) {
+async function SolutionDetailContent({ params }: { params: Promise<{slug:string}> }) {
   const {slug}=await params;
   const fallback=pages[slug as keyof typeof pages];
   const apiUrl=(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -28,4 +29,22 @@ export default async function SolutionDetailPage({ params }: { params: Promise<{
     <section className="border-y border-white/[.07] bg-white/[.02] py-20"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10"><p dir="ltr" className="text-[10px] font-bold tracking-[.25em] text-cyan-300">SCOPE OF SOLUTIONS</p><h2 className="mt-4 text-2xl font-black sm:text-3xl">دامنه خدمات و تخصص‌ها</h2><div className="mt-10 grid gap-3 sm:grid-cols-2">{item.services.map((v: string,i: number)=><div key={v} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#111f30] p-5"><span className="text-xs text-amber-300">0{i+1}</span><p className="text-sm leading-7 text-slate-200">{v}</p></div>)}</div></div></section>
     <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10"><Link href="/solutions" className="text-sm font-semibold text-cyan-300 transition-colors duration-500 hover:text-amber-300">بازگشت به راهکارهای سازمانی ←</Link></div>
   </main>;
+}
+
+export default function SolutionDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={
+      <main dir="rtl" className="min-h-screen bg-[#0b1220] text-slate-100">
+        <SiteHeader />
+        <section className="mx-auto max-w-7xl animate-pulse px-5 py-28 sm:px-8">
+          <div className="mb-10 h-3 w-44 rounded bg-white/10" />
+          <div className="h-14 max-w-2xl rounded-xl bg-white/[.06]" />
+          <div className="mt-8 h-5 max-w-xl rounded bg-white/[.05]" />
+          <div className="mt-16 grid gap-5 lg:grid-cols-2"><div className="h-56 rounded-3xl bg-white/[.04]" /><div className="h-56 rounded-3xl bg-white/[.04]" /></div>
+        </section>
+      </main>
+    }>
+      <SolutionDetailContent params={params} />
+    </Suspense>
+  );
 }
