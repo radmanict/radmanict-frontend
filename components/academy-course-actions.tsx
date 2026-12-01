@@ -20,6 +20,7 @@ export default function AcademyCourseActions({ courseId, initialLikes = 42, comp
     } catch {
       setLiked(false);
       setSaved(false);
+      setLikes(initialLikes);
     }
   }, [courseId, initialLikes]);
 
@@ -37,7 +38,21 @@ export default function AcademyCourseActions({ courseId, initialLikes = 42, comp
     }
   }
 
-  async function shareCourse() {\n    const url = `${window.location.origin}/academy/course/${courseId}`;\n    try {\n      if (navigator.share) await navigator.share({ title: "دوره آکادمی رادمان", url });\n      else { await navigator.clipboard.writeText(url); setShareMessage("لینک دوره کپی شد"); }\n    } catch { setShareMessage("اشتراک‌گذاری انجام نشد"); }\n  }\n\n  const base = compact
+  async function shareCourse() {
+    const url = `${window.location.origin}/academy/course/${courseId}`;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "دوره آکادمی رادمان", url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        setShareMessage("لینک دوره کپی شد");
+      }
+    } catch {
+      setShareMessage("اشتراک‌گذاری انجام نشد");
+    }
+  }
+
+  const base = compact
     ? "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10px] font-bold transition"
     : "inline-flex items-center gap-2 rounded-xl border px-4 py-3 text-xs font-extrabold transition";
 
@@ -49,6 +64,8 @@ export default function AcademyCourseActions({ courseId, initialLikes = 42, comp
       <button type="button" aria-pressed={saved} aria-label={saved ? "حذف از نشان‌شده‌ها" : "ذخیره دوره"} onClick={() => toggleList("radman-academy-saved", saved, setSaved)} className={base + (saved ? " border-[#9B6A2D]/30 bg-[#F4EEE5] text-[#8A5E29]" : " border-[#171918]/10 bg-white text-[#66716C] hover:border-[#9B6A2D]/40 hover:text-[#8A5E29]")}>
         <span aria-hidden="true" className={compact ? "text-sm" : "text-base"}>{saved ? "▣" : "▢"}</span><span>{compact ? (saved ? "ذخیره شد" : "ذخیره") : (saved ? "ذخیره‌شده" : "افزودن به نشان‌شده‌ها")}</span>
       </button>
+      {!compact && <button type="button" onClick={shareCourse} className={base + " border-[#171918]/10 bg-white text-[#66716C] hover:border-[#9B6A2D]/40 hover:text-[#8A5E29]"}><span aria-hidden="true">↗</span><span>اشتراک‌گذاری</span></button>}
+      {shareMessage && <span role="status" className="text-[10px] text-[#8A5E29]">{shareMessage}</span>}
     </div>
   );
 }
