@@ -34,7 +34,11 @@ export function generateStaticParams() {
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const fallback = services[slug as ServiceSlug];\n  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");\n  const payload = await fetch(apiUrl + "/api/v1/services", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);\n  const live = Array.isArray(payload?.data) ? payload.data.find((entry: {slug:string}) => entry.slug === slug) : null;\n  const service = live ? { number: String(live.sort_order || "01").padStart(2,"0"), code: live.english_title || "RADMAN SERVICE", title: live.title, lead: live.lead || fallback?.lead || live.description, description: live.content || live.description, items: live.features?.length ? live.features : fallback?.items || [], outcome: live.outcomes?.join("، ") || fallback?.outcome || "" } : fallback;
+  const fallback = services[slug as ServiceSlug];
+  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+  const payload = await fetch(apiUrl + "/api/v1/services", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  const live = Array.isArray(payload?.data) ? payload.data.find((entry: {slug:string}) => entry.slug === slug) : null;
+  const service = live ? { number: String(live.sort_order || "01").padStart(2,"0"), code: live.english_title || "RADMAN SERVICE", title: live.title, lead: live.lead || fallback?.lead || live.description, description: live.content || live.description, items: live.features?.length ? live.features : fallback?.items || [], outcome: live.outcomes?.join("، ") || fallback?.outcome || "" } : fallback;
   if (!service) return <main dir="rtl" className="min-h-screen bg-[#0b1220] text-white"><SiteHeader/><div className="mx-auto max-w-4xl px-6 py-32"><h1 className="text-3xl font-bold">صفحه موردنظر پیدا نشد</h1><Link className="mt-8 inline-block text-[#D4AF37]" href="/services">بازگشت به خدمات</Link></div></main>;
 
   return <main dir="rtl" className="min-h-screen overflow-hidden bg-[#0b1220] text-[#edf2f7]">
