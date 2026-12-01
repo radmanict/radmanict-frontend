@@ -1,98 +1,81 @@
 import Link from "next/link";
 
 const categories = [
-  { icon: "⌘", title: "برنامه‌نویسی و توسعه", count: "توسعه وب، بک‌اند و نرم‌افزار", code: "DEVELOPMENT", color: "violet" },
-  { icon: "⌁", title: "شبکه و زیرساخت", count: "شبکه، سرور و رایانش ابری", code: "NETWORK & CLOUD", color: "cyan" },
-  { icon: "◈", title: "هوش مصنوعی و داده", count: "AI، تحلیل داده و یادگیری ماشین", code: "AI & DATA", color: "gold" },
-  { icon: "⬡", title: "امنیت و فناوری سازمانی", count: "امنیت اطلاعات و راهکارهای سازمانی", code: "CYBER SECURITY", color: "rose" },
-  { icon: "▤", title: "مدیریت و کسب‌وکار", count: "مدیریت پروژه و تحول دیجیتال", code: "BUSINESS", color: "blue" },
-  { icon: "◫", title: "مهارت‌های حرفه‌ای", count: "ابزارها و مهارت‌های کاربردی", code: "PRO SKILLS", color: "green" },
+  { icon: "⌘", name: "برنامه‌نویسی", detail: "توسعه وب، بک‌اند و نرم‌افزار", count: "۱۲ دوره" },
+  { icon: "⌁", name: "شبکه و زیرساخت", detail: "شبکه، سرور و رایانش ابری", count: "۸ دوره" },
+  { icon: "✳", name: "هوش مصنوعی و داده", detail: "AI، تحلیل داده و یادگیری ماشین", count: "۶ دوره" },
+  { icon: "◈", name: "امنیت اطلاعات", detail: "امنیت شبکه و زیرساخت", count: "۵ دوره" },
+  { icon: "▤", name: "مدیریت و کسب‌وکار", detail: "مدیریت پروژه و تحول دیجیتال", count: "۷ دوره" },
+  { icon: "◫", name: "مهارت‌های حرفه‌ای", detail: "ابزارها و مهارت‌های کاربردی", count: "۹ دوره" },
 ];
 
 const courses = [
-  { title: "مهندسی توسعه وب با Laravel", category: "توسعه وب", level: "متوسط تا پیشرفته", format: "ویدیویی", duration: "مسیر فصل‌بندی‌شده", mark: "LARAVEL", tone: "course-laravel", tag: "مسیر تخصصی" },
-  { title: "طراحی و مدیریت زیرساخت شبکه", category: "شبکه و زیرساخت", level: "کاربردی", format: "ویدیویی", duration: "آموزش پروژه‌محور", mark: "NETWORK", tone: "course-network", tag: "مهارت سازمانی" },
-  { title: "هوش مصنوعی در تصمیم‌سازی کسب‌وکار", category: "هوش مصنوعی", level: "مقدماتی تا کاربردی", format: "آنلاین", duration: "کلاس تعاملی", mark: "AI / DATA", tone: "course-ai", tag: "یادگیری زنده" },
+  { title: "آموزش جامع Laravel؛ از پایه تا ساخت محصول واقعی", category: "برنامه‌نویسی وب", teacher: "تیم آموزشی رادمان", level: "متوسط", lessons: "۴۸ جلسه", duration: "۱۸ ساعت", price: "۱٬۴۹۰٬۰۰۰", oldPrice: "۱٬۹۹۰٬۰۰۰", rating: "۴.۹", students: "۲۴۸", badge: "پرفروش", image: "laravel", initials: "LARAVEL", avatar: "ر" },
+  { title: "مهندسی شبکه و پیاده‌سازی زیرساخت سازمانی", category: "شبکه و زیرساخت", teacher: "دپارتمان شبکه رادمان", level: "پیشرفته", lessons: "۳۲ جلسه", duration: "۱۲ ساعت", price: "۱٬۸۹۰٬۰۰۰", oldPrice: "", rating: "۴.۸", students: "۱۶۲", badge: "پروژه‌محور", image: "network", initials: "NETWORK", avatar: "م" },
+  { title: "هوش مصنوعی و تحلیل داده برای مدیران", category: "هوش مصنوعی", teacher: "آکادمی رادمان", level: "مقدماتی", lessons: "۲۴ جلسه", duration: "۹ ساعت", price: "۹۹۰٬۰۰۰", oldPrice: "", rating: "۴.۹", students: "۳۱۹", badge: "جدید", image: "ai", initials: "AI / DATA", avatar: "آ" },
 ];
 
-function Arrow() { return <span aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-x-1">←</span>; }
+function Arrow() { return <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>; }
 
 export default function AcademyHomePage() {
   return (
     <>
-      <section className="academy-hero relative overflow-hidden">
-        <div className="academy-hero-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="academy-hero-orb academy-orb-one" aria-hidden="true" />
-        <div className="academy-hero-orb academy-orb-two" aria-hidden="true" />
-        <div className="relative mx-auto grid min-h-[650px] max-w-[1440px] items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:py-24">
-          <div className="relative z-10 max-w-2xl">
-            <div className="academy-eyebrow"><span className="h-1.5 w-1.5 rounded-full bg-[#D7BD78]" /> RADMAN ACADEMY <span className="text-white/25">/</span> LEARN BEYOND</div>
-            <h1 className="mt-8 text-[clamp(2.6rem,5.8vw,5.6rem)] font-black leading-[1.35] tracking-[-.055em] text-white">دانش را به <span className="academy-title-gradient">توانایی</span><br />و توانایی را به <span className="text-[#D7BD78]">آینده</span><br />تبدیل کنید.</h1>
-            <p className="mt-7 max-w-xl text-sm leading-9 text-[#A7B6C6] sm:text-base">در آکادمی رادمان، فناوری را عمیق یاد می‌گیرید، مهارت را در عمل می‌سازید و برای فرصت‌های حرفه‌ای آینده آماده می‌شوید.</p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link href="/academy/courses" className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">کاوش دوره‌ها <span>↗</span></Link>
-              <Link href="/academy/teach" className="inline-flex items-center gap-3 rounded-xl border border-white/[.14] bg-white/[.025] px-6 py-4 text-sm font-bold text-[#DCE5ED] transition hover:border-[#D7BD78]/40 hover:bg-white/[.06]">تدریس در آکادمی <span className="text-[#D7BD78]">←</span></Link>
-            </div>
-            <div className="mt-14 flex flex-wrap gap-x-8 gap-y-4 border-t border-white/[.10] pt-7">
-              {[["01","یادگیری هدفمند"],["02","محتوای ساختاریافته"],["03","مهارت‌های قابل اجرا"]].map(([n,t]) => <div key={n} className="flex items-center gap-3"><span className="font-mono text-[10px] text-[#D7BD78]">{n}</span><span className="text-xs font-semibold text-[#9AABBD]">{t}</span></div>)}
+      <section className="academy-hero">
+        <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:py-16">
+          <div className="relative z-10">
+            <div className="academy-kicker"><span className="h-2 w-2 rounded-full bg-[#9B6A2D]" /> آکادمی تخصصی رادمان <span className="text-[#A7AEAA]">/</span> یادگیری برای آینده</div>
+            <h1 className="mt-7 max-w-[650px] text-[clamp(2.5rem,5.1vw,4.7rem)] font-black leading-[1.48] tracking-[-.045em] text-[#171918]">مهارت‌های تازه،<br/><span className="text-[#9B6A2D]">فرصت‌های بزرگ‌تر.</span></h1>
+            <p className="mt-5 max-w-xl text-sm leading-9 text-[#68716F] sm:text-base">با دوره‌های تخصصی، مدرس‌های باتجربه و مسیرهای یادگیری هدفمند، قدم بعدی مسیر حرفه‌ای خودتان را آگاهانه انتخاب کنید.</p>
+            <div className="mt-8 flex flex-wrap gap-3"><Link href="/academy/courses" className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">مشاهده دوره‌ها <span>↗</span></Link><Link href="/academy/categories" className="inline-flex items-center gap-2 rounded-xl border border-[#171918]/15 bg-white/70 px-6 py-4 text-sm font-bold text-[#333A38] transition hover:border-[#9B6A2D]/50">مسیرهای یادگیری <span>←</span></Link></div>
+            <div className="mt-11 flex flex-wrap gap-x-8 gap-y-4 border-t border-[#171918]/10 pt-6">
+              {[["آموزش کاربردی","با تمرکز بر اجرا"],["یادگیری منعطف","آنلاین و ویدیویی"],["مسیر شغلی","از پایه تا تخصص"]].map(([a,b])=><div key={a}><p className="text-xs font-extrabold text-[#252B29]">{a}</p><p className="mt-1 text-[10px] text-[#89918E]">{b}</p></div>)}
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-[590px]">
-            <div className="academy-visual-frame relative aspect-[1/1.03] overflow-hidden rounded-[2rem] border border-white/[.12] p-5 sm:p-8">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_42%,rgba(215,189,120,.16),transparent_48%),linear-gradient(145deg,rgba(35,62,82,.6),rgba(8,19,33,.2))]" />
-              <div className="academy-visual-ring ring-a" /><div className="academy-visual-ring ring-b" />
-              <div className="relative flex h-full flex-col justify-between">
-                <div className="flex items-center justify-between"><span className="text-[9px] font-bold tracking-[.25em] text-[#D7BD78]" dir="ltr">THE KNOWLEDGE SYSTEM</span><span className="h-2 w-2 rounded-full bg-[#D7BD78] shadow-[0_0_18px_#D7BD78]" /></div>
-                <div className="relative mx-auto grid h-52 w-52 place-items-center sm:h-64 sm:w-64">
-                  <div className="absolute inset-0 rounded-full border border-[#D7BD78]/25" /><div className="absolute inset-5 rounded-full border border-dashed border-[#8ECAD4]/30" /><div className="absolute inset-10 rounded-full border border-[#D7BD78]/20" />
-                  <div className="academy-core-mark grid h-28 w-28 place-items-center rounded-[2rem] text-5xl font-black text-[#091321] sm:h-36 sm:w-36 sm:text-6xl">R</div>
-                  <span className="absolute -right-3 top-10 rounded-xl border border-[#8ECAD4]/25 bg-[#102638]/90 px-3 py-2 text-[9px] font-bold tracking-widest text-[#9CE3EA]" dir="ltr">CREATE</span>
-                  <span className="absolute -left-7 bottom-10 rounded-xl border border-[#D7BD78]/25 bg-[#29291F]/90 px-3 py-2 text-[9px] font-bold tracking-widest text-[#E8D59E]" dir="ltr">LEARN</span>
-                </div>
-                <div className="flex items-end justify-between border-t border-white/[.10] pt-5"><div><p className="text-[9px] tracking-[.2em] text-[#8396AA]" dir="ltr">YOUR NEXT CHAPTER</p><p className="mt-2 text-lg font-extrabold text-white">مسیر رشد از اینجا آغاز می‌شود.</p></div><span className="text-3xl text-[#D7BD78]">↗</span></div>
-              </div>
-            </div>
-            <div className="academy-float-card absolute -bottom-5 -right-3 rounded-2xl border border-white/[.12] bg-[#122438]/95 p-4 shadow-2xl backdrop-blur-xl sm:-right-8"><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-[#D7BD78]/10 text-xl text-[#D7BD78]">✳</span><div><p className="text-[10px] text-[#8FA2B5]">یادگیری با مسیر مشخص</p><p className="mt-1 text-xs font-bold text-white">از دانش تا اجرا</p></div></div></div>
+          <div className="academy-hero-visual">
+            <div className="academy-hero-photo"><div className="academy-photo-shade"/><div className="academy-photo-label"><span className="text-[9px] font-bold tracking-[.2em] text-white/70" dir="ltr">LEARN. BUILD. GROW.</span><p className="mt-2 text-2xl font-black text-white">آینده را<br/>یاد بگیر.</p></div></div>
+            <div className="academy-floating-note"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#E9E0D3] text-lg text-[#9B6A2D]">✳</span><div><p className="text-[10px] text-[#858D89]">هر روز یک قدم جلوتر</p><p className="mt-1 text-xs font-extrabold text-[#252B29]">مسیر رشد تو از اینجا شروع می‌شود</p></div></div>
+            <div className="academy-stamp"><span>RADMAN</span><strong>ACADEMY</strong><small>EST. 2026</small></div>
           </div>
         </div>
-        <div className="academy-hero-bottom" />
       </section>
 
-      <section className="relative z-10 mx-auto -mt-1 max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid overflow-hidden rounded-2xl border border-white/[.09] bg-[#102034] sm:grid-cols-3">
-          {[["01","مسیرهای آموزشی","از پایه تا تخصص"],["02","یادگیری منعطف","آنلاین و ویدیویی"],["03","تمرکز بر کاربرد","تمرین و پروژه واقعی"]].map(([n,t,d],i)=><div key={n} className={`flex items-center gap-4 p-5 sm:p-7 ${i ? "border-t border-white/[.08] sm:border-r sm:border-t-0" : ""}`}><span className="font-mono text-xs text-[#D7BD78]">{n}</span><div><p className="text-sm font-extrabold text-white">{t}</p><p className="mt-1 text-[10px] text-[#8FA2B5]">{d}</p></div></div>)}
+      <section className="relative z-10 mx-auto -mt-1 max-w-[1320px] px-5 sm:px-8">
+        <div className="academy-search-panel">
+          <div className="min-w-0 flex-1"><label htmlFor="academy-search" className="mb-2 block text-[10px] font-bold text-[#747D79]">دنبال چه مهارتی هستید؟</label><div className="flex items-center gap-3"><span className="text-xl text-[#9B6A2D]">⌕</span><input id="academy-search" type="search" placeholder="مثلاً آموزش Laravel، شبکه، هوش مصنوعی..." className="w-full bg-transparent text-sm text-[#202624] outline-none placeholder:text-[#A0A7A3]"/></div></div>
+          <div className="hidden h-10 w-px bg-[#171918]/10 md:block"/>
+          <div className="hidden min-w-[170px] md:block"><p className="mb-2 text-[10px] font-bold text-[#747D79]">نوع آموزش</p><p className="text-xs font-bold text-[#343B38]">همه دوره‌ها <span className="mr-2 text-[#9B6A2D]">⌄</span></p></div>
+          <Link href="/academy/courses" className="academy-search-submit rounded-xl px-6 py-4 text-xs font-extrabold">جستجوی دوره‌ها</Link>
         </div>
       </section>
 
-      <section className="academy-section-wrap mx-auto max-w-[1440px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-        <div className="academy-section-heading"><div><p className="academy-section-kicker">CHOOSE YOUR LEARNING EXPERIENCE</p><h2>یادگیری، با <span>روش شما</span></h2><p className="academy-section-description">دو مسیر متفاوت، یک هدف مشترک: ساختن مهارت‌هایی که در دنیای واقعی ارزش دارند.</p></div><span className="hidden text-[10px] tracking-[.25em] text-[#6F8399] md:block" dir="ltr">01 / LEARNING FORMATS</span></div>
-        <div className="mt-10 grid gap-5 lg:grid-cols-2">
-          <Link href="/academy/online" className="academy-format-card academy-format-live group"><div className="academy-format-top"><span className="academy-format-icon">◉</span><span className="academy-format-pill">LIVE LEARNING</span></div><div><h3>کلاس‌های آنلاین و تعاملی</h3><p>در کلاس زنده شرکت کنید، سؤال بپرسید، با مدرس و دیگر فراگیران تعامل داشته باشید و در یک مسیر زمان‌بندی‌شده پیش بروید.</p><span className="academy-card-link">مشاهده کلاس‌های آنلاین <Arrow /></span></div><span className="academy-format-watermark">LIVE</span></Link>
-          <Link href="/academy/video" className="academy-format-card academy-format-video group"><div className="academy-format-top"><span className="academy-format-icon">▷</span><span className="academy-format-pill">ON-DEMAND</span></div><div><h3>دوره‌های ویدیویی و پروژه‌محور</h3><p>فصل‌ها و جلسات را با برنامه خودتان پیش ببرید؛ هر زمان خواستید بازگردید و یادگیری را از آخرین نقطه ادامه دهید.</p><span className="academy-card-link">کاوش آموزش‌های ویدیویی <Arrow /></span></div><span className="academy-format-watermark">PLAY</span></Link>
+      <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
+        <div className="academy-section-heading"><div><p className="academy-overline">EXPLORE TOPICS</p><h2>از کجا شروع <span>می‌کنی؟</span></h2><p className="academy-section-subtitle">دسته مورد علاقه‌ات را انتخاب کن و مسیر یادگیری را بساز.</p></div><Link href="/academy/categories" className="academy-more-link">همه دسته‌بندی‌ها <Arrow/></Link></div>
+        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c,i)=><Link href="/academy/categories" key={c.name} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
+      </section>
+
+      <section className="academy-course-section">
+        <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
+          <div className="academy-section-heading"><div><p className="academy-overline">HANDPICKED FOR YOU</p><h2>آخرین <span>دوره‌های آموزشی</span></h2><p className="academy-section-subtitle">دوره‌هایی برای یادگیری عمیق، تمرین واقعی و پیشرفت حرفه‌ای.</p></div><Link href="/academy/courses" className="academy-more-link">مشاهده همه دوره‌ها <Arrow/></Link></div>
+          <div className="mt-9 grid gap-6 md:grid-cols-2 xl:grid-cols-3">{courses.map((c,i)=><article key={c.title} className="academy-course-card group"><Link href="/academy/courses" aria-label={`مشاهده دوره ${c.title}`} className={`academy-course-cover cover-${c.image}`}><span className="academy-course-badge">{c.badge}</span><span className="academy-cover-word">{c.initials}</span><span className="academy-cover-corner">RADMAN ACADEMY · 0{i+1}</span></Link><div className="p-5 sm:p-6"><div className="flex items-center justify-between text-[10px] text-[#8A928E]"><span>{c.category}</span><span className="flex items-center gap-1 text-[#9B6A2D]">★ <b>{c.rating}</b> <span className="text-[#A0A6A2]">({c.students})</span></span></div><Link href="/academy/courses"><h3 className="mt-3 min-h-[3.5rem] text-[15px] font-extrabold leading-7 text-[#202624] transition group-hover:text-[#9B6A2D]">{c.title}</h3></Link><div className="mt-4 flex items-center gap-2 border-b border-[#171918]/[.08] pb-4"><span className="grid h-8 w-8 place-items-center rounded-full bg-[#EAE5DC] text-xs font-black text-[#9B6A2D]">{c.avatar}</span><span className="text-[10px] font-semibold text-[#707975]">{c.teacher}</span><span className="mr-auto rounded-full bg-[#F0F1EE] px-2.5 py-1 text-[9px] text-[#737D78]">{c.level}</span></div><div className="flex items-center justify-between gap-3 pt-4 text-[10px] text-[#858E89]"><span>▤ {c.lessons}</span><span>◷ {c.duration}</span></div><div className="mt-5 flex items-end justify-between"><div>{c.oldPrice && <del className="block text-[10px] text-[#A6ACA8]">{c.oldPrice} تومان</del>}<p className="mt-1 text-sm font-black text-[#252B29]">{c.price} <span className="text-[9px] font-medium text-[#89918D]">تومان</span></p></div><Link href="/academy/courses" className="rounded-lg border border-[#9B6A2D]/25 px-3.5 py-2.5 text-[10px] font-extrabold text-[#8A5E29] transition hover:bg-[#9B6A2D] hover:text-white">مشاهده دوره <span>←</span></Link></div></div></article>)}</div>
+          <p className="mt-5 text-[10px] text-[#9AA19D]">اطلاعات این کارت‌ها محتوای نمایشی طراحی هستند و پس از اتصال API از پنل مدیریت بارگذاری خواهند شد.</p>
         </div>
       </section>
 
-      <section className="academy-category-section border-y border-white/[.07]">
-        <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-8 lg:px-12 lg:py-28">
-          <div className="academy-section-heading"><div><p className="academy-section-kicker">EXPLORE BY DISCIPLINE</p><h2>از کجا شروع <span>می‌کنید؟</span></h2><p className="academy-section-description">موضوع مورد علاقه‌تان را انتخاب کنید و مسیر یادگیری متناسب با هدف خود را پیدا کنید.</p></div><Link href="/academy/categories" className="academy-text-link">همه دسته‌بندی‌ها <Arrow /></Link></div>
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((item,index)=><Link href="/academy/categories" key={item.code} className="academy-category-card group"><span className={`academy-category-icon category-${item.color}`}>{item.icon}</span><div className="min-w-0 flex-1"><span className="text-[8px] font-bold tracking-[.2em] text-[#6F8499]" dir="ltr">{item.code}</span><h3 className="mt-2 text-sm font-extrabold text-[#E8EEF4]">{item.title}</h3><p className="mt-2 text-[10px] leading-6 text-[#8294A8]">{item.count}</p></div><span className="text-lg text-[#6F8499] transition group-hover:-translate-x-1 group-hover:text-[#D7BD78]">←</span></Link>)}</div>
+      <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
+        <div className="academy-section-heading"><div><p className="academy-overline">LEARNING YOUR WAY</p><h2>با روش خودت <span>یاد بگیر</span></h2><p className="academy-section-subtitle">فرمت آموزشی متناسب با زمان، هدف و سبک یادگیری خودت را انتخاب کن.</p></div></div>
+        <div className="mt-9 grid gap-5 lg:grid-cols-2">
+          <Link href="/academy/online" className="academy-format-card format-live group"><div className="flex items-center justify-between"><span className="academy-format-icon">◉</span><span className="academy-format-en">LIVE CLASSES</span></div><div><h3>کلاس‌های آنلاین و تعاملی</h3><p>در جلسات زنده شرکت کن، سؤال بپرس و با همراهی مدرس در یک مسیر منظم پیش برو.</p><span className="academy-format-link">مشاهده کلاس‌های آنلاین <Arrow/></span></div></Link>
+          <Link href="/academy/video" className="academy-format-card format-video group"><div className="flex items-center justify-between"><span className="academy-format-icon">▷</span><span className="academy-format-en">VIDEO COURSES</span></div><div><h3>دوره‌های ویدیویی و آفلاین</h3><p>فصل‌ها و جلسه‌ها را هر زمان خواستی تماشا کن و یادگیری را با سرعت خودت ادامه بده.</p><span className="academy-format-link">مشاهده دوره‌های ویدیویی <Arrow/></span></div></Link>
         </div>
       </section>
 
-      <section className="academy-section-wrap mx-auto max-w-[1440px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
-        <div className="academy-section-heading"><div><p className="academy-section-kicker">CURATED FOR YOUR NEXT STEP</p><h2>دوره‌های <span>منتخب</span></h2><p className="academy-section-description">برای شروع، نگاهی به مسیرهای آموزشی پیشنهادی آکادمی بیندازید.</p></div><Link href="/academy/courses" className="academy-text-link">مشاهده همه دوره‌ها <Arrow /></Link></div>
-        <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">{courses.map((course,index)=><article key={course.mark} className="academy-course-card group"><div className={`academy-course-art ${course.tone}`}><span className="academy-course-tag">{course.tag}</span><span className="academy-course-mark">{course.mark}</span><span className="academy-course-index">RADMAN ACADEMY / 0{index+1}</span></div><div className="p-6"><div className="flex items-center justify-between gap-3 text-[10px] text-[#8294A8]"><span>{course.category}</span><span>{course.format}</span></div><h3 className="mt-4 min-h-[3.5rem] text-base font-extrabold leading-7 text-white transition group-hover:text-[#E7D29A]">{course.title}</h3><div className="mt-5 flex items-center justify-between border-t border-white/[.08] pt-4 text-[10px] text-[#8294A8]"><span>{course.level}</span><span>{course.duration}</span></div><Link href="/academy/courses" className="mt-5 inline-flex items-center gap-2 text-xs font-extrabold text-[#D7BD78]">جزئیات دوره <Arrow /></Link></div></article>)}</div>
-        <p className="mt-5 text-[10px] text-[#61758A]">کارت‌های این بخش نمونه طراحی هستند؛ دوره‌های واقعی پس از اتصال API و انتشار از پنل مدیریت نمایش داده خواهند شد.</p>
-      </section>
-
-      <section className="academy-instructor-band relative overflow-hidden border-y border-white/[.08]">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_auto] lg:px-12 lg:py-24">
-          <div><p className="academy-section-kicker">TEACH WITH RADMAN</p><h2 className="mt-5 text-3xl font-black leading-[1.6] text-white sm:text-4xl">دانش و تجربه‌تان را<br /><span className="text-[#D7BD78]">به یک مسیر یادگیری تبدیل کنید.</span></h2><p className="mt-5 max-w-2xl text-sm leading-8 text-[#9AABBD]">اگر در حوزه تخصصی خود تجربه و حرفی برای گفتن دارید، برای همکاری آموزشی به آکادمی رادمان بپیوندید. درخواست شما بررسی می‌شود و پس از تأیید، امکان طراحی و ارائه دوره در اختیارتان قرار می‌گیرد.</p></div>
-          <Link href="/academy/teach" className="academy-button-outline inline-flex w-fit items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">درخواست همکاری به‌عنوان مدرس <span>↗</span></Link>
+      <section className="academy-instructor-section">
+        <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_auto] lg:py-20">
+          <div><p className="academy-overline">BECOME AN INSTRUCTOR</p><h2 className="mt-4 text-3xl font-black leading-[1.6] text-[#F7F7F4] sm:text-4xl">تجربه‌ات را به <span className="text-[#D9B783]">دانش ماندگار</span> تبدیل کن.</h2><p className="mt-4 max-w-2xl text-sm leading-8 text-white/60">اگر در حوزه تخصصی خود تجربه و مهارت دارید، برای تدریس در آکادمی رادمان درخواست بدهید. پس از بررسی و تأیید، مسیر طراحی و انتشار دوره در اختیارتان قرار می‌گیرد.</p></div>
+          <Link href="/academy/teach" className="inline-flex w-fit items-center gap-3 rounded-xl border border-[#D9B783]/50 px-6 py-4 text-xs font-extrabold text-[#E8D2B0] transition hover:bg-[#D9B783]/10">درخواست همکاری به‌عنوان مدرس <span>↗</span></Link>
         </div>
       </section>
-
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12"><div className="academy-bottom-cta flex flex-col justify-between gap-7 rounded-[2rem] p-8 sm:p-12 lg:flex-row lg:items-center"><div><p className="academy-section-kicker">YOUR JOURNEY STARTS HERE</p><h2 className="mt-4 text-2xl font-black text-white sm:text-3xl">برای یادگیری قدم بعدی آماده‌اید؟</h2><p className="mt-3 text-xs leading-7 text-[#9AABBD]">مسیر مناسب خودتان را پیدا کنید و با آکادمی رادمان شروع کنید.</p></div><Link href="/academy/courses" className="academy-button-primary inline-flex w-fit items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">انتخاب دوره <span>↗</span></Link></div></section>
+      <section className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8"><div className="academy-final-cta flex flex-col justify-between gap-6 rounded-[24px] p-8 sm:p-11 lg:flex-row lg:items-center"><div><p className="academy-overline">YOUR NEXT STEP STARTS NOW</p><h2 className="mt-3 text-2xl font-black text-[#202624]">آماده‌ای مهارت بعدی‌ات را بسازی؟</h2><p className="mt-2 text-xs leading-7 text-[#707975]">دوره مناسب خودت را پیدا کن و همین امروز شروع کن.</p></div><Link href="/academy/courses" className="academy-button-primary inline-flex w-fit items-center gap-3 rounded-xl px-6 py-4 text-xs font-extrabold">شروع یادگیری <span>↗</span></Link></div></section>
     </>
   );
 }
