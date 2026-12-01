@@ -14,7 +14,7 @@ const stages = [
   ["04", "تحویل و پشتیبانی", "مستندسازی، انتقال دانش و پشتیبانی برای تداوم عملکرد."],
 ];
 
-export default async function SolutionsPage() {\n  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");\n  const apiSolutions = await fetch(apiUrl + "/api/v1/solutions", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);\n  const liveSectors = Array.isArray(apiSolutions?.data) ? apiSolutions.data : null;\n  const visibleSectors = liveSectors || sectors;
+export default async function SolutionsPage() {\n  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");\n  const apiSolutions = await fetch(apiUrl + "/api/v1/solutions", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);\n  const liveSectors = Array.isArray(apiSolutions?.data) ? apiSolutions.data : null;\n  const visibleSectors = liveSectors ? liveSectors.map((item: any, index: number) => ({ n: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || "ENTERPRISE", title: item.title, desc: item.description, tags: item.services || [], mark: item.icon || "◈" })) : sectors;
   return (
     <main dir="rtl" className="solutions-page min-h-screen overflow-hidden bg-[#091321] text-[#EAF0F6]">
       <SiteHeader />
