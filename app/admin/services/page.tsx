@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { deleteAdminService, getAdminServices, saveAdminService, type AdminService } from "@/lib/admin-api";
+import PageBuilder, { type PageSection } from "@/components/admin/page-builder";
 
 const blank = { slug: "", title: "", english_title: "", description: "", lead: "", content: "", features: [] as string[], outcomes: [] as string[], seo_title: "", seo_description: "", icon: "✧", enabled: true };
 const inputClass = "mt-2 w-full rounded-xl border border-white/10 bg-[#0B1726] px-4 py-3 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-[#D4AF37]/60 focus:ring-2 focus:ring-[#D4AF37]/10";
@@ -10,6 +11,7 @@ const inputClass = "mt-2 w-full rounded-xl border border-white/10 bg-[#0B1726] p
 export default function AdminServicesPage() {
   const [items, setItems] = useState<AdminService[]>([]);
   const [draft, setDraft] = useState(blank);
+  const [pageSections, setPageSections] = useState<PageSection[]>([]);
   const [editing, setEditing] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -26,16 +28,17 @@ export default function AdminServicesPage() {
 
   function startEdit(item: AdminService) {
     setEditing(item.id);
+    setPageSections(item.page_sections || []);
     setDraft({ slug: item.slug, title: item.title, english_title: item.english_title || "", description: item.description, lead: item.lead || "", content: item.content || "", features: item.features || [], outcomes: item.outcomes || [], seo_title: item.seo_title || "", seo_description: item.seo_description || "", icon: item.icon || "✧", enabled: item.enabled });
     setNotice("");
   }
-  function reset() { setEditing(null); setDraft(blank); }
+  function reset() { setEditing(null); setDraft(blank); setPageSections([]); }
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
     setSaving(true); setError(""); setNotice("");
     try {
-      await saveAdminService(draft, editing || undefined);
+      await saveAdminService({ ...draft, page_sections: pageSections }, editing || undefined);
       await refresh(); reset(); setNotice(editing ? "خدمت با موفقیت به‌روزرسانی شد." : "خدمت جدید ایجاد شد.");
     } catch (e) { setError(e instanceof Error ? e.message : "ذخیره‌سازی انجام نشد."); }
     finally { setSaving(false); }
@@ -88,6 +91,7 @@ export default function AdminServicesPage() {
           <label className="block text-[11px] font-semibold text-slate-300">محتوای تفصیلی صفحه<textarea rows={5} maxLength={3000} value={draft.content} onChange={e => setDraft(v => ({...v,content:e.target.value}))} className={inputClass + " resize-y leading-7"} /></label>
           <label className="block text-[11px] font-semibold text-slate-300">ویژگی‌ها و خدمات (هر مورد در یک خط)<textarea rows={4} value={draft.features.join("\n")} onChange={e => setDraft(v => ({...v,features:e.target.value.split("\n").map(x=>x.trim()).filter(Boolean)}))} className={inputClass + " resize-y leading-7"} /></label>
           <label className="block text-[11px] font-semibold text-slate-300">دستاوردها (هر مورد در یک خط)<textarea rows={3} value={draft.outcomes.join("\n")} onChange={e => setDraft(v => ({...v,outcomes:e.target.value.split("\n").map(x=>x.trim()).filter(Boolean)}))} className={inputClass + " resize-y leading-7"} /></label>
+          <PageBuilder value={pageSections} onChange={setPageSections} />
           <label className="block text-[11px] font-semibold text-slate-300">عنوان SEO<input maxLength={160} value={draft.seo_title} onChange={e => setDraft(v => ({...v,seo_title:e.target.value}))} className={inputClass} /></label>
           <label className="block text-[11px] font-semibold text-slate-300">توضیحات SEO<textarea rows={2} maxLength={320} value={draft.seo_description} onChange={e => setDraft(v => ({...v,seo_description:e.target.value}))} className={inputClass + " leading-7"} /></label>
           <label className="block text-[11px] font-semibold text-slate-300">آیکون<input maxLength={12} value={draft.icon} onChange={e => setDraft(v => ({...v,icon:e.target.value}))} className={inputClass} /></label>
