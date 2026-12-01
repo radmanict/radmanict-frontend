@@ -115,7 +115,14 @@ function DomainIcon({ name }: { name: (typeof domains)[number]["icon"] }) {
   );
 }
 
-export default function BusinessDomains() {
+export default async function BusinessDomains() {
+  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+  const payload = await fetch(apiUrl + "/api/v1/services", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  const liveDomains = Array.isArray(payload?.data) ? payload.data : null;
+  const visibleDomains = liveDomains ? liveDomains.map((item: any, index: number) => {
+    const fallback = domains.find((domain) => domain.slug === item.slug) || domains[index % domains.length];
+    return { ...fallback, number: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || fallback.code, title: item.title, description: item.description, services: item.features?.length ? item.features.slice(0, 4) : fallback.services };
+  }) : domains;
   return (
     <section id="services" aria-labelledby="business-domains-title" className="business-domains bd-section relative isolate overflow-hidden border-y border-white/[.06] bg-[#091321]">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
