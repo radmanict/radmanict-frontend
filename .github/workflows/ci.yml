@@ -6,6 +6,7 @@ on:
       - main
       - feature/admin-services-cms-ui
       - feature/radman-academy-platform
+      - feature/radman-academy-vanguard-redesign
   pull_request:
     branches:
       - main
@@ -44,6 +45,7 @@ jobs:
           'app/solutions/[slug]/page.tsx'
           app/academy/layout.tsx
           app/academy/page.tsx
+          'app/academy/[...slug]/page.tsx'
           components/academy-section.tsx
       - name: Production build
         run: npm run build
