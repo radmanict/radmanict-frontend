@@ -30,6 +30,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const pathname = usePathname();
   const router = useRouter();
   const isLogin = pathname === "/admin/login";
+  const isPageCms = pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions");
   const [user, setUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(!isLogin);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -67,8 +68,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   return (
     <AdminUserContext.Provider value={user}>
       <div dir="rtl" data-admin-ui className="min-h-screen bg-[#080F1B] text-slate-200">
-        {mobileOpen && <button aria-label="بستن منو" onClick={() => setMobileOpen(false)} className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden" />}
-        <aside className={`radman-admin-sidebar fixed inset-y-0 right-0 z-50 flex w-[278px] flex-col overflow-hidden transition-transform duration-300 lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"}`}>
+        {!isPageCms && mobileOpen && <button aria-label="بستن منو" onClick={() => setMobileOpen(false)} className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden" />}
+        {!isPageCms && <aside className={`radman-admin-sidebar fixed inset-y-0 right-0 z-50 flex w-[278px] flex-col overflow-hidden transition-transform duration-300 lg:translate-x-0 ${mobileOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"}`}>
           <div className="radman-admin-brand flex h-[76px] shrink-0 items-center gap-3 px-5">
             <BrandMark />
             <div className="min-w-0" dir="ltr">
@@ -148,11 +149,11 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             </div>
             <p className="mt-3 text-center text-[8px] tracking-[.18em] text-slate-600" dir="ltr">RADMAN ICT · ADMIN 1.2</p>
           </div>
-        </aside>
+        </aside>}
 
-        <div className="min-h-screen lg:mr-[290px]">
+        <div className={isPageCms ? "min-h-screen" : "min-h-screen lg:mr-[290px]"}>
           <header className="sticky top-0 z-30 flex h-[76px] items-center justify-between border-b border-white/[.07] bg-[#080F1B]/85 px-4 backdrop-blur-2xl sm:px-7 lg:px-9">
-            <div className="flex items-center gap-3"><button onClick={() => setMobileOpen(true)} className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-300 lg:hidden" aria-label="باز کردن منو">☰</button><div><p className="text-[9px] tracking-[.22em] text-slate-600" dir="ltr">RADMAN / ADMIN</p><p className="mt-1 text-sm font-bold text-slate-100">{pathname === "/admin" ? "داشبورد مدیریت" : pathname.startsWith("/admin/content") ? "استودیوی محتوای وب‌سایت" : pathname.startsWith("/admin/services") ? "مدیریت حوزه‌های تخصصی" : pathname.startsWith("/admin/solutions") ? "مدیریت راهکارهای سازمانی" : "مدیریت رادمان"}</p></div></div>
+            <div className="flex items-center gap-3">{!isPageCms && <button onClick={() => setMobileOpen(true)} className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 text-slate-300 lg:hidden" aria-label="باز کردن منو">☰</button>}<div><p className="text-[9px] tracking-[.22em] text-slate-600" dir="ltr">RADMAN / ADMIN</p><p className="mt-1 text-sm font-bold text-slate-100">{pathname === "/admin" ? "داشبورد مدیریت" : pathname.startsWith("/admin/content") ? "استودیوی محتوای وب‌سایت" : pathname.startsWith("/admin/services") ? "مدیریت حوزه‌های تخصصی" : pathname.startsWith("/admin/solutions") ? "مدیریت راهکارهای سازمانی" : "مدیریت رادمان"}</p></div></div>
             <div className="flex items-center gap-2 sm:gap-4"><span className="hidden items-center gap-2 text-[10px] text-slate-500 sm:flex"><i className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.7)]" /> نشست امن فعال</span><Link href="/" target="_blank" className="rounded-xl border border-white/10 bg-white/[.025] px-3.5 py-2.5 text-[10px] text-slate-300 transition hover:border-[#D4AF37]/40 hover:text-[#E8CD79]">مشاهده سایت <span className="mr-1">↗</span></Link></div>
           </header>
           <main className="mx-auto max-w-[1580px] px-4 py-6 sm:px-7 sm:py-8 lg:px-9"><div className="mb-7 flex items-center justify-between"><div><p className="text-[9px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">MANAGEMENT CONSOLE</p><p className="mt-2 text-[11px] text-slate-500">فضای مدیریت و کنترل هوشمند وب‌سایت رادمان</p></div><div className="hidden items-center gap-2 rounded-full border border-white/[.08] bg-white/[.02] px-3.5 py-2 text-[9px] text-slate-500 sm:flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400" /> نسخه ۱.۱ · محیط توسعه</div></div>{children}</main>
