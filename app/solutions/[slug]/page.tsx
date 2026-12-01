@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import PublicPageSections from "@/components/public-page-sections";
@@ -11,12 +12,31 @@ const pages = {
 } as const;
 
 export function generateStaticParams() { return Object.keys(pages).map((slug) => ({ slug })); }
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const fallback = pages[slug as keyof typeof pages];
+  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+  const payload = await fetch(apiUrl + "/api/v1/solutions", { cache: "no-store" }).then((response) => response.ok ? response.json() : null).catch(() => null);
+  const live = Array.isArray(payload?.data) ? payload.data.find((entry: { slug: string }) => entry.slug === slug) : null;
+
+  if (Array.isArray(payload?.data) && !live) {
+    return { title: "صفحه پیدا نشد | Radman ICT", robots: { index: false, follow: false } };
+  }
+
+  return {
+    title: live?.seo_title || (fallback ? fallback.title + " | Radman ICT" : "راهکارهای سازمانی | Radman ICT"),
+    description: live?.seo_description || live?.description || fallback?.intro || "راهکارهای سازمانی رادمان",
+  };
+}
+
 async function SolutionDetailContent({ params }: { params: Promise<{slug:string}> }) {
   const {slug}=await params;
   const fallback=pages[slug as keyof typeof pages];
   const apiUrl=(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   const payload=await fetch(apiUrl+"/api/v1/solutions",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const live=Array.isArray(payload?.data)?payload.data.find((entry:{slug:string})=>entry.slug===slug):null;
+  if(Array.isArray(payload?.data) && !live) notFound();
   const item=live ? {number:String(live.sort_order||"01").padStart(2,"0"),code:live.english_title||"ENTERPRISE SOLUTION",title:live.title,lead:live.lead,intro:live.description,services:live.services||[],outcomes:live.outcomes||[]} : fallback;
   if(!item) return <main className="min-h-screen bg-[#0b1220] text-white"><SiteHeader/><div className="mx-auto max-w-4xl px-6 py-28 text-center"><h1 className="text-3xl font-bold">صفحه موردنظر پیدا نشد</h1><Link href="/solutions" className="mt-8 inline-block text-cyan-300">بازگشت به راهکارهای سازمانی</Link></div></main>;
   return <main dir="rtl" className="min-h-screen bg-[#0b1220] text-slate-100"><SiteHeader/>
