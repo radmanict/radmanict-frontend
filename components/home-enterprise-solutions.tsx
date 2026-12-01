@@ -40,6 +40,8 @@ export default function HomeEnterpriseSolutions() {
         <div className="home-enterprise-grid grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {solutions.map((item) => (
             <Link href={item.href} key={item.n} className="home-enterprise-card group relative flex min-w-0 flex-col overflow-hidden rounded-[22px] border p-5 transition duration-300 hover:-translate-y-1 sm:p-6">
+              <span aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
+              <span aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
               <div className="flex items-center justify-between gap-3">
                 <span className="home-enterprise-card-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl border text-lg transition">{item.icon}</span>
                 <span dir="ltr" className="home-enterprise-card-number text-[10px] tracking-[.16em]">{item.n}</span>
