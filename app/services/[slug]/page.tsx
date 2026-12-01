@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import CurrentYear from "@/components/current-year";
@@ -32,7 +33,7 @@ export function generateStaticParams() {
   return Object.keys(services).map((slug) => ({ slug }));
 }
 
-export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+async function ServiceDetailContent({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const fallback = services[slug as ServiceSlug];
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -71,4 +72,22 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
     <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8"><div className="rounded-[2rem] border border-[#D4AF37]/20 bg-gradient-to-l from-[#172637] to-[#101a29] p-8 sm:p-12"><p dir="ltr" className="text-[10px] font-bold tracking-[.3em] text-[#D4AF37]">THE RADMAN APPROACH</p><h2 className="mt-5 text-2xl font-bold">نتیجه‌ای که دنبال می‌کنیم</h2><p className="mt-4 text-sm leading-8 text-white/65">{service.outcome}</p><a href="/#contact" className="mt-8 inline-flex rounded-full bg-[#D4AF37] px-6 py-3 text-sm font-bold text-[#101820] transition hover:bg-[#efd477]">شروع گفتگو با رادمان</a></div></section>
     <footer className="border-t border-white/10 px-5 py-8 text-center text-xs text-white/35">© <CurrentYear /> Radman ICT — شرکت توسعه فناوری رادمان ایرانیان</footer>
   </main>;
+}
+
+export default function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense fallback={
+      <main dir="rtl" className="min-h-screen bg-[#0b1220] text-[#edf2f7]">
+        <SiteHeader />
+        <section className="mx-auto max-w-7xl animate-pulse px-5 py-28 sm:px-8">
+          <div className="mb-8 h-3 w-40 rounded bg-white/10" />
+          <div className="h-14 max-w-2xl rounded-xl bg-white/[.06]" />
+          <div className="mt-8 h-5 max-w-xl rounded bg-white/[.05]" />
+          <div className="mt-16 grid gap-4 sm:grid-cols-2"><div className="h-32 rounded-2xl bg-white/[.04]" /><div className="h-32 rounded-2xl bg-white/[.04]" /></div>
+        </section>
+      </main>
+    }>
+      <ServiceDetailContent params={params} />
+    </Suspense>
+  );
 }
