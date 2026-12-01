@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - feature/admin-services-cms-ui
+      - feature/radman-academy-platform
   pull_request:
     branches:
       - main
@@ -41,6 +42,9 @@ jobs:
           'app/admin/solutions/[id]/page.tsx'
           'app/services/[slug]/page.tsx'
           'app/solutions/[slug]/page.tsx'
+          app/academy/layout.tsx
+          app/academy/page.tsx
+          components/academy-section.tsx
       - name: Production build
         run: npm run build
         env:
