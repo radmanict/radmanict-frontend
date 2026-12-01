@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
+export const instant = false;
 import AcademyCourseActions from "@/components/academy-course-actions";
 
 const courses = {
