@@ -165,6 +165,7 @@ export default async function BusinessDomains() {
               className={`domain-card bd-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-gradient-to-br from-white/[.045] via-white/[.02] to-transparent p-6 shadow-[0_12px_40px_rgba(0,0,0,.10)] transition duration-500 ease-out hover:-translate-y-1 ${accentStyles[domain.accent]} hover:shadow-[0_20px_55px_rgba(0,0,0,.28)] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : domain.number === "06" || domain.number === "07" ? "xl:col-span-6" : "xl:col-span-4"}` }
             >
               <div aria-hidden="true" className="bd-card-glow pointer-events-none absolute -left-10 -top-12 h-52 w-52 rounded-full transition duration-700 group-hover:scale-125" />
+              <span aria-hidden="true" className="bd-watermark pointer-events-none absolute bottom-12 left-6 select-none text-[5.5rem] font-black leading-none tracking-[-.1em]">{domain.number}</span>
               <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
               <div aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
               <div className="relative flex items-start justify-between">
