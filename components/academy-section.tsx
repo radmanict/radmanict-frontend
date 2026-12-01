@@ -24,7 +24,7 @@ export default function AcademySection() {
         <div className="mt-8 grid gap-3 lg:grid-cols-12 lg:gap-4">
           {programs.map((item) => (
             <Link key={item.id} href={item.href} className={`academy-home-card group relative flex min-h-[220px] flex-col justify-between overflow-hidden border border-white/[.10] p-6 transition duration-500 hover:border-[#C6A477]/55 sm:p-8 ${item.featured ? "min-h-[330px] bg-[#171F27] lg:col-span-7 lg:row-span-2 lg:min-h-[465px] lg:p-10" : "bg-[#101922] lg:col-span-5"}`}>
-              {item.featured && <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-[390px] w-[390px] rounded-full border border-[#C6A477]/10 transition duration-700 group-hover:scale-105"/ >}
+              {item.featured && <div aria-hidden="true" className="pointer-events-none absolute -left-20 -top-20 h-[390px] w-[390px] rounded-full border border-[#C6A477]/10 transition duration-700 group-hover:scale-105"/>}
               {item.featured && <div aria-hidden="true" className="pointer-events-none absolute -left-5 top-8 select-none text-[170px] font-black leading-none tracking-[-.12em] text-white/[.025] sm:text-[230px]" dir="ltr">RA</div>}
               <div className="relative flex items-center justify-between gap-3">
                 <span className="text-[9px] font-bold tracking-[.2em] text-[#C6A477]" dir="ltr">{item.eyebrow}</span>
