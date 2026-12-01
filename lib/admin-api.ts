@@ -141,6 +141,8 @@ export async function updateSiteContent(content: SiteContent) {
 }
 
 
+export type PageSection = { id:string; type:"text"|"list"|"stats"|"image"|"quote"|"cta"; eyebrow?:string; title:string; body?:string; items?:string[]; image?:string; value?:string; label?:string; button_label?:string; button_href?:string; };
+
 export type AdminService = {
   id: string;
   slug: string;
@@ -148,6 +150,7 @@ export type AdminService = {
   english_title: string;
   description: string;
   lead: string; content: string; features: string[]; outcomes: string[]; seo_title: string; seo_description: string;
+  page_sections?: PageSection[];
   icon: string;
   enabled: boolean;
   sort_order: number;
@@ -178,7 +181,7 @@ export async function deleteAdminService(id: string) {
 
 export type AdminSolution = {
   id: string; slug: string; title: string; english_title: string; lead: string;
-  description: string; services: string[]; outcomes: string[]; icon: string;
+  description: string; services: string[]; outcomes: string[]; page_sections?: PageSection[]; icon: string;
   enabled: boolean; sort_order: number;
 };
 export async function getAdminSolutions() {
