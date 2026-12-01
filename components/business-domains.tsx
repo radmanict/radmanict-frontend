@@ -1,6 +1,8 @@
 import Link from "next/link";
 
-const domains = [
+type Domain = { number: string; slug: string; code: string; title: string; description: string; services: string[]; icon: "network" | "shield" | "code" | "data" | "server" | "compass" | "support"; accent: "cyan" | "emerald" | "violet" | "blue" | "amber" | "rose"; featured?: boolean };
+
+const domains: Domain[] = [
   {
     number: "01",
     slug: "network-infrastructure",
@@ -119,7 +121,7 @@ export default async function BusinessDomains() {
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   const payload = await fetch(apiUrl + "/api/v1/services", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
   const liveDomains = Array.isArray(payload?.data) ? payload.data : null;
-  const visibleDomains = liveDomains ? liveDomains.map((item: any, index: number) => {
+  const visibleDomains: Domain[] = liveDomains ? liveDomains.map((item: any, index: number): Domain => {
     const fallback = domains.find((domain) => domain.slug === item.slug) || domains[index % domains.length];
     return { ...fallback, number: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || fallback.code, title: item.title, description: item.description, services: item.features?.length ? item.features.slice(0, 4) : fallback.services };
   }) : domains;
@@ -156,7 +158,7 @@ export default async function BusinessDomains() {
         </div>
 
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-12">
-          {visibleDomains.map((domain) => (
+          {visibleDomains.map((domain: Domain) => (
             <Link
               href={`/services/${domain.slug}`}
               key={domain.number}
@@ -182,7 +184,7 @@ export default async function BusinessDomains() {
               </div>
 
               <div className="relative mt-auto flex flex-wrap gap-2 pt-6">
-                {domain.services.map((service) => (
+                {domain.services.map((service: string) => (
                   <span key={service} className="bd-chip rounded-full border border-white/[.09] bg-white/[.025] px-3 py-1.5 text-[9px] text-white/45 transition group-hover:border-white/20 group-hover:bg-white/[.07] group-hover:text-white/75">{service}</span>
                 ))}
               </div>
