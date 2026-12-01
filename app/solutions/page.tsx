@@ -87,7 +87,8 @@ export default async function SolutionsPage() {
                 <p className="solutions-muted mt-4 max-w-xl text-sm leading-8">{sector.description || sector.desc}</p>
                 <div className="mt-7 flex flex-wrap gap-2">{sector.tags.map((tag) => <span key={tag} className="solutions-tag rounded-full px-3 py-1.5 text-[10px]">{tag}</span>)}</div>
                 <div className="solutions-card-line absolute bottom-0 right-8 left-8 h-px origin-right scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
-              </article>
+                <span className="mt-6 inline-flex text-xs font-bold text-cyan-300">مشاهده جزئیات <span className="mr-2">←</span></span>
+              </Link>
             ))}
           </div>
         </div>
