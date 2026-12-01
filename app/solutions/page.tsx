@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import SiteHeader from "@/components/site-header";
 import Link from "next/link";
 import CurrentYear from "@/components/current-year";
@@ -15,7 +16,7 @@ const stages = [
   ["04", "تحویل و پشتیبانی", "مستندسازی، انتقال دانش و پشتیبانی برای تداوم عملکرد."],
 ];
 
-export default async function SolutionsPage() {
+function SolutionsContent() {
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   const apiSolutions = await fetch(apiUrl + "/api/v1/solutions", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
   const liveSectors = Array.isArray(apiSolutions?.data) ? apiSolutions.data : null;
@@ -114,5 +115,25 @@ export default async function SolutionsPage() {
       </section>
       <footer className="solutions-footer border-t px-5 py-8 text-center text-[10px] sm:text-xs">© <CurrentYear /> Radman ICT <span className="mx-2 opacity-40">·</span> مهندسی فناوری برای دنیای واقعی</footer>
     </main>
+  );
+}
+
+export default function SolutionsPage() {
+  return (
+    <Suspense fallback={
+      <main dir="rtl" className="solutions-page min-h-screen bg-[#091321] text-[#EAF0F6]">
+        <SiteHeader />
+        <section className="mx-auto max-w-[1320px] animate-pulse px-5 py-24 sm:px-8 lg:px-12">
+          <div className="h-3 w-56 rounded bg-white/10" />
+          <div className="mt-8 h-14 max-w-2xl rounded-xl bg-white/[.06]" />
+          <div className="mt-6 h-5 max-w-xl rounded bg-white/[.05]" />
+          <div className="mt-16 grid gap-4 md:grid-cols-2">
+            {Array.from({ length: 4 }, (_, index) => <div key={index} className="h-64 rounded-[26px] border border-white/[.06] bg-white/[.025]" />)}
+          </div>
+        </section>
+      </main>
+    }>
+      <SolutionsContent />
+    </Suspense>
   );
 }
