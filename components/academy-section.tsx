@@ -3,7 +3,7 @@ import Link from "next/link";
 const promos = [
   { no: "01", eyebrow: "EXPLORE COURSES", title: "یادگیری مهارت‌های آینده", text: "دوره‌های تخصصی و پروژه‌محور در برنامه‌نویسی، شبکه، هوش مصنوعی و مدیریت.", href: "/academy/courses", action: "مشاهده دوره‌ها", icon: "↗", featured: true },
   { no: "02", eyebrow: "BECOME AN INSTRUCTOR", title: "دانشت را به یک مسیر درآمد تبدیل کن", text: "به جمع مدرسان آکادمی رادمان بپیوند؛ درخواست همکاری ثبت کن و پس از ارزیابی، دوره خودت را منتشر کن.", href: "/academy/teach", action: "درخواست همکاری به‌عنوان مدرس", icon: "✳", featured: false },
-  { no: "03", eyebrow: "LIVE & ONLINE LEARNING", title: "کلاس آنلاین، یادگیری تعاملی", text: "در مسیرهای آموزشی زنده شرکت کن، سؤال بپرس و همراه با مدرس پیش برو.", href: "/academy/live", action: "آشنایی با کلاس‌ها", icon: "◉", featured: false },
+  { no: "03", eyebrow: "LIVE & ONLINE LEARNING", title: "کلاس آنلاین، یادگیری تعاملی", text: "در مسیرهای آموزشی زنده شرکت کن، سؤال بپرس و همراه با مدرس پیش برو.", href: "/academy/online", action: "آشنایی با کلاس‌ها", icon: "◉", featured: false },
 ];
 
 export default function AcademySection() {
