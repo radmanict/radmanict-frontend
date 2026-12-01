@@ -181,7 +181,7 @@ export async function deleteAdminService(id: string) {
 
 export type AdminSolution = {
   id: string; slug: string; title: string; english_title: string; lead: string;
-  description: string; services: string[]; outcomes: string[]; page_sections?: PageSection[]; icon: string;
+  description: string; services: string[]; outcomes: string[]; seo_title?: string; seo_description?: string; page_sections?: PageSection[]; icon: string;
   enabled: boolean; sort_order: number;
 };
 export async function getAdminSolutions() {
