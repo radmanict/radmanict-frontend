@@ -3,7 +3,7 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 import {useParams,useRouter} from "next/navigation";
 import {getAdminSolutions,saveAdminSolution} from "@/lib/admin-api";
-import type {AdminSolution,PageSection} from "@/lib/admin-api";
+import type {PageSection} from "@/lib/admin-api";
 import PageBuilder from "@/components/admin/page-builder";
 const blank={slug:"",title:"",english_title:"",lead:"",description:"",services:[] as string[],outcomes:[] as string[],seo_title:"",seo_description:"",icon:"◈",enabled:true};
 const field="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 outline-none focus:border-blue-500 dark:border-slate-600 dark:bg-[#0B1726] dark:text-slate-100";
