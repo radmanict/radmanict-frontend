@@ -2996,3 +2996,32 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   main h2:not(.keep-heading-layout) { font-size: 1rem; }
   main h3:not(.keep-heading-layout) { font-size: .9rem; }
 }
+
+
+/* Premium, slower hover motion for service and solution cards in both themes. */
+#services .bd-card,
+#enterprise-solutions .solutions-sector-card,
+.home-enterprise-section .home-enterprise-card {
+  transition-property: transform, border-color, background-color, box-shadow, color !important;
+  transition-duration: 850ms !important;
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1) !important;
+  will-change: transform;
+}
+#services .bd-card *,
+#enterprise-solutions .solutions-sector-card *,
+.home-enterprise-section .home-enterprise-card * {
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(.16, 1, .3, 1);
+}
+#services .bd-card:hover,
+#enterprise-solutions .solutions-sector-card:hover,
+.home-enterprise-section .home-enterprise-card:hover {
+  transform: translate3d(0, -4px, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  #services .bd-card,
+  #enterprise-solutions .solutions-sector-card,
+  .home-enterprise-section .home-enterprise-card {
+    transition-duration: 850ms !important;
+  }
+}
