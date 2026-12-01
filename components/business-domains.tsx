@@ -149,7 +149,7 @@ export default function BusinessDomains() {
         </div>
 
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-12">
-          {domains.map((domain) => (
+          {visibleDomains.map((domain: (typeof domains)[number]) => (
             <Link
               href={`/services/${domain.slug}`}
               key={domain.number}
