@@ -1,14 +1,5 @@
-"use client";
-import {useEffect,useState} from "react";
-import Link from "next/link";
-import {getAdminSolutions,type AdminSolution} from "@/lib/admin-api";
-export default function AdminSolutionsPage(){
- const [items,setItems]=useState<AdminSolution[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState("");
- useEffect(()=>{getAdminSolutions().then(r=>setItems(r.data)).catch(e=>setError(e instanceof Error?e.message:"خطا در دریافت اطلاعات")).finally(()=>setLoading(false));},[]);
- return <div dir="rtl" className="mx-auto max-w-6xl space-y-6">
- <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-[#101D2D]"><div className="flex flex-wrap items-center justify-between gap-4"><div><p dir="ltr" className="text-[10px] tracking-[.2em] text-amber-600">ENTERPRISE SOLUTIONS / CMS</p><h1 className="mt-2 text-2xl font-black text-slate-900 dark:text-white">راهکارهای سازمانی</h1><p className="mt-2 text-sm text-slate-500">هر راهکار در یک ردیف؛ برای تکمیل محتوا وارد صفحه ویرایش شوید.</p></div><Link href="/admin/solutions/new" className="rounded-lg bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700">＋ افزودن راهکار</Link></div></header>
- {error&&<p role="alert" className="rounded-lg bg-rose-50 p-3 text-sm text-rose-700">{error}</p>}
- <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-[#101D2D]"><div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-700"><h2 className="font-bold text-slate-800 dark:text-white">فهرست راهکارها</h2><span className="text-xs text-slate-500">{items.length} مورد</span></div>
- {loading?<p className="p-10 text-center text-sm text-slate-500">در حال بارگذاری…</p>:<div>{items.map((x,i)=><div key={x.id} className="flex min-h-[76px] items-center gap-4 border-b border-slate-100 px-5 py-3 last:border-0 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-white/[.025]"><span className="w-8 text-xs tabular-nums text-slate-400">{String(i+1).padStart(2,"0")}</span><span className="grid h-10 w-10 place-items-center rounded-lg bg-blue-50 text-lg text-blue-700 dark:bg-blue-400/10 dark:text-blue-200">{x.icon||"◈"}</span><div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-slate-800 dark:text-slate-100">{x.title}</p><p dir="ltr" className="mt-1 text-left text-[11px] text-slate-400">{x.slug}</p></div><span className={x.enabled?"rounded-full bg-emerald-50 px-3 py-1 text-[11px] text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300":"rounded-full bg-slate-100 px-3 py-1 text-[11px] text-slate-500"}>{x.enabled?"منتشر":"پیش‌نویس"}</span><Link href={"/admin/solutions/"+x.id} className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-bold text-blue-700 transition hover:border-blue-300 hover:bg-blue-50 dark:border-slate-600 dark:text-blue-300 dark:hover:bg-blue-400/10">ویرایش محتوا ←</Link></div>)}</div>}
- {!loading&&items.length===0&&<p className="p-10 text-center text-sm text-slate-500">هنوز راهکاری ثبت نشده است.</p>}</section></div>;
+import ContentIndex from "@/components/admin/content-index";
+
+export default function AdminSolutionsPage() {
+  return <ContentIndex kind="solutions" />;
 }
