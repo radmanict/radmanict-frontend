@@ -147,6 +147,7 @@ export type AdminService = {
   title: string;
   english_title: string;
   description: string;
+  lead: string; content: string; features: string[]; outcomes: string[]; seo_title: string; seo_description: string;
   icon: string;
   enabled: boolean;
   sort_order: number;
