@@ -72,6 +72,8 @@ export default function AcademySection() {
         <div className="academy-home-grid grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {programs.map((item, index) => (
             <Link key={item.number} href={item.href} className={`academy-home-tile group relative flex min-h-[260px] flex-col overflow-hidden rounded-[22px] border p-5 transition sm:min-h-[300px] sm:p-6 ${index === 0 ? "academy-home-tile-featured" : ""}`}>
+              <span aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
+              <span aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
               <div className="flex items-start justify-between">
                 <span className="academy-home-icon grid h-11 w-11 place-items-center rounded-xl border text-lg transition">
                   <ProgramIcon type={item.type} />
