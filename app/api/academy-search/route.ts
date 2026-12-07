@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
     const upstream = await fetch(`${apiBase}/api/v1/search?q=${encodeURIComponent(query)}`, {
       headers: { Accept: "application/json" },
       cache: "no-store",
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(20000),
     });
     const body = await upstream.json().catch(() => ({ data: [] }));
     return NextResponse.json(body, { status: upstream.status });
