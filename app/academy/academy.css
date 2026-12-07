@@ -1874,3 +1874,24 @@
 }
 .academy-root .academy-photo-shade{z-index:1}
 .academy-root .academy-photo-label{z-index:2}
+
+
+/* Hero image fills its complete visual frame; live search results float above the next section. */
+.academy-root .academy-hero-photo{inset:0!important}
+.academy-root .academy-hero{overflow:visible;z-index:30}
+.academy-root .academy-course-section{position:relative;z-index:1}
+.academy-root .academy-hero .academy-hero-search{z-index:45}
+.academy-root .academy-hero .academy-search-live{
+  position:relative;
+  z-index:46;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+}
+.academy-root .academy-hero .academy-search-results{
+  top:calc(100% - 1px);
+  right:0;
+  left:0;
+  z-index:60;
+  width:100%;
+}
