@@ -1150,3 +1150,22 @@
   .academy-curriculum-duration{margin-right:40px}
   .academy-curriculum-actions{margin-right:auto}
 }
+
+
+/* Keep the expanded lesson panel evenly inset from both sides of its chapter card. */
+.academy-course-detail-page .academy-curriculum-content{
+  box-sizing:border-box;
+  padding-inline:18px!important;
+}
+.academy-course-detail-page .academy-curriculum-lesson{
+  box-sizing:border-box;
+  width:100%;
+}
+@media(max-width:640px){
+  .academy-course-detail-page .academy-curriculum-content{
+    padding-inline:12px!important;
+  }
+  .academy-course-detail-page .academy-curriculum-duration{
+    margin-right:0!important;
+  }
+}
