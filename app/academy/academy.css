@@ -1415,3 +1415,20 @@
 .academy-root[data-academy-theme="dark"] .academy-course-section .academy-like-button{background:#263b58!important;border-color:#536b94!important;color:#c5d2ff!important}
 .academy-root[data-academy-theme="dark"] .academy-course-section .academy-like-button[aria-pressed="true"]{background:#59354d!important;border-color:#a85c78!important;color:#ff9bb5!important}
 @media(prefers-reduced-motion:reduce){.academy-course-section .academy-latest-card,.academy-course-section .academy-latest-cover:before,.academy-course-section .academy-latest-word,.academy-course-section .academy-latest-cta{transition:none!important}}
+
+/* Repeat the course-registration accent rule above every latest-course card. */
+.academy-course-section .academy-latest-card::before{
+  content:"";
+  position:absolute;
+  z-index:5;
+  top:0;
+  right:4%;
+  width:92%;
+  height:4px;
+  border-radius:0 0 5px 5px;
+  background:linear-gradient(90deg,#4055df 0%,#00a99d 52%,#ffc857 100%);
+  pointer-events:none;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-section .academy-latest-card::before{
+  background:linear-gradient(90deg,#7184ff 0%,#35c8b7 52%,#e9bd5c 100%);
+}
