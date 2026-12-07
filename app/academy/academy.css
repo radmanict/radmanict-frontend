@@ -66,3 +66,49 @@
 .academy-course-card .p-5{position:relative}
 .academy-course-card .p-5:before,.academy-course-card .sm\\:p-6:before{position:absolute;top:0;right:24px;width:42px;height:2px;background:#9b6a2d75;content:""}
 @media(max-width:767px){.academy-production-badge,.academy-access-badge{font-size:8px;padding:6px 8px}.academy-hero:before{background-size:38px 38px}.academy-hero-photo:after{inset:10px}}
+
+
+/* Course discovery inspired by the compact, information-rich Roocket course shelf */
+.academy-course-section{background:#f5f5f2;border-top:1px solid #e8e8e2;border-bottom:1px solid #e8e8e2}
+.academy-course-section .academy-section-heading{align-items:center}
+.academy-course-section .academy-section-heading h2{font-size:clamp(1.55rem,2.4vw,2.15rem);letter-spacing:-.035em}
+.academy-course-section .academy-section-heading h2 span{color:#8f632e}
+.academy-course-section .academy-course-card{display:flex;flex-direction:column;border:1px solid #e7e7e0;border-radius:13px;background:#fff;box-shadow:0 3px 14px rgba(22,29,25,.035);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.academy-course-section .academy-course-card:hover{transform:translateY(-4px);border-color:#d6c3a8;box-shadow:0 14px 34px rgba(22,29,25,.09)}
+.academy-course-section .academy-course-cover{aspect-ratio:16/9;min-height:0;border-radius:12px 12px 0 0}
+.academy-course-section .academy-course-cover:after{inset:0!important;border:0!important;border-radius:0}
+.academy-course-section .academy-course-cover:hover:after{inset:0}
+.academy-course-section .academy-course-card>.p-5{display:flex;flex:1;flex-direction:column;padding:17px 18px 19px}
+.academy-course-section .academy-course-card h3{min-height:3.3rem;font-size:14px;line-height:1.9}
+.academy-course-section .academy-course-state-row{margin-top:11px;min-height:24px}
+.academy-course-section .academy-production-chip,.academy-course-section .academy-access-chip{padding:5px 8px;font-size:9px}
+.academy-course-section .academy-course-card .academy-course-cover .academy-production-badge{right:12px;bottom:12px}
+.academy-course-section .academy-course-card .academy-course-cover .academy-access-badge{left:12px;bottom:12px}
+.academy-course-section .academy-course-card .academy-cover-word{font-size:clamp(23px,2.4vw,34px);letter-spacing:.13em}
+.academy-course-section .academy-course-card .academy-course-badge{top:12px;right:12px}
+.academy-course-section .academy-course-card .academy-cover-corner{font-size:7px}
+.academy-course-section .academy-course-card .mt-3.flex.items-center.justify-between{margin-top:10px}
+.academy-course-section .academy-course-card .mt-5.flex.items-end.justify-between{margin-top:auto;padding-top:16px}
+.academy-course-section .academy-course-card button{background:#fff}
+.academy-course-section .academy-course-card .academy-production-chip{background:#f1f2ef}
+.academy-course-section .academy-course-card .academy-access-chip.access-free{background:#eaf1eb;color:#315d42}
+.academy-course-section .academy-course-card .academy-access-chip.access-premium{background:#f4eadc;color:#875a25}
+
+/* Course detail layout: overview, enrollment panel, section navigation and curriculum */
+.academy-detail-cover{position:relative;display:flex;min-height:320px;align-items:flex-end;overflow:hidden;border:1px solid #ffffff;border-radius:22px;padding:28px;background-size:cover;background-position:center;box-shadow:0 18px 44px rgba(20,27,24,.09)}
+.academy-detail-cover:after{position:absolute;inset:12px;border:1px solid rgba(255,255,255,.25);border-radius:15px;content:"";pointer-events:none}
+.academy-detail-pill{display:inline-flex;align-items:center;border:1px solid #ffffff50;border-radius:999px;background:#ffffff1c;padding:7px 11px;color:#fff;font-size:9px;font-weight:850;backdrop-filter:blur(10px)}
+.academy-detail-pill:first-child{background:#17251fd9}
+.academy-detail-pill.is-free{background:#e8f1e9ed;color:#285d3b;border-color:#ffffff80}
+.academy-detail-tabs{position:sticky;top:88px;z-index:15;display:flex;gap:6px;overflow-x:auto;border:1px solid #e8e7e0;border-radius:14px;background:#ffffffed;padding:7px;box-shadow:0 8px 22px rgba(22,29,25,.045);backdrop-filter:blur(14px)}
+.academy-detail-tabs a{flex:none;border-radius:9px;padding:11px 15px;color:#68716c;font-size:10px;font-weight:850;transition:background .2s,color .2s}
+.academy-detail-tabs a:hover{background:#f2ece3;color:#8f632e}
+.academy-detail-panel{scroll-margin-top:155px;border:1px solid #e9e8e2;border-radius:17px;background:#fff;padding:24px;box-shadow:0 4px 16px rgba(22,29,25,.025)}
+.academy-detail-panel .academy-overline{font-size:8px}
+.academy-detail-aside{min-width:0}
+.academy-enroll-card{border-color:#e8e6de!important;box-shadow:0 16px 42px rgba(22,29,25,.075)!important}
+.academy-aside-state{display:inline-flex;align-items:center;border-radius:999px;background:#f3eadc;padding:7px 10px;color:#80551f;font-size:9px;font-weight:900}
+.academy-detail-aside .academy-aside-state.completed{background:#e8f1e9;color:#315d42}
+.academy-detail-aside .academy-aside-state.recording{background:#f4eadc;color:#80551f}
+.academy-detail-aside .academy-aside-state.preregistration{background:#e8edf1;color:#496578}
+@media(max-width:767px){.academy-detail-cover{min-height:300px;padding:20px;border-radius:17px}.academy-detail-cover:after{inset:8px}.academy-detail-panel{padding:19px}.academy-detail-tabs{top:102px}.academy-course-section .academy-course-card>.p-5{padding:16px}}
