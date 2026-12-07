@@ -78,16 +78,70 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
             </section>
           </div>
 
-          <aside className="course-sidebar lg:sticky lg:top-28">
-            <div className="academy-enroll-card course-enroll-card rounded-[22px] border border-[#171918]/[.07] bg-white p-6 shadow-[0_18px_55px_rgba(23,25,24,.06)]">
-              <div className="flex items-center justify-between"><span className={`academy-aside-state ${course.productionKey}`}>{course.production}</span><span className="text-[10px] text-[#9B6A2D]">★ {course.rating} / ۵</span></div>
-              <div className="mt-6">{course.oldPrice && <del className="text-xs text-[#A6ACA8]">{course.oldPrice} تومان</del>}<p className="mt-1 text-2xl font-black text-[#202624]">{course.accessKey === "free" ? "رایگان" : <>{course.price}<span className="mr-2 text-[10px] font-semibold text-[#89918D]">تومان</span></>}</p></div>
-              <button type="button" disabled className="mt-6 w-full cursor-not-allowed rounded-xl bg-[#171918] px-5 py-4 text-xs font-extrabold text-white opacity-80">ثبت‌نام و خرید دوره · به‌زودی</button>
-              <p className="mt-3 text-center text-[9px] leading-6 text-[#9AA19D]">درگاه پرداخت و ثبت‌نام پس از اتصال بک‌اند فعال خواهد شد.</p>
-              <div className="my-6 h-px bg-[#171918]/[.08]"/>
-              <h2 className="text-xs font-black text-[#303835]">جزئیات دوره</h2>
-              <div className="mt-4 space-y-4 text-[11px] text-[#707975]"><div className="flex justify-between"><span>تعداد جلسات</span><b className="text-[#303835]">{course.lessons}</b></div><div className="flex justify-between"><span>مدت آموزش</span><b className="text-[#303835]">{course.duration}</b></div><div className="flex justify-between"><span>سطح دوره</span><b className="text-[#303835]">{course.level}</b></div><div className="flex justify-between"><span>تعداد دانشجو</span><b className="text-[#303835]">{course.students}</b></div><div className="flex justify-between"><span>نوع دسترسی</span><b className="text-[#303835]">{course.access}</b></div></div>
-              <div className="mt-6 rounded-xl bg-[#F7F7F4] p-4 text-[10px] leading-7 text-[#77817B]">پس از خرید، دسترسی به فصل‌ها و جلسه‌های دوره در پنل کاربری شما قرار می‌گیرد.</div>
+          <aside className="course-sidebar lg:sticky lg:top-28" aria-label="اطلاعات و ثبت‌نام دوره">
+            <div className="course-sidebar-stack">
+              <section className="academy-enroll-card course-enroll-card course-sidebar-card rounded-[22px] border border-[#171918]/[.07] bg-white p-6 shadow-[0_18px_55px_rgba(23,25,24,.06)]">
+                <div className="flex items-center justify-between gap-3">
+                  <span className={`academy-aside-state ${course.productionKey}`}>{course.production}</span>
+                  <span className="course-sidebar-rating"><b>★ {course.rating}</b><small>از ۵ · امتیاز فراگیران</small></span>
+                </div>
+                <div className="course-sidebar-price mt-6">
+                  <span className="course-sidebar-eyebrow">هزینه دسترسی به دوره</span>
+                  {course.oldPrice && <del>{course.oldPrice} تومان</del>}
+                  <p>{course.accessKey === "free" ? "رایگان" : <>{course.price}<span>تومان</span></>}</p>
+                </div>
+                <button type="button" disabled className="course-sidebar-enroll mt-5 w-full cursor-not-allowed rounded-xl px-5 py-4 text-xs font-extrabold text-white opacity-80">ثبت‌نام و تهیه دوره <span aria-hidden="true">←</span></button>
+                <p className="course-sidebar-caption mt-3 text-center">ثبت‌نام آنلاین پس از اتصال درگاه پرداخت و پنل کاربری فعال می‌شود.</p>
+                <div className="course-sidebar-divider"/>
+                <h2 className="course-sidebar-heading">اطلاعات دوره</h2>
+                <dl className="course-sidebar-facts mt-4">
+                  <div><dt><span>▤</span> تعداد جلسات</dt><dd>{course.lessons}</dd></div>
+                  <div><dt><span>◷</span> مدت آموزش</dt><dd>{course.duration}</dd></div>
+                  <div><dt><span>⌁</span> سطح آموزشی</dt><dd>{course.level}</dd></div>
+                  <div><dt><span>♙</span> فراگیران</dt><dd>{course.students} نفر</dd></div>
+                  <div><dt><span>◈</span> نوع دسترسی</dt><dd>{course.accessKey === "free" ? "رایگان" : "ویژه"}</dd></div>
+                </dl>
+                <div className="course-sidebar-access-note">با فعال شدن ثبت‌نام، دسترسی فصل‌ها و ویدئوهای آموزشی از پنل کاربری در اختیار شما قرار می‌گیرد.</div>
+              </section>
+
+              <section className="course-sidebar-card course-sidebar-mentoring">
+                <span className="course-sidebar-card-kicker">RADMAN · PRIVATE LEARNING</span>
+                <div className="course-sidebar-icon" aria-hidden="true">✳</div>
+                <h3>مسیر اختصاصی یادگیری با رادمان</h3>
+                <p>برای رسیدن به هدف حرفه‌ای خود، می‌توانید مسیر آموزشی و تمرین‌های پروژه‌محور متناسب با سطح‌تان را دنبال کنید.</p>
+                <ul><li>مسیر یادگیری هدفمند</li><li>تمرین و پروژه کاربردی</li><li>راهنمایی تخصصی متناسب با نیاز شما</li></ul>
+                <Link href="/academy" className="course-sidebar-text-link">مشاهده مسیرهای آموزشی <span>←</span></Link>
+              </section>
+
+              <section className="course-sidebar-card course-sidebar-certificate">
+                <div className="course-sidebar-minihead"><span>✧</span><span>گواهی پایان دوره</span></div>
+                <h3>یادگیری‌ات را به یک دستاورد قابل ارائه تبدیل کن</h3>
+                <p>جزئیات صدور و اعتبار گواهی پس از نهایی شدن فرایند ارزیابی و سیاست‌های آموزشی آکادمی رادمان اعلام می‌شود.</p>
+                <span className="course-sidebar-status">در حال آماده‌سازی زیرساخت گواهی</span>
+              </section>
+
+              <section className="course-sidebar-card course-sidebar-teacher">
+                <span className="course-sidebar-card-kicker">YOUR COURSE INSTRUCTOR</span>
+                <div className="course-sidebar-teacher-row">
+                  <span className="course-sidebar-teacher-avatar">ر</span>
+                  <div><small>مدرس / تیم آموزشی</small><h3>{course.teacher}</h3><span>آکادمی رادمان</span></div>
+                </div>
+                <p>محتوای این دوره با رویکرد کاربردی و متناسب با نیازهای واقعی محیط کار و پروژه‌های اجرایی ارائه می‌شود.</p>
+              </section>
+
+              <section className="course-sidebar-card course-sidebar-community">
+                <span className="course-sidebar-card-kicker">RADMAN LEARNING COMMUNITY</span>
+                <h3>یادگیری در کنار یک جامعه تخصصی</h3>
+                <p>فضای پرسش‌وپاسخ و تعامل فراگیران با مدرس، هم‌زمان با راه‌اندازی امکانات حساب کاربری آکادمی فعال خواهد شد.</p>
+                <span className="course-sidebar-status">به‌زودی در آکادمی رادمان</span>
+              </section>
+
+              <section className="course-sidebar-card course-sidebar-related">
+                <h3>دوره‌های دیگر آکادمی</h3>
+                <Link href="/academy/course/enterprise-network-engineering"><span>۰۱</span><b>مهندسی شبکه و زیرساخت سازمانی</b><i>←</i></Link>
+                <Link href="/academy/course/ai-data-for-managers"><span>۰۲</span><b>هوش مصنوعی و تحلیل داده برای مدیران</b><i>←</i></Link>
+                <Link href="/academy/course/laravel-from-zero-to-product"><span>۰۳</span><b>آموزش جامع Laravel</b><i>←</i></Link>
+              </section>
             </div>
           </aside>
         </div>
