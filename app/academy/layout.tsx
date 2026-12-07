@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AcademyPreferences from "@/components/academy-preferences";
 import "./academy.css";
 
 export const metadata: Metadata = {
@@ -28,6 +29,7 @@ export default function AcademyLayout({ children }: Readonly<{ children: React.R
             {nav.map((item, i) => <Link key={item.href} href={item.href} className={`academy-nav-link ${i === 0 ? "academy-nav-active" : ""}`}>{item.label}</Link>)}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
+            <AcademyPreferences />
             <Link href="/academy/login" className="hidden rounded-xl px-4 py-3 text-xs font-bold text-[#454B4B] transition hover:bg-black/[.04] sm:inline-flex">ورود</Link>
             <Link href="/academy/register" className="academy-button-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-extrabold">ثبت‌نام رایگان <span>↗</span></Link>
           </div>
