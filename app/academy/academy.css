@@ -748,6 +748,12 @@
 .academy-course-detail-page .course-sidebar-rating small{color:#8795a5;font-size:8px}
 .academy-course-detail-page .course-sidebar-price{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .academy-course-detail-page .course-sidebar-eyebrow{color:#8795a5;font-size:9px;font-weight:700}
+.academy-course-detail-page .course-sidebar-price-values{display:flex;width:100%;flex-direction:column;align-items:flex-start;gap:5px;direction:ltr;text-align:left}
+.academy-course-detail-page .course-sidebar-price-values del{display:flex;align-items:center;gap:7px;color:#a5afbb;font-size:12px;font-weight:650;text-decoration:line-through;text-decoration-thickness:1.5px}
+.academy-course-detail-page .course-sidebar-price-old-label{color:#9aa5ae;font-size:9px;font-weight:600;text-decoration:none}
+.academy-course-detail-page .course-sidebar-price-values p{direction:ltr;text-align:left}
+.academy-course-detail-page .course-sidebar-price-values p span{margin-left:7px;margin-right:0}
+
 .academy-course-detail-page .course-sidebar-price del{color:#a5afbb;font-size:10px}
 .academy-course-detail-page .course-sidebar-price p{color:#1b3150;font-size:27px;font-weight:950;letter-spacing:-.04em}
 .academy-course-detail-page .course-sidebar-price p span{margin-right:7px;color:#8998a9;font-size:10px;font-weight:700;letter-spacing:0}
