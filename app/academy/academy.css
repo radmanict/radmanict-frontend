@@ -1587,3 +1587,17 @@
 .academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button{
   gap:7px!important;min-height:34px!important;
 }
+
+
+/* Slightly smaller like control on the latest-course cards. */
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button svg{
+  width:19px!important;
+  height:19px!important;
+}
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button .academy-like-count{
+  font-size:11px!important;
+}
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button{
+  gap:6px!important;
+  min-height:30px!important;
+}
