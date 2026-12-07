@@ -16,6 +16,7 @@ export default function AcademyPreferences() {
     document.documentElement.dataset.academyTheme = nextTheme;
     document.documentElement.lang = nextLanguage;
     document.documentElement.dir = nextLanguage === "en" ? "ltr" : "rtl";
+    document.querySelector(".academy-root")?.setAttribute("dir", nextLanguage === "en" ? "ltr" : "rtl");
   }, []);
 
   function toggleTheme() {
@@ -31,6 +32,7 @@ export default function AcademyPreferences() {
     window.localStorage.setItem("radman-academy-language", next);
     document.documentElement.lang = next;
     document.documentElement.dir = next === "en" ? "ltr" : "rtl";
+    document.querySelector(".academy-root")?.setAttribute("dir", next === "en" ? "ltr" : "rtl");
   }
 
   return (
