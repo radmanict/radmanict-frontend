@@ -14,6 +14,7 @@ export default function AcademyPreferences() {
     setTheme(nextTheme);
     setLanguage(nextLanguage);
     document.documentElement.dataset.academyTheme = nextTheme;
+    document.querySelector(".academy-root")?.setAttribute("data-academy-theme", nextTheme);
     document.documentElement.lang = nextLanguage;
     document.documentElement.dir = nextLanguage === "en" ? "ltr" : "rtl";
     document.querySelector(".academy-root")?.setAttribute("dir", nextLanguage === "en" ? "ltr" : "rtl");
@@ -24,6 +25,7 @@ export default function AcademyPreferences() {
     setTheme(next);
     window.localStorage.setItem("radman-academy-theme", next);
     document.documentElement.dataset.academyTheme = next;
+    document.querySelector(".academy-root")?.setAttribute("data-academy-theme", next);
   }
 
   function toggleLanguage() {
