@@ -44,34 +44,34 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
               <span className="absolute left-6 top-6 text-[9px] font-black tracking-[.2em] text-white/65" dir="ltr">RADMAN ACADEMY</span>
             </div>
 
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#171918]/[.07] bg-white p-4 sm:px-6">
-              <div className="flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#EAE5DC] font-black text-[#9B6A2D]">ر</span><div><p className="text-[9px] text-[#929A95]">مدرس دوره</p><p className="mt-1 text-xs font-extrabold text-[#303835]">{course.teacher}</p></div></div>
-              <div className="flex items-center gap-4 text-[10px] text-[#737D78]"><span>★ <b className="text-[#9B6A2D]">{course.rating}</b></span><span>{course.students} دانشجو</span><span>{course.level}</span></div>
+            <div className="course-meta-strip mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#171918]/[.07] bg-white p-4 sm:px-6">
+              <div className="course-instructor flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#EAE5DC] font-black text-[#9B6A2D]">ر</span><div><p className="text-[9px] text-[#929A95]">مدرس دوره</p><p className="mt-1 text-xs font-extrabold text-[#303835]">{course.teacher}</p></div></div>
+              <div className="course-meta-stats flex items-center gap-4 text-[10px] text-[#737D78]"><span>★ <b className="text-[#9B6A2D]">{course.rating}</b></span><span>{course.students} دانشجو</span><span>{course.level}</span></div>
             </div>
 
             <nav className="academy-detail-tabs mt-7" aria-label="بخش‌های دوره"><a href="#course-description">توضیحات دوره</a><a href="#course-guarantee">ضمانت و پشتیبانی</a><a href="#course-curriculum">جلسات دوره</a><a href="#course-reviews">دیدگاه و پرسش</a></nav>
             <section id="course-description" className="academy-detail-panel mt-6">
               <p className="academy-overline">ABOUT THIS COURSE</p><h2 className="mt-3 text-xl font-black text-[#202624]">در این دوره چه چیزی یاد می‌گیرید؟</h2>
               <p className="mt-4 text-sm leading-9 text-[#68716F]">{course.intro}</p>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">{course.outcomes.map((item) => <div key={item} className="flex items-center gap-3 rounded-xl bg-[#F7F7F4] p-3 text-xs font-semibold text-[#414A46]"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#E9E0D3] text-[10px] font-black text-[#9B6A2D]">✓</span>{item}</div>)}</div>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">{course.outcomes.map((item) => <div key={item} className="course-outcome flex items-center gap-3 rounded-xl bg-[#F7F7F4] p-3 text-xs font-semibold text-[#414A46]"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#E9E0D3] text-[10px] font-black text-[#9B6A2D]">✓</span>{item}</div>)}</div>
             </section>
 
             <section id="course-curriculum" className="academy-detail-panel mt-6">
               <p className="academy-overline">COURSE CURRICULUM</p><h2 className="mt-3 text-xl font-black text-[#202624]">سرفصل‌ها و محتوای دوره</h2>
               <p className="mt-2 text-xs leading-7 text-[#8A928E]">ساختار دوره به‌صورت فصل‌بندی‌شده طراحی شده تا مسیر یادگیری روشن و قابل پیگیری باشد.</p>
-              <div className="mt-6 divide-y divide-[#171918]/[.07]">{course.chapters.map((chapter, index) => <div key={chapter} className="flex items-center gap-4 py-4"><span className="text-[10px] font-black text-[#B18A5A]">۰{index + 1}</span><span className="flex-1 text-xs font-bold text-[#3A433F]">{chapter}</span><span className="text-[10px] text-[#A0A7A3]">فصل {index + 1}</span></div>)}</div>
+              <div className="mt-6 divide-y divide-[#171918]/[.07]">{course.chapters.map((chapter, index) => <div key={chapter} className="course-chapter-row flex items-center gap-4 py-4"><span className="text-[10px] font-black text-[#B18A5A]">۰{index + 1}</span><span className="flex-1 text-xs font-bold text-[#3A433F]">{chapter}</span><span className="text-[10px] text-[#A0A7A3]">فصل {index + 1}</span></div>)}</div>
             </section>
 
             <section id="course-guarantee" className="academy-detail-panel mt-5"><p className="academy-overline">LEARNING SUPPORT</p><h2 className="mt-3 text-xl font-black text-[#202624]">پشتیبانی و ضمانت یادگیری</h2><p className="mt-4 text-sm leading-8 text-[#68716F]">مسیر یادگیری شفاف، فصل‌بندی منظم و پشتیبانی آموزشی برای همراهی شما در طول دوره پیش‌بینی شده است. شرایط دقیق ضمانت هر دوره پس از تعیین سیاست‌های آموزشی رادمان در همین بخش درج می‌شود.</p></section>
-            <section id="course-reviews" className="academy-detail-panel mt-5"><p className="academy-overline">STUDENT FEEDBACK</p><h2 className="mt-3 text-xl font-black text-[#202624]">دیدگاه و پرسش فراگیران</h2><p className="mt-4 rounded-xl bg-[#F7F7F4] p-5 text-xs leading-8 text-[#77817B]">ثبت دیدگاه و امتیازدهی پس از راه‌اندازی حساب کاربری آکادمی فعال می‌شود.</p></section>
-            <section className="mt-6 rounded-2xl border border-[#171918]/[.07] bg-white p-6 sm:p-8">
+            <section id="course-reviews" className="academy-detail-panel mt-5"><p className="academy-overline">STUDENT FEEDBACK</p><h2 className="mt-3 text-xl font-black text-[#202624]">دیدگاه و پرسش فراگیران</h2><p className="course-review-note mt-4 rounded-xl bg-[#F7F7F4] p-5 text-xs leading-8 text-[#77817B]">ثبت دیدگاه و امتیازدهی پس از راه‌اندازی حساب کاربری آکادمی فعال می‌شود.</p></section>
+            <section className="course-action-panel mt-6 rounded-2xl border border-[#171918]/[.07] bg-white p-6 sm:p-8">
               <p className="academy-overline">YOUR LEARNING LIST</p><h2 className="mt-3 text-xl font-black text-[#202624]">این دوره را به علاقه‌مندی‌هایت اضافه کن</h2><p className="mt-2 text-xs leading-7 text-[#818B85]">برای دسترسی سریع‌تر، دوره را نشان‌گذاری کن یا اگر برایت مفید است آن را لایک کن.</p>
               <div className="mt-5"><AcademyCourseActions courseId={slug} initialLikes={Number(course.students) + 38}/></div>
             </section>
           </div>
 
           <aside className="lg:sticky lg:top-28">
-            <div className="academy-enroll-card rounded-[22px] border border-[#171918]/[.07] bg-white p-6 shadow-[0_18px_55px_rgba(23,25,24,.06)]">
+            <div className="academy-enroll-card course-enroll-card rounded-[22px] border border-[#171918]/[.07] bg-white p-6 shadow-[0_18px_55px_rgba(23,25,24,.06)]">
               <div className="flex items-center justify-between"><span className={`academy-aside-state ${course.productionKey}`}>{course.production}</span><span className="text-[10px] text-[#9B6A2D]">★ {course.rating} / ۵</span></div>
               <div className="mt-6">{course.oldPrice && <del className="text-xs text-[#A6ACA8]">{course.oldPrice} تومان</del>}<p className="mt-1 text-2xl font-black text-[#202624]">{course.accessKey === "free" ? "رایگان" : <>{course.price}<span className="mr-2 text-[10px] font-semibold text-[#89918D]">تومان</span></>}</p></div>
               <button type="button" disabled className="mt-6 w-full cursor-not-allowed rounded-xl bg-[#171918] px-5 py-4 text-xs font-extrabold text-white opacity-80">ثبت‌نام و خرید دوره · به‌زودی</button>
