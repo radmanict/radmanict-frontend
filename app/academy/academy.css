@@ -1525,3 +1525,18 @@
 .academy-course-section .academy-like-button[aria-pressed="true"]:hover{
   color:#be123c!important;
 }
+
+/* Strongly scoped active state for hearts inside the latest-course cards. */
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button[aria-pressed="true"],
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button[aria-pressed="true"]:hover{
+  color:#e11d48!important;
+  -webkit-text-fill-color:#e11d48!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button[aria-pressed="true"] svg{
+  color:#e11d48!important;
+  fill:#e11d48!important;
+  stroke:#e11d48!important;
+}
