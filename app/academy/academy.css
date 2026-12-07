@@ -1068,3 +1068,54 @@
 .academy-root[data-academy-theme="dark"] .academy-footer :is(a,p,span,small){color:#c3cfdd!important}
 .academy-root[data-academy-theme="dark"] :is(.academy-category-card,.academy-course-card,.academy-format-card,.academy-detail-panel,.academy-enroll-card) :is(a,button):focus-visible{outline-color:#ffc857}
 .academy-root :is(h1,h2,h3,h4,h5,h6,p,li,a,button,label,input,textarea,select){font-family:"IRANYekan","IRANSans",Tahoma,Arial,sans-serif}
+
+
+/* Single-button theme cycle: light -> dark -> system. */
+.academy-theme-cycle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:0 13px;border:1px solid rgba(95,112,132,.22);border-radius:999px;background:rgba(255,255,255,.82);color:#35465d;font:800 11px/1 inherit;cursor:pointer;box-shadow:0 5px 16px rgba(20,35,55,.07);transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.academy-theme-cycle:hover{transform:translateY(-1px);border-color:#00a99d}
+.academy-theme-cycle-icon{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#eef2f8;color:#4055df;font-size:13px}
+.academy-root[data-academy-theme="dark"] .academy-theme-cycle{background:#20334c;border-color:#536985;color:#f1f5fb}
+.academy-root[data-academy-theme="dark"] .academy-theme-cycle-icon{background:#344a68;color:#ffe09a}
+.academy-theme-cycle:focus-visible{outline:2px solid #00a99d;outline-offset:3px}
+
+/* Curriculum accordion — editorial chapter cards with clear interactive states. */
+.academy-curriculum{display:grid;gap:12px}
+.academy-curriculum-topline{display:flex;align-items:center;justify-content:space-between;padding:0 3px 4px;color:#718198;font-size:10px;font-weight:800}
+.academy-curriculum-topline span:first-child{color:#4055df;letter-spacing:.02em}
+.academy-curriculum-list{display:grid;gap:10px}
+.academy-curriculum-item{overflow:hidden;border:1px solid #e1e7ef;border-radius:17px;background:linear-gradient(145deg,#fff,#f8fafd);box-shadow:0 7px 22px rgba(23,40,63,.045);transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
+.academy-curriculum-item:hover,.academy-curriculum-item.is-open{border-color:rgba(64,85,223,.36);box-shadow:0 12px 30px rgba(34,58,100,.09)}
+.academy-curriculum-item.is-open{background:linear-gradient(145deg,#fff,#f4f7ff)}
+.academy-curriculum-trigger{display:flex;width:100%;align-items:center;gap:14px;padding:17px 18px;border:0;background:transparent;text-align:right;cursor:pointer}
+.academy-curriculum-number{display:grid;flex:0 0 43px;height:43px;place-items:center;border:1px solid rgba(64,85,223,.18);border-radius:13px;background:linear-gradient(145deg,#eef1ff,#e6fbf8);color:#4055df;font-size:12px;font-weight:900;direction:ltr}
+.academy-curriculum-title-wrap{display:grid;flex:1;gap:4px;min-width:0}
+.academy-curriculum-eyebrow{color:#00a99d;font-size:8px;font-weight:900;letter-spacing:.15em;direction:ltr;text-align:right}
+.academy-curriculum-title-wrap strong{color:#26364c;font-size:12px;font-weight:900;line-height:1.9}
+.academy-curriculum-title-wrap small{color:#8997a8;font-size:9px;line-height:1.8}
+.academy-curriculum-count{color:#8997a8;font-size:9px;font-weight:700;white-space:nowrap}
+.academy-curriculum-chevron{display:grid;flex:0 0 28px;height:28px;place-items:center;border-radius:50%;background:#edf1fb;color:#4055df;font-size:19px;font-weight:500;transition:transform .25s ease,background .25s ease,color .25s ease}
+.academy-curriculum-item.is-open .academy-curriculum-chevron{background:#4055df;color:#fff;transform:rotate(180deg)}
+.academy-curriculum-content{padding:0 18px 15px 75px;animation:academy-curriculum-reveal .24s ease both}
+.academy-curriculum-lesson{display:flex;align-items:center;gap:11px;padding:13px 14px;border:1px solid #e7edf4;border-radius:12px;background:#f5f8fc}
+.academy-curriculum-play{display:grid;flex:0 0 30px;height:30px;place-items:center;border-radius:9px;background:#e3f7f3;color:#008f86;font-size:10px}
+.academy-curriculum-lesson>span:nth-child(2){display:grid;flex:1;gap:3px}
+.academy-curriculum-lesson b{color:#34445a;font-size:10px}
+.academy-curriculum-lesson small{color:#8795a6;font-size:9px;line-height:1.8}
+.academy-curriculum-lesson em{color:#9a7a3d;font-size:9px;font-style:normal;font-weight:800;white-space:nowrap}
+@keyframes academy-curriculum-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-item{background:linear-gradient(145deg,#1b2d46,#17263b)!important;border-color:#40536d!important;box-shadow:0 9px 24px rgba(0,0,0,.16)}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-item:hover,.academy-root[data-academy-theme="dark"] .academy-curriculum-item.is-open{border-color:#6478d9!important;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-item.is-open{background:linear-gradient(145deg,#203653,#1b2c46)!important}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-topline{color:#aabbd0}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-topline span:first-child{color:#9daeff}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-number{background:linear-gradient(145deg,#344477,#175b60);border-color:#586ba3;color:#fff}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-title-wrap strong{color:#f4f7fc!important}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-title-wrap small,.academy-root[data-academy-theme="dark"] .academy-curriculum-count{color:#b4c3d5!important}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-lesson{background:#14243a;border-color:#40536d}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-lesson b{color:#f1f5fb!important}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-lesson small{color:#b4c3d5!important}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-lesson em{color:#ffdc91!important}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-play{background:#155451;color:#a6f1e4}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page :is(svg,i,[class*="icon"],[data-lucide]){color:#eaf1fa}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page :is(button,a) :is(svg,i,[class*="icon"],[data-lucide]){color:inherit}
+@media(max-width:560px){.academy-curriculum-trigger{gap:10px;padding:14px 12px}.academy-curriculum-number{flex-basis:36px;height:36px}.academy-curriculum-count{display:none}.academy-curriculum-content{padding:0 12px 12px}.academy-curriculum-lesson{align-items:flex-start}.academy-curriculum-lesson em{display:none}}
