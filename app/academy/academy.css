@@ -984,3 +984,47 @@
   .academy-course-detail-page .course-sidebar-price{padding:17px 16px 15px}
   .academy-course-detail-page .course-sidebar-price p{font-size:30px}
 }
+
+
+/* Sidebar typography scale and enrollment CTA contrast refinement. */
+.academy-course-detail-page .course-sidebar .course-sidebar-enroll,
+.academy-course-detail-page .course-sidebar .course-sidebar-enroll span{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+}
+.academy-course-detail-page .course-sidebar .course-sidebar-rating b{font-size:13px}
+.academy-course-detail-page .course-sidebar .course-sidebar-rating small{font-size:9px}
+.academy-course-detail-page .course-sidebar .course-sidebar-eyebrow{font-size:11px}
+.academy-course-detail-page .course-sidebar .course-sidebar-price del{font-size:12px}
+.academy-course-detail-page .course-sidebar .course-sidebar-price p span{font-size:11px}
+.academy-course-detail-page .course-sidebar .course-sidebar-caption{font-size:10px;line-height:2.2}
+.academy-course-detail-page .course-sidebar .course-sidebar-heading{font-size:13px}
+.academy-course-detail-page .course-sidebar .course-sidebar-facts dt,
+.academy-course-detail-page .course-sidebar .course-sidebar-facts dd{font-size:11px}
+.academy-course-detail-page .course-sidebar .course-sidebar-facts dt span{font-size:14px}
+.academy-course-detail-page .course-sidebar .course-sidebar-access-note{font-size:10px;line-height:2.2}
+.academy-course-detail-page .course-sidebar .course-sidebar-card-kicker{font-size:9px;letter-spacing:.11em}
+.academy-course-detail-page .course-sidebar .course-sidebar-mentoring h3,
+.academy-course-detail-page .course-sidebar .course-sidebar-certificate h3,
+.academy-course-detail-page .course-sidebar .course-sidebar-community h3,
+.academy-course-detail-page .course-sidebar .course-sidebar-related h3{font-size:14px}
+.academy-course-detail-page .course-sidebar .course-sidebar-mentoring p,
+.academy-course-detail-page .course-sidebar .course-sidebar-certificate p,
+.academy-course-detail-page .course-sidebar .course-sidebar-community p,
+.academy-course-detail-page .course-sidebar .course-sidebar-teacher>p{font-size:10px;line-height:2.25}
+.academy-course-detail-page .course-sidebar .course-sidebar-mentoring li{font-size:10px}
+.academy-course-detail-page .course-sidebar .course-sidebar-text-link{font-size:10px}
+.academy-course-detail-page .course-sidebar .course-sidebar-minihead{font-size:11px}
+.academy-course-detail-page .course-sidebar .course-sidebar-status{font-size:9px}
+.academy-course-detail-page .course-sidebar .course-sidebar-teacher-row small,
+.academy-course-detail-page .course-sidebar .course-sidebar-teacher-row div>span{font-size:9px}
+.academy-course-detail-page .course-sidebar .course-sidebar-teacher-row h3{font-size:12px}
+.academy-course-detail-page .course-sidebar .course-sidebar-related>a>b{font-size:10px}
+.academy-course-detail-page .course-sidebar .course-sidebar-related>a>span{font-size:9px}
+.academy-course-detail-page .course-sidebar .course-sidebar-related>a>i{font-size:15px}
+.academy-course-detail-page .course-sidebar .course-sidebar-enroll{font-size:13px}
+@media(max-width:640px){
+  .academy-course-detail-page .course-sidebar .course-sidebar-facts dt,
+  .academy-course-detail-page .course-sidebar .course-sidebar-facts dd,
+  .academy-course-detail-page .course-sidebar .course-sidebar-related>a>b{font-size:11px}
+}
