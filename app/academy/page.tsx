@@ -30,7 +30,8 @@ export default function AcademyHomePage() {
             <h1 className="mt-7 max-w-[650px] text-[clamp(2.5rem,5.1vw,4.7rem)] font-black leading-[1.48] tracking-[-.045em] text-[#171918]">مهارت‌های تازه،<br/><span className="text-[#9B6A2D]">فرصت‌های بزرگ‌تر.</span></h1>
             <p className="mt-5 max-w-xl text-sm leading-9 text-[#68716F] sm:text-base">با دوره‌های تخصصی، مدرس‌های باتجربه و مسیرهای یادگیری هدفمند، قدم بعدی مسیر حرفه‌ای خودتان را آگاهانه انتخاب کنید.</p>
             <div className="mt-8 flex flex-wrap gap-3"><Link href="/academy/courses" className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">مشاهده دوره‌ها <span>↗</span></Link><Link href="/academy/categories" className="inline-flex items-center gap-2 rounded-xl border border-[#171918]/15 bg-white/70 px-6 py-4 text-sm font-bold text-[#333A38] transition hover:border-[#9B6A2D]/50">مسیرهای یادگیری <span>←</span></Link></div>
-            <div className="mt-11 flex flex-wrap gap-x-8 gap-y-4 border-t border-[#171918]/10 pt-6">
+            <div className="academy-hero-search"><AcademySearch /></div>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-t border-[#171918]/10 pt-6">
               {[["آموزش کاربردی","با تمرکز بر اجرا"],["یادگیری منعطف","آنلاین و ویدیویی"],["مسیر شغلی","از پایه تا تخصص"]].map(([a,b])=><div key={a}><p className="text-xs font-extrabold text-[#252B29]">{a}</p><p className="mt-1 text-[10px] text-[#89918E]">{b}</p></div>)}
             </div>
           </div>
@@ -40,10 +41,6 @@ export default function AcademyHomePage() {
             <div className="academy-stamp"><span>RADMAN</span><strong>ACADEMY</strong><small>EST. 2026</small></div>
           </div>
         </div>
-      </section>
-
-      <section className="relative z-10 mx-auto -mt-1 max-w-[1320px] px-5 sm:px-8">
-        <AcademySearch />
       </section>
 
       <section className="academy-course-section">
