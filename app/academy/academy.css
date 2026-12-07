@@ -710,3 +710,25 @@
     overflow:visible!important;
   }
 }
+
+
+/* Force readable foreground throughout the course detail in dark theme. */
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page *{
+  color:#f4f7fc!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page :is(.academy-overline,.course-hero-kicker,.course-hero-brand b,.course-hero-art-label small){
+  color:#8ce5dc!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-hero-kicker-dot,
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-hero-emblem i,
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-hero-emblem b{
+  color:inherit!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-aside-state{
+  color:#ffe2a1!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-aside-state.completed{color:#b8f5e5!important}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-aside-state.preregistration{color:#e0e7ff!important}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-course-actions button[aria-pressed="true"]{
+  color:#fff!important;
+}
