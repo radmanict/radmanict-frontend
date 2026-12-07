@@ -1184,8 +1184,16 @@
 .academy-course-detail-page .academy-course-actions.is-compact>button{min-width:58px;height:36px;border-radius:11px!important;gap:6px}
 .academy-course-detail-page .academy-course-actions.is-compact .academy-like-count{font-size:10px}
 .academy-course-detail-page .course-sidebar-related{position:relative;overflow:hidden;padding:22px!important;border:1px solid rgba(64,85,223,.16)!important;background:linear-gradient(150deg,#fff 0%,#f3f6ff 55%,#edfaf7 100%)!important;box-shadow:0 18px 42px rgba(29,53,84,.09)}
-.academy-course-detail-page .course-sidebar-related:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#4055df,#00a99d,#ffc857)}
-.academy-course-detail-page .course-sidebar .academy-enroll-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#4055df,#00a99d,#ffc857)}
+.academy-course-detail-page .course-sidebar-related::before, .academy-course-detail-page .course-sidebar .academy-enroll-card::before {
+  content: "";
+  background: linear-gradient(90deg, #4055df 0%, #00a99d 52%, #ffc857 100%);
+  border-radius: 0 0 5px 5px;
+  width: 92%;
+  height: 4px;
+  position: absolute;
+  top: 0;
+  right: 14px;
+}
 .academy-course-detail-page .course-related-heading>span{font-size:8px;font-weight:900;letter-spacing:.16em;color:#00a99d}
 .academy-course-detail-page .course-related-heading h3{margin-top:8px;font-size:17px!important;font-weight:950;color:#1b3150!important}
 .academy-course-detail-page .course-related-heading p{margin-top:5px;font-size:10px;line-height:1.9;color:#7a8a9e}
