@@ -868,3 +868,19 @@
  .academy-course-detail-page .course-sidebar-stack{grid-template-columns:minmax(0,1fr)}
  .academy-course-detail-page .course-sidebar-stack>.course-enroll-card{grid-row:auto}
 }
+
+
+/* Course hero typography must remain white in both themes for legibility. */
+.academy-course-detail-page .course-hero .course-hero-copy,
+.academy-course-detail-page .course-hero .course-hero-copy :is(h1,p,span,b,strong,i,em,small){
+  color:#fff!important;
+}
+.academy-course-detail-page .course-hero .course-hero-kicker{color:#d8e8f7!important}
+.academy-course-detail-page .course-hero .course-hero-kicker-dot{background:#ffc857!important}
+.academy-course-detail-page .course-hero .course-hero-facts i{color:#d3e0ee!important}
+.academy-course-detail-page .course-hero .academy-detail-pill{
+  color:#fff!important;background:rgba(13,28,54,.58)!important;
+  border:1px solid rgba(255,255,255,.28)!important;backdrop-filter:blur(8px)
+}
+.academy-course-detail-page .course-hero .course-hero-brand{color:#fff!important}
+.academy-course-detail-page .course-hero .course-hero-brand b{color:#8ce5dc!important}
