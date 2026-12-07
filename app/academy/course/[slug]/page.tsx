@@ -27,7 +27,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
   const course = courses[slug as CourseSlug];
 
   return (
-    <div className="bg-[#F7F7F4]">
+    <div className="academy-course-detail-page bg-[#F7F7F4]">
       <div className="mx-auto max-w-[1320px] px-5 pb-16 pt-8 sm:px-8 lg:pb-24">
         <nav aria-label="مسیر صفحه" className="mb-8 flex flex-wrap items-center gap-2 text-[10px] font-semibold text-[#8A928E]">
           <Link href="/academy" className="hover:text-[#9B6A2D]">آکادمی</Link><span>/</span><Link href="/academy/courses" className="hover:text-[#9B6A2D]">دوره‌ها</Link><span>/</span><span className="text-[#9B6A2D]">{course.category}</span>
