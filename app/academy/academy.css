@@ -1540,3 +1540,38 @@
   fill:#e11d48!important;
   stroke:#e11d48!important;
 }
+
+
+/* Latest courses: active like remains an outlined heart with a red stroke. */
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button[aria-pressed="true"] svg,
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button[aria-pressed="true"]:hover svg{
+  fill:none!important;
+  stroke:#e11d48!important;
+  color:#e11d48!important;
+  stroke-width:2.1!important;
+}
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button[aria-pressed="true"]{
+  color:#e11d48!important;
+}
+
+/* Improve the overall reading scale across every part of the latest-course cards. */
+.academy-course-section .academy-latest-meta{font-size:11px!important}
+.academy-course-section .academy-latest-rating b{font-size:12px!important}
+.academy-course-section .academy-latest-rating small{font-size:10px!important}
+.academy-course-section .academy-latest-title-link h3{font-size:15px!important;line-height:1.9!important}
+.academy-course-section .academy-latest-teacher{font-size:11px!important}
+.academy-course-section .academy-latest-level{font-size:10px!important}
+.academy-course-section .academy-latest-facts{font-size:11px!important}
+.academy-course-section .academy-latest-facts>span i{font-size:14px!important}
+.academy-course-section .academy-latest-price del{font-size:10px!important}
+.academy-course-section .academy-latest-price strong{font-size:16px!important}
+.academy-course-section .academy-latest-price strong small{font-size:10px!important}
+.academy-course-section .academy-latest-cta{font-size:11px!important}
+.academy-course-section .academy-latest-badge{font-size:10px!important}
+.academy-course-section .academy-latest-production,
+.academy-course-section .academy-latest-access{font-size:9px!important}
+.academy-course-section .academy-latest-body{padding:18px 17px 17px!important}
+@media(max-width:639px){
+ .academy-course-section .academy-latest-title-link h3{font-size:16px!important}
+ .academy-course-section .academy-latest-facts{font-size:11px!important}
+}
