@@ -20,6 +20,14 @@ const courses = {
   }
 } as const;
 
+function toNumber(value: string) {
+  const normalized = value
+    .replace(/[۰-۹]/g, (digit) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(digit)))
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)));
+  const parsed = Number(normalized.replace(/[^0-9.-]/g, ""));
+  return Number.isFinite(parsed) ? parsed : 0;
+}
+
 type CourseSlug = keyof typeof courses;
 
 export default async function AcademyCoursePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -75,7 +83,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
             <section id="course-reviews" className="academy-detail-panel mt-5"><p className="academy-overline">STUDENT FEEDBACK</p><h2 className="mt-3 text-xl font-black text-[#202624]">دیدگاه و پرسش فراگیران</h2><p className="course-review-note mt-4 rounded-xl bg-[#F7F7F4] p-5 text-xs leading-8 text-[#77817B]">ثبت دیدگاه و امتیازدهی پس از راه‌اندازی حساب کاربری آکادمی فعال می‌شود.</p></section>
             <section className="course-action-panel mt-6 rounded-2xl border border-[#171918]/[.07] bg-white p-6 sm:p-8">
               <p className="academy-overline">YOUR LEARNING LIST</p><h2 className="mt-3 text-xl font-black text-[#202624]">این دوره را به علاقه‌مندی‌هایت اضافه کن</h2><p className="mt-2 text-xs leading-7 text-[#818B85]">برای دسترسی سریع‌تر، دوره را نشان‌گذاری کن یا اگر برایت مفید است آن را لایک کن.</p>
-              <div className="mt-5"><AcademyCourseActions courseId={slug} initialLikes={Number(course.students) + 38}/></div>
+              <div className="mt-5"><AcademyCourseActions courseId={slug} initialLikes={toNumber(course.students) + 38}/></div>
             </section>
           </div>
 
