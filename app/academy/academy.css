@@ -1033,7 +1033,7 @@
 /* Theme selector: clear three-state control for light, dark and system modes. */
 .academy-preferences{display:flex;align-items:center;gap:8px}
 .academy-theme-switch{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1px solid rgba(95,112,132,.2);border-radius:999px;background:rgba(255,255,255,.78);box-shadow:0 4px 16px rgba(20,35,55,.06)}
-.academy-theme-option{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:31px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:#607086;font:800 10px/1 inherit;cursor:pointer;transition:background .22s ease,color .22s ease,box-shadow .22s ease}
+.academy-theme-option{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:31px;padding:0 9px;border:0;border-radius:999px;background:transparent;color:#607086;font-family:inherit;font-size:10px;font-weight:800;line-height:1;cursor:pointer;transition:background .22s ease,color .22s ease,box-shadow .22s ease}
 .academy-theme-option.is-active{background:#17283f;color:#fff;box-shadow:0 3px 9px rgba(23,40,63,.18)}
 .academy-root[data-academy-theme="dark"] .academy-theme-switch{background:#15243a;border-color:#435671}
 .academy-root[data-academy-theme="dark"] .academy-theme-option{color:#c6d2e0}
