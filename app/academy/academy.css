@@ -1575,3 +1575,15 @@
  .academy-course-section .academy-latest-title-link h3{font-size:16px!important}
  .academy-course-section .academy-latest-facts{font-size:11px!important}
 }
+
+
+/* Larger like icon and count in latest course cards. */
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button svg{
+  width:22px!important;height:22px!important;flex:none;
+}
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button .academy-like-count{
+  font-size:12px!important;font-weight:900!important;line-height:1!important;
+}
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button{
+  gap:7px!important;min-height:34px!important;
+}
