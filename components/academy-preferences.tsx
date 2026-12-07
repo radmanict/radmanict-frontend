@@ -32,7 +32,32 @@ export default function AcademyPreferences() {
     document.documentElement.lang = nextLanguage;
     document.documentElement.dir = nextLanguage === "en" ? "ltr" : "rtl";
     document.querySelector(".academy-root")?.setAttribute("dir", nextLanguage === "en" ? "ltr" : "rtl");
-    return (
+    return () => media.removeEventListener?.("change", onSystemThemeChange);
+  }, []);
+
+  function changeTheme() {
+    const next: ThemeMode = theme === "light" ? "dark" : theme === "dark" ? "auto" : "light";
+    setTheme(next);
+    window.localStorage.setItem("radman-academy-theme", next);
+    const resolved = next === "auto"
+      ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+      : next;
+    document.documentElement.dataset.academyTheme = resolved;
+    document.documentElement.dataset.academyThemeMode = next;
+    document.querySelector(".academy-root")?.setAttribute("data-academy-theme", resolved);
+    document.querySelector(".academy-root")?.setAttribute("data-academy-theme-mode", next);
+  }
+
+  function toggleLanguage() {
+    const next = language === "fa" ? "en" : "fa";
+    setLanguage(next);
+    window.localStorage.setItem("radman-academy-language", next);
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "en" ? "ltr" : "rtl";
+    document.querySelector(".academy-root")?.setAttribute("dir", next === "en" ? "ltr" : "rtl");
+  }
+
+  return (
     <div className="academy-preferences" aria-label="تنظیمات نمایش آکادمی">
       <button type="button" onClick={toggleLanguage} aria-label={language === "fa" ? "Switch language to English" : "تغییر زبان به فارسی"} title={language === "fa" ? "English" : "فارسی"} className={`rd-language-toggle inline-flex h-9 items-center gap-1 rounded-xl border-0 bg-transparent p-1.5 transition-colors duration-200 ${theme === "dark" ? "text-white/65 hover:text-white" : "text-slate-500 hover:text-slate-900"}`}>
         <span className="text-[13px] leading-none" aria-hidden="true">{language === "fa" ? "🇬🇧" : "🇮🇷"}</span>
