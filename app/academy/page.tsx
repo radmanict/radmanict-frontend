@@ -34,7 +34,7 @@ export default function AcademyHomePage() {
 
           </div>
           <div className="academy-hero-visual">
-            <div className="academy-hero-photo"><div className="academy-photo-shade"/><div className="academy-photo-label"><span className="text-[9px] font-bold tracking-[.2em] text-white/70" dir="ltr">LEARN. BUILD. GROW.</span><p className="mt-2 text-2xl font-black text-white">آینده را<br/>یاد بگیر.</p></div></div>
+            <div className="academy-hero-photo"><img className="academy-hero-image" src="https://img.cuppa.ai/content-gen/AlipfjcYc6xpE9EADCDx7YfAgBEuKcEO.webp" alt="فضای آموزشی مدرن و یادگیری گروهی با لپ‌تاپ" /><div className="academy-photo-shade"/><div className="academy-photo-label"><span className="text-[9px] font-bold tracking-[.2em] text-white/70" dir="ltr">LEARN. BUILD. GROW.</span><p className="mt-2 text-2xl font-black text-white">آینده را<br/>یاد بگیر.</p></div></div>
             <div className="academy-floating-note"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#E9E0D3] text-lg text-[#9B6A2D]">✳</span><div><p className="text-[10px] text-[#858D89]">هر روز یک قدم جلوتر</p><p className="mt-1 text-xs font-extrabold text-[#252B29]">مسیر رشد تو از اینجا شروع می‌شود</p></div></div>
             <div className="academy-stamp"><span>RADMAN</span><strong>ACADEMY</strong><small>EST. 2026</small></div>
           </div>
