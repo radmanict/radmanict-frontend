@@ -1307,3 +1307,14 @@
 .academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-sidebar-price:after{
   background:linear-gradient(90deg,#7184ff 0%,#35c8b7 52%,#e9bd5c 100%);
 }
+
+/* Match the enrollment-card top accent to the slim rounded academy section rule. */
+.academy-course-detail-page .academy-enroll-card:before{
+  height:4px!important;
+  border-radius:0 0 5px 5px;
+  background:linear-gradient(90deg,#4055df 0%,#00a99d 52%,#ffc857 100%)!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-enroll-card:before{
+  background:linear-gradient(90deg,#7184ff 0%,#35c8b7 52%,#e9bd5c 100%)!important;
+}
+
