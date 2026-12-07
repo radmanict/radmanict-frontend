@@ -63,7 +63,11 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
 
             <div className="course-meta-strip mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#171918]/[.07] bg-white p-4 sm:px-6">
               <div className="course-instructor flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#EAE5DC] font-black text-[#9B6A2D]">ر</span><div><p className="text-[9px] text-[#929A95]">مدرس دوره</p><p className="mt-1 text-xs font-extrabold text-[#303835]">{course.teacher}</p></div></div>
-              <div className="course-meta-stats flex items-center gap-4 text-[10px] text-[#737D78]"><span>★ <b className="text-[#9B6A2D]">{course.rating}</b></span><span>{course.students} دانشجو</span><span>{course.level}</span></div>
+              <div className="course-meta-stats flex items-center gap-4 text-[10px] text-[#737D78]">
+                <span className="course-meta-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><b className="text-[#9B6A2D]">{course.rating}</b></span>
+                <span className="course-meta-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c.4-3.2 2.2-5 5.5-5s5.1 1.8 5.5 5M16 5.5a3 3 0 0 1 0 5.8M17 15c2.2.5 3.4 2.1 3.6 4.5"/></svg>{course.students} دانشجو</span>
+                <span className="course-meta-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg>{course.level}</span>
+              </div>
             </div>
 
             <nav className="academy-detail-tabs mt-7" aria-label="بخش‌های دوره"><a href="#course-description">توضیحات دوره</a><a href="#course-guarantee">ضمانت و پشتیبانی</a><a href="#course-curriculum">جلسات دوره</a><a href="#course-reviews">دیدگاه و پرسش</a></nav>
@@ -136,9 +140,9 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                 <div className="course-sidebar-teacher-row">
                   <span className="course-sidebar-teacher-avatar" aria-hidden="true">ر</span>
                   <div className="course-teacher-details">
-                    <span className="course-teacher-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.3 3.2-5 7-5s6.3 1.7 7 5"/></svg><small>مدرس / تیم آموزشی</small></span>
+                    <span className="course-teacher-meta"><small>مدرس / تیم آموزشی</small></span>
                     <h3>{course.teacher}</h3>
-                    <span className="course-teacher-academy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18"/></svg>آکادمی رادمان</span>
+                    <span className="course-teacher-academy">آکادمی رادمان</span>
                   </div>
                 </div>
                 <p>محتوای این دوره با رویکرد کاربردی و متناسب با نیازهای واقعی محیط کار و پروژه‌های اجرایی ارائه می‌شود.</p>
