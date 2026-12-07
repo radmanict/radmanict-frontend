@@ -10,6 +10,14 @@ type SearchItem = {
   url: string;
 };
 
+function SearchIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>;
+}
+
+function ArrowIcon() {
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>;
+}
+
 export default function AcademySearch() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchItem[]>([]);
@@ -37,7 +45,7 @@ export default function AcademySearch() {
         const payload = await response.json();
         if (!response.ok) throw new Error(payload?.message || "ارتباط با سرویس جستجو برقرار نشد.");
         setResults(Array.isArray(payload?.data) ? payload.data : []);
-        setMessage(Array.isArray(payload?.data) && payload.data.length === 0 ? "نتیجه‌ای برای این عبارت پیدا نشد." : "");
+        setMessage(Array.isArray(payload?.data) && payload.data.length === 0 ? "برای این عبارت دوره‌ای پیدا نشد. عبارت دیگری را امتحان کنید." : "");
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") return;
         setResults([]);
@@ -54,25 +62,67 @@ export default function AcademySearch() {
   }, [query]);
 
   return (
-    <div className="academy-search-panel academy-search-live">
-      <div className="min-w-0 flex-1">
-        <label htmlFor="academy-search" className="mb-2 block text-[13px] font-bold text-[#59635F]">دنبال چه مهارتی هستید؟</label>
-        <div className="flex items-center gap-3">
-          <span className="text-2xl text-[#9B6A2D]" aria-hidden="true">⌕</span>
-          <input id="academy-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="مثلاً آموزش Laravel، شبکه، هوش مصنوعی..." className="w-full bg-transparent text-base text-[#202624] outline-none placeholder:text-[#929C97]" autoComplete="off" />
-          {loading && <span className="academy-search-spinner" aria-label="در حال جستجو" />}
+    <div className="academy-search-shell">
+      <div className="academy-search-panel academy-search-live">
+        <div className="academy-search-heading">
+          <span className="academy-search-heading-icon"><SearchIcon /></span>
+          <div>
+            <span className="academy-search-eyebrow">FIND YOUR NEXT SKILL</span>
+            <label htmlFor="academy-search">دنبال چه مهارتی هستید؟</label>
+          </div>
+          <span className="academy-search-scope"><i /> جستجو در دوره‌های آکادمی</span>
         </div>
-        {message && <p className="mt-3 text-xs text-[#77827D]" role="status">{message}</p>}
-        {results.length > 0 && <div className="academy-search-results" role="listbox" aria-label="نتایج جستجو">
-          {results.map((item, index) => <a key={item.url + item.title + index} href={item.url.startsWith("/") ? item.url : "/"} className="academy-search-result" role="option">
-            <span className="academy-search-result-icon">⌕</span>
-            <span className="min-w-0 flex-1"><strong>{item.title}</strong>{item.excerpt && <small>{item.excerpt}</small>}</span>
-            <span className="academy-search-result-category">{item.category}</span>
-            <span className="academy-search-result-arrow">←</span>
-          </a>)}
-        </div>}
+
+        <div className="academy-search-control">
+          <span className="academy-search-input-icon"><SearchIcon /></span>
+          <input
+            id="academy-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="نام دوره، مهارت یا موضوع موردنظرتان را بنویسید..."
+            className="w-full bg-transparent outline-none"
+            autoComplete="off"
+            aria-label="جستجو در دوره‌های آکادمی رادمان"
+            aria-autocomplete="list"
+            aria-controls="academy-search-results"
+            aria-expanded={results.length > 0}
+          />
+          {query && (
+            <button type="button" className="academy-search-clear" onClick={() => setQuery("")} aria-label="پاک کردن جستجو">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg>
+            </button>
+          )}
+          <span className="academy-search-divider" />
+          {loading ? <span className="academy-search-spinner" aria-label="در حال جستجو" /> : <span className="academy-search-enter"><kbd>⌕</kbd></span>}
+          <span className="academy-search-shortcut">جستجو</span>
+        </div>
+
+        <div className="academy-search-foot">
+          <p aria-live="polite" role="status">{message || (loading ? "در حال بررسی دوره‌های آکادمی..." : "مثلاً Laravel، شبکه، هوش مصنوعی یا امنیت سایبری")}</p>
+          <a href="/academy/courses" className="academy-search-submit">همه دوره‌ها <ArrowIcon /></a>
+        </div>
+
+        {results.length > 0 && (
+          <div id="academy-search-results" className="academy-search-results" role="listbox" aria-label="نتایج جستجوی دوره‌های آکادمی">
+            <div className="academy-search-results-head">
+              <span>نتایج پیشنهادی</span>
+              <span>{results.length.toLocaleString("fa-IR")} نتیجه</span>
+            </div>
+            {results.map((item, index) => (
+              <a key={item.url + item.title + index} href={item.url.startsWith("/academy/") ? item.url : "/academy/courses"} className="academy-search-result" role="option">
+                <span className="academy-search-result-icon"><SearchIcon /></span>
+                <span className="min-w-0 flex-1">
+                  <strong>{item.title}</strong>
+                  {item.excerpt && <small>{item.excerpt}</small>}
+                </span>
+                <span className="academy-search-result-category">{item.category}</span>
+                <span className="academy-search-result-arrow"><ArrowIcon /></span>
+              </a>
+            ))}
+          </div>
+        )}
       </div>
-      <a href="/academy/courses" className="academy-search-submit rounded-xl px-6 py-4 text-sm font-extrabold">مشاهده همه دوره‌ها</a>
     </div>
   );
 }
