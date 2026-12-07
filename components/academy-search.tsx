@@ -98,10 +98,7 @@ export default function AcademySearch() {
           <span className="academy-search-shortcut">جستجو</span>
         </div>
 
-        <div className="academy-search-foot">
-          <p aria-live="polite" role="status">{message || (loading ? "در حال بررسی دوره‌های آکادمی..." : "مثلاً Laravel، شبکه، هوش مصنوعی یا امنیت سایبری")}</p>
-          <a href="/academy/courses" className="academy-search-submit">همه دوره‌ها <ArrowIcon /></a>
-        </div>
+        <p className="academy-search-status" aria-live="polite" role="status">{message || (loading ? "در حال بررسی دوره‌های آکادمی..." : "")}</p>
 
         {results.length > 0 && (
           <div id="academy-search-results" className="academy-search-results" role="listbox" aria-label="نتایج جستجوی دوره‌های آکادمی">
