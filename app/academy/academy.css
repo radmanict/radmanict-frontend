@@ -27,3 +27,42 @@
 .academy-course-card button{min-height:30px}
 .academy-course-card button:focus-visible,.academy-course-card a:focus-visible{outline:2px solid #9b6a2d;outline-offset:3px}
 .academy-root button:focus-visible,.academy-root a:focus-visible{outline:2px solid #9b6a2d;outline-offset:3px}
+
+
+/* Distinctive Academy visual layer and explicit course states */
+.academy-hero{isolation:isolate}
+.academy-hero:before{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(155,106,45,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(155,106,45,.045) 1px,transparent 1px);background-size:54px 54px;mask-image:linear-gradient(110deg,#000 0%,transparent 72%);content:"";pointer-events:none}
+.academy-hero-photo{border:1px solid #ffffffa6;outline:1px solid #9b6a2d30;outline-offset:9px}
+.academy-hero-photo:after{position:absolute;inset:14px;border:1px solid #ffffff55;border-radius:24px 24px 92px 24px;content:"";pointer-events:none}
+.academy-stamp{box-shadow:0 12px 30px #17191812}
+.academy-search-panel{position:relative;margin-top:8px}
+.academy-search-panel:before{position:absolute;top:-1px;right:28px;left:28px;height:2px;background:linear-gradient(90deg,transparent,#9b6a2d80,transparent);content:""}
+.academy-category-card{position:relative;isolation:isolate}
+.academy-category-card:after{position:absolute;top:0;right:0;z-index:-1;width:3px;height:0;border-radius:0 15px 15px 0;background:#9b6a2d;content:"";transition:height .45s cubic-bezier(.2,.7,.2,1)}
+.academy-category-card:hover:after{height:100%}
+.academy-course-card{position:relative}
+.academy-course-cover{min-height:190px}
+.academy-course-cover:before{z-index:0}
+.academy-course-badge{z-index:2;top:15px;right:15px;backdrop-filter:blur(12px);box-shadow:0 5px 18px #10161425}
+.academy-production-badge,.academy-access-badge{position:absolute;z-index:2;display:inline-flex;align-items:center;gap:6px;border:1px solid #ffffff45;border-radius:999px;padding:7px 10px;font-size:9px;font-weight:900;backdrop-filter:blur(12px);box-shadow:0 5px 18px #10161425}
+.academy-production-badge{right:15px;bottom:15px;color:#fff;background:#172522c9}
+.academy-production-badge:before{width:6px;height:6px;border-radius:50%;background:currentColor;content:""}
+.academy-access-badge{left:15px;bottom:15px;color:#fff;background:#9b6a2de8}
+.access-free.academy-access-badge{background:#e8f1e9ed;color:#285d3b;border-color:#ffffff80}
+.academy-course-state-row{min-height:27px}
+.academy-production-chip,.academy-access-chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 10px;font-size:9px;font-weight:850}
+.academy-production-chip{background:#f1f2ef;color:#53615b}
+.academy-production-chip i{width:6px;height:6px;border-radius:50%;background:#a7773e}
+.production-preregistration.academy-production-badge,.production-preregistration.academy-production-chip{background:#f4ead9;color:#80551f;border-color:#e8d4b8}
+.production-preregistration.academy-production-badge{background:#9b6a2de8;color:#fff;border-color:#ffffff45}
+.production-completed.academy-production-badge{background:#e5eee7ed;color:#315d42;border-color:#ffffff80}
+.production-completed.academy-production-chip{background:#eaf1eb;color:#315d42}
+.production-completed.academy-production-chip i{background:#4f8a60}
+.production-recording.academy-production-chip i{background:#bd7944;box-shadow:0 0 0 3px #bd79441c}
+.academy-access-chip{background:#f4eadc;color:#875a25}
+.access-free.academy-access-chip{background:#eaf1eb;color:#315d42}
+.academy-course-card:hover .academy-production-badge,.academy-course-card:hover .academy-access-badge{transform:translateY(-2px)}
+.academy-production-badge,.academy-access-badge{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.academy-course-card .p-5{position:relative}
+.academy-course-card .p-5:before,.academy-course-card .sm\\:p-6:before{position:absolute;top:0;right:24px;width:42px;height:2px;background:#9b6a2d75;content:""}
+@media(max-width:767px){.academy-production-badge,.academy-access-badge{font-size:8px;padding:6px 8px}.academy-hero:before{background-size:38px 38px}.academy-hero-photo:after{inset:10px}}
