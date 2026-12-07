@@ -1509,3 +1509,19 @@
  .academy-root .academy-search-result strong{font-size:12px}
  .academy-root .academy-search-result-category{display:none}
 }
+
+/* A liked course is always marked with a clear red heart, without a frame. */
+.academy-course-section .academy-like-button[aria-pressed="true"],
+.academy-root[data-academy-theme="dark"] .academy-course-section .academy-like-button[aria-pressed="true"]{
+  color:#e11d48!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.academy-course-section .academy-like-button[aria-pressed="true"] svg{
+  fill:currentColor!important;
+  stroke:currentColor!important;
+}
+.academy-course-section .academy-like-button[aria-pressed="true"]:hover{
+  color:#be123c!important;
+}
