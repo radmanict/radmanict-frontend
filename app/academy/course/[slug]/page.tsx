@@ -72,7 +72,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
 
           <aside className="lg:sticky lg:top-28">
             <div className="academy-enroll-card rounded-[22px] border border-[#171918]/[.07] bg-white p-6 shadow-[0_18px_55px_rgba(23,25,24,.06)]">
-              <div className="flex items-center justify-between"><span className="academy-aside-state">{course.production}</span><span className="text-[10px] text-[#9B6A2D]">★ {course.rating} / ۵</span></div>
+              <div className="flex items-center justify-between"><span className={`academy-aside-state ${course.productionKey}`}>{course.production}</span><span className="text-[10px] text-[#9B6A2D]">★ {course.rating} / ۵</span></div>
               <div className="mt-6">{course.oldPrice && <del className="text-xs text-[#A6ACA8]">{course.oldPrice} تومان</del>}<p className="mt-1 text-2xl font-black text-[#202624]">{course.accessKey === "free" ? "رایگان" : <>{course.price}<span className="mr-2 text-[10px] font-semibold text-[#89918D]">تومان</span></>}</p></div>
               <button type="button" disabled className="mt-6 w-full cursor-not-allowed rounded-xl bg-[#171918] px-5 py-4 text-xs font-extrabold text-white opacity-80">ثبت‌نام و خرید دوره · به‌زودی</button>
               <p className="mt-3 text-center text-[9px] leading-6 text-[#9AA19D]">درگاه پرداخت و ثبت‌نام پس از اتصال بک‌اند فعال خواهد شد.</p>
