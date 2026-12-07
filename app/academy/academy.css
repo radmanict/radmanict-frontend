@@ -1224,3 +1224,60 @@
  .academy-course-detail-page .academy-course-actions>button{min-width:68px;height:44px}
  .academy-course-detail-page .course-sidebar-related{padding:18px!important}
 }
+
+
+/* Final polish: keep the related-courses CTA aligned and compact at every width. */
+.academy-course-detail-page .course-sidebar-related .course-related-all{
+  display:flex!important;width:100%;min-height:42px;box-sizing:border-box;align-items:center;justify-content:space-between;
+  gap:12px;margin:14px 0 0!important;padding:12px 2px 0!important;line-height:1.6;white-space:nowrap;
+  border-top:1px solid rgba(46,71,107,.12);text-decoration:none!important;overflow:hidden;
+}
+.academy-course-detail-page .course-sidebar-related .course-related-all>span{display:inline-flex;flex:0 0 26px;width:26px;height:26px;align-items:center;justify-content:center;border-radius:50%;line-height:1}
+.academy-course-detail-page .course-sidebar-related .course-related-all:hover{color:#087f91!important}
+.academy-course-detail-page .course-sidebar-related .course-related-all:hover>span{transform:translateX(-3px)}
+.academy-course-detail-page .course-sidebar-related .course-related-item{width:100%;box-sizing:border-box;min-height:76px}
+.academy-course-detail-page .course-sidebar-related .course-related-copy b{display:block;white-space:normal;overflow-wrap:anywhere}
+.academy-course-detail-page .course-sidebar-teacher-row{align-items:center;gap:13px}
+.academy-course-detail-page .course-teacher-details{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:5px}
+.academy-course-detail-page .course-teacher-meta,.academy-course-detail-page .course-teacher-academy{display:inline-flex;align-items:center;gap:7px}
+.academy-course-detail-page .course-teacher-meta svg,.academy-course-detail-page .course-teacher-academy svg{width:14px;height:14px;flex:0 0 14px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.academy-course-detail-page .course-teacher-meta{color:#00a095}
+.academy-course-detail-page .course-teacher-meta small{color:inherit;font-size:10px;font-weight:750}
+.academy-course-detail-page .course-teacher-details h3{margin:0}
+.academy-course-detail-page .course-teacher-academy{color:#8292a5;font-size:10px;font-weight:650}
+.academy-course-detail-page .academy-course-actions{gap:7px!important}
+.academy-course-detail-page .academy-course-actions>button{
+  display:inline-flex!important;width:43px!important;min-width:43px!important;height:41px!important;padding:0!important;
+  align-items:center!important;justify-content:center!important;gap:5px!important;border-radius:13px!important;
+  border:1px solid rgba(91,112,139,.14)!important;background:transparent!important;color:#78879a!important;
+  box-shadow:none!important;transition:color .25s,border-color .25s,background .25s,transform .25s!important;
+}
+.academy-course-detail-page .academy-course-actions>button:hover{
+  transform:translateY(-2px);border-color:rgba(8,127,145,.28)!important;background:rgba(8,127,145,.055)!important;color:#087f91!important;box-shadow:none!important;
+}
+.academy-course-detail-page .academy-course-actions>button:first-child[aria-pressed="true"]{
+  border-color:rgba(222,74,103,.2)!important;background:rgba(222,74,103,.075)!important;color:#dc4965!important;
+}
+.academy-course-detail-page .academy-course-actions>button[aria-pressed="true"]:not(:first-child){
+  border-color:rgba(8,127,145,.2)!important;background:rgba(8,127,145,.075)!important;color:#087f91!important;
+}
+.academy-course-detail-page .academy-course-actions .academy-like-count{font-size:10px!important;font-weight:850!important;color:inherit!important}
+.academy-course-detail-page .academy-course-actions.is-compact>button{width:38px!important;min-width:38px!important;height:35px!important;border-radius:11px!important}
+.academy-course-detail-page .academy-course-actions.is-compact .academy-like-count{font-size:9px!important}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-sidebar-related .course-related-all{border-color:#40536d;color:#aabaff!important}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-sidebar-teacher .course-teacher-meta{color:#79e0d5}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-sidebar-teacher .course-teacher-meta small{color:#79e0d5!important}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-sidebar-teacher .course-teacher-academy{color:#b4c3d5}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-course-actions>button{background:transparent!important;border-color:rgba(174,198,224,.18)!important;color:#aebdd0!important}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-course-actions>button:hover{background:rgba(121,224,213,.08)!important;border-color:rgba(121,224,213,.32)!important;color:#8ce5dc!important}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-course-actions>button:first-child[aria-pressed="true"]{background:rgba(226,95,128,.13)!important;border-color:rgba(226,95,128,.3)!important;color:#ff9bb5!important}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-course-actions>button[aria-pressed="true"]:not(:first-child){background:rgba(121,224,213,.1)!important;border-color:rgba(121,224,213,.28)!important;color:#8ce5dc!important}
+@media(max-width:640px){
+ .academy-course-detail-page .course-sidebar-related .course-related-all{min-height:40px;font-size:9px}
+ .academy-course-detail-page .academy-course-actions>button{width:40px!important;min-width:40px!important;height:38px!important}
+}
+
+/* Academy preferences intentionally mirror the Radman site header controls. */
+.academy-root .academy-preferences{display:flex;align-items:center;gap:8px;margin-inline-start:0}
+.academy-root .academy-preferences .rd-language-toggle{min-width:0;height:36px;padding:6px;border:0;border-radius:12px;background:transparent;box-shadow:none}
+.academy-root .academy-preferences .rd-theme-toggle{width:44px;height:44px;padding:0;border-radius:16px}
