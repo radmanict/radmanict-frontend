@@ -63,12 +63,10 @@ export default function AcademyCourseActions({ courseId, initialLikes = 42, comp
   const button = "group inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9B6A2D]";
   const buttonSmall = "h-8 w-8";
   return (
-    <div className={compact ? "flex items-center gap-1.5" : "flex flex-wrap items-center gap-2"} aria-label="تعامل با دوره">
+    <div className={"academy-course-actions " + (compact ? "is-compact" : "is-full")} aria-label="تعامل با دوره">
       <button type="button" aria-pressed={liked} aria-label={liked ? "حذف پسندیدن دوره" : "پسندیدن دوره"} title={liked ? "پسندیده‌شده" : "پسندیدن"} onClick={() => toggleList("radman-academy-liked")} className={button + (compact ? " " + buttonSmall : "") + (liked ? " border-rose-200 bg-rose-50 text-rose-600" : " border-[#171918]/10 bg-white text-[#7D8782] hover:border-rose-200 hover:text-rose-600")}>
-        <HeartIcon active={liked}/><span className="sr-only">پسندیدن</span>
+        <HeartIcon active={liked}/><span className="academy-like-count">{likes.toLocaleString("fa-IR")}</span><span className="sr-only">پسندیدن</span>
       </button>
-      {compact && <span className="min-w-[1ch] text-[10px] font-bold tabular-nums text-[#7D8782]">{likes}</span>}
-      {!compact && <span className="text-[11px] font-semibold tabular-nums text-[#7D8782]">{likes}</span>}
       <button type="button" aria-pressed={saved} aria-label={saved ? "حذف از نشان‌شده‌ها" : "ذخیره دوره"} title={saved ? "ذخیره‌شده" : "ذخیره دوره"} onClick={() => toggleList("radman-academy-saved")} className={button + (compact ? " " + buttonSmall : "") + (saved ? " border-[#9B6A2D]/30 bg-[#F4EEE5] text-[#9B6A2D]" : " border-[#171918]/10 bg-white text-[#7D8782] hover:border-[#9B6A2D]/40 hover:text-[#9B6A2D]")}>
         <BookmarkIcon active={saved}/><span className="sr-only">ذخیره دوره</span>
       </button>
