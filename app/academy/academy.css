@@ -38,8 +38,8 @@
 .academy-search-panel{position:relative;margin-top:8px}
 .academy-search-panel:before{position:absolute;top:-1px;right:28px;left:28px;height:2px;background:linear-gradient(90deg,transparent,#9b6a2d80,transparent);content:""}
 .academy-category-card{position:relative;isolation:isolate}
-.academy-category-card:after{position:absolute;top:0;right:0;z-index:-1;width:3px;height:0;border-radius:0 15px 15px 0;background:#9b6a2d;content:"";transition:height .45s cubic-bezier(.2,.7,.2,1)}
-.academy-category-card:hover:after{height:100%}
+.academy-category-card:after{position:absolute;top:13px;right:0;bottom:13px;z-index:0;width:3px;height:auto;border-radius:999px;background:linear-gradient(180deg,#9b6a2d 0%,#c49a61 100%);content:"";opacity:0;transform:scaleY(.35);transform-origin:center;pointer-events:none;transition:opacity .28s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.academy-category-card:hover:after{opacity:1;transform:scaleY(1)}
 .academy-course-card{position:relative}
 .academy-course-cover{min-height:190px}
 .academy-course-cover:before{z-index:0}
