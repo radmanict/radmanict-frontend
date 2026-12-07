@@ -1119,3 +1119,34 @@
 .academy-root[data-academy-theme="dark"] .academy-course-detail-page :is(svg,i,[class*="icon"],[data-lucide]){color:#eaf1fa}
 .academy-root[data-academy-theme="dark"] .academy-course-detail-page :is(button,a) :is(svg,i,[class*="icon"],[data-lucide]){color:inherit}
 @media(max-width:560px){.academy-curriculum-trigger{gap:10px;padding:14px 12px}.academy-curriculum-number{flex-basis:36px;height:36px}.academy-curriculum-count{display:none}.academy-curriculum-content{padding:0 12px 12px}.academy-curriculum-lesson{align-items:flex-start}.academy-curriculum-lesson em{display:none}}
+
+
+/* Curriculum refinement: single-open accordion, polished chevron and lesson metadata/actions. */
+.academy-curriculum-chevron{flex:0 0 34px;height:34px;border:1px solid rgba(64,85,223,.15);background:linear-gradient(145deg,#eef2ff,#e6f8f5);color:#4055df}
+.academy-curriculum-chevron svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+.academy-curriculum-item.is-open .academy-curriculum-chevron{background:linear-gradient(135deg,#4055df,#00a99d);border-color:transparent;color:#fff;transform:none;box-shadow:0 5px 13px rgba(64,85,223,.2)}
+.academy-curriculum-item.is-open .academy-curriculum-chevron svg{transform:rotate(180deg)}
+.academy-curriculum-content{padding-top:2px}
+.academy-curriculum-lesson{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.academy-curriculum-lesson-info{display:grid;flex:1 1 190px;gap:4px;min-width:140px}
+.academy-curriculum-duration{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid rgba(0,169,157,.18);border-radius:10px;background:#eaf8f5;color:#087e78;font-size:9px;font-weight:800;white-space:nowrap}
+.academy-curriculum-duration svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.academy-curriculum-duration b{color:#087e78;font-size:9px}
+.academy-curriculum-actions{display:inline-flex;align-items:center;gap:7px;margin-right:auto}
+.academy-curriculum-action{display:grid;width:35px;height:35px;place-items:center;border:1px solid transparent;border-radius:11px;cursor:not-allowed;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.academy-curriculum-action svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.academy-curriculum-action.is-view{background:linear-gradient(145deg,#e9edff,#f0f2ff);border-color:#dce2ff;color:#4055df}
+.academy-curriculum-action.is-download{background:linear-gradient(145deg,#e4f8f3,#effbf8);border-color:#ccefe6;color:#008f86}
+.academy-curriculum-action:disabled{opacity:.68}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-chevron{background:#293e60;border-color:#536b94;color:#c5d2ff}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-item.is-open .academy-curriculum-chevron{background:linear-gradient(135deg,#596ff0,#009f98);color:#fff}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-duration{background:#123d43;border-color:#236c70;color:#a6eee4}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-duration b{color:#b8f5e9!important}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-action.is-view{background:#293b68;border-color:#5367a1;color:#c6d2ff}
+.academy-root[data-academy-theme="dark"] .academy-curriculum-action.is-download{background:#174a48;border-color:#287c72;color:#a6f1df}
+@media(max-width:640px){
+  .academy-curriculum-lesson{gap:9px}
+  .academy-curriculum-lesson-info{flex-basis:100%}
+  .academy-curriculum-duration{margin-right:40px}
+  .academy-curriculum-actions{margin-right:auto}
+}
