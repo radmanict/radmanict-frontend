@@ -96,8 +96,10 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                 </div>
                 <div className="course-sidebar-price mt-6">
                   <span className="course-sidebar-eyebrow">هزینه دسترسی به دوره</span>
-                  {course.oldPrice && <del>{course.oldPrice} تومان</del>}
-                  <p>{course.accessKey === "free" ? "رایگان" : <>{course.price}<span>تومان</span></>}</p>
+                  <div className="course-sidebar-price-values">
+                    {course.oldPrice && <del><span className="course-sidebar-price-old-label">قیمت اصلی</span>{course.oldPrice}<span>تومان</span></del>}
+                    <p>{course.accessKey === "free" ? "رایگان" : <>{course.price}<span>تومان</span></>}</p>
+                  </div>
                 </div>
                 <button type="button" disabled className="course-sidebar-enroll mt-5 w-full cursor-not-allowed rounded-xl px-5 py-4 text-xs font-extrabold text-white opacity-80">ثبت‌نام و تهیه دوره <span aria-hidden="true">←</span></button>
                 <p className="course-sidebar-caption mt-3 text-center">ثبت‌نام آنلاین پس از اتصال درگاه پرداخت و پنل کاربری فعال می‌شود.</p>
