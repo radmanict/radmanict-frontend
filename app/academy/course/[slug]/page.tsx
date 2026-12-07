@@ -148,10 +148,13 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
               </section>
 
               <section className="course-sidebar-card course-sidebar-related">
-                <h3>دوره‌های دیگر آکادمی</h3>
-                <Link href="/academy/course/enterprise-network-engineering"><span>۰۱</span><b>مهندسی شبکه و زیرساخت سازمانی</b><i>←</i></Link>
-                <Link href="/academy/course/ai-data-for-managers"><span>۰۲</span><b>هوش مصنوعی و تحلیل داده برای مدیران</b><i>←</i></Link>
-                <Link href="/academy/course/laravel-from-zero-to-product"><span>۰۳</span><b>آموزش جامع Laravel</b><i>←</i></Link>
+                <div className="course-related-heading"><span>CONTINUE YOUR PATH</span><h3>دوره‌های دیگر آکادمی</h3><p>قدم بعدی مسیر حرفه‌ای خودت را انتخاب کن</p></div>
+                <div className="course-related-list">
+                  <Link href="/academy/course/enterprise-network-engineering" className="course-related-item"><span className="course-related-index">01</span><span className="course-related-copy"><small>NETWORK & INFRASTRUCTURE</small><b>مهندسی شبکه و زیرساخت سازمانی</b><em>۳۲ جلسه · پیشرفته</em></span><i aria-hidden="true">↗</i></Link>
+                  <Link href="/academy/course/ai-data-for-managers" className="course-related-item"><span className="course-related-index">02</span><span className="course-related-copy"><small>ARTIFICIAL INTELLIGENCE</small><b>هوش مصنوعی و تحلیل داده برای مدیران</b><em>۲۴ جلسه · مقدماتی</em></span><i aria-hidden="true">↗</i></Link>
+                  <Link href="/academy/course/laravel-from-zero-to-product" className="course-related-item"><span className="course-related-index">03</span><span className="course-related-copy"><small>SOFTWARE ENGINEERING</small><b>آموزش جامع Laravel</b><em>۴۸ جلسه · متوسط</em></span><i aria-hidden="true">↗</i></Link>
+                </div>
+                <Link href="/academy/courses" className="course-related-all">مشاهده همه دوره‌ها <span aria-hidden="true">←</span></Link>
               </section>
             </div>
           </aside>
