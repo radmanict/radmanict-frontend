@@ -1286,3 +1286,23 @@
 .academy-root[data-academy-theme="dark"] .academy-preferences .rd-theme-toggle:hover{border-color:rgba(212,175,55,.5)!important;background:rgba(212,175,55,.1)!important}
 .academy-root[data-academy-theme="dark"] .academy-preferences .rd-language-toggle{color:rgba(255,255,255,.65)!important}
 .academy-root[data-academy-theme="dark"] .academy-preferences .rd-language-toggle:hover{color:#fff!important}
+
+
+/* Match the course-information divider to the clean accent rule on the related-courses card. */
+.academy-course-detail-page .course-sidebar-divider{
+  display:block!important;
+  width:100%!important;
+  height:4px!important;
+  margin:22px 0 17px!important;
+  border:0!important;
+  border-radius:0 0 5px 5px!important;
+  background:linear-gradient(90deg,#4055df 0%,#00a99d 52%,#ffc857 100%)!important;
+  opacity:1!important;
+}
+.academy-course-detail-page .course-sidebar-heading{
+  margin-top:0!important;
+  padding-top:0!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-sidebar-divider{
+  background:linear-gradient(90deg,#7184ff 0%,#35c8b7 52%,#e9bd5c 100%)!important;
+}
