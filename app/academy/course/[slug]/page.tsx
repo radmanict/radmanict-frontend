@@ -134,8 +134,12 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
               <section className="course-sidebar-card course-sidebar-teacher">
                 <span className="course-sidebar-card-kicker">YOUR COURSE INSTRUCTOR</span>
                 <div className="course-sidebar-teacher-row">
-                  <span className="course-sidebar-teacher-avatar">ر</span>
-                  <div><small>مدرس / تیم آموزشی</small><h3>{course.teacher}</h3><span>آکادمی رادمان</span></div>
+                  <span className="course-sidebar-teacher-avatar" aria-hidden="true">ر</span>
+                  <div className="course-teacher-details">
+                    <span className="course-teacher-meta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.3 3.2-5 7-5s6.3 1.7 7 5"/></svg><small>مدرس / تیم آموزشی</small></span>
+                    <h3>{course.teacher}</h3>
+                    <span className="course-teacher-academy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 9 9-5 9 5M5 10v8m4-8v8m6-8v8m4-8v8M3 20h18"/></svg>آکادمی رادمان</span>
+                  </div>
                 </div>
                 <p>محتوای این دوره با رویکرد کاربردی و متناسب با نیازهای واقعی محیط کار و پروژه‌های اجرایی ارائه می‌شود.</p>
               </section>
