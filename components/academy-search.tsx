@@ -10,8 +10,6 @@ type SearchItem = {
   url: string;
 };
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
-
 export default function AcademySearch() {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchItem[]>([]);
@@ -32,7 +30,7 @@ export default function AcademySearch() {
       setLoading(true);
       setMessage("");
       try {
-        const response = await fetch(`${API_URL}/api/v1/search?q=${encodeURIComponent(normalized)}`, {
+        const response = await fetch(`/api/academy-search?q=${encodeURIComponent(normalized)}`, {
           headers: { Accept: "application/json" },
           signal: controller.signal,
         });
@@ -74,8 +72,6 @@ export default function AcademySearch() {
           </a>)}
         </div>}
       </div>
-      <div className="hidden h-10 w-px bg-[#171918]/10 md:block" />
-      <div className="hidden min-w-[170px] md:block"><p className="mb-2 text-[12px] font-bold text-[#59635F]">نوع آموزش</p><p className="text-sm font-bold text-[#343B38]">همه دوره‌ها <span className="mr-2 text-[#9B6A2D]">⌄</span></p></div>
       <a href="/academy/courses" className="academy-search-submit rounded-xl px-6 py-4 text-sm font-extrabold">مشاهده همه دوره‌ها</a>
     </div>
   );
