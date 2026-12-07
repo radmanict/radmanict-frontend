@@ -666,3 +666,47 @@
 .academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-hero{
  box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 0 1px rgba(106,133,255,.22)
 }
+
+
+/* Final readability and sidebar behavior on the course detail page */
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page :is(h1,h2,h3,h4,p,span,b,strong,small,del,em,label,li,a){
+  color:#f4f7fc!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page :is(.academy-overline,.course-hero-kicker,.course-hero-brand,.course-hero-art-label small){
+  color:#8ce5dc!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-hero-facts i,
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .course-hero-art-label{
+  color:#c5d5e7!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-aside-state,
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-aside-state *{
+  color:#ffe2a1!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-aside-state.completed,
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-aside-state.completed *{
+  color:#b8f5e5!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-aside-state.preregistration,
+.academy-root[data-academy-theme="dark"] .academy-course-detail-page .academy-aside-state.preregistration *{
+  color:#e0e7ff!important;
+}
+
+/* Keep the sticky enrollment sidebar itself free of an inner scrollbar. */
+.academy-course-detail-page .course-enroll-card{
+  max-height:none!important;
+  height:auto!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  overscroll-behavior:initial!important;
+}
+@media(min-width:1024px){
+  .academy-course-detail-page .course-sidebar{
+    position:sticky!important;
+    top:98px!important;
+    align-self:start!important;
+    height:auto!important;
+    max-height:none!important;
+    overflow:visible!important;
+  }
+}
