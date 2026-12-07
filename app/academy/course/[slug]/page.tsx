@@ -34,14 +34,22 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
         </nav>
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
           <div className="min-w-0">
-            <div className={`relative flex min-h-[280px] items-end overflow-hidden rounded-[26px] p-7 sm:min-h-[390px] sm:p-10 ${course.cover}`}>
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101614]/90 via-[#101614]/25 to-[#101614]/10"/>
-              <div className="relative z-10 max-w-3xl text-white">
-                <div className="flex flex-wrap gap-2"><span className="academy-detail-pill">{course.production}</span><span className="academy-detail-pill">{course.access}</span><span className="academy-detail-pill">{course.category}</span></div>
+            <div className={`course-hero relative flex min-h-[340px] items-end overflow-hidden rounded-[26px] p-7 sm:min-h-[430px] sm:p-10 ${course.cover}`}>
+              <div className="course-hero-shade absolute inset-0"/>
+              <div className="course-hero-art" aria-hidden="true">
+                <div className="course-hero-orbit course-hero-orbit-one"/>
+                <div className="course-hero-orbit course-hero-orbit-two"/>
+                <div className="course-hero-emblem"><span>L</span><i/><b/></div>
+                <div className="course-hero-art-label" dir="ltr"><span>RADMAN</span><strong>01</strong><small>BACKEND / ENGINEERING</small></div>
+              </div>
+              <div className="course-hero-copy relative z-10 max-w-3xl text-white">
+                <div className="course-hero-kicker"><span className="course-hero-kicker-dot"/><span>RADMAN ACADEMY</span><i/> PROFESSIONAL LEARNING PATH</div>
+                <div className="mt-5 flex flex-wrap gap-2"><span className="academy-detail-pill">{course.production}</span><span className="academy-detail-pill">{course.access}</span><span className="academy-detail-pill">{course.category}</span></div>
                 <h1 className="mt-5 text-2xl font-black leading-[1.8] sm:text-4xl">{course.title}</h1>
                 <p className="mt-3 max-w-2xl text-xs leading-8 text-white/75 sm:text-sm">{course.intro}</p>
+                <div className="course-hero-facts mt-6 flex flex-wrap items-center gap-x-6 gap-y-2"><span><b>{course.lessons}</b> <i>جلسه آموزشی</i></span><span><b>{course.duration}</b> <i>محتوای تخصصی</i></span><span><b>★ {course.rating}</b> <i>امتیاز فراگیران</i></span></div>
               </div>
-              <span className="absolute left-6 top-6 text-[9px] font-black tracking-[.2em] text-white/65" dir="ltr">RADMAN ACADEMY</span>
+              <span className="course-hero-brand absolute left-6 top-6" dir="ltr">RADMAN <b>ACADEMY</b></span>
             </div>
 
             <div className="course-meta-strip mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#171918]/[.07] bg-white p-4 sm:px-6">
@@ -70,7 +78,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
             </section>
           </div>
 
-          <aside className="lg:sticky lg:top-28">
+          <aside className="course-sidebar lg:sticky lg:top-28">
             <div className="academy-enroll-card course-enroll-card rounded-[22px] border border-[#171918]/[.07] bg-white p-6 shadow-[0_18px_55px_rgba(23,25,24,.06)]">
               <div className="flex items-center justify-between"><span className={`academy-aside-state ${course.productionKey}`}>{course.production}</span><span className="text-[10px] text-[#9B6A2D]">★ {course.rating} / ۵</span></div>
               <div className="mt-6">{course.oldPrice && <del className="text-xs text-[#A6ACA8]">{course.oldPrice} تومان</del>}<p className="mt-1 text-2xl font-black text-[#202624]">{course.accessKey === "free" ? "رایگان" : <>{course.price}<span className="mr-2 text-[10px] font-semibold text-[#89918D]">تومان</span></>}</p></div>
