@@ -1389,3 +1389,29 @@
 .academy-root[data-academy-theme="dark"] .academy-course-section .academy-latest-price strong small{color:#b4c3d5}
 @media(max-width:1199px){.academy-course-section .academy-latest-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}}
 @media(max-width:639px){.academy-course-section .academy-latest-grid{grid-template-columns:minmax(0,1fr);gap:15px}.academy-course-section .academy-latest-cover{aspect-ratio:1.8/1}.academy-course-section .academy-latest-body{padding:17px}.academy-course-section .academy-latest-title-link{min-height:0}.academy-course-section .academy-latest-facts{gap:9px}}
+
+/* Course imagery and richer Radman Academy palette */
+.academy-course-section{background:linear-gradient(135deg,#edf2ff 0%,#f3f8fc 48%,#e9f7f5 100%)!important}
+.academy-course-section .cover-laravel{background-image:url("https://www.raspibtech.com/services/Web%20Development.jpeg")}
+.academy-course-section .cover-network{background-image:url("https://www.vsolpro.com/Stock%20Photos/Data%20Center.jpeg")}
+.academy-course-section .cover-ai{background-image:url("https://static.wixstatic.com/media/e54946_e5c6a673ba694dc1bc8e7d3fb79b9abf~mv2.png/v1/fill/w_704%2Ch_706%2Cal_c%2Cq_90/e54946_e5c6a673ba694dc1bc8e7d3fb79b9abf~mv2.png")}
+.academy-course-section .cover-security{background-image:url("https://nasledie.digital/wp-content/uploads/2025/10/Frame-3-2-23-1024x574.png")}
+.academy-course-section .academy-latest-card{background:linear-gradient(155deg,#fff 0%,#fbfcff 62%,#f2fbfa 100%);border-color:rgba(52,72,212,.14);box-shadow:0 8px 26px rgba(52,72,212,.075),0 2px 8px rgba(0,169,157,.035)}
+.academy-course-section .academy-latest-card:hover{box-shadow:0 24px 48px rgba(52,72,212,.17),0 8px 18px rgba(0,169,157,.1)}
+.academy-course-section .academy-latest-badge{color:#3448d4;background:linear-gradient(120deg,#fff,#edf1ff)}
+.academy-course-section .academy-latest-meta>span:first-child{color:#087f91}
+.academy-course-section .academy-latest-avatar{background:linear-gradient(135deg,#e7ebff,#dff8f3);border-color:#d6e1ff;color:#3448d4}
+.academy-course-section .academy-latest-facts>span i{color:#00a99d}
+.academy-course-section .academy-latest-cta{background:linear-gradient(115deg,#3448d4 0%,#4055df 58%,#00a99d 140%);border-color:#4055df55}
+.academy-course-section .academy-latest-cta:hover{background:linear-gradient(115deg,#2939b8,#087f91)}
+.academy-course-section .academy-latest-facts .academy-course-actions>button,.academy-course-section .academy-like-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:31px!important;min-width:31px!important;height:30px!important;padding:0!important;border:1px solid #e0e7ff!important;border-radius:9px!important;background:linear-gradient(145deg,#fff,#f1f4ff)!important;color:#7888b5!important;box-shadow:0 2px 7px rgba(52,72,212,.06)!important;transition:transform .35s,border-color .35s,background .35s,color .35s,box-shadow .35s!important}
+.academy-course-section .academy-like-button:hover{transform:translateY(-2px) scale(1.04);border-color:#ffb8cb!important;background:#fff0f4!important;color:#e34f78!important;box-shadow:0 6px 15px rgba(227,79,120,.12)!important}
+.academy-course-section .academy-like-button[aria-pressed="true"]{border-color:#ffc4d2!important;background:linear-gradient(135deg,#fff0f4,#ffe2eb)!important;color:#e34f78!important}
+.academy-course-section .academy-like-button svg{width:14px;height:14px}
+.academy-course-section .academy-like-button .academy-like-count{font-size:8px;font-weight:850}
+.academy-root[data-academy-theme="dark"] .academy-course-section{background:linear-gradient(135deg,#111f39,#172b43 55%,#12363b)!important}
+.academy-root[data-academy-theme="dark"] .academy-course-section .academy-latest-card{background:linear-gradient(145deg,#1d3150,#1a3046 65%,#183b40);border-color:#405b8b}
+.academy-root[data-academy-theme="dark"] .academy-course-section .academy-latest-meta>span:first-child{color:#79e0d5}
+.academy-root[data-academy-theme="dark"] .academy-course-section .academy-like-button{background:#263b58!important;border-color:#536b94!important;color:#c5d2ff!important}
+.academy-root[data-academy-theme="dark"] .academy-course-section .academy-like-button[aria-pressed="true"]{background:#59354d!important;border-color:#a85c78!important;color:#ff9bb5!important}
+@media(prefers-reduced-motion:reduce){.academy-course-section .academy-latest-card,.academy-course-section .academy-latest-cover:before,.academy-course-section .academy-latest-word,.academy-course-section .academy-latest-cta{transition:none!important}}
