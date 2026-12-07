@@ -1,5 +1,6 @@
 import Link from "next/link";
 import AcademyCourseActions from "@/components/academy-course-actions";
+import AcademySearch from "@/components/academy-search";
 
 const categories = [
   { icon: "⌘", name: "برنامه‌نویسی", detail: "توسعه وب، بک‌اند و نرم‌افزار", count: "۱۲ دوره" },
@@ -42,12 +43,7 @@ export default function AcademyHomePage() {
       </section>
 
       <section className="relative z-10 mx-auto -mt-1 max-w-[1320px] px-5 sm:px-8">
-        <div className="academy-search-panel">
-          <div className="min-w-0 flex-1"><label htmlFor="academy-search" className="mb-2 block text-[10px] font-bold text-[#747D79]">دنبال چه مهارتی هستید؟</label><div className="flex items-center gap-3"><span className="text-xl text-[#9B6A2D]">⌕</span><input id="academy-search" type="search" placeholder="مثلاً آموزش Laravel، شبکه، هوش مصنوعی..." className="w-full bg-transparent text-sm text-[#202624] outline-none placeholder:text-[#A0A7A3]"/></div></div>
-          <div className="hidden h-10 w-px bg-[#171918]/10 md:block"/>
-          <div className="hidden min-w-[170px] md:block"><p className="mb-2 text-[10px] font-bold text-[#747D79]">نوع آموزش</p><p className="text-xs font-bold text-[#343B38]">همه دوره‌ها <span className="mr-2 text-[#9B6A2D]">⌄</span></p></div>
-          <Link href="/academy/courses" className="academy-search-submit rounded-xl px-6 py-4 text-xs font-extrabold">جستجوی دوره‌ها</Link>
-        </div>
+        <AcademySearch />
       </section>
 
       <section className="academy-course-section">
