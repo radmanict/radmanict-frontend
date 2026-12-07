@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 export const instant = false;
 import AcademyCourseActions from "@/components/academy-course-actions";
+import AcademyCurriculum from "@/components/academy-curriculum";
 
 const courses = {
   "laravel-from-zero-to-product": {
@@ -67,7 +68,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
             <section id="course-curriculum" className="academy-detail-panel mt-6">
               <p className="academy-overline">COURSE CURRICULUM</p><h2 className="mt-3 text-xl font-black text-[#202624]">سرفصل‌ها و محتوای دوره</h2>
               <p className="mt-2 text-xs leading-7 text-[#8A928E]">ساختار دوره به‌صورت فصل‌بندی‌شده طراحی شده تا مسیر یادگیری روشن و قابل پیگیری باشد.</p>
-              <div className="mt-6 divide-y divide-[#171918]/[.07]">{course.chapters.map((chapter, index) => <div key={chapter} className="course-chapter-row flex items-center gap-4 py-4"><span className="text-[10px] font-black text-[#B18A5A]">۰{index + 1}</span><span className="flex-1 text-xs font-bold text-[#3A433F]">{chapter}</span><span className="text-[10px] text-[#A0A7A3]">فصل {index + 1}</span></div>)}</div>
+              <div className="mt-6"><AcademyCurriculum chapters={course.chapters} /></div>
             </section>
 
             <section id="course-guarantee" className="academy-detail-panel mt-5"><p className="academy-overline">LEARNING SUPPORT</p><h2 className="mt-3 text-xl font-black text-[#202624]">پشتیبانی و ضمانت یادگیری</h2><p className="mt-4 text-sm leading-8 text-[#68716F]">مسیر یادگیری شفاف، فصل‌بندی منظم و پشتیبانی آموزشی برای همراهی شما در طول دوره پیش‌بینی شده است. شرایط دقیق ضمانت هر دوره پس از تعیین سیاست‌های آموزشی رادمان در همین بخش درج می‌شود.</p></section>
