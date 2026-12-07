@@ -35,7 +35,8 @@ export default function AcademyPreferences() {
     return () => media.removeEventListener?.("change", onSystemThemeChange);
   }, []);
 
-  function changeTheme(next: ThemeMode) {
+  function changeTheme() {
+    const next: ThemeMode = theme === "light" ? "dark" : theme === "dark" ? "auto" : "light";
     setTheme(next);
     window.localStorage.setItem("radman-academy-theme", next);
     const resolved = next === "auto"
@@ -58,11 +59,10 @@ export default function AcademyPreferences() {
 
   return (
     <div className="academy-preferences" aria-label="تنظیمات نمایش آکادمی">
-      <div className="academy-theme-switch" role="group" aria-label="انتخاب حالت نمایش">
-        <button type="button" onClick={() => changeTheme("light")} className={`academy-theme-option ${theme === "light" ? "is-active" : ""}`} aria-pressed={theme === "light"} title="حالت روز">☀ <span>روز</span></button>
-        <button type="button" onClick={() => changeTheme("dark")} className={`academy-theme-option ${theme === "dark" ? "is-active" : ""}`} aria-pressed={theme === "dark"} title="حالت شب">☾ <span>شب</span></button>
-        <button type="button" onClick={() => changeTheme("auto")} className={`academy-theme-option ${theme === "auto" ? "is-active" : ""}`} aria-pressed={theme === "auto"} title="هماهنگ با دستگاه">◐ <span>خودکار</span></button>
-      </div>
+      <button type="button" onClick={changeTheme} className="academy-theme-cycle" aria-label={`حالت نمایش: ${theme === "light" ? "روز" : theme === "dark" ? "شب" : "خودکار"}؛ برای تغییر کلیک کنید`} title="تغییر حالت نمایش">
+        <span className="academy-theme-cycle-icon" aria-hidden="true">{theme === "light" ? "☀" : theme === "dark" ? "☾" : "◐"}</span>
+        <span>{theme === "light" ? "روز" : theme === "dark" ? "شب" : "خودکار"}</span>
+      </button>
       <button type="button" onClick={toggleLanguage} className="academy-language-button" aria-label={language === "fa" ? "Switch to English" : "تغییر زبان به فارسی"} title={language === "fa" ? "English" : "فارسی"}>
         {language === "fa" ? "EN" : "فا"}
       </button>
