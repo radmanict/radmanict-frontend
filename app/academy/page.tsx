@@ -68,24 +68,28 @@ export default function AcademyHomePage() {
           </div>
           <div className="academy-blog-grid">
             <article className="academy-blog-card">
+              <Link href="https://roocket.ir/articles/vibe-coding-open-source/" className="academy-blog-cover"><img src="https://miro.medium.com/v2/resize%3Afit%3A1400/1%2AId1fxKDceKQp3NATY9iM4A.jpeg" alt="تصویر مقاله وایب کدینگ و برنامه‌نویسی با هوش مصنوعی" loading="lazy"/><span>هوش مصنوعی</span></Link>
               <h3><Link href="https://roocket.ir/articles/vibe-coding-open-source/">Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است</Link></h3>
-              <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">هوش مصنوعی</span></div>
-              <AcademyBlogActions articleUrl="https://roocket.ir/articles/vibe-coding-open-source/" initialLikes={8} readingTime="10 دقیقه"/>
+              <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">هوش مصنوعی</span></div>
+              <AcademyBlogActions articleUrl="https://roocket.ir/articles/vibe-coding-open-source/" initialComments={0} initialLikes={8} initialBookmarks={2} readingTime="10 دقیقه"/>
             </article>
             <article className="academy-blog-card">
+              <Link href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/" className="academy-blog-cover"><img src="https://miro.medium.com/v2/resize%3Afit%3A1200/1%2ASl_rooWVTGE9dnvWNPzEEQ.png" alt="نمودار چرخه اجرای رویداد در Node.js" loading="lazy"/><span>Node.js</span></Link>
               <h3><Link href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3>
               <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">نودجی‌اس</span></div>
-              <AcademyBlogActions articleUrl="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/" initialLikes={4} readingTime="14 دقیقه"/>
+              <AcademyBlogActions articleUrl="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/" initialComments={0} initialLikes={4} initialBookmarks={1} readingTime="14 دقیقه"/>
             </article>
             <article className="academy-blog-card">
+              <Link href="https://roocket.ir/articles/one-year-of-gomobile/" className="academy-blog-cover"><img src="https://miro.medium.com/v2/resize%3Afit%3A1400/1%2AhIzmaZ2vRWYsJwor-YxKmw.png" alt="تصویر توسعه اپلیکیشن موبایل با زبان Go" loading="lazy"/><span>توسعه موبایل</span></Link>
               <h3><Link href="https://roocket.ir/articles/one-year-of-gomobile/">تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile</Link></h3>
               <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">برنامه‌نویسی موبایل</span></div>
-              <AcademyBlogActions articleUrl="https://roocket.ir/articles/one-year-of-gomobile/" initialLikes={6} readingTime="17 دقیقه"/>
+              <AcademyBlogActions articleUrl="https://roocket.ir/articles/one-year-of-gomobile/" initialComments={0} initialLikes={6} initialBookmarks={3} readingTime="17 دقیقه"/>
             </article>
             <article className="academy-blog-card">
+              <Link href="https://roocket.ir/articles/how-openai-scaled-to-800-million/" className="academy-blog-cover"><img src="https://images.ctfassets.net/jdtwqhzvc2n1/2nMZ8lzfqYONXXqLmfp03c/ef9465cd0a706732727d46c445280358/chatGPT-PostgreSQL.jpg?w=1000&q=85" alt="تصویر معماری PostgreSQL در مقیاس ChatGPT" loading="lazy"/><span>پایگاه داده</span></Link>
               <h3><Link href="https://roocket.ir/articles/how-openai-scaled-to-800-million/">چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟</Link></h3>
               <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">دیتابیس</span></div>
-              <AcademyBlogActions articleUrl="https://roocket.ir/articles/how-openai-scaled-to-800-million/" initialLikes={5} readingTime="20 دقیقه"/>
+              <AcademyBlogActions articleUrl="https://roocket.ir/articles/how-openai-scaled-to-800-million/" initialComments={0} initialLikes={5} initialBookmarks={2} readingTime="20 دقیقه"/>
             </article>
           </div>
         </div>
