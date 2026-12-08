@@ -5,12 +5,12 @@ import ParticleNetwork from "@/components/particle-network";
 import AcademyBlogActions from "@/components/academy-blog-actions";
 
 const categories = [
-  { icon: "⌘", name: "برنامه‌نویسی", detail: "توسعه وب، بک‌اند و نرم‌افزار", count: "۱۲ دوره" },
-  { icon: "⌁", name: "شبکه و زیرساخت", detail: "شبکه، سرور و رایانش ابری", count: "۸ دوره" },
-  { icon: "✳", name: "هوش مصنوعی و داده", detail: "AI، تحلیل داده و یادگیری ماشین", count: "۶ دوره" },
-  { icon: "◈", name: "امنیت اطلاعات", detail: "امنیت شبکه و زیرساخت", count: "۵ دوره" },
-  { icon: "▤", name: "مدیریت و کسب‌وکار", detail: "مدیریت پروژه و تحول دیجیتال", count: "۷ دوره" },
-  { icon: "◫", name: "مهارت‌های حرفه‌ای", detail: "ابزارها و مهارت‌های کاربردی", count: "۹ دوره" },
+  { icon: "⌘", name: "برنامه‌نویسی", detail: "توسعه وب، بک‌اند و نرم‌افزار", count: "۱۲ دوره", slug: "programming" },
+  { icon: "⌁", name: "شبکه و زیرساخت", detail: "شبکه، سرور و رایانش ابری", count: "۸ دوره", slug: "network-infrastructure" },
+  { icon: "✳", name: "هوش مصنوعی و داده", detail: "AI، تحلیل داده و یادگیری ماشین", count: "۶ دوره", slug: "ai-data" },
+  { icon: "◈", name: "امنیت اطلاعات", detail: "امنیت شبکه و زیرساخت", count: "۵ دوره", slug: "information-security" },
+  { icon: "▤", name: "مدیریت و کسب‌وکار", detail: "مدیریت پروژه و تحول دیجیتال", count: "۷ دوره", slug: "management-business" },
+  { icon: "◫", name: "مهارت‌های حرفه‌ای", detail: "ابزارها و مهارت‌های کاربردی", count: "۹ دوره", slug: "professional-skills" },
 ];
 
 const courses = [
@@ -54,7 +54,7 @@ export default function AcademyHomePage() {
 
       <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
         <div className="academy-section-heading"><div><p className="academy-overline">EXPLORE TOPICS</p><h2>از کجا شروع <span>می‌کنی؟</span></h2><p className="academy-section-subtitle">دسته مورد علاقه‌ات را انتخاب کن و مسیر یادگیری را بساز.</p></div><Link href="/academy/categories" className="academy-more-link">همه دسته‌بندی‌ها <Arrow/></Link></div>
-        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c,i)=><Link href="/academy/categories" key={c.name} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
+        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c,i)=><Link href={`/academy/categories/${c.slug}`} key={c.name} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
       </section>
 
       <section className="academy-blog-section">
