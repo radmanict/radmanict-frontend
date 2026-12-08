@@ -69,7 +69,7 @@ export default function AcademyHomePage() {
           <div className="academy-blog-grid">
             <article className="academy-blog-card">
               <div className="academy-blog-main">
-                <Link href="https://roocket.ir/articles/vibe-coding-open-source/" className="academy-blog-cover" aria-label="تصویر Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است"><img src="https://miro.medium.com/v2/resize%3Afit%3A1400/1%2AId1fxKDceKQp3NATY9iM4A.jpeg" alt="تصویر مقاله وایب کدینگ و برنامه‌نویسی با هوش مصنوعی" loading="lazy"/></Link>
+                
                 <div className="academy-blog-copy">
                   <h3><Link href="https://roocket.ir/articles/vibe-coding-open-source/">Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است</Link></h3>
                   <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">هوش مصنوعی</span></div>
@@ -79,7 +79,7 @@ export default function AcademyHomePage() {
             </article>
             <article className="academy-blog-card">
               <div className="academy-blog-main">
-                <Link href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/" className="academy-blog-cover" aria-label="تصویر چرا ادغام Event Loopها کار ساده‌ای نیست؟"><img src="https://miro.medium.com/v2/resize%3Afit%3A1200/1%2ASl_rooWVTGE9dnvWNPzEEQ.png" alt="نمودار چرخه اجرای رویداد در Node.js" loading="lazy"/></Link>
+                
                 <div className="academy-blog-copy">
                   <h3><Link href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3>
                   <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">نودجی‌اس</span></div>
@@ -89,7 +89,7 @@ export default function AcademyHomePage() {
             </article>
             <article className="academy-blog-card">
               <div className="academy-blog-main">
-                <Link href="https://roocket.ir/articles/one-year-of-gomobile/" className="academy-blog-cover" aria-label="تصویر تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile"><img src="https://miro.medium.com/v2/resize%3Afit%3A1400/1%2AhIzmaZ2vRWYsJwor-YxKmw.png" alt="تصویر توسعه اپلیکیشن موبایل با زبان Go" loading="lazy"/></Link>
+                
                 <div className="academy-blog-copy">
                   <h3><Link href="https://roocket.ir/articles/one-year-of-gomobile/">تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile</Link></h3>
                   <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">برنامه‌نویسی موبایل</span></div>
@@ -99,7 +99,7 @@ export default function AcademyHomePage() {
             </article>
             <article className="academy-blog-card">
               <div className="academy-blog-main">
-                <Link href="https://roocket.ir/articles/how-openai-scaled-to-800-million/" className="academy-blog-cover" aria-label="تصویر چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟"><img src="https://images.ctfassets.net/jdtwqhzvc2n1/2nMZ8lzfqYONXXqLmfp03c/ef9465cd0a706732727d46c445280358/chatGPT-PostgreSQL.jpg?w=1000&q=85" alt="تصویر معماری PostgreSQL در مقیاس ChatGPT" loading="lazy"/></Link>
+                
                 <div className="academy-blog-copy">
                   <h3><Link href="https://roocket.ir/articles/how-openai-scaled-to-800-million/">چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟</Link></h3>
                   <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">دیتابیس</span></div>
