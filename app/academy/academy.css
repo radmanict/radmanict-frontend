@@ -2416,3 +2416,31 @@
 .academy-root a.academy-blog-category{text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
 .academy-root a.academy-blog-category:hover{background:rgba(18,166,160,.17);color:#075f5c}
 .academy-root[data-academy-theme="dark"] a.academy-blog-category:hover{background:rgba(18,166,160,.25);color:#8ce4dc}
+
+
+/* Academy blog spacing: align section rhythm with the site's wide section spacing
+   and give the staggered article cards balanced horizontal and vertical breathing room. */
+.academy-root .academy-blog-section{
+  padding-block:120px 132px;
+}
+.academy-root .academy-blog-grid{
+  column-gap:24px;
+  row-gap:36px;
+}
+@media(max-width:1023px){
+  .academy-root .academy-blog-section{padding-block:88px}
+  .academy-root .academy-blog-grid{
+    column-gap:22px;
+    row-gap:34px;
+  }
+}
+@media(max-width:767px){
+  .academy-root .academy-blog-section{padding-block:56px 68px}
+  .academy-root .academy-blog-grid{
+    column-gap:20px;
+    row-gap:22px;
+  }
+}
+@media(max-width:480px){
+  .academy-root .academy-blog-grid{row-gap:20px}
+}
