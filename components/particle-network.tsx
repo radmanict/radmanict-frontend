@@ -22,8 +22,8 @@ export default function ParticleNetwork() {
     const readTheme = () => {
       const academyTheme = themeRoot.dataset.academyTheme;
       const light = academyTheme ? academyTheme === "light" : themeRoot.dataset.theme === "light";
-      ink = light ? "145,151,160" : "185,193,202";
-      link = light ? "18,23,30" : "235,240,246";
+      ink = light ? "112,121,128" : "255,255,255";
+      link = light ? "18,23,30" : "255,255,255";
     };
 
     const resize = () => {
@@ -34,7 +34,7 @@ export default function ParticleNetwork() {
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.max(22, Math.min(54, Math.round(width * height / 26000)));
+      const count = Math.max(42, Math.min(112, Math.round(width * height / 14500)));
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -59,7 +59,7 @@ export default function ParticleNetwork() {
         }
       }
 
-      const maxDist = 132;
+      const maxDist = 158;
       for (let i = 0; i < particles.length; i++) {
         const a = particles[i];
         for (let j = i + 1; j < particles.length; j++) {
@@ -67,7 +67,7 @@ export default function ParticleNetwork() {
           const dx = a.x - b.x, dy = a.y - b.y;
           const d2 = dx * dx + dy * dy;
           if (d2 < maxDist * maxDist) {
-            const alpha = (1 - Math.sqrt(d2) / maxDist) * .22;
+            const alpha = (1 - Math.sqrt(d2) / maxDist) * .3;
             ctx.strokeStyle = `rgba(${link},${alpha})`;
             ctx.lineWidth = .55;
             ctx.beginPath();
@@ -81,7 +81,7 @@ export default function ParticleNetwork() {
       for (const p of particles) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${ink},.62)`;
+        ctx.fillStyle = `rgba(${ink},.82)`;
         ctx.fill();
       }
     };
