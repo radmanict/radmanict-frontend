@@ -20,7 +20,8 @@ export default function ParticleNetwork() {
     const themeRoot = document.documentElement;
 
     const readTheme = () => {
-      const light = themeRoot.dataset.theme === "light";
+      const academyTheme = themeRoot.dataset.academyTheme;
+      const light = academyTheme ? academyTheme === "light" : themeRoot.dataset.theme === "light";
       ink = light ? "145,151,160" : "185,193,202";
       link = light ? "18,23,30" : "235,240,246";
     };
@@ -102,7 +103,7 @@ export default function ParticleNetwork() {
 
     readTheme();
     const observer = new MutationObserver(readTheme);
-    observer.observe(themeRoot, { attributes: true, attributeFilter: ["data-theme"] });
+    observer.observe(themeRoot, { attributes: true, attributeFilter: ["data-theme", "data-academy-theme"] });
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
     const onVisibility = () => document.hidden ? stop() : start();
