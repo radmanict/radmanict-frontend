@@ -29,7 +29,7 @@ export default function AcademyHomePage() {
         <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:py-16">
           <div className="relative z-10">
             <div className="academy-kicker"><span className="h-2 w-2 rounded-full bg-[#9B6A2D]" /> آکادمی تخصصی رادمان <span className="text-[#A7AEAA]">/</span> یادگیری برای آینده</div>
-            <h1 className="mt-7 max-w-[650px] text-[clamp(2.05rem,3.8vw,3.55rem)] font-black leading-[1.42] tracking-[-.045em] text-[#171918]">مهارت‌های تازه،<br/><span className="text-[#9B6A2D]">فرصت‌های بزرگ‌تر.</span></h1>
+            <h1 className="academy-hero-title mt-7 max-w-[650px] font-black text-[#171918]">مهارت‌های تازه،<br/><span>فرصت‌های بزرگ‌تر.</span></h1>
             <p className="mt-5 max-w-xl text-sm leading-9 text-[#68716F] sm:text-base">با دوره‌های تخصصی، مدرس‌های باتجربه و مسیرهای یادگیری هدفمند، قدم بعدی مسیر حرفه‌ای خودتان را آگاهانه انتخاب کنید.</p>
             <div className="mt-8 flex flex-wrap gap-3"><Link href="/academy/courses" className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">مشاهده دوره‌ها <span>↗</span></Link><Link href="/academy/categories" className="inline-flex items-center gap-2 rounded-xl border border-[#171918]/15 bg-white/70 px-6 py-4 text-sm font-bold text-[#333A38] transition hover:border-[#9B6A2D]/50">مسیرهای یادگیری <span>←</span></Link></div>
             <div className="academy-hero-search"><AcademySearch /></div>
