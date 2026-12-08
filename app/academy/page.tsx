@@ -60,44 +60,31 @@ export default function AcademyHomePage() {
         <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
           <div className="academy-blog-intro">
             <div>
-              <p className="academy-overline">RADMAN JOURNAL</p>
-              <h2>از گوشه و اطراف دنیای <span>برنامه‌نویسی</span></h2>
-              <p>نوشتن راهی برای به‌اشتراک‌گذاشتن تجربه‌ها و ایده‌هاست؛ اینجا تازه‌ترین مطالب دنیای فناوری، توسعه نرم‌افزار و هوش مصنوعی را دنبال کن.</p>
+              <h2>از گوشه و اطراف دنیای برنامه‌نویسی</h2>
+              <p>نوشتن کار جالبیه که از هزاران سال همراه ما بوده و کمک کرده تا همیشه به روز باشیم، ما در راکت فضای رو به شکلی آماده کردیم تا شما بتونید ایده‌ها و مطالب جالب حوزه برنامه‌نویسی رو در اختیار هزاران برنامه‌نویس عضو راکت قرار بدید.</p>
             </div>
-            <Link href="/academy/blog" className="academy-blog-all">مشاهده همه مطالب <span>←</span></Link>
+            <Link href="https://roocket.ir/" className="academy-blog-all">مشاهده همه مطالب <span>←</span></Link>
           </div>
           <div className="academy-blog-grid">
             <article className="academy-blog-card">
-              <Link href="/academy/blog/ai-agents-software-development" className="academy-blog-image blog-image-ai" aria-label="هوش مصنوعی چگونه آینده توسعه نرم‌افزار را تغییر می‌دهد؟"><span className="academy-blog-image-tag">AI & FUTURE</span></Link>
-              <div className="academy-blog-card-body">
-                <h3><Link href="/academy/blog/ai-agents-software-development">هوش مصنوعی چگونه آینده توسعه نرم‌افزار را تغییر می‌دهد؟</Link></h3>
-                <div className="academy-blog-author"><span className="academy-blog-avatar">ر</span><span>تحریریه رادمان</span></div>
-                <div className="academy-blog-meta"><span className="academy-blog-category">هوش مصنوعی</span><span className="academy-blog-stat"><i>♡</i> ۸</span><span className="academy-blog-reading">زمان مطالعه: ۸ دقیقه</span></div>
-              </div>
+              <h3><Link href="https://roocket.ir/articles/vibe-coding-open-source/">Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است</Link></h3>
+              <div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div>
+              <div className="academy-blog-meta"><span className="academy-blog-category">هوش مصنوعی</span><span className="academy-blog-comments">۰</span><span className="academy-blog-likes">۸</span><span className="academy-blog-reading">زمان مطالعه: 10 دقیقه</span></div>
             </article>
             <article className="academy-blog-card">
-              <Link href="/academy/blog/laravel-clean-architecture" className="academy-blog-image blog-image-laravel" aria-label="معماری تمیز در Laravel؛ از کجا شروع کنیم؟"><span className="academy-blog-image-tag">BACKEND</span></Link>
-              <div className="academy-blog-card-body">
-                <h3><Link href="/academy/blog/laravel-clean-architecture">معماری تمیز در Laravel؛ از کجا شروع کنیم؟</Link></h3>
-                <div className="academy-blog-author"><span className="academy-blog-avatar">ر</span><span>تحریریه رادمان</span></div>
-                <div className="academy-blog-meta"><span className="academy-blog-category">برنامه‌نویسی</span><span className="academy-blog-stat"><i>♡</i> ۶</span><span className="academy-blog-reading">زمان مطالعه: ۱۱ دقیقه</span></div>
-              </div>
+              <h3><Link href="https://roocket.ir/articles/event-loop-merging/">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3>
+              <div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div>
+              <div className="academy-blog-meta"><span className="academy-blog-category">نودجی‌اس</span><span className="academy-blog-comments">۰</span><span className="academy-blog-likes">۴</span><span className="academy-blog-reading">زمان مطالعه: 14 دقیقه</span></div>
             </article>
             <article className="academy-blog-card">
-              <Link href="/academy/blog/postgresql-performance" className="academy-blog-image blog-image-database" aria-label="چند راهکار کاربردی برای بهینه‌سازی PostgreSQL"><span className="academy-blog-image-tag">DATABASE</span></Link>
-              <div className="academy-blog-card-body">
-                <h3><Link href="/academy/blog/postgresql-performance">چند راهکار کاربردی برای بهینه‌سازی PostgreSQL</Link></h3>
-                <div className="academy-blog-author"><span className="academy-blog-avatar">ر</span><span>تحریریه رادمان</span></div>
-                <div className="academy-blog-meta"><span className="academy-blog-category">دیتابیس</span><span className="academy-blog-stat"><i>♡</i> ۵</span><span className="academy-blog-reading">زمان مطالعه: ۹ دقیقه</span></div>
-              </div>
+              <h3><Link href="https://roocket.ir/articles/one-year-of-gomobile/">تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile</Link></h3>
+              <div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div>
+              <div className="academy-blog-meta"><span className="academy-blog-category">برنامه‌نویسی موبایل</span><span className="academy-blog-comments">۰</span><span className="academy-blog-likes">۶</span><span className="academy-blog-reading">زمان مطالعه: 17 دقیقه</span></div>
             </article>
             <article className="academy-blog-card">
-              <Link href="/academy/blog/zero-trust-security" className="academy-blog-image blog-image-security" aria-label="امنیت Zero Trust؛ چرا سازمان‌ها به آن نیاز دارند؟"><span className="academy-blog-image-tag">CYBERSECURITY</span></Link>
-              <div className="academy-blog-card-body">
-                <h3><Link href="/academy/blog/zero-trust-security">امنیت Zero Trust؛ چرا سازمان‌ها به آن نیاز دارند؟</Link></h3>
-                <div className="academy-blog-author"><span className="academy-blog-avatar">ر</span><span>تحریریه رادمان</span></div>
-                <div className="academy-blog-meta"><span className="academy-blog-category">امنیت اطلاعات</span><span className="academy-blog-stat"><i>♡</i> ۹</span><span className="academy-blog-reading">زمان مطالعه: ۷ دقیقه</span></div>
-              </div>
+              <h3><Link href="https://roocket.ir/articles/how-openai-scaled-to-800-million/">چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟</Link></h3>
+              <div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div>
+              <div className="academy-blog-meta"><span className="academy-blog-category">دیتابیس</span><span className="academy-blog-comments">۰</span><span className="academy-blog-likes">۵</span><span className="academy-blog-reading">زمان مطالعه: 20 دقیقه</span></div>
             </article>
           </div>
         </div>
