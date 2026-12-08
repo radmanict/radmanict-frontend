@@ -56,6 +56,53 @@ export default function AcademyHomePage() {
         <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c,i)=><Link href="/academy/categories" key={c.name} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
       </section>
 
+      <section className="academy-blog-section">
+        <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
+          <div className="academy-blog-intro">
+            <div>
+              <p className="academy-overline">RADMAN JOURNAL</p>
+              <h2>از گوشه و اطراف دنیای <span>برنامه‌نویسی</span></h2>
+              <p>نوشتن راهی برای به‌اشتراک‌گذاشتن تجربه‌ها و ایده‌هاست؛ اینجا تازه‌ترین مطالب دنیای فناوری، توسعه نرم‌افزار و هوش مصنوعی را دنبال کن.</p>
+            </div>
+            <Link href="/academy/blog" className="academy-blog-all">مشاهده همه مطالب <span>←</span></Link>
+          </div>
+          <div className="academy-blog-grid">
+            <article className="academy-blog-card">
+              <Link href="/academy/blog/ai-agents-software-development" className="academy-blog-image blog-image-ai" aria-label="هوش مصنوعی چگونه آینده توسعه نرم‌افزار را تغییر می‌دهد؟"><span className="academy-blog-image-tag">AI & FUTURE</span></Link>
+              <div className="academy-blog-card-body">
+                <h3><Link href="/academy/blog/ai-agents-software-development">هوش مصنوعی چگونه آینده توسعه نرم‌افزار را تغییر می‌دهد؟</Link></h3>
+                <div className="academy-blog-author"><span className="academy-blog-avatar">ر</span><span>تحریریه رادمان</span></div>
+                <div className="academy-blog-meta"><span className="academy-blog-category">هوش مصنوعی</span><span className="academy-blog-stat"><i>♡</i> ۸</span><span className="academy-blog-reading">زمان مطالعه: ۸ دقیقه</span></div>
+              </div>
+            </article>
+            <article className="academy-blog-card">
+              <Link href="/academy/blog/laravel-clean-architecture" className="academy-blog-image blog-image-laravel" aria-label="معماری تمیز در Laravel؛ از کجا شروع کنیم؟"><span className="academy-blog-image-tag">BACKEND</span></Link>
+              <div className="academy-blog-card-body">
+                <h3><Link href="/academy/blog/laravel-clean-architecture">معماری تمیز در Laravel؛ از کجا شروع کنیم؟</Link></h3>
+                <div className="academy-blog-author"><span className="academy-blog-avatar">ر</span><span>تحریریه رادمان</span></div>
+                <div className="academy-blog-meta"><span className="academy-blog-category">برنامه‌نویسی</span><span className="academy-blog-stat"><i>♡</i> ۶</span><span className="academy-blog-reading">زمان مطالعه: ۱۱ دقیقه</span></div>
+              </div>
+            </article>
+            <article className="academy-blog-card">
+              <Link href="/academy/blog/postgresql-performance" className="academy-blog-image blog-image-database" aria-label="چند راهکار کاربردی برای بهینه‌سازی PostgreSQL"><span className="academy-blog-image-tag">DATABASE</span></Link>
+              <div className="academy-blog-card-body">
+                <h3><Link href="/academy/blog/postgresql-performance">چند راهکار کاربردی برای بهینه‌سازی PostgreSQL</Link></h3>
+                <div className="academy-blog-author"><span className="academy-blog-avatar">ر</span><span>تحریریه رادمان</span></div>
+                <div className="academy-blog-meta"><span className="academy-blog-category">دیتابیس</span><span className="academy-blog-stat"><i>♡</i> ۵</span><span className="academy-blog-reading">زمان مطالعه: ۹ دقیقه</span></div>
+              </div>
+            </article>
+            <article className="academy-blog-card">
+              <Link href="/academy/blog/zero-trust-security" className="academy-blog-image blog-image-security" aria-label="امنیت Zero Trust؛ چرا سازمان‌ها به آن نیاز دارند؟"><span className="academy-blog-image-tag">CYBERSECURITY</span></Link>
+              <div className="academy-blog-card-body">
+                <h3><Link href="/academy/blog/zero-trust-security">امنیت Zero Trust؛ چرا سازمان‌ها به آن نیاز دارند؟</Link></h3>
+                <div className="academy-blog-author"><span className="academy-blog-avatar">ر</span><span>تحریریه رادمان</span></div>
+                <div className="academy-blog-meta"><span className="academy-blog-category">امنیت اطلاعات</span><span className="academy-blog-stat"><i>♡</i> ۹</span><span className="academy-blog-reading">زمان مطالعه: ۷ دقیقه</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
         <div className="academy-section-heading"><div><p className="academy-overline">LEARNING YOUR WAY</p><h2>با روش خودت <span>یاد بگیر</span></h2><p className="academy-section-subtitle">فرمت آموزشی متناسب با زمان، هدف و سبک یادگیری خودت را انتخاب کن.</p></div></div>
         <div className="mt-9 grid gap-5 lg:grid-cols-2">
