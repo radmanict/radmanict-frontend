@@ -30,8 +30,15 @@ export default function AcademyLayout({ children }: Readonly<{ children: React.R
           </nav>
           <div className="flex shrink-0 items-center gap-2">
             <AcademyPreferences />
-            <Link href="/academy/login" className="hidden rounded-xl px-4 py-3 text-xs font-bold text-[#454B4B] transition hover:bg-black/[.04] sm:inline-flex">ورود</Link>
-            <Link href="/academy/register" className="academy-button-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-xs font-extrabold">ثبت‌نام رایگان <span>↗</span></Link>
+            <Link href="/academy/login" className="academy-login-link inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-extrabold" aria-label="ورود">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-6"/></svg>
+              <span>ورود</span>
+            </Link>
+            <Link href="/academy/register" className="academy-register-link inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold" aria-label="ثبت نام">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10-3v6m-3-3h6"/></svg>
+              <span>ثبت نام</span>
+              <span className="academy-register-arrow" aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
         <nav aria-label="منوی موبایل آکادمی" className="flex gap-2 overflow-x-auto border-t border-[#171918]/[.06] px-5 py-2.5 lg:hidden">
