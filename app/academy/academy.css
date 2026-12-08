@@ -2411,3 +2411,8 @@
   .academy-root .academy-blog-card:nth-child(n){transform:none}
   .academy-root .academy-blog-card:hover{translate:0 -3px}
 }
+
+
+.academy-root a.academy-blog-category{text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.academy-root a.academy-blog-category:hover{background:rgba(18,166,160,.17);color:#075f5c}
+.academy-root[data-academy-theme="dark"] a.academy-blog-category:hover{background:rgba(18,166,160,.25);color:#8ce4dc}
