@@ -4122,12 +4122,15 @@ html[data-theme="light"] .home-blog-section .academy-blog-backdrop::after{border
   border-color:rgba(120,213,223,.5);
   background:linear-gradient(180deg,rgba(0,212,255,.06),transparent 60%,rgba(5,14,25,.18));
 }
-.home-blog-section .academy-blog-card:hover .academy-blog-card-body,
-.home-blog-section .academy-blog-card:hover h3,
 .home-blog-section .academy-blog-card:hover .academy-blog-category{
-  color:inherit;
-  background:inherit;
-  border-color:inherit;
+  color:#70d9ed;
+  border-color:rgba(0,212,255,.16);
+  background:rgba(0,212,255,.085);
+}
+html[data-theme="light"] .home-blog-section .academy-blog-card:hover .academy-blog-category{
+  color:#1b50b2;
+  border-color:rgba(27,80,178,.16);
+  background:rgba(27,80,178,.065);
 }
 html[data-theme="light"] .home-blog-section .academy-blog-backdrop{
   border-color:rgba(52,40,85,.12);
