@@ -1986,3 +1986,84 @@
   .academy-root .academy-hero-photo{border-radius:22px 22px 68px 22px}
   .academy-root .academy-hero-photo:after{inset:10px;border-radius:16px 16px 54px 16px}
 }
+
+
+/* Refined hero art direction: layered architectural frame, soft halo and richer photo depth. */
+.academy-root .academy-hero-visual{
+  position:relative;
+  isolation:isolate;
+  filter:drop-shadow(0 30px 48px rgba(24,35,32,.16));
+}
+.academy-root .academy-hero-visual:before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width: min(78%,520px);
+  aspect-ratio:1;
+  top:50%;
+  left:50%;
+  transform:translate(-43%,-52%);
+  border:1px solid rgba(0,169,157,.22);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,169,157,.12) 0%,rgba(0,169,157,.045) 42%,transparent 69%);
+  box-shadow:0 0 0 18px rgba(155,106,45,.035),0 0 0 38px rgba(0,169,157,.025);
+  pointer-events:none;
+}
+.academy-root .academy-hero-photo{
+  border-radius:34px 34px 112px 34px;
+  outline:1px solid rgba(155,106,45,.34);
+  outline-offset:10px;
+  box-shadow:0 34px 82px rgba(20,31,27,.24),0 8px 22px rgba(20,31,27,.12),inset 0 1px 0 rgba(255,255,255,.62);
+}
+.academy-root .academy-hero-image{
+  object-position:center 44%;
+  filter:saturate(.96) contrast(1.1) brightness(.84);
+  transform:scale(1.045);
+}
+.academy-root .academy-hero-visual:hover .academy-hero-image{
+  filter:saturate(1.08) contrast(1.08) brightness(.94);
+  transform:scale(1.095);
+}
+.academy-root .academy-photo-shade{
+  background:
+    linear-gradient(132deg,rgba(8,24,28,.02) 0%,rgba(8,24,28,.04) 42%,rgba(8,20,24,.48) 100%),
+    linear-gradient(0deg,rgba(8,20,24,.42),transparent 54%),
+    radial-gradient(ellipse at 74% 16%,rgba(0,220,195,.28),transparent 43%),
+    radial-gradient(ellipse at 12% 88%,rgba(207,158,91,.2),transparent 42%);
+}
+.academy-root .academy-hero-photo:after{
+  inset:13px;
+  border:1px solid rgba(255,255,255,.48);
+  border-radius:25px 25px 91px 25px;
+  box-shadow:inset 0 0 54px rgba(255,255,255,.09),0 0 0 1px rgba(16,30,27,.08);
+}
+.academy-root .academy-stamp{
+  top:18px;
+  left:-12px;
+  width:96px;
+  height:96px;
+  border:1px solid rgba(155,106,45,.62);
+  background:linear-gradient(145deg,rgba(255,253,247,.96),rgba(239,231,215,.88));
+  box-shadow:0 18px 42px rgba(24,35,32,.18),inset 0 1px 0 #fff;
+}
+.academy-root .academy-floating-note{
+  right:-14px;
+  bottom:-10px;
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:0 22px 54px rgba(24,35,32,.2),inset 0 1px 0 #fff;
+}
+.academy-root .academy-hero > .radman-particle-network{
+  opacity:.88;
+  mix-blend-mode:normal;
+}
+.academy-root[data-academy-theme="dark"] .academy-hero > .radman-particle-network{
+  opacity:.92;
+  mix-blend-mode:screen;
+}
+@media(max-width:639px){
+  .academy-root .academy-hero-visual:before{width:88%;transform:translate(-47%,-50%)}
+  .academy-root .academy-hero-photo{border-radius:24px 24px 76px 24px;outline-offset:6px}
+  .academy-root .academy-hero-photo:after{inset:9px;border-radius:17px 17px 59px 17px}
+  .academy-root .academy-stamp{left:-3px;top:12px;width:76px;height:76px}
+  .academy-root .academy-floating-note{right:-2px;bottom:-5px}
+}
