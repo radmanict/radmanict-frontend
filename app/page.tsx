@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import ParticleNetwork from "@/components/particle-network";
 import CurrentYear from "@/components/current-year";
