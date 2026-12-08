@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 
-type Props = { articleUrl: string; initialLikes: number };
+type Props = { articleUrl: string; initialLikes: number; readingTime: string };
 
-export default function AcademyBlogActions({ articleUrl, initialLikes }: Props) {
+export default function AcademyBlogActions({ articleUrl, initialLikes, readingTime }: Props) {
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
   const [shared, setShared] = useState(false);
@@ -25,7 +25,7 @@ export default function AcademyBlogActions({ articleUrl, initialLikes }: Props) 
 
   return (
     <div className="academy-blog-actions" aria-label="ابزارهای مقاله">
-      <span className="academy-blog-reading">زمان مطالعه</span>
+      <span className="academy-blog-reading">زمان مطالعه: {readingTime}</span>
       <button type="button" className={liked ? "is-active" : ""} aria-label="پسندیدن مقاله" aria-pressed={liked} onClick={() => setLiked(v => !v)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.4a4.7 4.7 0 0 1 8.8 2.3Z"/></svg>
         <span>{initialLikes + (liked ? 1 : 0)}</span>
