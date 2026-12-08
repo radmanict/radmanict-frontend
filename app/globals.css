@@ -3326,3 +3326,143 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   .home-blog-section .academy-blog-grid{row-gap:20px}
 }
 
+
+
+/* Radman homepage journal — premium navy / cyan / gold visual system */
+.home-blog-section{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding-block:116px 124px;
+  background:
+    radial-gradient(ellipse at 12% 48%,rgba(0,212,255,.085),transparent 35%),
+    radial-gradient(ellipse at 88% 18%,rgba(212,175,55,.075),transparent 32%),
+    linear-gradient(180deg,#0b1727 0%,#0d1b2a 52%,#0b1727 100%);
+}
+.home-blog-section:before,
+.home-blog-section:after{
+  position:absolute;z-index:-1;content:"";pointer-events:none;border-radius:50%;
+}
+.home-blog-section:before{
+  width:420px;height:420px;left:-230px;top:12%;
+  border:1px solid rgba(0,212,255,.10);
+  box-shadow:0 0 0 42px rgba(0,212,255,.018),0 0 0 84px rgba(0,212,255,.012);
+}
+.home-blog-section:after{
+  width:340px;height:340px;right:-210px;bottom:2%;
+  border:1px solid rgba(212,175,55,.11);
+  box-shadow:0 0 0 38px rgba(212,175,55,.018);
+}
+.home-blog-section .academy-blog-shell{max-width:1320px;min-height:500px}
+.home-blog-section .academy-blog-backdrop{
+  min-height:440px;
+  padding:58px 54px;
+  border:1px solid rgba(255,255,255,.075);
+  border-radius:24px;
+  background:linear-gradient(125deg,rgba(19,39,61,.96),rgba(14,29,46,.86));
+  box-shadow:0 24px 70px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.045);
+}
+.home-blog-section .academy-blog-intro{grid-column:15/span 10}
+.home-blog-section .academy-blog-intro h2{
+  margin-bottom:18px;
+  color:#f5f8fc;
+  font-size:clamp(1.65rem,2.4vw,2.35rem);
+  line-height:1.75;
+  letter-spacing:-.045em;
+}
+.home-blog-section .academy-blog-intro h2:before{
+  top:-29px;right:-2px;width:42px;height:4px;
+  border:0;border-radius:10px;background:linear-gradient(90deg,#00d4ff,#d4af37);
+}
+.home-blog-section .academy-blog-intro p{
+  max-width:440px;margin-bottom:26px;
+  color:#aab9ca;font-size:13px;line-height:2.5;
+}
+.home-blog-section .academy-blog-all{
+  gap:13px;padding:13px 19px;
+  border:1px solid rgba(0,212,255,.42);border-radius:10px;
+  background:linear-gradient(110deg,#087e91,#075b70);
+  color:#f4fbff;font-size:11px;
+  box-shadow:0 8px 24px rgba(0,153,190,.15);
+}
+.home-blog-section .academy-blog-all:hover{
+  border-color:#d4af37;background:#172b46;color:#fff;
+  box-shadow:0 10px 28px rgba(0,212,255,.16);
+}
+.home-blog-section .academy-blog-grid{
+  left:5.2%;width:48%;gap:20px 18px;
+}
+.home-blog-section .academy-blog-card{
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:13px;
+  background:linear-gradient(160deg,#192b42 0%,#132338 100%);
+  box-shadow:0 12px 30px rgba(0,0,0,.23),inset 0 1px 0 rgba(255,255,255,.035);
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),box-shadow .32s,border-color .32s;
+}
+.home-blog-section .academy-blog-card:nth-child(1){transform:translateY(0)}
+.home-blog-section .academy-blog-card:nth-child(2){transform:translateY(25px)}
+.home-blog-section .academy-blog-card:nth-child(3){transform:translateY(-8px)}
+.home-blog-section .academy-blog-card:nth-child(4){transform:translateY(18px)}
+.home-blog-section .academy-blog-card:hover{
+  transform:translateY(-7px);
+  border-color:rgba(0,212,255,.34);
+  box-shadow:0 22px 42px rgba(0,0,0,.32),0 0 24px rgba(0,212,255,.07);
+}
+.home-blog-section .academy-blog-cover{
+  width:calc(100% - 14px);margin:7px 7px 0;
+  border-radius:8px;aspect-ratio:16/9;background:#102033;
+}
+.home-blog-section .academy-blog-cover:after{border:1px solid rgba(255,255,255,.12);border-radius:8px}
+.home-blog-section .academy-blog-card-body{padding:14px 15px 13px}
+.home-blog-section .academy-blog-card h3{
+  min-height:58px;margin-bottom:13px;
+  color:#f2f6fb;font-size:13px;line-height:2;
+}
+.home-blog-section .academy-blog-card h3 a:hover{color:#55d9f3}
+.home-blog-section .academy-blog-author{color:#9eafc2}
+.home-blog-section .academy-blog-author img{border-color:rgba(255,255,255,.15)}
+.home-blog-section .academy-blog-category{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 9px;border:1px solid rgba(0,212,255,.16);
+  border-radius:7px;background:rgba(0,212,255,.085);
+  color:#70d9ed;font-size:9px;font-weight:800;
+}
+.home-blog-section .academy-blog-category svg{
+  width:13px;height:13px;flex:none;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;
+}
+.home-blog-section a.academy-blog-category:hover{
+  border-color:rgba(212,175,55,.42);background:rgba(212,175,55,.13);color:#e7ca83;
+}
+.home-blog-section .academy-blog-actions{border-color:rgba(255,255,255,.09)}
+.home-blog-section .academy-blog-actions .academy-blog-action{border-radius:6px}
+@media(max-width:1023px){
+  .home-blog-section{padding-block:88px 96px}
+  .home-blog-section .academy-blog-shell{min-height:430px}
+  .home-blog-section .academy-blog-backdrop{min-height:390px;padding:42px 32px}
+  .home-blog-section .academy-blog-intro{grid-column:13/span 12}
+  .home-blog-section .academy-blog-grid{left:3%;width:49%;gap:17px 14px}
+}
+@media(max-width:767px){
+  .home-blog-section{padding-block:76px 84px}
+  .home-blog-section .academy-blog-shell{min-height:0}
+  .home-blog-section .academy-blog-backdrop{
+    min-height:0;padding:34px 25px 31px;border-radius:19px;
+    background:linear-gradient(145deg,rgba(19,39,61,.98),rgba(14,29,46,.94));
+  }
+  .home-blog-section .academy-blog-intro h2{font-size:1.45rem}
+  .home-blog-section .academy-blog-intro p{font-size:11px}
+  .home-blog-section .academy-blog-grid{
+    position:relative;top:auto;left:auto;right:auto;width:100%;
+    margin-top:26px;transform:none;gap:17px;
+  }
+  .home-blog-section .academy-blog-card:nth-child(n){transform:none}
+  .home-blog-section .academy-blog-card:hover{transform:translateY(-3px)}
+}
+@media(max-width:480px){
+  .home-blog-section{padding-block:62px 70px}
+  .home-blog-section .academy-blog-grid{grid-template-columns:1fr;gap:16px}
+  .home-blog-section .academy-blog-card-body{padding:13px 14px}
+  .home-blog-section .academy-blog-card h3{font-size:13px;min-height:0}
+}
+
