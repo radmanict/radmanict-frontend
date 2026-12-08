@@ -69,22 +69,22 @@ export default function AcademyHomePage() {
           <div className="academy-blog-grid">
             <article className="academy-blog-card">
               <h3><Link href="https://roocket.ir/articles/vibe-coding-open-source/">Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است</Link></h3>
-              <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link href="https://roocket.ir/articles/category/ai/" className="academy-blog-category">هوش مصنوعی</Link></div>
+              <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">هوش مصنوعی</span></div>
               <AcademyBlogActions articleUrl="https://roocket.ir/articles/vibe-coding-open-source/" initialLikes={8} readingTime="10 دقیقه"/>
             </article>
             <article className="academy-blog-card">
               <h3><Link href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3>
-              <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link href="https://roocket.ir/articles/category/nodejs/" className="academy-blog-category">نودجی‌اس</Link></div>
+              <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">نودجی‌اس</span></div>
               <AcademyBlogActions articleUrl="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/" initialLikes={4} readingTime="14 دقیقه"/>
             </article>
             <article className="academy-blog-card">
               <h3><Link href="https://roocket.ir/articles/one-year-of-gomobile/">تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile</Link></h3>
-              <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link href="https://roocket.ir/articles/category/mobile-programming/" className="academy-blog-category">برنامه‌نویسی موبایل</Link></div>
+              <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">برنامه‌نویسی موبایل</span></div>
               <AcademyBlogActions articleUrl="https://roocket.ir/articles/one-year-of-gomobile/" initialLikes={6} readingTime="17 دقیقه"/>
             </article>
             <article className="academy-blog-card">
               <h3><Link href="https://roocket.ir/articles/how-openai-scaled-to-800-million/">چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟</Link></h3>
-              <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link href="https://roocket.ir/articles/category/database/" className="academy-blog-category">دیتابیس</Link></div>
+              <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">دیتابیس</span></div>
               <AcademyBlogActions articleUrl="https://roocket.ir/articles/how-openai-scaled-to-800-million/" initialLikes={5} readingTime="20 دقیقه"/>
             </article>
           </div>
