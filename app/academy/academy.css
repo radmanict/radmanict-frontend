@@ -2421,7 +2421,7 @@
 /* Academy blog spacing: align section rhythm with the site's wide section spacing
    and give the staggered article cards balanced horizontal and vertical breathing room. */
 .academy-root .academy-blog-section{
-  padding-block:120px 132px;
+  padding-block:150px 132px;
 }
 .academy-root .academy-blog-grid{
   column-gap:24px;
