@@ -2363,22 +2363,24 @@
 }
 
 
-/* Blog layout correction: center cards against the visible panel and remove stagger drift. */
-.academy-root .academy-blog-shell{min-height:575px}
-.academy-root .academy-blog-backdrop{min-height:575px}
-.academy-root .academy-blog-grid{align-items:stretch}
+/* Blog layout: compact Roocket-style panel with the card group centered vertically. */
+.academy-root .academy-blog-shell{min-height:390px}
+.academy-root .academy-blog-backdrop{min-height:390px}
+.academy-root .academy-blog-grid{
+  top:50%;
+  transform:translateY(-50%);
+  align-items:stretch;
+}
 .academy-root .academy-blog-card:nth-child(2),
 .academy-root .academy-blog-card:nth-child(3),
 .academy-root .academy-blog-card:nth-child(4){margin-top:0}
 .academy-root .academy-blog-cover{box-sizing:border-box}
 .academy-root .academy-blog-cover img{width:100%;height:100%;object-fit:cover}
 @media(max-width:1023px){
-  .academy-root .academy-blog-shell{min-height:0}
-  .academy-root .academy-blog-backdrop{min-height:0}
-  .academy-root .academy-blog-card:nth-child(2),
-  .academy-root .academy-blog-card:nth-child(3),
-  .academy-root .academy-blog-card:nth-child(4){margin-top:0}
+  .academy-root .academy-blog-shell{min-height:390px}
+  .academy-root .academy-blog-backdrop{min-height:390px}
 }
 @media(max-width:767px){
+  .academy-root .academy-blog-shell{min-height:0}
   .academy-root .academy-blog-backdrop{min-height:0}
 }
