@@ -54,7 +54,7 @@ export default function AcademyHomePage() {
 
       <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
         <div className="academy-section-heading"><div><p className="academy-overline">EXPLORE TOPICS</p><h2>از کجا شروع <span>می‌کنی؟</span></h2><p className="academy-section-subtitle">دسته مورد علاقه‌ات را انتخاب کن و مسیر یادگیری را بساز.</p></div><Link href="/academy/categories" className="academy-more-link">همه دسته‌بندی‌ها <Arrow/></Link></div>
-        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c,i)=><Link href={`/academy/categories/${c.slug}`} key={c.name} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
+        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c,i)=><Link href={`/academy/courses?category=${c.slug}`} key={c.name} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
       </section>
 
       <section className="academy-blog-section">
@@ -73,7 +73,7 @@ export default function AcademyHomePage() {
               <Link className="academy-blog-cover" href="https://roocket.ir/articles/vibe-coding-open-source/" aria-label="Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=960&q=85" alt="Vibe Coding و پروژه‌های متن‌باز" loading="lazy"/></Link>
               <div className="academy-blog-card-body">
                 <h3><Link href="https://roocket.ir/articles/vibe-coding-open-source/">Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است</Link></h3>
-                <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">هوش مصنوعی</span></div>
+                <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link className="academy-blog-category" href="/academy/blog?category=artificial-intelligence">هوش مصنوعی</Link></div>
                 <AcademyBlogActions articleUrl="https://roocket.ir/articles/vibe-coding-open-source/" initialComments={0} initialLikes={8} readingTime="10 دقیقه"/>
               </div>
             </article>
@@ -81,7 +81,7 @@ export default function AcademyHomePage() {
               <Link className="academy-blog-cover" href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/" aria-label="چرا ادغام Event Loopها کار ساده‌ای نیست؟"><img src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=960&q=85" alt="کدنویسی و Event Loop در Node.js" loading="lazy"/></Link>
               <div className="academy-blog-card-body">
                 <h3><Link href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3>
-                <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">نودجی‌اس</span></div>
+                <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link className="academy-blog-category" href="/academy/blog?category=nodejs">نودجی‌اس</Link></div>
                 <AcademyBlogActions articleUrl="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/" initialComments={0} initialLikes={4} readingTime="14 دقیقه"/>
               </div>
             </article>
@@ -89,7 +89,7 @@ export default function AcademyHomePage() {
               <Link className="academy-blog-cover" href="https://roocket.ir/articles/one-year-of-gomobile/" aria-label="تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=960&q=85" alt="توسعه اپلیکیشن موبایل با GoMobile" loading="lazy"/></Link>
               <div className="academy-blog-card-body">
                 <h3><Link href="https://roocket.ir/articles/one-year-of-gomobile/">تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile</Link></h3>
-                <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">برنامه‌نویسی موبایل</span></div>
+                <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link className="academy-blog-category" href="/academy/blog?category=mobile-development">برنامه‌نویسی موبایل</Link></div>
                 <AcademyBlogActions articleUrl="https://roocket.ir/articles/one-year-of-gomobile/" initialComments={0} initialLikes={6} readingTime="17 دقیقه"/>
               </div>
             </article>
@@ -97,7 +97,7 @@ export default function AcademyHomePage() {
               <Link className="academy-blog-cover" href="https://roocket.ir/articles/how-openai-scaled-to-800-million/" aria-label="چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=960&q=85" alt="پایگاه داده PostgreSQL" loading="lazy"/></Link>
               <div className="academy-blog-card-body">
                 <h3><Link href="https://roocket.ir/articles/how-openai-scaled-to-800-million/">چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟</Link></h3>
-                <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><span className="academy-blog-category">دیتابیس</span></div>
+                <div className="academy-blog-author-row"><div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link className="academy-blog-category" href="/academy/blog?category=database">دیتابیس</Link></div>
                 <AcademyBlogActions articleUrl="https://roocket.ir/articles/how-openai-scaled-to-800-million/" initialComments={0} initialLikes={5} readingTime="20 دقیقه"/>
               </div>
             </article>
