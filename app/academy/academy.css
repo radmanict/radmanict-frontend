@@ -2256,3 +2256,89 @@
   .academy-root .academy-blog-cover{aspect-ratio:16/8.5}
   .academy-root .academy-blog-card h3{font-size:13px;min-height:0}
 }
+
+
+/* Academy blog — mirrored editorial composition with a balanced action rail. */
+.academy-root .academy-blog-backdrop{
+  direction:ltr;
+}
+.academy-root .academy-blog-intro{
+  grid-column:15 / span 10;
+  direction:rtl;
+  text-align:right;
+}
+.academy-root .academy-blog-intro>div{
+  margin-inline-start:auto;
+}
+.academy-root .academy-blog-intro h2,
+.academy-root .academy-blog-intro p{
+  text-align:right;
+}
+.academy-root .academy-blog-grid{
+  right:auto;
+  left:5.2%;
+  direction:rtl;
+}
+.academy-root .academy-blog-action-group{
+  direction:ltr;
+  gap:6px;
+}
+.academy-root .academy-blog-actions .academy-blog-action{
+  box-sizing:border-box;
+  display:inline-flex;
+  width:34px;
+  min-width:34px;
+  max-width:34px;
+  height:30px;
+  min-height:30px;
+  flex:0 0 34px;
+  gap:2px;
+  padding:0;
+  border:1px solid rgba(32,49,65,.055);
+  border-radius:6px;
+  justify-content:center;
+  align-items:center;
+  line-height:1;
+}
+.academy-root .academy-blog-actions .academy-blog-action svg{
+  width:12px;
+  height:12px;
+}
+.academy-root .academy-blog-actions .academy-blog-action span{
+  font-size:8px;
+  line-height:1;
+}
+.academy-root .academy-blog-actions .academy-blog-action.is-saved{
+  background:rgba(8,127,123,.12);
+  color:#087f7b;
+}
+.academy-root[data-academy-theme="dark"] .academy-blog-actions .academy-blog-action{
+  border-color:rgba(255,255,255,.07);
+}
+.academy-root[data-academy-theme="dark"] .academy-blog-actions .academy-blog-action.is-saved{
+  background:rgba(101,208,198,.14);
+  color:#65d0c6;
+}
+@media(max-width:1023px){
+  .academy-root .academy-blog-intro{
+    grid-column:13 / span 12;
+  }
+  .academy-root .academy-blog-grid{
+    left:2%;
+    right:auto;
+  }
+}
+@media(max-width:767px){
+  .academy-root .academy-blog-backdrop{
+    direction:rtl;
+  }
+  .academy-root .academy-blog-intro{
+    grid-column:auto;
+    text-align:right;
+  }
+  .academy-root .academy-blog-grid{
+    left:auto;
+    right:auto;
+    direction:rtl;
+  }
+}
