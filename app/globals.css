@@ -3565,3 +3565,108 @@ html[data-theme="light"] .home-blog-section .academy-blog-actions .academy-blog-
   html[data-theme="light"] .home-blog-section .academy-blog-backdrop::before{right:18px;width:104px;height:52px}
   html[data-theme="light"] .home-blog-section .academy-blog-backdrop::after{right:60px;width:76px;height:38px}
 }
+
+
+/* Layout repair: keep the article cards in the LEFT column and the intro on the RIGHT.
+   Reserve real vertical space for both card rows; hover must never change the grid geometry. */
+.home-blog-section .academy-blog-shell{
+  position:relative;
+  min-height:690px;
+}
+.home-blog-section .academy-blog-backdrop{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(24,minmax(0,1fr));
+  min-height:650px;
+  overflow:hidden;
+}
+.home-blog-section .academy-blog-intro{
+  grid-column:15 / span 10;
+  position:relative;
+  z-index:2;
+  align-self:center;
+  direction:rtl;
+  text-align:right;
+}
+.home-blog-section .academy-blog-grid{
+  position:absolute;
+  z-index:3;
+  top:50%;
+  right:auto;
+  left:4.5%;
+  width:47%;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:28px 24px;
+  direction:rtl;
+  transform:translateY(-50%);
+}
+.home-blog-section .academy-blog-card{
+  position:relative;
+  min-width:0;
+  margin:0 !important;
+  transform:none !important;
+  translate:0 0;
+  transition:translate .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.home-blog-section .academy-blog-card:hover{
+  transform:none !important;
+  translate:0 -4px;
+}
+html[data-theme="light"] .home-blog-section .academy-blog-intro{
+  position:relative;
+  z-index:2;
+}
+html[data-theme="light"] .home-blog-section .academy-blog-grid{
+  position:absolute;
+  z-index:3;
+}
+@media(max-width:1023px) and (min-width:768px){
+  .home-blog-section .academy-blog-shell{min-height:620px}
+  .home-blog-section .academy-blog-backdrop{min-height:590px;padding:42px 30px}
+  .home-blog-section .academy-blog-intro{grid-column:14 / span 11}
+  .home-blog-section .academy-blog-grid{
+    left:3%;
+    width:49%;
+    gap:24px 16px;
+  }
+}
+@media(max-width:767px){
+  .home-blog-section .academy-blog-shell{min-height:0}
+  .home-blog-section .academy-blog-backdrop{
+    display:block;
+    min-height:0;
+    overflow:hidden;
+  }
+  .home-blog-section .academy-blog-intro{
+    position:relative;
+    z-index:2;
+    width:100%;
+  }
+  .home-blog-section .academy-blog-grid,
+  html[data-theme="light"] .home-blog-section .academy-blog-grid{
+    position:relative;
+    top:auto;
+    right:auto;
+    bottom:auto;
+    left:auto;
+    width:100%;
+    margin-top:26px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:18px;
+    transform:none;
+  }
+  .home-blog-section .academy-blog-card,
+  .home-blog-section .academy-blog-card:hover{
+    transform:none !important;
+    translate:0 0;
+  }
+}
+@media(max-width:520px){
+  .home-blog-section .academy-blog-grid,
+  html[data-theme="light"] .home-blog-section .academy-blog-grid{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+}
