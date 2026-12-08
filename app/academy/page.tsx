@@ -63,7 +63,7 @@ export default function AcademyHomePage() {
               <h2>از گوشه و اطراف دنیای برنامه‌نویسی</h2>
               <p>نوشتن کار جالبیه که از هزاران سال همراه ما بوده و کمک کرده تا همیشه به روز باشیم، ما در راکت فضای رو به شکلی آماده کردیم تا شما بتونید ایده‌ها و مطالب جالب حوزه برنامه‌نویسی رو در اختیار هزاران برنامه‌نویس عضو راکت قرار بدید.</p>
             </div>
-            <Link href="https://roocket.ir/" className="academy-blog-all">مشاهده همه مطالب <span>←</span></Link>
+            <Link href="https://roocket.ir/articles/" className="academy-blog-all">مشاهده همه مطالب <span>←</span></Link>
           </div>
           <div className="academy-blog-grid">
             <article className="academy-blog-card">
@@ -72,7 +72,7 @@ export default function AcademyHomePage() {
               <div className="academy-blog-meta"><span className="academy-blog-category">هوش مصنوعی</span><span className="academy-blog-comments">۰</span><span className="academy-blog-likes">۸</span><span className="academy-blog-reading">زمان مطالعه: 10 دقیقه</span></div>
             </article>
             <article className="academy-blog-card">
-              <h3><Link href="https://roocket.ir/articles/event-loop-merging/">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3>
+              <h3><Link href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3>
               <div className="academy-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfAfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div>
               <div className="academy-blog-meta"><span className="academy-blog-category">نودجی‌اس</span><span className="academy-blog-comments">۰</span><span className="academy-blog-likes">۴</span><span className="academy-blog-reading">زمان مطالعه: 14 دقیقه</span></div>
             </article>
