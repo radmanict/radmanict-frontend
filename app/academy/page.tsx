@@ -1,6 +1,7 @@
 import Link from "next/link";
 import AcademyCourseActions from "@/components/academy-course-actions";
 import AcademySearch from "@/components/academy-search";
+import ParticleNetwork from "@/components/particle-network";
 
 const categories = [
   { icon: "⌘", name: "برنامه‌نویسی", detail: "توسعه وب، بک‌اند و نرم‌افزار", count: "۱۲ دوره" },
@@ -24,7 +25,8 @@ export default function AcademyHomePage() {
   return (
     <>
       <section className="academy-hero">
-        <div className="mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:py-16">
+        <ParticleNetwork />
+        <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:py-16">
           <div className="relative z-10">
             <div className="academy-kicker"><span className="h-2 w-2 rounded-full bg-[#9B6A2D]" /> آکادمی تخصصی رادمان <span className="text-[#A7AEAA]">/</span> یادگیری برای آینده</div>
             <h1 className="mt-7 max-w-[650px] text-[clamp(2.05rem,3.8vw,3.55rem)] font-black leading-[1.42] tracking-[-.045em] text-[#171918]">مهارت‌های تازه،<br/><span className="text-[#9B6A2D]">فرصت‌های بزرگ‌تر.</span></h1>
@@ -34,7 +36,7 @@ export default function AcademyHomePage() {
 
           </div>
           <div className="academy-hero-visual">
-            <div className="academy-hero-photo"><img className="academy-hero-image" src="https://img.cuppa.ai/content-gen/AlipfjcYc6xpE9EADCDx7YfAgBEuKcEO.webp" alt="فضای آموزشی مدرن و یادگیری گروهی با لپ‌تاپ" /><div className="academy-photo-shade"/><div className="academy-photo-label"><span className="text-[9px] font-bold tracking-[.2em] text-white/70" dir="ltr">LEARN. BUILD. GROW.</span><p className="mt-2 text-2xl font-black text-white">آینده را<br/>یاد بگیر.</p></div></div>
+            <div className="academy-hero-photo"><img className="academy-hero-image" src="https://img.cuppa.ai/content-gen/AlipfjcYc6xpE9EADCDx7YfAgBEuKcEO.webp" alt="فضای آموزشی مدرن و یادگیری گروهی با لپ‌تاپ" /><div className="academy-photo-shade"/></div>
             <div className="academy-floating-note"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#E9E0D3] text-lg text-[#9B6A2D]">✳</span><div><p className="text-[10px] text-[#858D89]">هر روز یک قدم جلوتر</p><p className="mt-1 text-xs font-extrabold text-[#252B29]">مسیر رشد تو از اینجا شروع می‌شود</p></div></div>
             <div className="academy-stamp"><span>RADMAN</span><strong>ACADEMY</strong><small>EST. 2026</small></div>
           </div>
