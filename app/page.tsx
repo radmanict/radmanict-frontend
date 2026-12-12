@@ -76,35 +76,35 @@ export default function Home() {
             </div>
           <div className="radman-blog-grid">
             <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="/blog/vibe-coding-open-source" aria-label="Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است"><img src="https://mdb.ad-hoc-news.de/bild/bild-2530596_1200_675.webp" alt="Vibe Coding و پروژه‌های متن‌باز" loading="lazy"/></Link>
+              <Link className="radman-blog-cover" href="/blog" aria-label="Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است"><img src="https://mdb.ad-hoc-news.de/bild/bild-2530596_1200_675.webp" alt="Vibe Coding و پروژه‌های متن‌باز" loading="lazy"/></Link>
               <div className="radman-blog-card-body">
-                <div className="radman-blog-title-wrap"><h3><Link href="/blog/vibe-coding-open-source">Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است</Link></h3></div>
+                <div className="radman-blog-title-wrap"><h3><Link href="/blog">Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است</Link></h3></div>
                 <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><Link href="/academy/authors/arastoo-abbasi" aria-label="مشاهده پروفایل ارسطو عباسی">ارسطو عباسی</Link></div><Link className="radman-blog-category" href="/blog?category=artificial-intelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg><span>هوش مصنوعی</span></Link></div>
-                <AcademyBlogActions articleUrl="/blog/vibe-coding-open-source" initialComments={0} initialLikes={8} readingTime="10 دقیقه"/>
+                <AcademyBlogActions articleUrl="/blog" initialComments={0} initialLikes={8} readingTime="10 دقیقه"/>
               </div>
             </article>
             <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="/blog/slint-and-the-nodejs-event-loop" aria-label="چرا ادغام Event Loopها کار ساده‌ای نیست؟"><img src="https://admin.wac.co/uploads/Node_js_Architecture_7486a783aa.jpg" alt="کدنویسی و Event Loop در Node.js" loading="lazy"/></Link>
+              <Link className="radman-blog-cover" href="/blog" aria-label="چرا ادغام Event Loopها کار ساده‌ای نیست؟"><img src="https://admin.wac.co/uploads/Node_js_Architecture_7486a783aa.jpg" alt="کدنویسی و Event Loop در Node.js" loading="lazy"/></Link>
               <div className="radman-blog-card-body">
-                <div className="radman-blog-title-wrap"><h3><Link href="/blog/slint-and-the-nodejs-event-loop">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3></div>
+                <div className="radman-blog-title-wrap"><h3><Link href="/blog">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3></div>
                 <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><Link href="/academy/authors/arastoo-abbasi" aria-label="مشاهده پروفایل ارسطو عباسی">ارسطو عباسی</Link></div><Link className="radman-blog-category" href="/blog?category=nodejs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/></svg><span>نودجی‌اس</span></Link></div>
-                <AcademyBlogActions articleUrl="/blog/slint-and-the-nodejs-event-loop" initialComments={0} initialLikes={4} readingTime="14 دقیقه"/>
+                <AcademyBlogActions articleUrl="/blog" initialComments={0} initialLikes={4} readingTime="14 دقیقه"/>
               </div>
             </article>
             <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="/blog/one-year-of-gomobile" aria-label="تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile"><img src="https://www.mytectra.com/hubfs/mytectra%20blog/Go-Language-Building-Scalable-and-High-Performance-Applications.jpg" alt="توسعه اپلیکیشن موبایل با GoMobile" loading="lazy"/></Link>
+              <Link className="radman-blog-cover" href="/blog" aria-label="تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile"><img src="https://www.mytectra.com/hubfs/mytectra%20blog/Go-Language-Building-Scalable-and-High-Performance-Applications.jpg" alt="توسعه اپلیکیشن موبایل با GoMobile" loading="lazy"/></Link>
               <div className="radman-blog-card-body">
-                <div className="radman-blog-title-wrap"><h3><Link href="/blog/one-year-of-gomobile">تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile</Link></h3></div>
+                <div className="radman-blog-title-wrap"><h3><Link href="/blog">تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile</Link></h3></div>
                 <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><Link href="/academy/authors/arastoo-abbasi" aria-label="مشاهده پروفایل ارسطو عباسی">ارسطو عباسی</Link></div><Link className="radman-blog-category" href="/blog?category=mobile-development"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg><span>برنامه‌نویسی موبایل</span></Link></div>
-                <AcademyBlogActions articleUrl="/blog/one-year-of-gomobile" initialComments={0} initialLikes={6} readingTime="17 دقیقه"/>
+                <AcademyBlogActions articleUrl="/blog" initialComments={0} initialLikes={6} readingTime="17 دقیقه"/>
               </div>
             </article>
             <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="/blog/how-openai-scaled-to-800-million" aria-label="چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟"><img src="https://miro.medium.com/1%2AnWRMecCtdOLeLGQTGgkakw.png" alt="پایگاه داده PostgreSQL" loading="lazy"/></Link>
+              <Link className="radman-blog-cover" href="/blog" aria-label="چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟"><img src="https://miro.medium.com/1%2AnWRMecCtdOLeLGQTGgkakw.png" alt="پایگاه داده PostgreSQL" loading="lazy"/></Link>
               <div className="radman-blog-card-body">
-                <div className="radman-blog-title-wrap"><h3><Link href="/blog/how-openai-scaled-to-800-million">چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟</Link></h3></div>
+                <div className="radman-blog-title-wrap"><h3><Link href="/blog">چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟</Link></h3></div>
                 <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><Link href="/academy/authors/arastoo-abbasi" aria-label="مشاهده پروفایل ارسطو عباسی">ارسطو عباسی</Link></div><Link className="radman-blog-category" href="/blog?category=database"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>دیتابیس</span></Link></div>
-                <AcademyBlogActions articleUrl="/blog/how-openai-scaled-to-800-million" initialComments={0} initialLikes={5} readingTime="20 دقیقه"/>
+                <AcademyBlogActions articleUrl="/blog" initialComments={0} initialLikes={5} readingTime="20 دقیقه"/>
               </div>
             </article>
           </div>
