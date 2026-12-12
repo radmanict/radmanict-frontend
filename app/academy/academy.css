@@ -2143,3 +2143,26 @@
   .academy-root .academy-header .academy-register-link,
   .academy-root .academy-preferences .rd-theme-toggle{transition:none!important}
 }
+
+
+/* Academy home: float the compact navigation directly over the hero canvas */
+.academy-root:has(.academy-hero) .academy-header{
+  position:absolute;
+  top:20px;
+  left:50%;
+  z-index:50;
+  width:min(calc(100% - 3rem),1320px);
+  margin:0;
+  transform:translateX(-50%);
+  background:transparent!important;
+  border-color:rgba(23,25,24,.08);
+  box-shadow:0 12px 35px rgba(23,25,24,.045);
+  backdrop-filter:blur(8px);
+}
+.academy-root:has(.academy-hero) .academy-hero > div{
+  padding-top:clamp(125px,12vw,158px);
+}
+@media(max-width:639px){
+  .academy-root:has(.academy-hero) .academy-header{top:12px;width:calc(100% - 1.5rem)}
+  .academy-root:has(.academy-hero) .academy-hero > div{padding-top:145px}
+}
