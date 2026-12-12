@@ -4,9 +4,9 @@ import { useSyncExternalStore } from "react";
 type Course={slug:string;title:string;category:string;image:string;production:string};
 type Article={slug:string;title:string;categoryLabel:string;image:string;imageAlt:string;date:string;reading:string};
 export default function BlogLearningNews({courses,articles}:{courses:Course[];articles:Article[]}) {
- const read=()=>{if(typeof window==="undefined")return [];try{const x:unknown=JSON.parse(localStorage.getItem("radman-academy-saved")||"[]");return Array.isArray(x)?x.filter((v):v is string=>typeof v==="string"):[]}catch{return []}};
+ const read=()=>typeof window==="undefined"?"[]":localStorage.getItem("radman-academy-saved")||"[]";
  const subscribe=(cb:()=>void)=>{window.addEventListener("storage",cb);window.addEventListener("radman-academy-change",cb);return()=>{window.removeEventListener("storage",cb);window.removeEventListener("radman-academy-change",cb)}};
- const ids=useSyncExternalStore(subscribe,read,()=>[]);
+ const snapshot=useSyncExternalStore(subscribe,read,()=>"[]");\n let ids:string[]=[];try{const parsed:unknown=JSON.parse(snapshot);if(Array.isArray(parsed))ids=parsed.filter((v):v is string=>typeof v==="string")}catch{/* empty saved list */}
  const saved=ids.map(id=>courses.find(c=>c.slug===id)).filter((c):c is Course=>Boolean(c));
  return <section className="journal-learning-section"><div className="journal-learning-container">
   <div className="journal-learning-heading"><div><span>LEARNING & INSIGHTS</span><h2>یادگیری و تازه‌های فناوری</h2><p>دوره‌های منتخب شما در کنار تازه‌ترین مطالب مجله رادمان.</p></div><span className="journal-learning-mark">RADMAN / JOURNAL</span></div>
