@@ -272,3 +272,79 @@
 .journal-author-post-list strong {color:#19384b;font-size:11px;line-height:1.9}
 .journal-author-post-list>a>b {color:#0b8c99;font-size:15px}
 @media(max-width:650px){.journal-author-profile-main{align-items:flex-start;flex-direction:column;gap:12px;padding:0 20px 24px}.journal-author-profile-main h1{font-size:22px}.journal-author-profile-posts{padding:10px 20px 25px}.journal-author-post-list{grid-template-columns:1fr}.journal-author-profile-cover{height:125px}}
+
+
+/* RADMAN JOURNAL — article cards share the exact visual language of homepage blog cards. */
+.radman-journal .journal-card-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;align-items:start}
+.radman-journal .journal-card.radman-blog-card {
+  display:flex;position:relative;min-width:0;height:325px;flex-direction:column;margin:0;overflow:hidden;
+  border:1px solid rgba(193,211,228,.14);border-radius:13px;
+  background:linear-gradient(145deg,#20364a 0%,#192d40 100%);
+  box-shadow:0 12px 28px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.035);
+  transform:none;transition:border-color .35s ease,background .35s ease,box-shadow .35s ease;
+}
+.radman-journal .journal-card.radman-blog-card:hover {
+  border-color:rgba(98,220,235,.38);background:linear-gradient(145deg,#233e52 0%,#1a3044 100%);
+  box-shadow:0 17px 34px rgba(0,0,0,.22);transform:none;
+}
+.radman-journal .radman-blog-cover {
+  display:block;position:relative;flex:0 0 138px;width:calc(100% - 26px);height:138px;
+  margin:13px 13px 0;overflow:hidden;border-radius:7px;background:#20364a;
+}
+.radman-journal .radman-blog-cover img {
+  display:block;width:100%;height:100%;object-fit:cover;transform:scale(1);
+  transition:transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.radman-journal .journal-card.radman-blog-card:hover .radman-blog-cover img {transform:scale(1.055)}
+.radman-journal .radman-blog-card-body {display:flex;min-height:0;flex:1;flex-direction:column;padding:12px;direction:rtl;text-align:right}
+.radman-journal .radman-blog-title-wrap {height:48px;min-height:48px;max-height:48px;flex:0 0 48px;overflow:hidden}
+.radman-journal .radman-blog-card h3 {
+  display:-webkit-box;min-height:0;margin:0 0 3px;overflow:hidden;color:#f2f6fa;
+  font-size:12px;font-weight:750;line-height:1.9;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+  line-clamp:2;transition:color .25s ease;
+}
+.radman-journal .radman-blog-card h3 a {color:inherit;text-decoration:none}
+.radman-journal .radman-blog-card h3 a:hover {color:#62dceb}
+.radman-journal .radman-blog-author-row {display:flex;min-width:0;align-items:center;justify-content:space-between;gap:5px;margin-top:auto;margin-bottom:7px}
+.radman-journal .radman-blog-category {
+  display:inline-flex;height:22px;align-items:center;justify-content:center;padding:0 7px;border:1px solid rgba(98,220,235,.16);
+  border-radius:5px;background:rgba(98,220,235,.10);color:#8beaf4;font-size:9px;font-weight:700;line-height:1;white-space:nowrap;
+  transition:background .22s ease,color .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+.radman-journal .radman-blog-category:hover {background:linear-gradient(115deg,#00a9bd 0%,#087f91 100%);color:#fff;border-color:rgba(0,212,255,.72);box-shadow:0 5px 13px rgba(0,169,189,.25)}
+.radman-journal .academy-blog-reading {color:#aab8c8;font-size:9px;white-space:nowrap}
+.radman-journal .radman-blog-card .journal-card-footer {
+  display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:auto;padding-top:7px;
+  border-top:1px solid rgba(193,211,228,.13)
+}
+.radman-journal .radman-blog-card .journal-author {display:flex;min-width:0;align-items:center;gap:5px;color:#aab8c8;font-size:10px;white-space:nowrap}
+.radman-journal .radman-blog-card .journal-author img {
+  display:block;width:30px;height:30px;min-width:30px;border:1px solid rgba(255,255,255,.7);border-radius:50%;
+  object-fit:cover;object-position:center 38%;box-shadow:0 0 0 1px rgba(98,220,235,.22),0 2px 5px rgba(0,0,0,.16)
+}
+.radman-journal .radman-blog-card .journal-card-date {color:#aab8c8;font-size:9px;white-space:nowrap}
+.radman-journal .journal-category-band {background:#13283b;border-block:1px solid rgba(98,220,235,.14)}
+.radman-journal .journal-category-intro {border-color:rgba(255,255,255,.15)}
+.radman-journal .journal-category-intro span {color:#58cbd4}
+.radman-journal .journal-category-intro strong {color:#f3f6f5}
+.radman-journal .journal-category-chip {
+  min-width:155px;padding:12px 15px;border:1px solid rgba(255,255,255,.12);border-radius:9px;
+  background:rgba(255,255,255,.045);transition:background .25s,border-color .25s,transform .25s;
+}
+.radman-journal .journal-category-chip span {color:#f1f5f5}
+.radman-journal .journal-category-chip small {color:#9aafb8}
+.radman-journal .journal-category-chip:hover,.radman-journal .journal-category-chip.is-active {
+  background:linear-gradient(135deg,rgba(8,127,145,.35),rgba(27,80,178,.28));border-color:rgba(98,220,235,.42);transform:translateY(-2px)
+}
+.radman-journal .journal-category-chip.is-active span {color:#72e0e7}
+@media (max-width:1050px) {
+  .radman-journal .journal-card-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px) {
+  .radman-journal .journal-card-grid {grid-template-columns:1fr;gap:14px}
+  .radman-journal .journal-card.radman-blog-card {display:flex;height:325px}
+  .radman-journal .radman-blog-cover {height:138px;min-height:138px}
+}
+@media (max-width:480px) {
+  .radman-journal .journal-card-grid {grid-template-columns:1fr}
+}
