@@ -10,15 +10,11 @@ export const metadata: Metadata = {
 const categories = [
   { label: "همه مطالب", href: "/blog" },
   { label: "هوش مصنوعی", href: "/blog?category=artificial-intelligence" },
-  { label: "توسعه نرم‌افزار", href: "/blog?category=nodejs" },
   { label: "نودجی‌اس", href: "/blog?category=nodejs" },
   { label: "موبایل", href: "/blog?category=mobile-development" },
   { label: "پایگاه داده", href: "/blog?category=database" },
 ];
 
-function SearchIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>;
-}
 
 export default function BlogLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
