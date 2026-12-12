@@ -3236,18 +3236,35 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
 }
 .radman-blog-category {
   display:inline-flex;
+  height:20px;
   align-items:center;
+  justify-content:center;
   gap:4px;
-  padding:4px 6px;
+  padding:0 4px;
   border-radius:4px;
-  background:rgba(0,137,151,.08);
+  background:rgba(8,127,145,.10);
   color:#087f91;
   font-size:9px;
-  font-weight:800;
+  font-weight:700;
+  line-height:1;
   white-space:nowrap;
-  transition:none !important;
+  transition:background-color .2s ease,color .2s ease !important;
 }
-.radman-blog-category svg { width:12px;height:12px;flex:none; }
+.radman-blog-category svg {
+  display:block;
+  width:12px;
+  height:12px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.7;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.radman-blog-category:hover {
+  background:#087f91;
+  color:#fff;
+}
 .academy-blog-actions {
   display:flex;
   align-items:center;
@@ -3260,7 +3277,6 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
 .academy-blog-action-group { display:inline-flex;align-items:center;gap:9px; }
 .academy-blog-action {
   display:inline-flex;
-  min-width:20px;
   height:20px;
   align-items:center;
   justify-content:center;
