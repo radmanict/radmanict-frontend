@@ -821,3 +821,43 @@
     width:calc(100% - 28px);
   }
 }
+
+/* Final alignment: use the same 1320px canvas and gutters as the Academy hero.
+   Remove the extra nested width limits and inner horizontal padding. */
+.radman-journal .journal-hero > .journal-container{
+  width:min(calc(100% - 64px),1320px);
+  max-width:1320px;
+  padding-inline:0;
+  margin-inline:auto;
+}
+.radman-journal .journal-hero-grid{
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  padding-inline:0;
+}
+.radman-journal .journal-hero-copy{
+  padding-inline:0;
+}
+.radman-journal .journal-hero-art{
+  max-width:none;
+  padding:0;
+}
+@media(max-width:1023px){
+  .radman-journal .journal-hero > .journal-container{
+    width:calc(100% - 40px);
+    max-width:1320px;
+  }
+}
+@media(max-width:767px){
+  .radman-journal .journal-hero > .journal-container{
+    width:calc(100% - 28px);
+  }
+  .radman-journal .journal-hero-grid{
+    padding-inline:0;
+  }
+  .radman-journal .journal-hero-copy,
+  .radman-journal .journal-hero-art{
+    padding-inline:0;
+  }
+}
