@@ -1073,3 +1073,51 @@
 @media(max-width:1023px){
   .radman-journal .journal-popular-tags-mobile div a{padding:6px 9px;font-size:9px}
 }
+
+
+/* Definitive blog-only hero overrides.
+   Higher specificity is intentional: academy.css is imported after blog.css. */
+.radman-journal.academy-root .academy-hero.journal-academy-hero{
+  background:
+    radial-gradient(ellipse at 82% 23%,rgba(62,119,190,.20),transparent 36%),
+    radial-gradient(ellipse at 12% 82%,rgba(42,164,169,.13),transparent 34%),
+    linear-gradient(122deg,#e8f1f8 0%,#e9edf5 52%,#f0e9ed 100%) !important;
+}
+.radman-journal.academy-root .academy-hero.journal-academy-hero:before{
+  background-image:
+    linear-gradient(rgba(55,103,158,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(55,103,158,.035) 1px,transparent 1px) !important;
+}
+.radman-journal.academy-root .academy-hero.journal-academy-hero:after{
+  background:linear-gradient(90deg,rgba(232,241,248,.72),transparent) !important;
+}
+.radman-journal.academy-root .academy-hero.journal-academy-hero .academy-kicker{color:#315f91}
+.radman-journal.academy-root .academy-hero.journal-academy-hero .academy-kicker>span:first-child{background:#22a6a4!important}
+.radman-journal.academy-root .academy-hero.journal-academy-hero .academy-hero-title span{
+  color:#286b9f !important;
+  background:none !important;
+  -webkit-text-fill-color:currentColor !important;
+  text-shadow:0 8px 24px rgba(40,107,159,.14);
+}
+.radman-journal.academy-root .academy-hero.journal-academy-hero .academy-button-primary{
+  background:linear-gradient(112deg,#244f91 0%,#286eb0 58%,#278e9b 100%) !important;
+  color:#fff !important;
+  box-shadow:0 12px 28px rgba(36,79,145,.24),inset 0 1px 0 rgba(255,255,255,.24) !important;
+  transition:transform .28s,box-shadow .28s,filter .28s !important;
+}
+.radman-journal.academy-root .academy-hero.journal-academy-hero .academy-button-primary:hover{
+  background:linear-gradient(112deg,#183b70 0%,#20558e 58%,#176f7a 100%) !important;
+  transform:translateY(-3px);
+  box-shadow:0 18px 34px rgba(24,59,112,.32) !important;
+  filter:saturate(1.12);
+}
+.radman-journal.academy-root .academy-hero.journal-academy-hero a[href="#journal-latest"]:not(.academy-button-primary){
+  border-color:rgba(38,107,159,.28) !important;
+  color:#28577f !important;
+  background:rgba(255,255,255,.64) !important;
+}
+.radman-journal.academy-root .academy-hero.journal-academy-hero a[href="#journal-latest"]:not(.academy-button-primary):hover{
+  border-color:#286b9f !important;
+  background:#286b9f !important;
+  color:#fff !important;
+}
