@@ -103,11 +103,11 @@ const articles: Article[] = [
 ];
 
 const categories = [
-  { slug: "all", label: "همه مطالب", description: "تمام نوشته‌ها و روایت‌ها" },
-  { slug: "artificial-intelligence", label: "هوش مصنوعی", description: "یادگیری ماشین، ابزارها و آینده AI" },
-  { slug: "nodejs", label: "برنامه‌نویسی و توسعه", description: "زبان‌ها، فریم‌ورک‌ها و معماری نرم‌افزار" },
-  { slug: "mobile-development", label: "توسعه موبایل", description: "اپلیکیشن، تجربه کاربری و محصول" },
-  { slug: "database", label: "داده و پایگاه داده", description: "مهندسی داده، عملکرد و مقیاس‌پذیری" },
+  { slug: "all", label: "همه مطالب", description: "تمام نوشته‌ها و روایت‌ها", icon: "✦" },
+  { slug: "artificial-intelligence", label: "هوش مصنوعی", description: "یادگیری ماشین، ابزارها و آینده AI", icon: "✧" },
+  { slug: "nodejs", label: "برنامه‌نویسی و توسعه", description: "زبان‌ها، فریم‌ورک‌ها و معماری نرم‌افزار", icon: "</>" },
+  { slug: "mobile-development", label: "توسعه موبایل", description: "اپلیکیشن، تجربه کاربری و محصول", icon: "▣" },
+  { slug: "database", label: "داده و پایگاه داده", description: "مهندسی داده، عملکرد و مقیاس‌پذیری", icon: "◈" },
 ];
 
 function Arrow() { return <span aria-hidden="true">↗</span>; }
@@ -194,7 +194,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
               <nav className="journal-category-vertical" aria-label="دسته‌بندی مقالات">
                 {categories.map((category,index) => (
                   <Link key={category.slug} href={category.slug === "all" ? "/blog" : `/blog?category=${category.slug}`} className={activeCategory === category.slug ? "journal-category-row is-active" : "journal-category-row"}>
-                    <span className="journal-category-number">{String(index+1).padStart(2,"0")}</span>
+                    <span className="journal-category-icon" aria-hidden="true">{category.icon}</span>
                     <span className="journal-category-text"><b>{category.label}</b><small>{category.description}</small></span>
                     <span className="journal-category-arrow">↗</span>
                   </Link>
