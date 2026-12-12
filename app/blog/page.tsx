@@ -122,35 +122,37 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
 
   return (
     <main className="journal-main">
-      <section className="journal-hero">
+      <section className="academy-hero journal-academy-hero">
         <ParticleNetwork />
-        <div className="journal-container">
-          <header className="academy-header journal-floating-header">
-            <div className="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-[#00D4FF]/70 to-transparent" />
-            <div className="pointer-events-none absolute -left-16 -top-20 h-44 w-44 rounded-full bg-[#00D4FF]/[.07] blur-3xl" />
-            <div className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[#D4AF37]/[.08] blur-3xl" />
-            <div className="relative mx-auto max-w-7xl px-4 sm:px-7 lg:px-9">
-              <div className="flex min-h-[68px] flex-wrap items-center justify-between gap-3 py-2">
-                <Link href="/blog" className="flex shrink-0 items-center gap-3" aria-label="مجله رادمان"><span className="academy-brand-mark grid h-11 w-11 place-items-center rounded-2xl bg-[#171918] text-xl font-black text-[#E8D9C6]">R</span><span className="flex flex-col leading-none"><span className="text-[17px] font-black tracking-[.12em] text-[#171918]" dir="ltr">RADMAN<span className="text-[#9B6A2D]">.</span></span><span className="mt-1.5 text-[9px] font-bold tracking-[.22em] text-[#738996]" dir="ltr">JOURNAL</span></span></Link>
-                <div className="journal-popular-tags" aria-label="تگ‌های محبوب"><strong><span aria-hidden="true">#</span> تگ‌های محبوب</strong><div className="journal-popular-tags-list">{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <span key={tag}>#{tag}</span>)}</div></div>
-                <div className="flex shrink-0 items-center gap-2"><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">نویسندگان <span>↗</span></Link><Link href="/" className="journal-home-link">وب‌سایت رادمان <span>↗</span></Link></div>
-              </div>
-              <div className="journal-popular-tags-mobile" aria-label="تگ‌های محبوب"><strong># تگ‌های محبوب</strong><div>{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <span key={tag}>#{tag}</span>)}</div></div>
+        <header className="academy-header journal-floating-header">
+          <div className="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-[#00D4FF]/70 to-transparent" />
+          <div className="pointer-events-none absolute -left-16 -top-20 h-44 w-44 rounded-full bg-[#00D4FF]/[.07] blur-3xl" />
+          <div className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[#D4AF37]/[.08] blur-3xl" />
+          <div className="relative mx-auto max-w-7xl px-4 sm:px-7 lg:px-9">
+            <div className="flex min-h-[68px] flex-wrap items-center justify-between gap-3 py-2">
+              <Link href="/blog" className="flex shrink-0 items-center gap-3" aria-label="مجله رادمان">
+                <span className="academy-brand-mark grid h-11 w-11 place-items-center rounded-2xl bg-[#171918] text-xl font-black text-[#E8D9C6]">R</span>
+                <span className="flex flex-col leading-none"><span className="text-[17px] font-black tracking-[.12em] text-[#171918]" dir="ltr">RADMAN<span className="text-[#9B6A2D]">.</span></span><span className="mt-1.5 text-[9px] font-bold tracking-[.22em] text-[#738996]" dir="ltr">JOURNAL</span></span>
+              </Link>
+              <div className="journal-popular-tags" aria-label="تگ‌های محبوب"><strong><span aria-hidden="true">#</span> تگ‌های محبوب</strong><div className="journal-popular-tags-list">{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <span key={tag}>#{tag}</span>)}</div></div>
+              <div className="flex shrink-0 items-center gap-2"><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">نویسندگان <span>↗</span></Link><Link href="/" className="journal-home-link">وب‌سایت رادمان <span>↗</span></Link></div>
             </div>
-          </header>
-          <div className="journal-hero-grid">
-            <div className="journal-hero-copy">
-              <p className="journal-eyebrow">فراتر از خبر؛ عمیق‌تر از همیشه</p>
-              <h1>فناوری را<br/><em>از زاویه‌ای تازه</em><br/>بخوانید.</h1>
-              <p className="journal-hero-description">ایده‌ها، تجربه‌ها و تحلیل‌هایی درباره دنیای دیجیتال؛ جایی برای کشف ارتباط میان فناوری، انسان و آینده.</p>
-              <div className="journal-hero-actions"><a href="#journal-latest" className="journal-primary-button"><span className="journal-primary-button-text">مطالعه تازه‌ترین مطالب</span><span className="journal-primary-button-icon" aria-hidden="true">↙</span></a></div><div className="journal-hero-search"><BlogSearch/></div>
-            </div>
-            <div className="journal-hero-art">
-              <div className="journal-hero-image-frame"><div className="journal-hero-image-wrap"><img src="https://mdb.ad-hoc-news.de/bild/bild-2530596_1200_675.webp" alt="روایت تازه‌ای از هوش مصنوعی و برنامه‌نویسی"/><div className="journal-hero-image-overlay"/><div className="journal-visual-label"><span>RADMAN / INSIGHT</span><strong>فناوری، فراتر از امروز</strong></div></div><div className="journal-visual-orbit" aria-hidden="true"><i/><i/><i/></div></div>
-              <div className="journal-hero-stamp"><span>R</span><small>IDEAS<br/>IN MOTION</small></div>
-            </div>
+            <div className="journal-popular-tags-mobile" aria-label="تگ‌های محبوب"><strong># تگ‌های محبوب</strong><div>{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <span key={tag}>#{tag}</span>)}</div></div>
           </div>
-          <div className="journal-hero-bottom"><span>یک مجله برای ذهن‌های کنجکاو</span><span>SCROLL TO EXPLORE <b>↓</b></span></div>
+        </header>
+        <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:py-16">
+          <div className="relative z-10">
+            <div className="academy-kicker"><span className="h-2 w-2 rounded-full bg-[#9B6A2D]" /> مجله تخصصی رادمان <span className="text-[#A7AEAA]">/</span> بینش، فناوری و تجربه</div>
+            <h1 className="academy-hero-title mt-7 max-w-[650px] font-black text-[#171918]">نگاهی تازه،<br/><span>به دنیای فناوری.</span></h1>
+            <p className="mt-5 max-w-xl text-sm leading-9 text-[#68716F] sm:text-base">تحلیل‌ها، تجربه‌ها و ایده‌های تخصصی درباره فناوری، برنامه‌نویسی، شبکه و داده؛ برای درک عمیق‌تر دنیای دیجیتال.</p>
+            <div className="mt-8 flex flex-wrap gap-3"><a href="#journal-latest" className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">مطالعه تازه‌ترین مطالب <span>↗</span></a><a href="#journal-latest" className="inline-flex items-center gap-2 rounded-xl border border-[#171918]/15 bg-white/70 px-6 py-4 text-sm font-bold text-[#333A38] transition hover:border-[#9B6A2D]/50">مرور مقاله‌ها <span>←</span></a></div>
+            <div className="academy-hero-search"><BlogSearch/></div>
+          </div>
+          <div className="academy-hero-visual">
+            <div className="academy-hero-photo"><img className="academy-hero-image" src="https://img.cuppa.ai/content-gen/AlipfjcYc6xpE9EADCDx7YfAgBEuKcEO.webp" alt="فضای مدرن فناوری و همکاری تخصصی" loading="lazy" decoding="async" fetchPriority="low" /><div className="academy-photo-shade"/></div>
+            <div className="academy-floating-note"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#E9E0D3] text-lg text-[#9B6A2D]">✳</span><div><p className="text-[10px] text-[#858D89]">دانش، تحلیل و نگاه تازه</p><p className="mt-1 text-xs font-extrabold text-[#252B29]">هر مقاله، دریچه‌ای به یک ایده تازه</p></div></div>
+            <div className="academy-stamp"><span>RADMAN</span><strong>JOURNAL</strong><small>EST. 2026</small></div>
+          </div>
         </div>
       </section>
 
