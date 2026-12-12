@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./hero-callouts.css";
-import Script from "next/script";
 
 export const metadata: Metadata = {
   title: "رادمان | راهکارهای هوشمند فناوری اطلاعات",
@@ -26,7 +25,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <link rel="preload" href="/fonts/IranSans.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/IRANYekan.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
-        <Script src="/radman-theme-bootstrap.js" strategy="beforeInteractive" />
       </head>
       <body className="min-h-screen antialiased">{children}</body>
     </html>
