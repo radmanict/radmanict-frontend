@@ -16,7 +16,7 @@ export default function BlogLearningNews({courses,articles}:{courses:Course[];ar
   const target=loadMoreRef.current;
   if(!target||visibleCount>=articles.length)return;
   const observer=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.isIntersecting))setVisibleCount(current=>Math.min(current+6,articles.length));
+   if(entries.some(entry=>entry.isIntersecting)){const batchSize=window.matchMedia("(max-width: 640px)").matches?2:6;setVisibleCount(current=>Math.min(current+batchSize,articles.length));}
   },{rootMargin:"0px 0px 320px 0px"});
   observer.observe(target);
   return()=>observer.disconnect();
