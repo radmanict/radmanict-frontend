@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const categories = [
   { label: "همه مطالب", href: "/blog" },
   { label: "هوش مصنوعی", href: "/blog?category=artificial-intelligence" },
-  { label: "برنامه‌نویسی", href: "/blog?category=programming" },
+  { label: "توسعه نرم‌افزار", href: "/blog?category=nodejs" },
   { label: "نودجی‌اس", href: "/blog?category=nodejs" },
   { label: "موبایل", href: "/blog?category=mobile-development" },
   { label: "پایگاه داده", href: "/blog?category=database" },
@@ -36,7 +36,7 @@ export default function BlogLayout({ children }: Readonly<{ children: React.Reac
         <nav className="journal-nav" aria-label="منوی مجله">
           <div className="journal-container journal-nav-inner">
             <div className="journal-nav-links">{categories.map((item, index) => <Link key={item.href} href={item.href} className={index === 0 ? "journal-nav-link journal-nav-home" : "journal-nav-link"}>{item.label}</Link>)}</div>
-            <Link href="/academy/authors/arastoo-abbasi" className="journal-nav-author">نویسندگان مجله <span>←</span></Link>
+            <Link href="/blog/authors/arastoo-abbasi" className="journal-nav-author">نویسندگان مجله <span>←</span></Link>
           </div>
         </nav>
       </header>
