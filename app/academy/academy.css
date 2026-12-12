@@ -64,7 +64,7 @@
 .academy-course-card:hover .academy-production-badge,.academy-course-card:hover .academy-access-badge{transform:translateY(-2px)}
 .academy-production-badge,.academy-access-badge{transition:transform .45s cubic-bezier(.2,.7,.2,1)}
 .academy-course-card .p-5{position:relative}
-.academy-course-card .p-5:before,.academy-course-card .sm\\:p-6:before{position:absolute;top:0;right:24px;width:42px;height:2px;background:#9b6a2d75;content:""}
+.academy-course-card .p-5:before,.academy-course-card .sm\:p-6:before{position:absolute;top:0;right:24px;width:42px;height:2px;background:#9b6a2d75;content:""}
 @media(max-width:767px){.academy-production-badge,.academy-access-badge{font-size:8px;padding:6px 8px}.academy-hero:before{background-size:38px 38px}.academy-hero-photo:after{inset:10px}}
 
 
