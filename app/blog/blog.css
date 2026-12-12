@@ -1814,3 +1814,21 @@
  .radman-journal .journal-news-arrow{margin:0;width:23px;height:23px}
  .radman-journal .journal-saved-panel{padding:17px}
 }
+
+
+/* Place saved courses on the left at 20% of the desktop row. */
+@media(min-width:641px){
+ .radman-journal .journal-learning-layout{
+  direction:ltr;
+  grid-template-columns:minmax(190px,20%) minmax(0,1fr);
+  gap:20px;
+ }
+ .radman-journal .journal-saved-panel,
+ .radman-journal .journal-news-panel{direction:rtl}
+}
+@media(min-width:641px) and (max-width:1050px){
+ .radman-journal .journal-learning-layout{
+  grid-template-columns:minmax(170px,20%) minmax(0,1fr);
+  gap:14px;
+ }
+}
