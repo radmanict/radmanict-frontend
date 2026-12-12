@@ -12,7 +12,7 @@
   background:var(--journal-paper);
   color:var(--journal-ink);
   font-family:'IRANSans','IRANYekan','Vazirmatn',Tahoma,sans-serif;
-  overflow:hidden;
+  overflow:clip;
 }
 .radman-journal * {box-sizing:border-box}
 .radman-journal a {text-decoration:none}
@@ -1998,4 +1998,27 @@ html[data-theme="light"] .radman-journal .journal-news-meta{border-color:rgba(30
 .radman-journal .radman-blog-card:nth-child(3),
 .radman-journal .radman-blog-card:nth-child(4) {
   margin-top: 0 !important;
+}
+
+
+/* Let the saved-course sidebar size to its content and stick while the article column scrolls. */
+@media(min-width:641px){
+  .radman-journal .journal-learning-layout{align-items:start!important}
+  .radman-journal .journal-saved-panel{
+    align-self:start;
+    height:max-content;
+    position:sticky;
+    top:24px;
+  }
+}
+.radman-journal .journal-news-load-trigger{
+  grid-column:1/-1;
+  min-height:30px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  color:#8fa4b2;
+  font-size:10px;
+  letter-spacing:.02em;
 }
