@@ -2001,6 +2001,45 @@ html[data-theme="light"] .radman-journal .journal-news-meta{border-color:rgba(30
 }
 
 
+/* Premium editorial backdrop for the learning and technology journal section. */
+.radman-journal .journal-learning-section{
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 9% 12%,rgba(61,190,190,.16) 0%,rgba(61,190,190,0) 34%),
+    radial-gradient(ellipse at 91% 86%,rgba(198,163,106,.19) 0%,rgba(198,163,106,0) 36%),
+    linear-gradient(128deg,#edf4f1 0%,#f8f7f1 47%,#e9f0ed 100%);
+  border-block:1px solid rgba(16,38,56,.09);
+}
+.radman-journal .journal-learning-section::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  opacity:.38;
+  background-image:radial-gradient(rgba(24,83,94,.22) .7px,transparent .7px);
+  background-size:19px 19px;
+  mask-image:linear-gradient(110deg,black,transparent 58%,black);
+}
+.radman-journal .journal-learning-section::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:440px;
+  height:440px;
+  left:-190px;
+  top:20px;
+  border:1px solid rgba(8,127,145,.10);
+  border-radius:50%;
+  box-shadow:0 0 0 34px rgba(8,127,145,.025),0 0 0 72px rgba(8,127,145,.018);
+  pointer-events:none;
+}
+.radman-journal .journal-learning-container{
+  position:relative;
+  z-index:1;
+}
+
 /* Let the saved-course sidebar size to its content and stick while the article column scrolls. */
 @media(min-width:641px){
   .radman-journal .journal-learning-layout{align-items:start!important}
