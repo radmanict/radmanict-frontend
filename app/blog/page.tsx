@@ -101,7 +101,7 @@ export const articles: Article[] = [
     date: "۱۶ آبان ۱۴۰۵",
     reading: "۱۵ دقیقه مطالعه",
     likes: 9,
-  },,
+  },
   {
     slug: "laravel-api-versioning-strategy",
     title: "نسخه‌بندی API در لاراول؛ راهنمای طراحی سرویس‌های پایدار",
