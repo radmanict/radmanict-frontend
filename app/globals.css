@@ -3029,7 +3029,6 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
 .radman-blog-section {
   position:relative;
   isolation:isolate;
-  height:390px;
   margin-block:250px;
   overflow:visible;
   padding:0;
@@ -3260,7 +3259,6 @@ html[data-theme="light"] .radman-blog-intro p { color:#536b7d !important; }
 .radman-blog-section {
   position:relative;
   isolation:isolate;
-  height:auto;
   padding-block:250px;
   overflow:visible;
   border-block:0 !important;
