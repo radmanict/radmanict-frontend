@@ -1652,3 +1652,11 @@
 .radman-journal .journal-category-row.is-active{
   box-shadow:0 8px 20px rgba(36,79,145,.065)!important;
 }
+
+
+/* Set the horizontal space between the category sidebar and article section to 15px. */
+@media(min-width:768px){
+  .radman-journal .journal-discovery-layout{
+    column-gap:15px!important;
+  }
+}
