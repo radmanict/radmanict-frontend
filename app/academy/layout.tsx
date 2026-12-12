@@ -19,8 +19,12 @@ const nav = [
 export default function AcademyLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div lang="fa" dir="rtl" className="academy-root min-h-screen bg-[#F7F7F4] text-[#171918] antialiased">
-      <header className="academy-header sticky top-0 z-50 border-b border-[#171918]/[.07] bg-[#F7F7F4]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-[78px] max-w-[1320px] items-center justify-between gap-5 px-5 sm:px-8">
+      <header className="academy-header relative z-50 mx-auto mt-5 w-[calc(100%-1.5rem)] max-w-[1320px] overflow-visible rounded-[30px] border border-slate-200/80 bg-white/85 text-slate-800 shadow-[0_24px_70px_rgba(15,23,42,.13),0_1px_0_rgba(255,255,255,.9)_inset] backdrop-blur-2xl sm:mt-7 sm:w-[calc(100%-3rem)] lg:w-[calc(100%-5rem)]">
+        <div className="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-[#00D4FF]/70 to-transparent" />
+        <div className="pointer-events-none absolute -left-16 -top-20 h-44 w-44 rounded-full bg-[#00D4FF]/[.07] blur-3xl" />
+        <div className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[#D4AF37]/[.08] blur-3xl" />
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-7 lg:px-9">
+        <div className="flex min-h-[92px] flex-wrap items-center justify-between gap-4 py-4">
           <Link href="/academy" className="flex shrink-0 items-center gap-3" aria-label="آکادمی رادمان">
             <span className="academy-brand-mark grid h-11 w-11 place-items-center rounded-2xl bg-[#171918] text-xl font-black text-[#E8D9C6]">R</span>
             <span className="flex flex-col leading-none"><span className="text-[17px] font-black tracking-[.12em] text-[#171918]" dir="ltr">RADMAN<span className="text-[#9B6A2D]">.</span></span><span className="mt-1.5 text-[9px] font-bold tracking-[.28em] text-[#738996]" dir="ltr">ACADEMY</span></span>
@@ -44,6 +48,7 @@ export default function AcademyLayout({ children }: Readonly<{ children: React.R
         <nav aria-label="منوی موبایل آکادمی" className="flex gap-2 overflow-x-auto border-t border-[#171918]/[.06] px-5 py-2.5 lg:hidden">
           {nav.map(item => <Link key={item.href} href={item.href} className="shrink-0 rounded-full bg-white px-4 py-2 text-[11px] font-bold text-[#58615F]">{item.label}</Link>)}
         </nav>
+        </div>
       </header>
       <main>{children}</main>
       <footer className="academy-footer">
