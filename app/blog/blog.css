@@ -1517,10 +1517,6 @@
   box-shadow:0 20px 55px rgba(24,52,75,.075),inset 0 1px 0 #fff;
 }
 .radman-journal .journal-sidebar-heading{position:relative;padding-bottom:17px}
-.radman-journal .journal-sidebar-heading:after{
-  content:"";position:absolute;right:0;bottom:0;width:54px;height:3px;border-radius:5px;
-  background:linear-gradient(90deg,#278e9b,#286eb0);
-}
 .radman-journal .journal-sidebar-heading>span{font-size:9px;letter-spacing:.22em}
 .radman-journal .journal-sidebar-heading h2{font-size:21px;line-height:1.7}
 .radman-journal .journal-sidebar-heading p{font-size:11px;line-height:2.1;margin:7px 0 18px}
