@@ -269,12 +269,12 @@ export function ArticleCard({ article }: { article: Article }) {
   );
 }
 
-export default async function BlogHomePage({ searchParams }: { searchParams: Promise<{ category?: string; q?: string; article?: string; all?: string }> }) {
+export default async function BlogHomePage({ searchParams }: { searchParams: Promise<{ category?: string; q?: string; article?: string }> }) {
   const params = await searchParams;
   const query = (params.q || "").trim();
   const selectedArticle = articles.find(article => article.slug === params.article);
   const filtered = articles.filter(article => !query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase()));
-  const visibleArticles = params.all === "1" || query ? filtered : filtered.slice(0, 6);
+  const visibleArticles = filtered.slice(0, 6);
 
   return (
     <main className="journal-main">
