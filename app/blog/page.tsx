@@ -156,29 +156,52 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
         </div>
       </section>
 
-      <section className="journal-category-band">
-        <div className="journal-container journal-category-inner"><div className="journal-category-intro"><span>EXPLORE</span><strong>دسته‌بندی‌ها</strong></div><div className="journal-category-list">{categories.map(category => <Link key={category.slug} href={category.slug === "all" ? "/blog" : `/blog?category=${category.slug}`} className={activeCategory === category.slug ? "journal-category-chip is-active" : "journal-category-chip"}><span>{category.label}</span><small>{category.description}</small></Link>)}</div></div>
-      </section>
-
-      <section className="journal-content-section" id="journal-latest">
+      <section className="journal-content-section journal-discovery-section" id="journal-latest">
         <div className="journal-container">
-          <div className="journal-section-heading"><div><p className="journal-overline">CURATED STORIES / 2026</p><h2>{selectedArticle ? "روایت منتخب" : query ? "نتایج جست‌وجو" : activeLabel}</h2><p>مطالبی برای خواندن دقیق‌تر، فکر کردن عمیق‌تر و دیدن افق‌های تازه.</p></div></div>
-
-          {selectedArticle ? (
-            <div className="journal-selected-article"><Link href="/blog" className="journal-back-link">← بازگشت به همه مطالب</Link><div className="journal-selected-grid"><img src={selectedArticle.image} alt={selectedArticle.imageAlt}/><div><span className="journal-feature-label">{selectedArticle.categoryLabel}</span><h2>{selectedArticle.title}</h2><p>{selectedArticle.excerpt}</p><div className="journal-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{selectedArticle.author}</span></Link><span className="journal-card-date">{selectedArticle.date} · {selectedArticle.reading}</span></div><p className="journal-preview-note">پیش‌نمایش مطلب — متن کامل مقاله پس از اتصال محتوای تحریریه نمایش داده خواهد شد.</p></div></div></div>
-          ) : featured ? (
-            <>
-              <div className="journal-featured-layout">
-                <article className="journal-featured-story">
-                  <Link href={`/blog?article=${featured.slug}`} className="journal-featured-image"><img src={featured.image} alt={featured.imageAlt}/><span className="journal-featured-image-tag">FEATURED STORY</span><span className="journal-featured-open"><Arrow/></span></Link>
-                  <div className="journal-featured-copy"><div className="journal-featured-meta"><span>{featured.categoryLabel}</span><span>{featured.date}</span><span>{featured.reading}</span></div><h3><Link href={`/blog?article=${featured.slug}`}>{featured.title}</Link></h3><p>{featured.excerpt}</p><div className="journal-featured-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>نوشته {featured.author}</span></Link><Link href={`/blog?article=${featured.slug}`} className="journal-read-link">ادامه روایت <span>←</span></Link></div></div>
-                </article>
-                <aside className="journal-side-rail"><div className="journal-rail-heading"><span>THE EDITOR'S DESK</span><b>از تحریریه</b></div><p className="journal-rail-quote">«فناوری زمانی ارزشمند است که به درک بهتر جهان و ساختن آینده‌ای هوشمندتر کمک کند.»</p><div className="journal-rail-rule"/><div className="journal-rail-stat"><strong>{String(filtered.length).padStart(2,"0")}</strong><span>روایت در این مجموعه</span></div><div className="journal-rail-stat"><strong>RADMAN</strong><span>نگاهی مستقل به فناوری</span></div><Link href="/blog/authors/arastoo-abbasi" className="journal-rail-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span><b>ارسطو عباسی</b><small>نویسنده و همکار تحریریه</small></span><i>↗</i></Link></aside>
+          <div className="journal-discovery-layout">
+            <aside className="journal-category-sidebar">
+              <div className="journal-sidebar-heading">
+                <span>EXPLORE TOPICS</span>
+                <h2>دسته‌بندی مطالب</h2>
+                <p>موضوع مورد علاقه‌ات را انتخاب کن و عمیق‌تر بخوان.</p>
               </div>
-              <div className="journal-latest-heading"><div><p className="journal-overline">MORE TO DISCOVER</p><h2>ادامه‌ی خواندنی‌ها</h2></div><span>{String(rest.length).padStart(2,"0")} ARTICLES</span></div>
-              {rest.length ? <div className="journal-card-grid">{rest.map(article=><ArticleCard key={article.slug} article={article}/>)}</div> : <p className="journal-empty">در این دسته‌بندی مطلب دیگری ثبت نشده است.</p>}
-            </>
-          ) : <p className="journal-empty">مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید.</p>}
+              <nav className="journal-category-vertical" aria-label="دسته‌بندی مقالات">
+                {categories.map((category,index) => (
+                  <Link key={category.slug} href={category.slug === "all" ? "/blog" : `/blog?category=${category.slug}`} className={activeCategory === category.slug ? "journal-category-row is-active" : "journal-category-row"}>
+                    <span className="journal-category-number">{String(index+1).padStart(2,"0")}</span>
+                    <span className="journal-category-text"><b>{category.label}</b><small>{category.description}</small></span>
+                    <span className="journal-category-arrow">↗</span>
+                  </Link>
+                ))}
+              </nav>
+              <div className="journal-sidebar-note"><span>RADMAN JOURNAL</span><b>دانش، فراتر از خبر</b><p>روایت‌هایی برای یادگیری، تحلیل و نگاه دقیق‌تر به فناوری.</p></div>
+            </aside>
+
+            <div className="journal-latest-content">
+              <div className="journal-section-heading journal-discovery-heading">
+                <div><p className="journal-overline">LATEST STORIES / 2026</p><h2>{selectedArticle ? "روایت منتخب" : query ? "نتایج جست‌وجو" : activeLabel === "همه مطالب" ? "جدیدترین مقالات" : activeLabel}</h2><p>تازه‌ترین تحلیل‌ها، تجربه‌ها و مطالب تخصصی تحریریه رادمان.</p></div>
+                <span className="journal-article-count">{String(filtered.length).padStart(2,"0")} <small>مقاله</small></span>
+              </div>
+
+              {selectedArticle ? (
+                <div className="journal-selected-article"><Link href="/blog" className="journal-back-link">← بازگشت به همه مطالب</Link><div className="journal-selected-grid"><img src={selectedArticle.image} alt={selectedArticle.imageAlt}/><div><span className="journal-feature-label">{selectedArticle.categoryLabel}</span><h2>{selectedArticle.title}</h2><p>{selectedArticle.excerpt}</p><div className="journal-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{selectedArticle.author}</span></Link><span className="journal-card-date">{selectedArticle.date} · {selectedArticle.reading}</span></div><p className="journal-preview-note">پیش‌نمایش مطلب — متن کامل مقاله پس از اتصال محتوای تحریریه نمایش داده خواهد شد.</p></div></div></div>
+              ) : filtered.length ? (
+                <div className="journal-latest-grid">
+                  {filtered.map((article,index) => (
+                    <article key={article.slug} className={index===0 ? "journal-latest-card journal-latest-card-featured" : "journal-latest-card"}>
+                      <Link href={`/blog?article=${article.slug}`} className="journal-latest-card-image" aria-label={article.title}><img src={article.image} alt={article.imageAlt} loading="lazy"/><span className="journal-latest-card-category">{article.categoryLabel}</span></Link>
+                      <div className="journal-latest-card-body">
+                        <div className="journal-latest-card-meta"><span>{article.date}</span><span>{article.reading}</span></div>
+                        <h3><Link href={`/blog?article=${article.slug}`}>{article.title}</Link></h3>
+                        <p>{article.excerpt}</p>
+                        <div className="journal-latest-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt={article.author}/><span>{article.author}</span></Link><Link href={`/blog?article=${article.slug}`} className="journal-latest-read">ادامه مطلب <span>←</span></Link></div>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              ) : <p className="journal-empty">مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید.</p>}
+            </div>
+          </div>
         </div>
       </section>
 
