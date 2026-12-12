@@ -1469,3 +1469,35 @@
   .radman-journal .journal-latest-grid{grid-template-columns:1fr}
   .radman-journal .journal-latest-card{height:285px}
 }
+
+/* Asymmetric editorial mosaic: full-width lead, then a large right feature
+   with a 2x2 group of compact stories to its left (RTL). */
+.radman-journal .journal-latest-grid{
+  display:grid;direction:rtl;grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-rows:clamp(230px,25vw,330px) repeat(2,clamp(150px,16vw,205px));
+  grid-template-areas:"lead lead lead lead" "feature feature small-a small-b" "feature feature small-c small-d";
+  gap:15px;align-items:stretch;
+}
+.radman-journal .journal-latest-card{height:auto;min-height:0}
+.radman-journal .journal-latest-card-1{grid-area:lead}
+.radman-journal .journal-latest-card-2{grid-area:feature}
+.radman-journal .journal-latest-card-3{grid-area:small-a}
+.radman-journal .journal-latest-card-4{grid-area:small-b}
+.radman-journal .journal-latest-card-5{grid-area:small-c}
+.radman-journal .journal-latest-card-6{grid-area:small-d}
+.radman-journal .journal-latest-card-1 .journal-latest-card-title{font-size:clamp(19px,2vw,27px);max-width:850px}
+.radman-journal .journal-latest-card-2 .journal-latest-card-title{font-size:clamp(17px,1.55vw,22px)}
+.radman-journal .journal-latest-card-3,.radman-journal .journal-latest-card-4,.radman-journal .journal-latest-card-5,.radman-journal .journal-latest-card-6{border-radius:14px}
+.radman-journal .journal-latest-card-3 .journal-latest-card-content,.radman-journal .journal-latest-card-4 .journal-latest-card-content,.radman-journal .journal-latest-card-5 .journal-latest-card-content,.radman-journal .journal-latest-card-6 .journal-latest-card-content{padding:13px}
+.radman-journal .journal-latest-card-3 .journal-latest-card-title,.radman-journal .journal-latest-card-4 .journal-latest-card-title,.radman-journal .journal-latest-card-5 .journal-latest-card-title,.radman-journal .journal-latest-card-6 .journal-latest-card-title{font-size:clamp(11px,.95vw,14px);-webkit-line-clamp:3}
+@media(max-width:1180px){.radman-journal .journal-latest-grid{grid-template-rows:260px repeat(2,160px);gap:12px}}
+@media(max-width:767px){
+ .radman-journal .journal-latest-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:220px repeat(2,170px);grid-template-areas:"lead lead" "feature feature" "small-a small-b";gap:11px}
+ .radman-journal .journal-latest-card-1{grid-area:lead}.radman-journal .journal-latest-card-2{grid-area:feature}
+ .radman-journal .journal-latest-card-3{grid-area:small-a}.radman-journal .journal-latest-card-4{grid-area:small-b}
+ .radman-journal .journal-latest-card-5,.radman-journal .journal-latest-card-6{grid-area:auto}
+ .radman-journal .journal-latest-card-1 .journal-latest-card-title{font-size:17px}
+ .radman-journal .journal-latest-card-2 .journal-latest-card-title{font-size:15px}
+ .radman-journal .journal-latest-card-3 .journal-latest-card-title,.radman-journal .journal-latest-card-4 .journal-latest-card-title,.radman-journal .journal-latest-card-5 .journal-latest-card-title,.radman-journal .journal-latest-card-6 .journal-latest-card-title{font-size:11px}
+}
+@media(max-width:390px){.radman-journal .journal-latest-grid{grid-template-rows:205px 190px repeat(2,155px)}}
