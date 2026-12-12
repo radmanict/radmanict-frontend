@@ -27,7 +27,7 @@ export const articles: Article[] = [
     category: "artificial-intelligence",
     categoryLabel: "هوش مصنوعی",
     excerpt: "وقتی تولید کد سریع‌تر از درک مسئله اتفاق می‌افتد، کیفیت، نگهداشت‌پذیری و آینده پروژه‌های متن‌باز با پرسش‌های تازه‌ای روبه‌رو می‌شود.",
-    image: "https://mdb.ad-hoc-news.de/bild/bild-2530596_1200_675.webp",
+    image: "https://www.automation.com/documents/d/acom/ai-code-news-july-14-2026-web.png",
     imageAlt: "هوش مصنوعی و آینده توسعه نرم‌افزار",
     author: "ارسطو عباسی",
     date: "۱۲ آذر ۱۴۰۵",
@@ -41,7 +41,7 @@ export const articles: Article[] = [
     category: "nodejs",
     categoryLabel: "نودجی‌اس",
     excerpt: "نگاهی فنی به معماری رویدادمحور، حلقه رویداد و چالش‌هایی که هنگام ترکیب محیط‌های اجرایی متفاوت به وجود می‌آیند.",
-    image: "https://admin.wac.co/uploads/Node_js_Architecture_7486a783aa.jpg",
+    image: "https://media2.dev.to/dynamic/image/width%3D800%2Cheight%3D%2Cfit%3Dscale-down%2Cgravity%3Dauto%2Cformat%3Dauto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fjeebsi4svvvqrn2kba5c.png",
     imageAlt: "معماری Node.js و Event Loop",
     author: "ارسطو عباسی",
     date: "۸ آذر ۱۴۰۵",
@@ -54,7 +54,7 @@ export const articles: Article[] = [
     category: "mobile-development",
     categoryLabel: "برنامه‌نویسی موبایل",
     excerpt: "از انتخاب ابزار و معماری تا تجربه توسعه و نگهداری؛ مرور نکته‌هایی که در یک سال کار واقعی با GoMobile آموختیم.",
-    image: "https://www.mytectra.com/hubfs/mytectra%20blog/Go-Language-Building-Scalable-and-High-Performance-Applications.jpg",
+    image: "https://www.pattemdigital.com/_next/image?q=75&url=https%3A%2F%2Fwww.pattemdigital.com%2Fapi%2Fmedia%2Ffile%2FFluttering-Across-Platforms-in-a-Go-powered-Approach-to-Mobile-App-Unification.webp%3F2026-02-04T10%3A18%3A52.519Z&w=3840",
     imageAlt: "زبان Go و توسعه اپلیکیشن",
     author: "ارسطو عباسی",
     date: "۲ آذر ۱۴۰۵",
@@ -67,7 +67,7 @@ export const articles: Article[] = [
     category: "database",
     categoryLabel: "پایگاه داده",
     excerpt: "مقیاس‌پذیری پایگاه داده فقط با انتخاب یک فناوری اتفاق نمی‌افتد؛ معماری، بهینه‌سازی و تصمیم‌های زیرساختی در کنار هم معنا پیدا می‌کنند.",
-    image: "https://miro.medium.com/1%2AnWRMecCtdOLeLGQTGgkakw.png",
+    image: "https://miro.medium.com/v2/resize%3Afit%3A1358/1%2AM_c1gRtgkEDHt79KhVySyw.png",
     imageAlt: "پایگاه داده PostgreSQL",
     author: "ارسطو عباسی",
     date: "۲۶ آبان ۱۴۰۵",
@@ -80,7 +80,7 @@ export const articles: Article[] = [
     category: "network-security",
     categoryLabel: "امنیت شبکه",
     excerpt: "در معماری Zero Trust هر درخواست باید مستقل از موقعیت کاربر و دستگاه ارزیابی شود؛ رویکردی برای کاهش سطح حمله و کنترل دقیق دسترسی‌ها.",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=85",
+    image: "https://www.spie.ch/media/general/Blog/_AUTOxAUTO_crop_center-center_80_none/Everything-is-Evil-What-Is-the-Zero-Trust-Approach.webp",
     imageAlt: "نمایی مفهومی از امنیت سایبری و شبکه",
     author: "ارسطو عباسی",
     date: "۲۰ آبان ۱۴۰۵",
@@ -93,7 +93,7 @@ export const articles: Article[] = [
     category: "data-engineering",
     categoryLabel: "مهندسی داده",
     excerpt: "یک خط لوله داده استاندارد چگونه داده خام را به اطلاعات آماده تحلیل تبدیل می‌کند؟ مروری بر کیفیت، پایش و مقیاس‌پذیری جریان داده.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85",
+    image: "https://assets.zorinto.com/business_intelligence_hero.png",
     imageAlt: "داشبورد تحلیل داده و نمودارهای آماری",
     author: "ارسطو عباسی",
     date: "۱۶ آبان ۱۴۰۵",
@@ -213,7 +213,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                         <span className="journal-latest-card-topline"><span className="journal-latest-card-category">{article.categoryLabel}</span><span className="journal-latest-card-date">{article.date}</span></span>
                         <span className="journal-latest-card-bottom">
                           <span className="journal-latest-card-title">{article.title}</span>
-                          <span className="journal-latest-card-details"><span className="journal-latest-card-author">{article.author}</span><span>{article.reading}</span><span className="journal-latest-card-arrow">↗</span></span>
+                          <span className="journal-latest-card-details"><span className="journal-latest-card-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="" loading="lazy"/>{article.author}</span><span>{article.reading}</span><span className="journal-latest-card-arrow">↗</span></span>
                         </span>
                       </span>
                     </Link>
