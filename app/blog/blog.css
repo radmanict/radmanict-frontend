@@ -255,3 +255,22 @@
   .journal-footer-main {grid-template-columns:1fr}
   .journal-footer-main>div:first-child {grid-column:auto}
 }
+
+.journal-author-profile {max-width:980px;margin:0 auto;border:1px solid rgba(16,38,56,.12);background:#fafaf6}
+.journal-author-profile-cover {height:150px;display:flex;align-items:flex-start;justify-content:space-between;padding:25px 30px;background:linear-gradient(115deg,#102638,#1b5068);color:#83b8bd;font:700 8px Arial,sans-serif;letter-spacing:.2em}
+.journal-author-profile-cover b {font-size:35px;color:#4ac3c9}
+.journal-author-profile-main {display:flex;align-items:center;gap:25px;padding:0 35px 30px;margin-top:-42px}
+.journal-author-profile-main>img {width:112px;height:112px;flex:none;border:5px solid #fafaf6;border-radius:50%;object-fit:cover;object-position:center 38%}
+.journal-author-profile-main h1 {margin-top:7px;color:#19384b;font-size:26px;font-weight:900}
+.journal-author-profile-main p {max-width:680px;margin-top:8px;color:#75848a;font-size:11px;line-height:2.5}
+.journal-author-profile-posts {padding:10px 35px 35px}
+.journal-author-profile-posts .journal-latest-heading {margin-top:20px}
+.journal-author-post-list {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.journal-author-post-list>a {display:flex;align-items:center;gap:15px;padding:17px;border:1px solid rgba(16,38,56,.1);background:#f4f3ed;transition:border-color .2s,transform .2s}
+.journal-author-post-list>a:hover {border-color:rgba(8,127,145,.4);transform:translateY(-2px)}
+.journal-author-post-list>a>span {font:700 17px Arial,sans-serif;color:#0b8c99}
+.journal-author-post-list>a>div {display:flex;flex:1;flex-direction:column;gap:6px}
+.journal-author-post-list small {color:#0b8c99;font-size:9px;font-weight:800}
+.journal-author-post-list strong {color:#19384b;font-size:11px;line-height:1.9}
+.journal-author-post-list>a>b {color:#0b8c99;font-size:15px}
+@media(max-width:650px){.journal-author-profile-main{align-items:flex-start;flex-direction:column;gap:12px;padding:0 20px 24px}.journal-author-profile-main h1{font-size:22px}.journal-author-profile-posts{padding:10px 20px 25px}.journal-author-post-list{grid-template-columns:1fr}.journal-author-profile-cover{height:125px}}
