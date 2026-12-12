@@ -4723,3 +4723,18 @@ html[data-theme="light"] .home-blog-section .academy-blog-card:hover .academy-bl
 @media (max-width: 520px) {
   .home-blog-section .academy-blog-grid { grid-template-columns: 1fr !important; }
 }
+
+
+/* Fine alignment: right article column floats 40px above the left column, as in the reference. */
+@media (min-width: 1024px) {
+  .home-blog-section .academy-blog-grid { direction: ltr !important; }
+  .home-blog-section .academy-blog-card { direction: rtl !important; }
+  .home-blog-section .academy-blog-card:nth-child(1),
+  .home-blog-section .academy-blog-card:nth-child(2) {
+    transform: translateY(-40px) !important;
+  }
+  .home-blog-section .academy-blog-card:nth-child(1):hover,
+  .home-blog-section .academy-blog-card:nth-child(2):hover {
+    transform: translateY(-46px) !important;
+  }
+}
