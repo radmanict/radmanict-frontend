@@ -132,10 +132,10 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
             <div className="relative mx-auto max-w-7xl px-4 sm:px-7 lg:px-9">
               <div className="flex min-h-[68px] flex-wrap items-center justify-between gap-3 py-2">
                 <Link href="/blog" className="flex shrink-0 items-center gap-3" aria-label="مجله رادمان"><span className="academy-brand-mark grid h-11 w-11 place-items-center rounded-2xl bg-[#171918] text-xl font-black text-[#E8D9C6]">R</span><span className="flex flex-col leading-none"><span className="text-[17px] font-black tracking-[.12em] text-[#171918]" dir="ltr">RADMAN<span className="text-[#9B6A2D]">.</span></span><span className="mt-1.5 text-[9px] font-bold tracking-[.22em] text-[#738996]" dir="ltr">JOURNAL</span></span></Link>
-                <nav aria-label="منوی مجله" className="hidden items-center gap-7 lg:flex">{categories.map((item, i) => <Link key={item.slug} href={item.slug === "all" ? "/blog" : "/blog?category=" + item.slug} className={"academy-nav-link " + (i === 0 && activeCategory === "all" ? "academy-nav-active" : "")}>{item.label}</Link>)}</nav>
+                <div className="journal-popular-tags" aria-label="تگ‌های محبوب"><strong><span aria-hidden="true">#</span> تگ‌های محبوب</strong><div className="journal-popular-tags-list">{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <span key={tag}>#{tag}</span>)}</div></div>
                 <div className="flex shrink-0 items-center gap-2"><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">نویسندگان <span>↗</span></Link><Link href="/" className="journal-home-link">وب‌سایت رادمان <span>↗</span></Link></div>
               </div>
-              <nav aria-label="دسته‌بندی‌های مجله" className="flex gap-2 overflow-x-auto border-t border-[#171918]/[.06] px-2 py-2.5 lg:hidden">{categories.map(item => <Link key={item.slug} href={item.slug === "all" ? "/blog" : "/blog?category=" + item.slug} className="shrink-0 rounded-full bg-white/70 px-4 py-1.5 text-[10px] font-bold text-[#58615F]">{item.label}</Link>)}</nav>
+              <div className="journal-popular-tags-mobile" aria-label="تگ‌های محبوب"><strong># تگ‌های محبوب</strong><div>{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <span key={tag}>#{tag}</span>)}</div></div>
             </div>
           </header>
           <div className="journal-hero-grid">
@@ -143,7 +143,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
               <p className="journal-eyebrow">فراتر از خبر؛ عمیق‌تر از همیشه</p>
               <h1>فناوری را<br/><em>از زاویه‌ای تازه</em><br/>بخوانید.</h1>
               <p className="journal-hero-description">ایده‌ها، تجربه‌ها و تحلیل‌هایی درباره دنیای دیجیتال؛ جایی برای کشف ارتباط میان فناوری، انسان و آینده.</p>
-              <div className="journal-hero-actions"><a href="#journal-latest" className="journal-primary-button">مطالعه تازه‌ترین مطالب <span>←</span></a><span className="journal-hero-index">VOL. 01 <b>—</b> 2026</span></div><div className="journal-hero-search"><BlogSearch/></div>
+              <div className="journal-hero-actions"><a href="#journal-latest" className="journal-primary-button"><span className="journal-primary-button-text">مطالعه تازه‌ترین مطالب</span><span className="journal-primary-button-icon" aria-hidden="true">↙</span></a></div><div className="journal-hero-search"><BlogSearch/></div>
             </div>
             <div className="journal-hero-art">
               <div className="journal-hero-image-frame"><div className="journal-hero-image-wrap"><img src="https://mdb.ad-hoc-news.de/bild/bild-2530596_1200_675.webp" alt="روایت تازه‌ای از هوش مصنوعی و برنامه‌نویسی"/><div className="journal-hero-image-overlay"/><div className="journal-visual-label"><span>RADMAN / INSIGHT</span><strong>فناوری، فراتر از امروز</strong></div></div><div className="journal-visual-orbit" aria-hidden="true"><i/><i/><i/></div></div>
