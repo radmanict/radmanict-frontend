@@ -10,7 +10,7 @@ export default function BlogAuthorProfile() {
         <div className="mt-8 overflow-hidden rounded-3xl border border-[#dce6ea] bg-white shadow-[0_18px_55px_rgba(24,53,74,.08)]">
           <div className="h-2 bg-gradient-to-l from-[#087f91] via-[#1b50b2] to-[#d4af37]" />
           <div className="flex flex-col gap-6 p-7 sm:flex-row sm:items-center sm:p-10">
-            <img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی" className="h-24 w-24 rounded-full border-4 border-[#e7f2f4] object-cover shadow-md" />
+            <img src="/images/ali-author.jpg" alt="ارسطو عباسی" className="h-24 w-24 rounded-full border-4 border-[#e7f2f4] object-cover shadow-md" />
             <div>
               <p className="mb-2 text-xs font-bold tracking-wider text-[#087f91]">نویسنده وبلاگ رادمان</p>
               <h1 className="text-2xl font-black leading-relaxed">ارسطو عباسی</h1>
