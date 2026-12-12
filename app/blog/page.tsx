@@ -274,6 +274,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
   const query = (params.q || "").trim();
   const selectedArticle = articles.find(article => article.slug === params.article);
   const filtered = articles.filter(article => !query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase()));
+  const visibleArticles = params.all === "1" || query ? filtered : filtered.slice(0, 6);
 
   return (
     <main className="journal-main">
@@ -337,7 +338,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                 <div className="journal-selected-article"><Link href="/blog" className="journal-back-link">← بازگشت به همه مطالب</Link><div className="journal-selected-grid"><img src={selectedArticle.image} alt={selectedArticle.imageAlt}/><div><span className="journal-feature-label">{selectedArticle.categoryLabel}</span><h2>{selectedArticle.title}</h2><p>{selectedArticle.excerpt}</p><div className="journal-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{selectedArticle.author}</span></Link><span className="journal-card-date">{selectedArticle.date} · {selectedArticle.reading}</span></div><p className="journal-preview-note">پیش‌نمایش مطلب — متن کامل مقاله پس از اتصال محتوای تحریریه نمایش داده خواهد شد.</p></div></div></div>
               ) : filtered.length ? (
                 <div className="journal-latest-grid">
-                  {filtered.map((article, index) => (
+                  {visibleArticles.map((article, index) => (
                     <Link key={article.slug} href={`/blog?article=${article.slug}`} className={`journal-latest-card journal-latest-card-${index + 1}`} aria-label={article.title}>
                       <img className="journal-latest-card-image" src={article.image} alt={article.imageAlt} loading="lazy"/>
                       <span className="journal-latest-card-shade" aria-hidden="true"/>
@@ -352,6 +353,11 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                   ))}
                 </div>
               ) : <p className="journal-empty">مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید.</p>}
+              {!params.all && !query && articles.length > 6 && (
+                <div className="journal-archive-more">
+                  <Link href="/blog?all=1">مشاهده همه {articles.length} مقاله <span>←</span></Link>
+                </div>
+              )}
             </div>
           </div>
         </div>
