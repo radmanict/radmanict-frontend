@@ -4883,3 +4883,86 @@ html[data-theme="light"] .home-blog-section .academy-blog-card:hover .academy-bl
     gap: 15px !important;
   }
 }
+
+
+/* Definitive blog-section correction: nested Academy-style arcs, image-only hover, 15px grid spacing. */
+section.home-blog-section .academy-blog-backdrop {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden !important;
+}
+section.home-blog-section .academy-blog-backdrop > .academy-blog-orbit {
+  display: none !important;
+}
+section.home-blog-section .academy-blog-backdrop::before,
+section.home-blog-section .academy-blog-backdrop::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  border: 1px solid rgba(120, 145, 164, .22) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+section.home-blog-section .academy-blog-backdrop::before {
+  width: 184px !important;
+  height: 184px !important;
+  top: -92px !important;
+  right: -92px !important;
+}
+section.home-blog-section .academy-blog-backdrop::after {
+  width: 132px !important;
+  height: 132px !important;
+  top: -66px !important;
+  right: -66px !important;
+  border-color: rgba(120, 145, 164, .16) !important;
+}
+section.home-blog-section .academy-blog-intro,
+section.home-blog-section .academy-blog-grid {
+  z-index: 1 !important;
+}
+
+/* Remove every card-level hover response. Only hovering/focusing the image link scales its image. */
+section.home-blog-section .academy-blog-card,
+section.home-blog-section .academy-blog-card:hover,
+section.home-blog-section .academy-blog-card:focus-within {
+  transform: none !important;
+  translate: 0 0 !important;
+  scale: 1 !important;
+  transition: none !important;
+  box-shadow: 0 5px 18px rgba(28,43,61,.075) !important;
+  border-color: rgba(32,51,77,.07) !important;
+}
+section.home-blog-section .academy-blog-card:hover {
+  background: #fff !important;
+}
+section.home-blog-section .academy-blog-card h3 a:hover,
+section.home-blog-section .academy-blog-card .academy-blog-category:hover,
+section.home-blog-section .academy-blog-card .academy-blog-action:hover {
+  color: inherit !important;
+  background-color: inherit !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+section.home-blog-section .academy-blog-cover {
+  display: block !important;
+  overflow: hidden !important;
+}
+section.home-blog-section .academy-blog-cover img {
+  transform: scale(1) !important;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1) !important;
+}
+section.home-blog-section .academy-blog-cover:hover img,
+section.home-blog-section .academy-blog-cover:focus-visible img {
+  transform: scale(1.05) !important;
+}
+
+/* CSS grid row-gap controls vertical spacing; gap shorthand keeps both axes identical. */
+section.home-blog-section .academy-blog-grid {
+  row-gap: 15px !important;
+  column-gap: 15px !important;
+  gap: 15px !important;
+}
