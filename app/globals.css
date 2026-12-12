@@ -3456,3 +3456,33 @@ html[data-theme="light"] .radman-blog-intro p { color:#536b7d !important; }
 @media (prefers-reduced-motion: reduce) {
   html body :where(button:not(.academy-blog-action), input[type="submit"], input[type="button"], a[role="button"], .rd-auth-register, .academy-home-enter, .radman-blog-all, .radman-primary-action, .radman-secondary-action) { transition-duration:.01ms !important; }
 }
+
+
+/* Keep the blog action controls faithful to their own original hover: no movement or shadow. */
+.academy-blog-action,
+.academy-blog-action:hover,
+.academy-blog-action:focus-visible,
+.academy-blog-action[aria-pressed="true"] {
+  transform:none !important;
+  translate:none !important;
+  box-shadow:none !important;
+  font-weight:400 !important;
+}
+.academy-blog-action span { font-weight:400 !important; }
+.academy-blog-reading {
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-start;
+  flex-direction:row;
+  gap:5px;
+  line-height:1.5;
+  vertical-align:middle;
+}
+.academy-blog-reading svg { display:block;flex:none; }
+.radman-blog-author img {
+  width:30px;
+  height:30px;
+  min-width:30px;
+  object-fit:cover;
+  object-position:center 38%;
+}
