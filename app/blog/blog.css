@@ -1121,3 +1121,20 @@
   background:#286b9f !important;
   color:#fff !important;
 }
+
+
+/* Blog popular tags: replace the muted brown treatment with Radman's blue-teal palette. */
+.radman-journal.academy-root .journal-popular-tags-list a,
+.radman-journal.academy-root .journal-popular-tags-mobile div a{
+  border-color:rgba(40,107,159,.22);
+  background:linear-gradient(135deg,rgba(36,79,145,.09),rgba(34,166,164,.10));
+  color:#315f91;
+  box-shadow:0 3px 10px rgba(36,79,145,.045);
+}
+.radman-journal.academy-root .journal-popular-tags-list a:hover,
+.radman-journal.academy-root .journal-popular-tags-mobile div a:hover{
+  border-color:#286b9f;
+  background:linear-gradient(115deg,#244f91 0%,#286eb0 58%,#278e9b 100%);
+  color:#fff;
+  box-shadow:0 7px 18px rgba(36,79,145,.20);
+}
