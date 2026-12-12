@@ -61,7 +61,7 @@ export default function AcademyBlogActions({
           </svg>
         </button>
       </div>
-      <span className="academy-blog-reading">زمان مطالعه: {readingTime}</span>
+      <span className="academy-blog-reading"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.1" stroke="currentColor" strokeWidth="1.25"/><path d="M8 4.3v3.9l2.5 1.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round"/></svg><span>زمان مطالعه: {readingTime.replace(/\d+/g, value => formatFa(Number(value)))}</span></span>
     </aside>
   );
 }
