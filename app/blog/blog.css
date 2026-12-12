@@ -1966,3 +1966,19 @@ html[data-theme="light"] .radman-journal .journal-news-meta{border-color:rgba(30
   .radman-journal .journal-news-copy>b{min-height:0;font-size:9px;-webkit-line-clamp:2}
   .radman-journal .journal-news-meta{padding-top:5px;font-size:7px}
 }
+
+
+/* Keep all three latest-article cards on one desktop row beside the saved-course rail. */
+@media(min-width:641px){
+  .radman-journal .journal-news-panel{min-width:0;width:100%}
+  .radman-journal .journal-news-list{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    align-items:stretch;
+    width:100%;
+  }
+  .radman-journal .journal-news-item{min-width:0;width:100%}
+}
+@media(max-width:640px){
+  .radman-journal .journal-news-list{grid-template-columns:1fr!important}
+}
