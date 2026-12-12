@@ -178,25 +178,22 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
             </aside>
 
             <div className="journal-latest-content">
-              <div className="journal-section-heading journal-discovery-heading">
-                <div><p className="journal-overline">LATEST STORIES / 2026</p><h2>{selectedArticle ? "روایت منتخب" : query ? "نتایج جست‌وجو" : activeLabel === "همه مطالب" ? "جدیدترین مقالات" : activeLabel}</h2><p>تازه‌ترین تحلیل‌ها، تجربه‌ها و مطالب تخصصی تحریریه رادمان.</p></div>
-                <span className="journal-article-count">{String(filtered.length).padStart(2,"0")} <small>مقاله</small></span>
-              </div>
-
               {selectedArticle ? (
                 <div className="journal-selected-article"><Link href="/blog" className="journal-back-link">← بازگشت به همه مطالب</Link><div className="journal-selected-grid"><img src={selectedArticle.image} alt={selectedArticle.imageAlt}/><div><span className="journal-feature-label">{selectedArticle.categoryLabel}</span><h2>{selectedArticle.title}</h2><p>{selectedArticle.excerpt}</p><div className="journal-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{selectedArticle.author}</span></Link><span className="journal-card-date">{selectedArticle.date} · {selectedArticle.reading}</span></div><p className="journal-preview-note">پیش‌نمایش مطلب — متن کامل مقاله پس از اتصال محتوای تحریریه نمایش داده خواهد شد.</p></div></div></div>
               ) : filtered.length ? (
                 <div className="journal-latest-grid">
-                  {filtered.map((article,index) => (
-                    <article key={article.slug} className={index===0 ? "journal-latest-card journal-latest-card-featured" : "journal-latest-card"}>
-                      <Link href={`/blog?article=${article.slug}`} className="journal-latest-card-image" aria-label={article.title}><img src={article.image} alt={article.imageAlt} loading="lazy"/><span className="journal-latest-card-category">{article.categoryLabel}</span></Link>
-                      <div className="journal-latest-card-body">
-                        <div className="journal-latest-card-meta"><span>{article.date}</span><span>{article.reading}</span></div>
-                        <h3><Link href={`/blog?article=${article.slug}`}>{article.title}</Link></h3>
-                        <p>{article.excerpt}</p>
-                        <div className="journal-latest-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt={article.author}/><span>{article.author}</span></Link><Link href={`/blog?article=${article.slug}`} className="journal-latest-read">ادامه مطلب <span>←</span></Link></div>
-                      </div>
-                    </article>
+                  {filtered.map((article) => (
+                    <Link key={article.slug} href={`/blog?article=${article.slug}`} className="journal-latest-card" aria-label={article.title}>
+                      <img className="journal-latest-card-image" src={article.image} alt={article.imageAlt} loading="lazy"/>
+                      <span className="journal-latest-card-shade" aria-hidden="true"/>
+                      <span className="journal-latest-card-content">
+                        <span className="journal-latest-card-topline"><span className="journal-latest-card-category">{article.categoryLabel}</span><span className="journal-latest-card-date">{article.date}</span></span>
+                        <span className="journal-latest-card-bottom">
+                          <span className="journal-latest-card-title">{article.title}</span>
+                          <span className="journal-latest-card-details"><span className="journal-latest-card-author">{article.author}</span><span>{article.reading}</span><span className="journal-latest-card-arrow">↗</span></span>
+                        </span>
+                      </span>
+                    </Link>
                   ))}
                 </div>
               ) : <p className="journal-empty">مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید.</p>}
