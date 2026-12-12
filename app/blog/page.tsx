@@ -86,9 +86,6 @@ const categories = [
 
 function Arrow() { return <span aria-hidden="true">↗</span>; }
 
-function SearchIcon() {
-  return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>;
-}
 
 function ArticleCard({ article }: { article: Article }) {
   return (
