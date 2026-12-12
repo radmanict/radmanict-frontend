@@ -353,11 +353,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                   ))}
                 </div>
               ) : <p className="journal-empty">مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید.</p>}
-              {!params.all && !query && articles.length > 6 && (
-                <div className="journal-archive-more">
-                  <Link href="/blog?all=1">مشاهده همه {articles.length} مقاله <span>←</span></Link>
-                </div>
-              )}
+
             </div>
           </div>
         </div>
@@ -370,7 +366,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
         {slug:"enterprise-network-engineering",title:"مهندسی شبکه و پیاده‌سازی زیرساخت سازمانی",category:"شبکه و زیرساخت",image:"https://www.vsolpro.com/Stock%20Photos/Data%20Center.jpeg",production:"پیش‌ثبت‌نام"},
         {slug:"ai-data-for-managers",title:"هوش مصنوعی و تحلیل داده برای مدیران",category:"هوش مصنوعی",image:"https://static.wixstatic.com/media/e54946_e5c6a673ba694dc1bc8e7d3fb79b9abf~mv2.png/v1/fill/w_704%2Ch_706%2Cal_c%2Cq_90/e54946_e5c6a673ba694dc1bc8e7d3fb79b9abf~mv2.png",production:"تکمیل ضبط"},
         {slug:"cybersecurity-foundations",title:"مبانی امنیت سایبری و حفاظت از اطلاعات",category:"امنیت اطلاعات",image:"https://nasledie.digital/wp-content/uploads/2025/10/Frame-3-2-23-1024x574.png",production:"تکمیل ضبط"}
-      ]} articles={articles.slice(0,3)} />
+      ]} articles={articles} />
 \n      <section className="journal-newsletter"><div className="journal-container journal-newsletter-inner"><div><span>THE RADMAN LETTER</span><h2>یک نگاه تازه، هر بار که می‌خوانید.</h2><p>مجله رادمان را دنبال کنید و از روایت‌های تازه دنیای فناوری جا نمانید.</p></div><Link href="/blog" className="journal-newsletter-link">کاوش در مجله <span>↗</span></Link><div className="journal-newsletter-orbit"/></div></section>
     </main>
   );
