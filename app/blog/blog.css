@@ -1726,3 +1726,7 @@
 .radman-journal .radman-featured-pagination .swiper-pagination-bullet{width:6px;height:6px;margin:0!important;border-radius:10px;background:rgba(255,255,255,.38);opacity:1;transition:width .25s,background .25s}
 .radman-journal .radman-featured-pagination .swiper-pagination-bullet-active{width:24px;background:#8ed6d8}
 @media(max-width:767px){.radman-journal .radman-featured-section{padding:48px 16px 46px}.radman-journal .radman-featured-heading{align-items:flex-start;flex-direction:column;gap:17px;margin-bottom:22px}.radman-journal .radman-featured-heading h2{font-size:27px}.radman-journal .radman-featured-heading p{font-size:10px}.radman-journal .radman-featured-controls{width:100%;justify-content:flex-start}.radman-journal .radman-featured-all{margin-left:auto}.radman-journal .radman-featured-nav{width:37px;height:37px}.radman-journal .radman-featured-card-body{min-height:220px;padding:14px}.radman-journal .radman-featured-card h3{font-size:12px;min-height:52px}.radman-journal .radman-featured-card-body>p{font-size:9px}.radman-journal .radman-featured-bottom-note{font-size:6px;letter-spacing:.1em}}
+
+/* Keep the Swiper pagination aligned to the left edge in the RTL featured section. */
+.radman-journal .radman-featured-bottom{direction:rtl}
+.radman-journal .radman-featured-pagination{margin-right:auto;margin-left:0}
