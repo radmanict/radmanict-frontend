@@ -4738,3 +4738,76 @@ html[data-theme="light"] .home-blog-section .academy-blog-card:hover .academy-bl
     transform: translateY(-46px) !important;
   }
 }
+
+
+/* Final homepage blog refinements: corner half-circles, image-only hover, exact 15px grid gap. */
+@media (min-width: 1024px) {
+  .home-blog-section .academy-blog-grid {
+    gap: 15px !important;
+  }
+  .home-blog-section .academy-blog-card,
+  .home-blog-section .academy-blog-card:hover,
+  .home-blog-section .academy-blog-card:nth-child(1),
+  .home-blog-section .academy-blog-card:nth-child(2),
+  .home-blog-section .academy-blog-card:nth-child(1):hover,
+  .home-blog-section .academy-blog-card:nth-child(2):hover {
+    transform: none !important;
+    translate: 0 0 !important;
+    box-shadow: 0 5px 18px rgba(28,43,61,.075) !important;
+    border-color: rgba(32,51,77,.07) !important;
+  }
+}
+.home-blog-section .academy-blog-grid {
+  column-gap: 15px !important;
+  row-gap: 15px !important;
+}
+.home-blog-section .academy-blog-card {
+  transform: none !important;
+  translate: 0 0 !important;
+  transition: none !important;
+}
+.home-blog-section .academy-blog-card:hover {
+  transform: none !important;
+  translate: 0 0 !important;
+  box-shadow: 0 5px 18px rgba(28,43,61,.075) !important;
+  border-color: rgba(32,51,77,.07) !important;
+}
+.home-blog-section .academy-blog-cover img {
+  transform: scale(1) !important;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1) !important;
+}
+.home-blog-section .academy-blog-cover:hover img,
+.home-blog-section .academy-blog-card:hover .academy-blog-cover img {
+  transform: scale(1.045) !important;
+}
+.home-blog-section .academy-blog-orbit {
+  position: absolute !important;
+  z-index: 4 !important;
+  display: block !important;
+  border: 0 !important;
+  border-radius: 0 0 999px 999px !important;
+  background: #e33e4b !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+.home-blog-section .academy-blog-orbit-large {
+  top: 0 !important;
+  right: 28px !important;
+  width: 34px !important;
+  height: 17px !important;
+  opacity: 1 !important;
+}
+.home-blog-section .academy-blog-orbit-small {
+  top: 0 !important;
+  right: 12px !important;
+  width: 17px !important;
+  height: 9px !important;
+  opacity: .48 !important;
+  background: #347fe5 !important;
+}
+@media (max-width: 767px) {
+  .home-blog-section .academy-blog-grid {
+    column-gap: 15px !important;
+    row-gap: 15px !important;
+  }
+}
