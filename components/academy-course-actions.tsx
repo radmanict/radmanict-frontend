@@ -27,7 +27,7 @@ function HeartIcon({ active }: { active: boolean }) {
 
 export default function AcademyCourseActions({ courseId, initialLikes = 42, compact = false }: Props) {
   const liked = useSyncExternalStore(subscribe, () => readIds("radman-academy-liked").includes(courseId), () => false);
-  const likes = initialLikes + (liked ? 1 : 0);
+  const likes = initialLikes + (liked ? 1 : 0);\n  const saved = useSyncExternalStore(subscribe, () => readIds("radman-academy-saved").includes(courseId), () => false);
 
   function toggleLike() {
     try {
