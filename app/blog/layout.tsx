@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./blog.css";
+import "../academy/academy.css";
 
 export const metadata: Metadata = {
   title: "مجله رادمان | روایت فناوری، ایده و تجربه",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function BlogLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="radman-journal" lang="fa" dir="rtl">
+    <div className="radman-journal academy-root" lang="fa" dir="rtl">
       {children}
       <footer className="journal-footer">
         <div className="journal-container journal-footer-main">
