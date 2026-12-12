@@ -149,7 +149,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
             <div className="academy-hero-search"><BlogSearch/></div>
           </div>
           <div className="academy-hero-visual">
-            <div className="academy-hero-photo"><img className="academy-hero-image" src="https://storage.googleapis.com/news-editor/articles/3315/primary_image/Vibe_coding_MO_News.png" alt="نمای نزدیک از کدنویسی و توسعه نرم‌افزار" loading="lazy" decoding="async" fetchPriority="low" /><div className="academy-photo-shade"/></div>
+            <div className="academy-hero-photo"><img className="academy-hero-image" src="https://images.unsplash.com/photo-1774901128215-3549cc686921?auto=format&fit=crop&fm=jpg&q=85&w=1800" alt="فضای کاری برنامه‌نویسی با نمایشگر کدنویسی" loading="lazy" decoding="async" fetchPriority="low" /><div className="academy-photo-shade"/></div>
             <div className="academy-floating-note"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#E9E0D3] text-lg text-[#9B6A2D]">✳</span><div><p className="text-[10px] text-[#858D89]">دانش، تحلیل و نگاه تازه</p><p className="mt-1 text-xs font-extrabold text-[#252B29]">هر مقاله، دریچه‌ای به یک ایده تازه</p></div></div>
             <div className="academy-stamp"><span>RADMAN</span><strong>JOURNAL</strong><small>EST. 2026</small></div>
           </div>
