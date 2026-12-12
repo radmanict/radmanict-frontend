@@ -2309,8 +2309,8 @@ html body [data-site-header] .rd-primary-nav .rd-menu-link::after {
 }
 [data-admin-ui] .radman-admin-nav-icon {
   display:grid;
-  width:22px;
-  height:22px;
+  width:28px;
+  height:28px;
   flex:0 0 22px;
   place-items:center;
   color:#9eacba;
@@ -3151,7 +3151,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   display: grid;
   width: 100%;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  grid-template-rows: repeat(2,355px);
+  grid-template-rows: repeat(2,325px);
   grid-auto-flow: column;
   gap: 15px;
   align-content: center;
@@ -3163,7 +3163,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   display: flex;
   position: relative;
   min-width: 0;
-  height: 355px;
+  height: 325px;
   flex-direction: column;
   margin: 0;
   overflow: hidden;
@@ -3183,10 +3183,10 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
 /* Cards share one baseline and stay centered within the 388px panel. */
 .radman-blog-cover {
   display: block;
-  flex: 0 0 160px;
-  width: calc(100% - 30px);
-  height: 160px;
-  margin: 15px 15px 0;
+  flex: 0 0 138px;
+  width: calc(100% - 26px);
+  height: 138px;
+  margin: 13px 13px 0;
   overflow: hidden;
   border-radius: 5px;
   background: #edf2f5;
@@ -3206,15 +3206,15 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   min-height: 0;
   flex: 1;
   flex-direction: column;
-  padding: 15px;
+  padding: 12px;
   direction: rtl;
   text-align: right;
 }
 .radman-blog-title-wrap {
-  height: 100px;
-  min-height: 100px;
-  max-height: 100px;
-  flex: 0 0 100px;
+  height: 86px;
+  min-height: 86px;
+  max-height: 86px;
+  flex: 0 0 86px;
   overflow: hidden;
 }
 .radman-blog-card h3 {
@@ -3383,7 +3383,7 @@ html[data-theme="dark"] .radman-blog-category { background:rgba(0,205,215,.12);c
   .radman-blog-grid {
     order:1;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    grid-template-rows:repeat(2,355px);
+    grid-template-rows:repeat(2,325px);
     grid-auto-flow:row;
     gap:15px;
     transform:none;
@@ -3407,14 +3407,14 @@ html[data-theme="dark"] .radman-blog-category { background:rgba(0,205,215,.12);c
 
 
 /* Unified Radman button language: one silhouette, motion curve and hover treatment */
-html body :where(button, input[type="submit"], input[type="button"], a[role="button"], .rd-auth-register, .academy-home-enter, .radman-blog-all, .radman-primary-action, .radman-secondary-action) {
+html body :where(button:not(.academy-blog-action), input[type="submit"], input[type="button"], a[role="button"], .rd-auth-register, .academy-home-enter, .radman-blog-all, .radman-primary-action, .radman-secondary-action) {
   border-radius: 12px !important;
   font-weight: 750;
   transition-property: transform, color, background, background-color, border-color, box-shadow !important;
   transition-duration: 380ms !important;
   transition-timing-function: cubic-bezier(.16,1,.3,1) !important;
 }
-html body :where(button, input[type="submit"], input[type="button"], a[role="button"], .rd-auth-register, .academy-home-enter, .radman-blog-all, .radman-primary-action, .radman-secondary-action):hover:not(:disabled) {
+html body :where(button:not(.academy-blog-action), input[type="submit"], input[type="button"], a[role="button"], .rd-auth-register, .academy-home-enter, .radman-blog-all, .radman-primary-action, .radman-secondary-action):hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 12px 28px rgba(8,127,145,.20);
 }
@@ -3454,5 +3454,5 @@ html body :where(a[role="button"], .rd-auth-register, .academy-home-enter, .radm
 }
 html[data-theme="light"] .radman-blog-intro p { color:#536b7d !important; }
 @media (prefers-reduced-motion: reduce) {
-  html body :where(button, input[type="submit"], input[type="button"], a[role="button"], .rd-auth-register, .academy-home-enter, .radman-blog-all, .radman-primary-action, .radman-secondary-action) { transition-duration:.01ms !important; }
+  html body :where(button:not(.academy-blog-action), input[type="submit"], input[type="button"], a[role="button"], .rd-auth-register, .academy-home-enter, .radman-blog-all, .radman-primary-action, .radman-secondary-action) { transition-duration:.01ms !important; }
 }
