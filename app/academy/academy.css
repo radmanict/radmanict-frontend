@@ -2166,3 +2166,21 @@
   .academy-root:has(.academy-hero) .academy-header{top:12px;width:calc(100% - 1.5rem)}
   .academy-root:has(.academy-hero) .academy-hero > div{padding-top:145px}
 }
+
+
+/* The Academy hero is the complete first viewport; the floating header sits inside it. */
+.academy-root:has(.academy-hero) .academy-hero{
+  min-height:100vh;
+  min-height:100svh;
+}
+.academy-root:has(.academy-hero) .academy-hero > .mx-auto{
+  min-height:100vh;
+  min-height:100svh;
+}
+@media(max-width:1023px){
+  .academy-root:has(.academy-hero) .academy-hero,
+  .academy-root:has(.academy-hero) .academy-hero > .mx-auto{
+    min-height:100vh;
+    min-height:100svh;
+  }
+}
