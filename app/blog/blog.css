@@ -693,3 +693,112 @@
   .radman-journal .journal-visual-label strong{font-size:15px}
   .radman-journal .journal-hero-stamp{right:5px;bottom:44px;width:62px;height:62px}
 }
+
+
+/* Match the Academy's 1320px content canvas and generous horizontal gutters. */
+.radman-journal .journal-container{
+  width:min(calc(100% - 40px),1320px);
+  max-width:1320px;
+  margin-inline:auto;
+}
+@media(min-width:640px){
+  .radman-journal .journal-container{width:min(calc(100% - 64px),1320px)}
+}
+.radman-journal .journal-content-section > .journal-container,
+.radman-journal .journal-category-inner,
+.radman-journal .journal-newsletter-inner,
+.radman-journal .journal-footer-main,
+.radman-journal .journal-footer-bottom > .journal-container{
+  width:min(calc(100% - 40px),1320px);
+  max-width:1320px;
+  margin-inline:auto;
+}
+@media(min-width:640px){
+  .radman-journal .journal-content-section > .journal-container,
+  .radman-journal .journal-category-inner,
+  .radman-journal .journal-newsletter-inner,
+  .radman-journal .journal-footer-main,
+  .radman-journal .journal-footer-bottom > .journal-container{
+    width:min(calc(100% - 64px),1320px);
+  }
+}
+
+/* A more distinctive editorial image treatment without text overlays. */
+.radman-journal .journal-hero-art{filter:drop-shadow(0 30px 42px rgba(13,34,42,.19))}
+.radman-journal .journal-hero-image-frame{
+  position:relative;
+  isolation:isolate;
+}
+.radman-journal .journal-hero-image-frame:before{
+  position:absolute;
+  z-index:4;
+  top:7%;
+  right:-8px;
+  width:34%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(74,195,201,.9));
+  content:"";
+  pointer-events:none;
+}
+.radman-journal .journal-hero-image-frame:after{
+  position:absolute;
+  z-index:4;
+  bottom:7%;
+  left:-8px;
+  width:28%;
+  height:1px;
+  background:linear-gradient(90deg,rgba(198,163,106,.9),transparent);
+  content:"";
+  pointer-events:none;
+}
+.radman-journal .journal-hero-image-wrap{
+  border-radius:8px 58px 8px 58px;
+  box-shadow:0 32px 76px rgba(8,25,36,.28),0 0 0 1px rgba(255,255,255,.2),0 0 0 9px rgba(255,255,255,.035);
+}
+.radman-journal .journal-hero-image-wrap:before{
+  inset:14px;
+  border:1px solid rgba(255,255,255,.32);
+  border-radius:3px 44px 3px 44px;
+  box-shadow:inset 0 0 45px rgba(255,255,255,.08);
+}
+.radman-journal .journal-hero-image-wrap:after{
+  position:absolute;
+  z-index:2;
+  inset:0;
+  background:linear-gradient(125deg,rgba(8,127,145,.16),transparent 42%,rgba(198,163,106,.15));
+  content:"";
+  mix-blend-mode:screen;
+  pointer-events:none;
+}
+.radman-journal .journal-hero-image-wrap img{
+  filter:saturate(1.02) contrast(1.12) brightness(.82);
+  transform:scale(1.025);
+}
+.radman-journal .journal-hero-art:hover .journal-hero-image-wrap img{
+  filter:saturate(1.12) contrast(1.1) brightness(.9);
+  transform:scale(1.075);
+}
+.radman-journal .journal-visual-orbit{
+  top:-7px;
+  left:-7px;
+  width:104px;
+  height:104px;
+}
+.radman-journal .journal-visual-orbit i{border-color:rgba(78,205,207,.58)}
+.radman-journal .journal-visual-orbit i:nth-child(2){inset:14px}
+.radman-journal .journal-visual-orbit i:nth-child(3){inset:28px}
+.radman-journal .journal-hero-caption{display:none!important}
+.radman-journal .journal-visual-index{display:none!important}
+@media(max-width:767px){
+  .radman-journal .journal-container,
+  .radman-journal .journal-content-section > .journal-container,
+  .radman-journal .journal-category-inner,
+  .radman-journal .journal-newsletter-inner,
+  .radman-journal .journal-footer-main,
+  .radman-journal .journal-footer-bottom > .journal-container{
+    width:calc(100% - 28px);
+  }
+  .radman-journal .journal-visual-orbit{width:72px;height:72px;top:-3px;left:-3px}
+  .radman-journal .journal-visual-orbit i:nth-child(2){inset:10px}
+  .radman-journal .journal-visual-orbit i:nth-child(3){inset:20px}
+}
