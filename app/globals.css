@@ -3128,7 +3128,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   display: grid;
   width: 100%;
   grid-template-columns: repeat(2,minmax(0,1fr));
-  grid-template-rows: repeat(2,800px);
+  grid-template-rows: repeat(2,400px);
   gap: 15px;
   align-content: center;
   justify-content: center;
@@ -3139,7 +3139,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   display: flex;
   position: relative;
   min-width: 0;
-  height: 800px;
+  height: 400px;
   flex-direction: column;
   margin: 0;
   overflow: hidden;
@@ -3296,7 +3296,7 @@ html[data-theme="dark"] .radman-blog-category { background:rgba(0,205,215,.12);c
   .radman-blog-intro { order:0;max-width:none; }
   .radman-blog-grid {
     order:1;
-    grid-template-rows:repeat(2,800px);
+    grid-template-rows:repeat(2,400px);
     gap:15px;
     transform:none;
   }
