@@ -1,7 +1,8 @@
 import Link from "next/link";
 import ParticleNetwork from "@/components/particle-network";
 import BlogSearch from "@/components/blog-search";
-import BlogFeaturedSwiper from "@/components/blog-featured-swiper";\nimport BlogLearningNews from "@/components/blog-learning-news";
+import BlogFeaturedSwiper from "@/components/blog-featured-swiper";
+import BlogLearningNews from "@/components/blog-learning-news";
 
 // The journal reads URL search parameters to filter content; render this route on request.
 export const instant = false;
