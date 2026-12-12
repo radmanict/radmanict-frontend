@@ -147,7 +147,6 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
             </div>
             <div className="journal-hero-art">
               <div className="journal-hero-image-frame"><div className="journal-hero-image-wrap"><img src="https://mdb.ad-hoc-news.de/bild/bild-2530596_1200_675.webp" alt="روایت تازه‌ای از هوش مصنوعی و برنامه‌نویسی"/><div className="journal-hero-image-overlay"/><div className="journal-visual-label"><span>RADMAN / INSIGHT</span><strong>فناوری، فراتر از امروز</strong></div></div><div className="journal-visual-orbit" aria-hidden="true"><i/><i/><i/></div></div>
-              <div className="journal-hero-caption"><span>EDITOR'S SELECTION</span><b>01 / 04</b></div>
               <div className="journal-hero-stamp"><span>R</span><small>IDEAS<br/>IN MOTION</small></div>
             </div>
           </div>
