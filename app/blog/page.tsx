@@ -85,7 +85,7 @@ function SearchIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>;
 }
 
-function ArticleCard({ article, index }: { article: Article; index: number }) {
+function ArticleCard({ article }: { article: Article }) {
   return (
     <article className="journal-card radman-blog-card">
       <Link href={`/blog?article=${article.slug}`} className="journal-card-image radman-blog-cover" aria-label={article.title}>
@@ -160,7 +160,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                 <aside className="journal-side-rail"><div className="journal-rail-heading"><span>THE EDITOR'S DESK</span><b>از تحریریه</b></div><p className="journal-rail-quote">«فناوری زمانی ارزشمند است که به درک بهتر جهان و ساختن آینده‌ای هوشمندتر کمک کند.»</p><div className="journal-rail-rule"/><div className="journal-rail-stat"><strong>{String(filtered.length).padStart(2,"0")}</strong><span>روایت در این مجموعه</span></div><div className="journal-rail-stat"><strong>RADMAN</strong><span>نگاهی مستقل به فناوری</span></div><Link href="/blog/authors/arastoo-abbasi" className="journal-rail-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span><b>ارسطو عباسی</b><small>نویسنده و همکار تحریریه</small></span><i>↗</i></Link></aside>
               </div>
               <div className="journal-latest-heading"><div><p className="journal-overline">MORE TO DISCOVER</p><h2>ادامه‌ی خواندنی‌ها</h2></div><span>{String(rest.length).padStart(2,"0")} ARTICLES</span></div>
-              {rest.length ? <div className="journal-card-grid">{rest.map((article,index)=><ArticleCard key={article.slug} article={article} index={index+1}/>)}</div> : <p className="journal-empty">در این دسته‌بندی مطلب دیگری ثبت نشده است.</p>}
+              {rest.length ? <div className="journal-card-grid">{rest.map(article=><ArticleCard key={article.slug} article={article}/>)}</div> : <p className="journal-empty">در این دسته‌بندی مطلب دیگری ثبت نشده است.</p>}
             </>
           ) : <p className="journal-empty">مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید.</p>}
         </div>
