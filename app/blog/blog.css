@@ -1982,3 +1982,17 @@ html[data-theme="light"] .radman-journal .journal-news-meta{border-color:rgba(30
 @media(max-width:640px){
   .radman-journal .journal-news-list{grid-template-columns:1fr!important}
 }
+
+/* Keep the discovery panel to six lead stories; remaining articles are in the explicit archive view. */
+.radman-journal .journal-archive-more{display:flex;justify-content:center;margin-top:22px}
+.radman-journal .journal-archive-more a{display:inline-flex;align-items:center;gap:14px;padding:11px 18px;border:1px solid rgba(40,107,159,.22);border-radius:9px;color:#286b9f;background:rgba(255,255,255,.72);font-size:11px;font-weight:850;transition:background .2s,border-color .2s,color .2s}
+.radman-journal .journal-archive-more a:hover{border-color:#278e9b;background:#278e9b;color:#fff}
+
+/* Three news cards stay in one desktop row, including compact desktop widths. */
+@media(min-width:641px){
+  .radman-journal .journal-news-list{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;width:100%}
+  .radman-journal .journal-news-item{min-width:0;width:100%}
+}
+@media(max-width:640px){
+  .radman-journal .journal-news-list{grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important}
+}
