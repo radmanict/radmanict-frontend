@@ -44,6 +44,7 @@ export default function BlogLearningNews({courses,articles}:{courses:Course[];ar
        <AcademyBlogActions articleUrl={`/blog?article=${a.slug}`} initialComments={0} initialLikes={a.likes??0} readingTime={a.reading.replace(" مطالعه","")}/>
       </div>
      </article>)}</div>
+    {visibleCount<articles.length&&<div ref={loadMoreRef} className="journal-news-load-trigger" aria-live="polite">در حال آماده‌سازی مطالب بیشتر…</div>}
    </div>
   </div>
  </div></section>;
