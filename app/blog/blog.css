@@ -416,3 +416,110 @@
 .radman-journal .journal-floating-header .academy-nav-link:hover:after,.radman-journal .journal-floating-header .academy-nav-active:after{transform:scaleX(1)}
 @keyframes academy-search-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.radman-journal .academy-search-spinner{animation:none}}
+
+
+/* Journal hero: one disciplined first-screen composition, aligned to the viewport. */
+.radman-journal .journal-hero{
+  position:relative;
+  display:flex;
+  min-height:100vh;
+  min-height:100svh;
+  height:100vh;
+  height:100svh;
+  overflow:hidden;
+  isolation:isolate;
+}
+.radman-journal .journal-hero>.radman-particle-network{
+  position:absolute;
+  z-index:0;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:.88;
+  pointer-events:none;
+}
+.radman-journal .journal-hero>.journal-container{
+  display:flex;
+  min-height:0;
+  height:100%;
+  flex:1;
+  flex-direction:column;
+  justify-content:flex-start;
+  padding-top:clamp(104px,12vh,142px);
+  padding-bottom:clamp(12px,2.4vh,24px);
+}
+.radman-journal .journal-floating-header{top:18px}
+.radman-journal .journal-hero-kicker{flex:none;margin-top:clamp(8px,2vh,20px)}
+.radman-journal .journal-hero-grid{
+  display:grid;
+  min-height:0;
+  flex:1;
+  grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);
+  align-items:center;
+  gap:clamp(28px,5vw,76px);
+  padding:clamp(16px,3vh,30px) 0;
+}
+.radman-journal .journal-hero-copy{width:100%;max-width:560px;min-width:0}
+.radman-journal .journal-eyebrow{margin:0;font-size:clamp(10px,.9vw,12px)}
+.radman-journal .journal-hero-copy h1{
+  margin:clamp(10px,1.7vh,18px) 0 clamp(8px,1.4vh,14px);
+  font-size:clamp(38px,4.2vw,64px);
+  line-height:1.42;
+}
+.radman-journal .journal-hero-description{max-width:470px;font-size:clamp(11px,.95vw,13px);line-height:2.1}
+.radman-journal .journal-hero-actions{gap:18px;margin-top:clamp(12px,2vh,22px)}
+.radman-journal .journal-primary-button{padding:12px 16px}
+.radman-journal .journal-hero-search{max-width:590px;margin-top:clamp(12px,2vh,20px)}
+.radman-journal .journal-search-panel{gap:9px;padding:12px 14px}
+.radman-journal .journal-search-control{min-height:45px}
+.radman-journal .journal-hero-art{width:100%;max-width:650px;min-width:0;justify-self:stretch}
+.radman-journal .journal-hero-image-wrap{
+  height:clamp(245px,43vh,430px);
+  max-height:calc(100svh - 260px);
+}
+.radman-journal .journal-hero-caption{margin-top:9px}
+.radman-journal .journal-hero-stamp{right:-18px;bottom:35px;width:94px;height:94px}
+.radman-journal .journal-hero-bottom{flex:none;margin-top:auto;padding:11px 0 0}
+@media(min-width:1024px) and (max-height:760px){
+  .radman-journal .journal-hero>.journal-container{padding-top:100px;padding-bottom:10px}
+  .radman-journal .journal-hero-kicker{margin-top:4px}
+  .radman-journal .journal-hero-grid{padding-block:8px;gap:32px}
+  .radman-journal .journal-hero-copy h1{font-size:clamp(34px,4vw,52px);line-height:1.3}
+  .radman-journal .journal-hero-image-wrap{height:clamp(205px,38vh,300px)}
+  .radman-journal .journal-hero-search{margin-top:10px}
+}
+@media(max-width:1023px){
+  .radman-journal .journal-hero{height:auto;min-height:100svh}
+  .radman-journal .journal-hero>.journal-container{height:auto;min-height:100svh;padding-top:132px;padding-bottom:16px}
+  .radman-journal .journal-hero-kicker{margin-top:8px}
+  .radman-journal .journal-hero-grid{flex:none;gap:26px;padding:20px 0}
+  .radman-journal .journal-hero-image-wrap{height:clamp(220px,34vh,330px)}
+}
+@media(max-width:767px){
+  .radman-journal .journal-hero>.journal-container{padding-top:140px;padding-bottom:14px}
+  .radman-journal .journal-hero-kicker{font-size:7px;letter-spacing:.12em}
+  .radman-journal .journal-hero-grid{grid-template-columns:1fr;gap:17px;padding:15px 0}
+  .radman-journal .journal-hero-copy{max-width:none}
+  .radman-journal .journal-hero-copy h1{margin:8px 0;font-size:clamp(29px,8vw,40px);line-height:1.35}
+  .radman-journal .journal-hero-description{font-size:10px;line-height:1.9}
+  .radman-journal .journal-hero-actions{margin-top:10px;gap:12px}
+  .radman-journal .journal-primary-button{padding:10px 12px;font-size:10px}
+  .radman-journal .journal-hero-search{margin-top:12px}
+  .radman-journal .journal-search-panel{padding:10px}
+  .radman-journal .journal-search-heading{min-height:30px}
+  .radman-journal .journal-search-heading-icon{width:30px;height:30px}
+  .radman-journal .journal-search-control{min-height:42px}
+  .radman-journal .journal-hero-art{max-width:440px;margin-inline:auto}
+  .radman-journal .journal-hero-image-wrap{height:clamp(150px,23vh,210px);border-radius:2px 2px 38px 2px}
+  .radman-journal .journal-hero-stamp{right:8px;bottom:27px;width:66px;height:66px}
+  .radman-journal .journal-hero-stamp span{font-size:23px}
+  .radman-journal .journal-hero-stamp small{font-size:5px}
+  .radman-journal .journal-hero-bottom{font-size:7px;padding-top:8px}
+}
+@media(max-width:390px){
+  .radman-journal .journal-hero>.journal-container{padding-top:132px}
+  .radman-journal .journal-hero-kicker{display:none}
+  .radman-journal .journal-hero-grid{padding-top:12px}
+  .radman-journal .journal-hero-image-wrap{height:145px}
+  .radman-journal .journal-hero-bottom{font-size:6px}
+}
