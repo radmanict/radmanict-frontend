@@ -4936,9 +4936,6 @@ section.home-blog-section .academy-blog-card:focus-within {
   box-shadow: 0 5px 18px rgba(28,43,61,.075) !important;
   border-color: rgba(32,51,77,.07) !important;
 }
-section.home-blog-section .academy-blog-card:hover {
-  background: #fff !important;
-}
 section.home-blog-section .academy-blog-card h3 a:hover,
 section.home-blog-section .academy-blog-card .academy-blog-category:hover,
 section.home-blog-section .academy-blog-card .academy-blog-action:hover {
