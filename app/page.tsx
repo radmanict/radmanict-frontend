@@ -76,7 +76,7 @@ export default function Home() {
             </div>
           <div className="radman-blog-grid">
             <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="https://roocket.ir/articles/vibe-coding-open-source/" aria-label="Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است"><img src="https://savedelete.com/media/guides/featured/ai-laptops-guide-featured.jpeg" alt="Vibe Coding و پروژه‌های متن‌باز" loading="lazy"/></Link>
+              <Link className="radman-blog-cover" href="https://roocket.ir/articles/vibe-coding-open-source/" aria-label="Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است"><img src="https://mdb.ad-hoc-news.de/bild/bild-2530596_1200_675.webp" alt="Vibe Coding و پروژه‌های متن‌باز" loading="lazy"/></Link>
               <div className="radman-blog-card-body">
                 <div className="radman-blog-title-wrap"><h3><Link href="https://roocket.ir/articles/vibe-coding-open-source/">Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است</Link></h3></div>
                 <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link className="radman-blog-category" href="/academy/blog?category=artificial-intelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg><span>هوش مصنوعی</span></Link></div>
@@ -84,7 +84,7 @@ export default function Home() {
               </div>
             </article>
             <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/" aria-label="چرا ادغام Event Loopها کار ساده‌ای نیست؟"><img src="https://cdn.freeapihub.com/media/blog/featured/2026/04/27/mastering-nodejs-build-full-stack-javascript-applications.png" alt="کدنویسی و Event Loop در Node.js" loading="lazy"/></Link>
+              <Link className="radman-blog-cover" href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/" aria-label="چرا ادغام Event Loopها کار ساده‌ای نیست؟"><img src="https://admin.wac.co/uploads/Node_js_Architecture_7486a783aa.jpg" alt="کدنویسی و Event Loop در Node.js" loading="lazy"/></Link>
               <div className="radman-blog-card-body">
                 <div className="radman-blog-title-wrap"><h3><Link href="https://roocket.ir/articles/slint-and-the-nodejs-event-loop/">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3></div>
                 <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link className="radman-blog-category" href="/academy/blog?category=nodejs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/></svg><span>نودجی‌اس</span></Link></div>
@@ -92,7 +92,7 @@ export default function Home() {
               </div>
             </article>
             <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="https://roocket.ir/articles/one-year-of-gomobile/" aria-label="تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile"><img src="https://www.techonika.com/storage/blogs/EdsLCtbA6Cl4Zl6KXaziuTVQtk8TNQfbYVqa6IDz.png" alt="توسعه اپلیکیشن موبایل با GoMobile" loading="lazy"/></Link>
+              <Link className="radman-blog-cover" href="https://roocket.ir/articles/one-year-of-gomobile/" aria-label="تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile"><img src="https://www.mytectra.com/hubfs/mytectra%20blog/Go-Language-Building-Scalable-and-High-Performance-Applications.jpg" alt="توسعه اپلیکیشن موبایل با GoMobile" loading="lazy"/></Link>
               <div className="radman-blog-card-body">
                 <div className="radman-blog-title-wrap"><h3><Link href="https://roocket.ir/articles/one-year-of-gomobile/">تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile</Link></h3></div>
                 <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link className="radman-blog-category" href="/academy/blog?category=mobile-development"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg><span>برنامه‌نویسی موبایل</span></Link></div>
@@ -100,7 +100,7 @@ export default function Home() {
               </div>
             </article>
             <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="https://roocket.ir/articles/how-openai-scaled-to-800-million/" aria-label="چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟"><img src="https://marketminute.ghost.io/content/images/2025/07/20250721_1250_Cutting-Edge-Data-Center_simple_compose_01k0q8dcckeh0bs5mmq14cpegg-1.png" alt="پایگاه داده PostgreSQL" loading="lazy"/></Link>
+              <Link className="radman-blog-cover" href="https://roocket.ir/articles/how-openai-scaled-to-800-million/" aria-label="چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟"><img src="https://miro.medium.com/1%2AnWRMecCtdOLeLGQTGgkakw.png" alt="پایگاه داده PostgreSQL" loading="lazy"/></Link>
               <div className="radman-blog-card-body">
                 <div className="radman-blog-title-wrap"><h3><Link href="https://roocket.ir/articles/how-openai-scaled-to-800-million/">چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟</Link></h3></div>
                 <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="https://static.roocket.ir/images/avatar/2024/6/3/qNljtY1edz70ebJRCsvRisMfMHmib1PXtmRQJ7.png" alt="ارسطو عباسی"/><span>ارسطو عباسی</span></div><Link className="radman-blog-category" href="/academy/blog?category=database"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>دیتابیس</span></Link></div>
