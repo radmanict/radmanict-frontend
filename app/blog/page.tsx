@@ -125,7 +125,7 @@ export function ArticleCard({ article }: { article: Article }) {
           <h3><Link href={`/blog?article=${article.slug}`}>{article.title}</Link></h3>
         </div>
         <div className="journal-card-meta radman-blog-author-row">
-          <Link className="radman-blog-category" href={`/blog?category=${article.category}`}>{article.categoryLabel}</Link>
+          <Link className="radman-blog-category" href={`/blog/category/${article.category}`}>{article.categoryLabel}</Link>
           <span className="academy-blog-reading">{article.reading}</span>
         </div>
         <div className="journal-card-footer radman-blog-author">
