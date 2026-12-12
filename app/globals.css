@@ -3029,7 +3029,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
 /* Homepage blog — rebuilt as a compact editorial panel. */
 .radman-blog-section {
   position: relative;
-  padding: 58px 0 64px;
+  padding: 250px 0;
 }
 .radman-blog-shell {
   width: min(100% - 40px, 1320px);
@@ -3192,8 +3192,15 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   direction: rtl;
   text-align: right;
 }
+.radman-blog-title-wrap {
+  height: 100px;
+  min-height: 100px;
+  max-height: 100px;
+  flex: 0 0 100px;
+  overflow: hidden;
+}
 .radman-blog-card h3 {
-  min-height: 29px;
+  min-height: 0;
   margin: 0 0 3px;
   overflow: hidden;
   color: #26394d;
@@ -3294,7 +3301,7 @@ html[data-theme="dark"] .academy-blog-actions { border-color:rgba(255,255,255,.1
 html[data-theme="dark"] .radman-blog-category { background:rgba(0,205,215,.12);color:#72dce3; }
 
 @media (max-width: 1023px) {
-  .radman-blog-section { padding:48px 0 54px; }
+  .radman-blog-section { padding:250px 0; }
   .radman-blog-panel {
     display:flex;
     min-height:0;
