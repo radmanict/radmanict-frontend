@@ -3040,6 +3040,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   isolation: isolate;
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
+  grid-template-rows: minmax(0, 1fr);
   align-items: center;
   column-gap: clamp(30px, 4vw, 64px);
   height: 388px;
