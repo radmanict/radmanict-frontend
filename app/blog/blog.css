@@ -1992,3 +1992,10 @@ html[data-theme="light"] .radman-journal .journal-news-meta{border-color:rgba(30
 @media(max-width:640px){
   .radman-journal .journal-news-list{grid-template-columns:minmax(0,1fr)!important;grid-auto-flow:row!important}
 }
+
+
+/* Keep the third and fourth blog cards aligned with the first row. */
+.radman-journal .radman-blog-card:nth-child(3),
+.radman-journal .radman-blog-card:nth-child(4) {
+  margin-top: 0 !important;
+}
