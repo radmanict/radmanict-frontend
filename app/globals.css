@@ -3262,45 +3262,47 @@ html[data-theme="light"] .radman-blog-intro p { color:#536b7d !important; }
   isolation:isolate;
   overflow:visible;
   border-block:0 !important;
-  background:
-    radial-gradient(ellipse at 12% 18%,rgba(27,80,178,.19) 0%,transparent 36%),
-    radial-gradient(ellipse at 88% 82%,rgba(0,212,255,.13) 0%,transparent 34%),
-    radial-gradient(ellipse at 52% 50%,rgba(52,40,85,.22) 0%,transparent 58%),
-    linear-gradient(118deg,#0b1725 0%,#101e30 48%,#0b1928 100%) !important;
+  background:transparent !important;
 }
 .radman-blog-section::before {
   content:"" !important;
   display:block !important;
   position:absolute;
-  inset:0;
+  inset-block:-250px;
+  inset-inline:0;
   z-index:0;
   pointer-events:none;
-  opacity:.22;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(27,80,178,.19) 0%,transparent 36%),
+    radial-gradient(ellipse at 88% 82%,rgba(0,212,255,.13) 0%,transparent 34%),
+    radial-gradient(ellipse at 52% 50%,rgba(52,40,85,.22) 0%,transparent 58%),
+    linear-gradient(118deg,#0b1725 0%,#101e30 48%,#0b1928 100%);
   background-image:
-    linear-gradient(rgba(139,190,218,.12) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(139,190,218,.12) 1px,transparent 1px),
-    radial-gradient(circle,rgba(98,220,235,.42) 1px,transparent 1.5px);
-  background-size:64px 64px,64px 64px,32px 32px;
-  background-position:center center,center center,16px 16px;
+    radial-gradient(ellipse at 12% 18%,rgba(27,80,178,.19) 0%,transparent 36%),
+    radial-gradient(ellipse at 88% 82%,rgba(0,212,255,.13) 0%,transparent 34%),
+    radial-gradient(ellipse at 52% 50%,rgba(52,40,85,.22) 0%,transparent 58%),
+    linear-gradient(rgba(139,190,218,.075) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(139,190,218,.075) 1px,transparent 1px),
+    radial-gradient(circle,rgba(98,220,235,.25) 1px,transparent 1.5px),
+    linear-gradient(118deg,#0b1725 0%,#101e30 48%,#0b1928 100%);
+  background-size:auto,auto,auto,64px 64px,64px 64px,32px 32px,auto;
+  background-position:center,center,center,center center,center center,16px 16px,center;
   mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 86%,transparent 100%);
 }
 .radman-blog-shell { position:relative;z-index:1; }
 .radman-blog-panel {
   background:linear-gradient(135deg,rgba(27,48,69,.96) 0%,rgba(20,37,56,.97) 58%,rgba(25,40,58,.96) 100%) !important;
 }
-html[data-theme="light"] .radman-blog-section {
-  background:
+html[data-theme="light"] .radman-blog-section { background:transparent !important; }
+html[data-theme="light"] .radman-blog-section::before {
+  background-image:
     radial-gradient(ellipse at 12% 18%,rgba(27,80,178,.09) 0%,transparent 36%),
     radial-gradient(ellipse at 88% 82%,rgba(8,127,145,.10) 0%,transparent 34%),
     radial-gradient(ellipse at 52% 50%,rgba(152,115,33,.055) 0%,transparent 58%),
-    linear-gradient(118deg,#edf3f7 0%,#f5f8fa 48%,#eaf2f5 100%) !important;
-}
-html[data-theme="light"] .radman-blog-section::before {
-  opacity:.34;
-  background-image:
-    linear-gradient(rgba(30,55,78,.10) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(30,55,78,.10) 1px,transparent 1px),
-    radial-gradient(circle,rgba(8,127,145,.22) 1px,transparent 1.5px);
+    linear-gradient(rgba(30,55,78,.075) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(30,55,78,.075) 1px,transparent 1px),
+    radial-gradient(circle,rgba(8,127,145,.20) 1px,transparent 1.5px),
+    linear-gradient(118deg,#edf3f7 0%,#f5f8fa 48%,#eaf2f5 100%);
 }
 html[data-theme="light"] .radman-blog-panel {
   background:linear-gradient(135deg,rgba(255,255,255,.97) 0%,rgba(242,247,249,.98) 100%) !important;
