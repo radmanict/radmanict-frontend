@@ -134,10 +134,10 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                 <span className="academy-brand-mark grid h-11 w-11 place-items-center rounded-2xl bg-[#171918] text-xl font-black text-[#E8D9C6]">R</span>
                 <span className="flex flex-col leading-none"><span className="text-[17px] font-black tracking-[.12em] text-[#171918]" dir="ltr">RADMAN<span className="text-[#9B6A2D]">.</span></span><span className="mt-1.5 text-[9px] font-bold tracking-[.22em] text-[#738996]" dir="ltr">JOURNAL</span></span>
               </Link>
-              <div className="journal-popular-tags" aria-label="تگ‌های محبوب"><strong><span aria-hidden="true">#</span> تگ‌های محبوب</strong><div className="journal-popular-tags-list">{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <span key={tag}>#{tag}</span>)}</div></div>
+              <div className="journal-popular-tags" aria-label="تگ‌های محبوب"><strong><span aria-hidden="true">#</span> تگ‌های محبوب</strong><div className="journal-popular-tags-list">{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
               <div className="flex shrink-0 items-center gap-2"><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">نویسندگان <span>↗</span></Link><Link href="/" className="journal-home-link">وب‌سایت رادمان <span>↗</span></Link></div>
             </div>
-            <div className="journal-popular-tags-mobile" aria-label="تگ‌های محبوب"><strong># تگ‌های محبوب</strong><div>{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <span key={tag}>#{tag}</span>)}</div></div>
+            <div className="journal-popular-tags-mobile" aria-label="تگ‌های محبوب"><strong># تگ‌های محبوب</strong><div>{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
           </div>
         </header>
         <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:py-16">
@@ -149,7 +149,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
             <div className="academy-hero-search"><BlogSearch/></div>
           </div>
           <div className="academy-hero-visual">
-            <div className="academy-hero-photo"><img className="academy-hero-image" src="https://img.cuppa.ai/content-gen/AlipfjcYc6xpE9EADCDx7YfAgBEuKcEO.webp" alt="فضای مدرن فناوری و همکاری تخصصی" loading="lazy" decoding="async" fetchPriority="low" /><div className="academy-photo-shade"/></div>
+            <div className="academy-hero-photo"><img className="academy-hero-image" src="https://storage.googleapis.com/news-editor/articles/3315/primary_image/Vibe_coding_MO_News.png" alt="نمای نزدیک از کدنویسی و توسعه نرم‌افزار" loading="lazy" decoding="async" fetchPriority="low" /><div className="academy-photo-shade"/></div>
             <div className="academy-floating-note"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#E9E0D3] text-lg text-[#9B6A2D]">✳</span><div><p className="text-[10px] text-[#858D89]">دانش، تحلیل و نگاه تازه</p><p className="mt-1 text-xs font-extrabold text-[#252B29]">هر مقاله، دریچه‌ای به یک ایده تازه</p></div></div>
             <div className="academy-stamp"><span>RADMAN</span><strong>JOURNAL</strong><small>EST. 2026</small></div>
           </div>
