@@ -1,4 +1,6 @@
 import Link from "next/link";
+import ParticleNetwork from "@/components/particle-network";
+import BlogSearch from "@/components/blog-search";
 
 // The journal reads URL search parameters to filter content; render this route on request.
 export const instant = false;
@@ -124,14 +126,28 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
   return (
     <main className="journal-main">
       <section className="journal-hero">
+        <ParticleNetwork />
         <div className="journal-container">
+          <header className="academy-header journal-floating-header">
+            <div className="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-[#00D4FF]/70 to-transparent" />
+            <div className="pointer-events-none absolute -left-16 -top-20 h-44 w-44 rounded-full bg-[#00D4FF]/[.07] blur-3xl" />
+            <div className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[#D4AF37]/[.08] blur-3xl" />
+            <div className="relative mx-auto max-w-7xl px-4 sm:px-7 lg:px-9">
+              <div className="flex min-h-[68px] flex-wrap items-center justify-between gap-3 py-2">
+                <Link href="/blog" className="flex shrink-0 items-center gap-3" aria-label="مجله رادمان"><span className="academy-brand-mark grid h-11 w-11 place-items-center rounded-2xl bg-[#171918] text-xl font-black text-[#E8D9C6]">R</span><span className="flex flex-col leading-none"><span className="text-[17px] font-black tracking-[.12em] text-[#171918]" dir="ltr">RADMAN<span className="text-[#9B6A2D]">.</span></span><span className="mt-1.5 text-[9px] font-bold tracking-[.22em] text-[#738996]" dir="ltr">JOURNAL</span></span></Link>
+                <nav aria-label="منوی مجله" className="hidden items-center gap-7 lg:flex">{categories.map((item, i) => <Link key={item.slug} href={item.slug === "all" ? "/blog" : "/blog?category=" + item.slug} className={"academy-nav-link " + (i === 0 && activeCategory === "all" ? "academy-nav-active" : "")}>{item.label}</Link>)}</nav>
+                <div className="flex shrink-0 items-center gap-2"><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">نویسندگان <span>↗</span></Link><Link href="/" className="journal-home-link">وب‌سایت رادمان <span>↗</span></Link></div>
+              </div>
+              <nav aria-label="دسته‌بندی‌های مجله" className="flex gap-2 overflow-x-auto border-t border-[#171918]/[.06] px-2 py-2.5 lg:hidden">{categories.map(item => <Link key={item.slug} href={item.slug === "all" ? "/blog" : "/blog?category=" + item.slug} className="shrink-0 rounded-full bg-white/70 px-4 py-1.5 text-[10px] font-bold text-[#58615F]">{item.label}</Link>)}</nav>
+            </div>
+          </header>
           <div className="journal-hero-kicker"><span/> THE RADMAN JOURNAL <i/> KNOWLEDGE / PERSPECTIVE / TECHNOLOGY</div>
           <div className="journal-hero-grid">
             <div className="journal-hero-copy">
               <p className="journal-eyebrow">فراتر از خبر؛ عمیق‌تر از همیشه</p>
               <h1>فناوری را<br/><em>از زاویه‌ای تازه</em><br/>بخوانید.</h1>
               <p className="journal-hero-description">ایده‌ها، تجربه‌ها و تحلیل‌هایی درباره دنیای دیجیتال؛ جایی برای کشف ارتباط میان فناوری، انسان و آینده.</p>
-              <div className="journal-hero-actions"><a href="#journal-latest" className="journal-primary-button">مطالعه تازه‌ترین مطالب <span>←</span></a><span className="journal-hero-index">VOL. 01 <b>—</b> 2026</span></div>
+              <div className="journal-hero-actions"><a href="#journal-latest" className="journal-primary-button">مطالعه تازه‌ترین مطالب <span>←</span></a><span className="journal-hero-index">VOL. 01 <b>—</b> 2026</span></div><div className="journal-hero-search"><BlogSearch/></div>
             </div>
             <div className="journal-hero-art">
               <div className="journal-hero-image-wrap"><img src="https://mdb.ad-hoc-news.de/bild/bild-2530596_1200_675.webp" alt="روایت تازه‌ای از هوش مصنوعی و برنامه‌نویسی"/><div className="journal-hero-image-overlay"/></div>
@@ -149,7 +165,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
 
       <section className="journal-content-section" id="journal-latest">
         <div className="journal-container">
-          <div className="journal-section-heading"><div><p className="journal-overline">CURATED STORIES / 2026</p><h2>{selectedArticle ? "روایت منتخب" : query ? "نتایج جست‌وجو" : activeLabel}</h2><p>مطالبی برای خواندن دقیق‌تر، فکر کردن عمیق‌تر و دیدن افق‌های تازه.</p></div><form className="journal-search" action="/blog" method="get"><SearchIcon/><input name="q" defaultValue={query} placeholder="جست‌وجو در مجله..." aria-label="جست‌وجو در مطالب مجله"/>{activeCategory !== "all" && <input type="hidden" name="category" value={activeCategory}/>}<button type="submit">جست‌وجو</button></form></div>
+          <div className="journal-section-heading"><div><p className="journal-overline">CURATED STORIES / 2026</p><h2>{selectedArticle ? "روایت منتخب" : query ? "نتایج جست‌وجو" : activeLabel}</h2><p>مطالبی برای خواندن دقیق‌تر، فکر کردن عمیق‌تر و دیدن افق‌های تازه.</p></div></div>
 
           {selectedArticle ? (
             <div className="journal-selected-article"><Link href="/blog" className="journal-back-link">← بازگشت به همه مطالب</Link><div className="journal-selected-grid"><img src={selectedArticle.image} alt={selectedArticle.imageAlt}/><div><span className="journal-feature-label">{selectedArticle.categoryLabel}</span><h2>{selectedArticle.title}</h2><p>{selectedArticle.excerpt}</p><div className="journal-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{selectedArticle.author}</span></Link><span className="journal-card-date">{selectedArticle.date} · {selectedArticle.reading}</span></div><p className="journal-preview-note">پیش‌نمایش مطلب — متن کامل مقاله پس از اتصال محتوای تحریریه نمایش داده خواهد شد.</p></div></div></div>
