@@ -65,6 +65,8 @@ export default function Home() {
       <section className="home-blog-section">
         <div className="academy-blog-shell mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="academy-blog-backdrop">
+            <span aria-hidden="true" className="academy-blog-orbit academy-blog-orbit-large" />
+            <span aria-hidden="true" className="academy-blog-orbit academy-blog-orbit-small" />
             <div className="academy-blog-intro">
               <div>
                 <h2>از گوشه و اطراف دنیای برنامه‌نویسی</h2>
