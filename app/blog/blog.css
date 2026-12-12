@@ -1660,3 +1660,20 @@
     column-gap:20px!important;
   }
 }
+
+
+/* Compact author portrait on editorial article cards. */
+.radman-journal .journal-latest-card-author{
+  display:inline-flex;align-items:center;gap:7px;
+  margin-left:auto;color:#fff;font-weight:850;
+}
+.radman-journal .journal-latest-card-author img{
+  display:block;flex:none;width:25px;height:25px;
+  border:1px solid rgba(255,255,255,.7);border-radius:50%;
+  object-fit:cover;object-position:center 38%;
+  box-shadow:0 2px 8px rgba(0,0,0,.22);
+}
+@media(max-width:767px){
+  .radman-journal .journal-latest-card-author{gap:5px}
+  .radman-journal .journal-latest-card-author img{width:21px;height:21px}
+}
