@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Autoplay, A11y, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
 type FeaturedArticle={slug:string;title:string;categoryLabel:string;excerpt:string;image:string;imageAlt:string;author:string;date:string;reading:string};
 export default function BlogFeaturedSwiper({articles}:{articles:FeaturedArticle[]}){
 return <section className="radman-featured-section" aria-labelledby="radman-featured-title" dir="rtl"><div className="radman-featured-shell">
