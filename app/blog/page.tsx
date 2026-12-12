@@ -73,10 +73,10 @@ const articles: Article[] = [
 
 const categories = [
   { slug: "all", label: "همه مطالب", description: "تمام نوشته‌ها و روایت‌ها" },
-  { slug: "artificial-intelligence", label: "هوش مصنوعی", description: "AI، ابزارها و آینده فناوری" },
-  { slug: "nodejs", label: "نودجی‌اس", description: "Backend و معماری نرم‌افزار" },
-  { slug: "mobile-development", label: "توسعه موبایل", description: "اپلیکیشن و تجربه محصول" },
-  { slug: "database", label: "پایگاه داده", description: "داده، عملکرد و مقیاس‌پذیری" },
+  { slug: "artificial-intelligence", label: "هوش مصنوعی", description: "یادگیری ماشین، ابزارها و آینده AI" },
+  { slug: "nodejs", label: "برنامه‌نویسی و توسعه", description: "زبان‌ها، فریم‌ورک‌ها و معماری نرم‌افزار" },
+  { slug: "mobile-development", label: "توسعه موبایل", description: "اپلیکیشن، تجربه کاربری و محصول" },
+  { slug: "database", label: "داده و پایگاه داده", description: "مهندسی داده، عملکرد و مقیاس‌پذیری" },
 ];
 
 function Arrow() { return <span aria-hidden="true">↗</span>; }
@@ -87,17 +87,22 @@ function SearchIcon() {
 
 function ArticleCard({ article, index }: { article: Article; index: number }) {
   return (
-    <article className="journal-card">
-      <Link href={`/blog?article=${article.slug}`} className="journal-card-image" aria-label={article.title}>
+    <article className="journal-card radman-blog-card">
+      <Link href={`/blog?article=${article.slug}`} className="journal-card-image radman-blog-cover" aria-label={article.title}>
         <img src={article.image} alt={article.imageAlt} loading="lazy"/>
-        <span className="journal-card-number">0{index + 1}</span>
-        <span className="journal-card-image-arrow"><Arrow/></span>
       </Link>
-      <div className="journal-card-content">
-        <div className="journal-card-meta"><Link href={`/blog?category=${article.category}`}>{article.categoryLabel}</Link><span>{article.reading}</span></div>
-        <h3><Link href={`/blog?article=${article.slug}`}>{article.title}</Link></h3>
-        <p>{article.excerpt}</p>
-        <div className="journal-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{article.author}</span></Link><span className="journal-card-date">{article.date}</span></div>
+      <div className="journal-card-content radman-blog-card-body">
+        <div className="radman-blog-title-wrap">
+          <h3><Link href={`/blog?article=${article.slug}`}>{article.title}</Link></h3>
+        </div>
+        <div className="journal-card-meta radman-blog-author-row">
+          <Link className="radman-blog-category" href={`/blog?category=${article.category}`}>{article.categoryLabel}</Link>
+          <span className="academy-blog-reading">{article.reading}</span>
+        </div>
+        <div className="journal-card-footer radman-blog-author">
+          <Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{article.author}</span></Link>
+          <span className="journal-card-date">{article.date}</span>
+        </div>
       </div>
     </article>
   );
