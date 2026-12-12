@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import AcademyBlogActions from "@/components/academy-blog-actions";
 type Course={slug:string;title:string;category:string;image:string;production:string};
 type Article={slug:string;title:string;category:string;categoryLabel:string;image:string;imageAlt:string;date:string;reading:string;author?:string;likes?:number};
@@ -10,6 +10,18 @@ export default function BlogLearningNews({courses,articles}:{courses:Course[];ar
  const snapshot=useSyncExternalStore(subscribe,read,()=>"[]");
   let ids:string[]=[];try{const parsed:unknown=JSON.parse(snapshot);if(Array.isArray(parsed))ids=parsed.filter((v):v is string=>typeof v==="string")}catch{/* empty saved list */}
  const saved=ids.map(id=>courses.find(c=>c.slug===id)).filter((c):c is Course=>Boolean(c));
+ const [visibleCount,setVisibleCount]=useState(12);
+ const loadMoreRef=useRef<HTMLDivElement|null>(null);
+ useEffect(()=>{
+  const target=loadMoreRef.current;
+  if(!target||visibleCount>=articles.length)return;
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting))setVisibleCount(current=>Math.min(current+6,articles.length));
+  },{rootMargin:"0px 0px 320px 0px"});
+  observer.observe(target);
+  return()=>observer.disconnect();
+ },[visibleCount,articles.length]);
+ const visibleArticles=articles.slice(0,visibleCount);
  return <section className="journal-learning-section"><div className="journal-learning-container">
   <div className="journal-learning-heading"><div><span>LEARNING & INSIGHTS</span><h2>یادگیری و تازه‌های فناوری</h2><p>دوره‌های منتخب شما در کنار تازه‌ترین مطالب مجله رادمان.</p></div><span className="journal-learning-mark">RADMAN / JOURNAL</span></div>
   <div className="journal-learning-layout">
@@ -17,7 +29,7 @@ export default function BlogLearningNews({courses,articles}:{courses:Course[];ar
    {saved.length?<div className="journal-saved-list">{saved.map(c=><Link href={`/academy/course/${c.slug}`} key={c.slug} className="journal-saved-course"><span className="journal-saved-thumb"><img src={c.image} alt="" loading="lazy"/><i/></span><span className="journal-saved-copy"><b>{c.title}</b><small>{c.category} · {c.production}</small><em>مشاهده دوره <span>←</span></em></span></Link>)}</div>:<div className="journal-saved-empty"><span className="journal-saved-empty-art"><svg viewBox="0 0 24 24"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.8L6 21V4.8Z"/></svg></span><b>هنوز دوره‌ای نشان نکرده‌اید</b><p>دوره‌های موردعلاقه‌تان را در آکادمی نشان‌گذاری کنید تا اینجا در دسترس باشند.</p><Link href="/academy/courses">رفتن به آکادمی <span>←</span></Link></div>}
    <Link href="/academy/courses" className="journal-saved-all">کاوش در همه دوره‌ها <span>↗</span></Link></aside>
    <div className="journal-news-panel"><div className="journal-news-heading"><div><span>LATEST FROM RADMAN</span><h3>جدیدترین اخبار و مقاله‌ها</h3></div><Link href="/blog">همه مطالب <span>←</span></Link></div>
-    <div className="journal-news-list">{articles.map((a,i)=><article key={a.slug} className="journal-news-item radman-blog-card">
+    <div className="journal-news-list">{visibleArticles.map((a,i)=><article key={a.slug} className="journal-news-item radman-blog-card">
       <Link href={`/blog?article=${a.slug}`} className="journal-news-image radman-blog-cover" aria-label={a.title}>
        <img src={a.image} alt={a.imageAlt} loading="lazy"/>
       </Link>
