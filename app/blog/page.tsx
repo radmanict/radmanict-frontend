@@ -190,7 +190,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
               </div>
               <nav className="journal-category-vertical" aria-label="دسته‌بندی مقالات">
                 {categories.map((category,index) => (
-                  <Link key={category.slug} href={category.slug === "all" ? "/blog" : `/blog?category=${category.slug}`} className="journal-category-row">
+                  <Link key={category.slug} href={`/blog/category/${category.slug}`} className="journal-category-row">
                     <span className="journal-category-icon" aria-hidden="true">{category.icon}</span>
                     <span className="journal-category-text"><b>{category.label}</b><small>{category.description}</small></span>
                     <span className="journal-category-arrow">↗</span>
