@@ -26,7 +26,7 @@ export default function BlogLearningNews({courses,articles}:{courses:Course[];ar
        <div className="radman-blog-author-row">
         <div className="radman-blog-author"><img src="/images/ali-author.jpg?v=5da4f10" alt={a.author||"ارسطو عباسی"}/><Link href="/blog/authors/arastoo-abbasi" aria-label="مشاهده صفحه نویسنده">{a.author||"ارسطو عباسی"}</Link></div>
         <Link className="radman-blog-category" href={`/blog/category/${a.category}`}>
-         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg><span>{a.categoryLabel}</span>
+         {a.category==="nodejs"?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/></svg>:a.category==="mobile-development"?<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg>:<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>}<span>{a.categoryLabel}</span>
         </Link>
        </div>
        <AcademyBlogActions articleUrl={`/blog?article=${a.slug}`} initialComments={0} initialLikes={a.likes??0} readingTime={a.reading.replace(" مطالعه","")}/>
