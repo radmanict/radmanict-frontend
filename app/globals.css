@@ -4811,3 +4811,75 @@ html[data-theme="light"] .home-blog-section .academy-blog-card:hover .academy-bl
     row-gap: 15px !important;
   }
 }
+
+
+/* Corrective override: the blog panel uses the same quiet top-edge semicircle motif as the other site sections. */
+.home-blog-section .academy-blog-backdrop {
+  position: relative !important;
+  overflow: visible !important;
+}
+.home-blog-section .academy-blog-orbit {
+  position: absolute !important;
+  z-index: 8 !important;
+  display: block !important;
+  top: 0 !important;
+  border: 1px solid rgba(104, 126, 145, .22) !important;
+  border-top: 0 !important;
+  border-radius: 0 0 999px 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  pointer-events: none !important;
+}
+.home-blog-section .academy-blog-orbit-large {
+  right: 34px !important;
+  width: 42px !important;
+  height: 21px !important;
+  opacity: 1 !important;
+}
+.home-blog-section .academy-blog-orbit-small {
+  right: 18px !important;
+  width: 22px !important;
+  height: 11px !important;
+  opacity: .8 !important;
+  border-color: rgba(104, 126, 145, .16) !important;
+  background: transparent !important;
+}
+
+/* Cards stay completely still; image zoom is triggered only while the image link itself is hovered. */
+.home-blog-section .academy-blog-grid {
+  row-gap: 15px !important;
+  column-gap: 15px !important;
+  gap: 15px !important;
+}
+.home-blog-section .academy-blog-card,
+.home-blog-section .academy-blog-card:hover,
+.home-blog-section .academy-blog-card:focus-within {
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  transition: none !important;
+  box-shadow: 0 5px 18px rgba(28,43,61,.075) !important;
+  border-color: rgba(32,51,77,.07) !important;
+}
+.home-blog-section .academy-blog-card:hover .academy-blog-cover img {
+  transform: scale(1) !important;
+}
+.home-blog-section .academy-blog-cover {
+  overflow: hidden !important;
+}
+.home-blog-section .academy-blog-cover img {
+  display: block !important;
+  transform: scale(1) !important;
+  transition: transform .45s cubic-bezier(.2,.7,.2,1) !important;
+}
+.home-blog-section .academy-blog-cover:hover img,
+.home-blog-section .academy-blog-cover:focus-visible img {
+  transform: scale(1.05) !important;
+}
+@media (max-width: 767px) {
+  .home-blog-section .academy-blog-grid {
+    row-gap: 15px !important;
+    column-gap: 15px !important;
+    gap: 15px !important;
+  }
+}
