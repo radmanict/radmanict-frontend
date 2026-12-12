@@ -5069,3 +5069,96 @@ section.home-blog-section .academy-blog-cover img {
     gap: 15px !important;
   }
 }
+
+
+/* Screenshot-driven correction: keep the complete 2x2 article grid inside the panel. */
+@media (min-width: 1024px) {
+  section.home-blog-section .academy-blog-shell {
+    height: 760px !important;
+    min-height: 760px !important;
+  }
+  section.home-blog-section .academy-blog-backdrop {
+    position: absolute !important;
+    top: 50% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 500px !important;
+    min-height: 500px !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    transform: translateY(-50%) !important;
+  }
+  section.home-blog-section .academy-blog-grid {
+    top: 50% !important;
+    bottom: auto !important;
+    transform: translateY(-50%) !important;
+    gap: 15px !important;
+    row-gap: 15px !important;
+    column-gap: 15px !important;
+    align-content: center !important;
+  }
+}
+
+/* Same two nested hollow circles used by Academy tiles, mirrored into the panel's top-right corner. */
+section.home-blog-section .academy-blog-backdrop::before,
+section.home-blog-section .academy-blog-backdrop::after {
+  content: "" !important;
+  position: absolute !important;
+  z-index: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  border: 1px solid rgba(104,126,145,.19) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+section.home-blog-section .academy-blog-backdrop::before {
+  width: 176px !important;
+  height: 176px !important;
+  top: -48px !important;
+  right: -40px !important;
+}
+section.home-blog-section .academy-blog-backdrop::after {
+  width: 112px !important;
+  height: 112px !important;
+  top: -20px !important;
+  right: -20px !important;
+  border-color: rgba(104,126,145,.15) !important;
+}
+section.home-blog-section .academy-blog-intro,
+section.home-blog-section .academy-blog-grid {
+  z-index: 2 !important;
+}
+
+/* Remove any card movement; zoom only when the pointer is over the image itself. */
+section.home-blog-section .academy-blog-card,
+section.home-blog-section .academy-blog-card:hover,
+section.home-blog-section .academy-blog-card:focus-within,
+section.home-blog-section .academy-blog-card:nth-child(n),
+section.home-blog-section .academy-blog-card:nth-child(n):hover {
+  transform: none !important;
+  translate: 0 0 !important;
+  scale: 1 !important;
+  transition: none !important;
+}
+section.home-blog-section .academy-blog-card:hover .academy-blog-cover img,
+section.home-blog-section .academy-blog-card:focus-within .academy-blog-cover img {
+  transform: scale(1) !important;
+}
+section.home-blog-section .academy-blog-card:hover .academy-blog-cover:hover img,
+section.home-blog-section .academy-blog-card:focus-within .academy-blog-cover:focus-visible img {
+  transform: scale(1.05) !important;
+}
+@media (max-width: 1023px) {
+  section.home-blog-section .academy-blog-shell {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
+@media (max-width: 767px) {
+  section.home-blog-section .academy-blog-backdrop {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+}
