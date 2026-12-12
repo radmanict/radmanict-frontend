@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import AcademyBlogActions from "@/components/academy-blog-actions";
 type Course={slug:string;title:string;category:string;image:string;production:string};
-type Article={slug:string;title:string;categoryLabel:string;image:string;imageAlt:string;date:string;reading:string};
+type Article={slug:string;title:string;category:string;categoryLabel:string;image:string;imageAlt:string;date:string;reading:string;author?:string;likes?:number};
 export default function BlogLearningNews({courses,articles}:{courses:Course[];articles:Article[]}) {
  const read=()=>typeof window==="undefined"?"[]":localStorage.getItem("radman-academy-saved")||"[]";
  const subscribe=(cb:()=>void)=>{window.addEventListener("storage",cb);window.addEventListener("radman-academy-change",cb);return()=>{window.removeEventListener("storage",cb);window.removeEventListener("radman-academy-change",cb)}};
@@ -16,7 +17,21 @@ export default function BlogLearningNews({courses,articles}:{courses:Course[];ar
    {saved.length?<div className="journal-saved-list">{saved.map(c=><Link href={`/academy/course/${c.slug}`} key={c.slug} className="journal-saved-course"><span className="journal-saved-thumb"><img src={c.image} alt="" loading="lazy"/><i/></span><span className="journal-saved-copy"><b>{c.title}</b><small>{c.category} · {c.production}</small><em>مشاهده دوره <span>←</span></em></span></Link>)}</div>:<div className="journal-saved-empty"><span className="journal-saved-empty-art"><svg viewBox="0 0 24 24"><path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.8L6 21V4.8Z"/></svg></span><b>هنوز دوره‌ای نشان نکرده‌اید</b><p>دوره‌های موردعلاقه‌تان را در آکادمی نشان‌گذاری کنید تا اینجا در دسترس باشند.</p><Link href="/academy/courses">رفتن به آکادمی <span>←</span></Link></div>}
    <Link href="/academy/courses" className="journal-saved-all">کاوش در همه دوره‌ها <span>↗</span></Link></aside>
    <div className="journal-news-panel"><div className="journal-news-heading"><div><span>LATEST FROM RADMAN</span><h3>جدیدترین اخبار و مقاله‌ها</h3></div><Link href="/blog">همه مطالب <span>←</span></Link></div>
-    <div className="journal-news-list">{articles.slice(0,3).map((a,i)=><Link href={`/blog?article=${a.slug}`} key={a.slug} className="journal-news-item"><span className="journal-news-image"><img src={a.image} alt={a.imageAlt} loading="lazy"/><i>0{i+1}</i></span><span className="journal-news-copy"><small>{a.categoryLabel}</small><b>{a.title}</b><span className="journal-news-meta">{a.date}<i/> {a.reading}</span></span><span className="journal-news-arrow">↗</span></Link>)}</div>
+    <div className="journal-news-list">{articles.slice(0,3).map((a,i)=><article key={a.slug} className="journal-news-item radman-blog-card">
+      <Link href={`/blog?article=${a.slug}`} className="journal-news-image radman-blog-cover" aria-label={a.title}>
+       <img src={a.image} alt={a.imageAlt} loading="lazy"/>
+      </Link>
+      <div className="journal-news-copy radman-blog-card-body">
+       <div className="radman-blog-title-wrap"><h3><Link href={`/blog?article=${a.slug}`}>{a.title}</Link></h3></div>
+       <div className="radman-blog-author-row">
+        <div className="radman-blog-author"><img src="/images/ali-author.jpg?v=5da4f10" alt={a.author||"ارسطو عباسی"}/><Link href="/blog/authors/arastoo-abbasi" aria-label="مشاهده صفحه نویسنده">{a.author||"ارسطو عباسی"}</Link></div>
+        <Link className="radman-blog-category" href={`/blog/category/${a.category}`}>
+         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg><span>{a.categoryLabel}</span>
+        </Link>
+       </div>
+       <AcademyBlogActions articleUrl={`/blog?article=${a.slug}`} initialComments={0} initialLikes={a.likes??0} readingTime={a.reading.replace(" مطالعه","")}/>
+      </div>
+     </article>)}</div>
    </div>
   </div>
  </div></section>;
