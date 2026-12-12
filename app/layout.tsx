@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./hero-callouts.css";
+import ThemeBootstrap from "@/components/theme-bootstrap";
 
 export const metadata: Metadata = {
   title: "رادمان | راهکارهای هوشمند فناوری اطلاعات",
@@ -26,7 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="preload" href="/fonts/IranSans.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/IRANYekan.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
       </head>
-      <body className="min-h-screen antialiased">{children}</body>
+      <body className="min-h-screen antialiased"><ThemeBootstrap />{children}</body>
     </html>
   );
 }
