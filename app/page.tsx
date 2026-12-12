@@ -8,7 +8,7 @@ import HomeHeroCards from "@/components/home-hero-cards";
 import BusinessDomains from "@/components/business-domains";
 import HomeEnterpriseSolutions from "@/components/home-enterprise-solutions";
 import AcademySection from "@/components/academy-section";
-import AcademyBlogActions from "@/components/academy-blog-actions";
+import AcademyBlogActions from "@/components/radman-blog-actions";
 const steps = [
   ["01", "شناخت نیاز", "شنیدن، تحلیل و تعریف دقیق مسئله"],
   ["02", "طراحی راهکار", "انتخاب معماری متناسب و آینده‌نگر"],
