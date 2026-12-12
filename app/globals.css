@@ -3249,3 +3249,19 @@ html[data-theme="light"] .radman-blog-intro p { color:#536b7d !important; }
   object-fit:cover;
   object-position:center 38%;
 }
+
+/* Blog section background cleanup: one unified surface, no stacked section layers. */
+.radman-blog-section {
+  background:transparent !important;
+  border-block:0 !important;
+}
+.radman-blog-section::before {
+  content:none !important;
+  display:none !important;
+}
+.radman-blog-panel {
+  background:linear-gradient(135deg,#1b3045 0%,#142538 58%,#19283a 100%) !important;
+}
+html[data-theme="light"] .radman-blog-panel {
+  background:linear-gradient(135deg,#ffffff 0%,#f2f7f9 100%) !important;
+}
