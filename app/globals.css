@@ -3029,7 +3029,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
 /* Homepage blog — rebuilt as a compact editorial panel. */
 .radman-blog-section {
   position: relative;
-  padding: 24px 0 30px;
+  padding: 58px 0 64px;
 }
 .radman-blog-shell {
   width: min(100% - 40px, 1320px);
@@ -3066,6 +3066,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   top: -116px;
   right: -74px;
   width: 224px;
+  clip-path: inset(116px 74px 0 0);
   height: 224px;
   border: 1px solid rgba(16,123,145,.17);
   border-radius: 50%;
@@ -3077,6 +3078,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   right: -35px;
   width: 146px;
   height: 146px;
+  clip-path: inset(77px 35px 0 0);
   border-color: rgba(16,123,145,.14);
 }
 .radman-blog-panel > .radman-blog-orbit { display:none; }
@@ -3163,9 +3165,9 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
 /* Cards share one baseline and stay centered within the 388px panel. */
 .radman-blog-cover {
   display: block;
-  flex: 0 0 82px;
+  flex: 0 0 160px;
   width: calc(100% - 20px);
-  height: 82px;
+  height: 160px;
   margin: 9px 10px 0;
   overflow: hidden;
   border-radius: 5px;
@@ -3292,7 +3294,7 @@ html[data-theme="dark"] .academy-blog-actions { border-color:rgba(255,255,255,.1
 html[data-theme="dark"] .radman-blog-category { background:rgba(0,205,215,.12);color:#72dce3; }
 
 @media (max-width: 1023px) {
-  .radman-blog-section { padding:22px 0 28px; }
+  .radman-blog-section { padding:48px 0 54px; }
   .radman-blog-panel {
     display:flex;
     min-height:0;
