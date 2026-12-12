@@ -1654,9 +1654,9 @@
 }
 
 
-/* Set the horizontal space between the category sidebar and article section to 15px. */
+/* Set the horizontal space between the category sidebar and article section to 20px. */
 @media(min-width:768px){
   .radman-journal .journal-discovery-layout{
-    column-gap:15px!important;
+    column-gap:20px!important;
   }
 }
