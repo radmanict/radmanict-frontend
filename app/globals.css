@@ -3039,6 +3039,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   min-height: 500px;
 }
 .home-blog-section .academy-blog-backdrop {
+  direction: ltr;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
@@ -3083,6 +3084,8 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
 }
 
 .home-blog-section .academy-blog-intro {
+  direction: rtl;
+  text-align: right;
   position: relative;
   z-index: 1;
   grid-column: 2;
@@ -3139,6 +3142,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
 
 /* Compact two-column article stack on the left; every card stays inside the panel. */
 .home-blog-section .academy-blog-grid {
+  direction: ltr;
   position: relative;
   z-index: 1;
   grid-column: 1;
@@ -3353,6 +3357,7 @@ html:not([data-theme="light"]) .home-blog-section .academy-blog-actions {
   .home-blog-section { padding: 56px 0 64px; }
   .home-blog-section .academy-blog-shell { min-height: 0; }
   .home-blog-section .academy-blog-backdrop {
+    direction: rtl;
     display: flex;
     min-height: 0;
     flex-direction: column;
@@ -3366,6 +3371,7 @@ html:not([data-theme="light"]) .home-blog-section .academy-blog-actions {
     max-width: none;
   }
   .home-blog-section .academy-blog-grid {
+    direction: ltr;
     order: 1;
     width: 100%;
     grid-auto-rows: 190px;
