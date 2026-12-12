@@ -1,5 +1,8 @@
 import Link from "next/link";
 
+// The journal reads URL search parameters to filter content; render this route on request.
+export const instant = false;
+
 type Article = {
   slug: string;
   title: string;
