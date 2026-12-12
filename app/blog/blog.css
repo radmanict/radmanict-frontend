@@ -1599,3 +1599,31 @@
     padding-right:14px!important;
   }
 }
+
+
+/* Keep the category sidebar and article-card area aligned on both top and bottom edges. */
+@media(min-width:768px){
+  .radman-journal .journal-discovery-layout{
+    align-items:stretch!important;
+  }
+  .radman-journal .journal-category-sidebar{
+    position:relative!important;
+    top:auto!important;
+    height:100%!important;
+    min-height:100%!important;
+    display:flex!important;
+    flex-direction:column!important;
+  }
+  .radman-journal .journal-sidebar-note{
+    margin-top:auto!important;
+  }
+  .radman-journal .journal-latest-content{
+    height:100%!important;
+    min-height:100%!important;
+    display:flex!important;
+    flex-direction:column!important;
+  }
+  .radman-journal .journal-latest-grid{
+    flex:1 1 auto;
+  }
+}
