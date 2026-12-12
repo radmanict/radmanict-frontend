@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ParticleNetwork from "@/components/particle-network";
 import BlogSearch from "@/components/blog-search";
+import BlogFeaturedSwiper from "@/components/blog-featured-swiper";
 
 // The journal reads URL search parameters to filter content; render this route on request.
 export const instant = false;
@@ -224,6 +225,8 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
           </div>
         </div>
       </section>
+
+      <BlogFeaturedSwiper articles={[articles[0], articles[4], articles[3], articles[1], articles[5]]} />
 
       <section className="journal-newsletter"><div className="journal-container journal-newsletter-inner"><div><span>THE RADMAN LETTER</span><h2>یک نگاه تازه، هر بار که می‌خوانید.</h2><p>مجله رادمان را دنبال کنید و از روایت‌های تازه دنیای فناوری جا نمانید.</p></div><Link href="/blog" className="journal-newsletter-link">کاوش در مجله <span>↗</span></Link><div className="journal-newsletter-orbit"/></div></section>
     </main>
