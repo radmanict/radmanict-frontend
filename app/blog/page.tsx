@@ -74,6 +74,32 @@ const articles: Article[] = [
     reading: "۲۰ دقیقه مطالعه",
     likes: 5,
   },
+  {
+    slug: "zero-trust-network-security",
+    title: "معماری Zero Trust؛ امنیت شبکه بدون اعتماد پیش‌فرض",
+    category: "network-security",
+    categoryLabel: "امنیت شبکه",
+    excerpt: "در معماری Zero Trust هر درخواست باید مستقل از موقعیت کاربر و دستگاه ارزیابی شود؛ رویکردی برای کاهش سطح حمله و کنترل دقیق دسترسی‌ها.",
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=85",
+    imageAlt: "نمایی مفهومی از امنیت سایبری و شبکه",
+    author: "ارسطو عباسی",
+    date: "۲۰ آبان ۱۴۰۵",
+    reading: "۱۲ دقیقه مطالعه",
+    likes: 7,
+  },
+  {
+    slug: "data-engineering-pipelines",
+    title: "طراحی Pipeline داده؛ از جمع‌آوری تا تحلیل قابل اعتماد",
+    category: "data-engineering",
+    categoryLabel: "مهندسی داده",
+    excerpt: "یک خط لوله داده استاندارد چگونه داده خام را به اطلاعات آماده تحلیل تبدیل می‌کند؟ مروری بر کیفیت، پایش و مقیاس‌پذیری جریان داده.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=85",
+    imageAlt: "داشبورد تحلیل داده و نمودارهای آماری",
+    author: "ارسطو عباسی",
+    date: "۱۶ آبان ۱۴۰۵",
+    reading: "۱۵ دقیقه مطالعه",
+    likes: 9,
+  },
 ];
 
 const categories = [
