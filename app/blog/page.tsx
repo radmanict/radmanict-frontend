@@ -20,7 +20,7 @@ type Article = {
   featured?: boolean;
 };
 
-const articles: Article[] = [
+export const articles: Article[] = [
   {
     slug: "vibe-coding-open-source",
     title: "Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است",
@@ -102,18 +102,19 @@ const articles: Article[] = [
   },
 ];
 
-const categories = [
-  { slug: "all", label: "همه مطالب", description: "تمام نوشته‌ها و روایت‌ها", icon: "✦" },
+export const categories = [
   { slug: "artificial-intelligence", label: "هوش مصنوعی", description: "یادگیری ماشین، ابزارها و آینده AI", icon: "✧" },
   { slug: "nodejs", label: "برنامه‌نویسی و توسعه", description: "زبان‌ها، فریم‌ورک‌ها و معماری نرم‌افزار", icon: "</>" },
   { slug: "mobile-development", label: "توسعه موبایل", description: "اپلیکیشن، تجربه کاربری و محصول", icon: "▣" },
   { slug: "database", label: "داده و پایگاه داده", description: "مهندسی داده، عملکرد و مقیاس‌پذیری", icon: "◈" },
+  { slug: "network-security", label: "امنیت شبکه", description: "امنیت زیرساخت، شبکه و کنترل دسترسی", icon: "⌁" },
+  { slug: "data-engineering", label: "مهندسی داده", description: "خطوط لوله داده و زیرساخت تحلیل", icon: "⌘" },
 ];
 
 function Arrow() { return <span aria-hidden="true">↗</span>; }
 
 
-function ArticleCard({ article }: { article: Article }) {
+export function ArticleCard({ article }: { article: Article }) {
   return (
     <article className="journal-card radman-blog-card">
       <Link href={`/blog?article=${article.slug}`} className="journal-card-image radman-blog-cover" aria-label={article.title}>
@@ -138,13 +139,9 @@ function ArticleCard({ article }: { article: Article }) {
 
 export default async function BlogHomePage({ searchParams }: { searchParams: Promise<{ category?: string; q?: string; article?: string }> }) {
   const params = await searchParams;
-  const activeCategory = params.category || "all";
   const query = (params.q || "").trim();
   const selectedArticle = articles.find(article => article.slug === params.article);
-  const filtered = articles.filter(article => (activeCategory === "all" || article.category === activeCategory) && (!query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase())));
-  const featured = filtered.find(article => article.featured) || filtered[0];
-  const rest = filtered.filter(article => article.slug !== featured?.slug);
-  const activeLabel = categories.find(category => category.slug === activeCategory)?.label || "همه مطالب";
+  const filtered = articles.filter(article => !query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase()));
 
   return (
     <main className="journal-main">
@@ -193,7 +190,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
               </div>
               <nav className="journal-category-vertical" aria-label="دسته‌بندی مقالات">
                 {categories.map((category,index) => (
-                  <Link key={category.slug} href={category.slug === "all" ? "/blog" : `/blog?category=${category.slug}`} className={activeCategory === category.slug ? "journal-category-row is-active" : "journal-category-row"}>
+                  <Link key={category.slug} href={category.slug === "all" ? "/blog" : `/blog?category=${category.slug}`} className="journal-category-row">
                     <span className="journal-category-icon" aria-hidden="true">{category.icon}</span>
                     <span className="journal-category-text"><b>{category.label}</b><small>{category.description}</small></span>
                     <span className="journal-category-arrow">↗</span>
