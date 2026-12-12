@@ -1235,7 +1235,6 @@ html body [data-site-header] nav a[aria-current="page"] { color: var(--rd-text) 
 
 /* Buttons — primary, secondary, quiet and destructive controls. */
 html body :where(button,a[role="button"],input[type="submit"],input[type="button"]) {
-  min-height: 38px;
   border-radius: var(--rd-radius-sm);
   font-weight: 650;
   transition: transform var(--rd-ease), background-color var(--rd-ease), color var(--rd-ease), border-color var(--rd-ease), box-shadow var(--rd-ease), opacity var(--rd-ease);
@@ -3228,11 +3227,16 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   white-space:nowrap;
 }
 .radman-blog-author img {
-  width:19px;
-  height:19px;
+  display:block;
+  width:22px;
+  height:22px;
   flex:none;
+  border:1px solid #fff;
   border-radius:50%;
+  background:#edf2f5;
   object-fit:cover;
+  object-position:center;
+  box-shadow:0 0 0 1px rgba(8,127,145,.22),0 2px 5px rgba(24,53,74,.12);
 }
 .radman-blog-category {
   display:inline-flex;
