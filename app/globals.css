@@ -3046,7 +3046,7 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   min-height: 388px;
   max-height: 388px;
   padding: 16px 28px;
-  overflow: hidden;
+  overflow: visible;
   direction: ltr;
   border: 1px solid rgba(22,75,103,.10);
   border-radius: 22px;
@@ -3129,8 +3129,9 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   align-self: center;
   display: grid;
   width: 100%;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  grid-template-rows: 355px;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-rows: repeat(2,355px);
+  grid-auto-flow: column;
   gap: 15px;
   align-content: center;
   justify-content: center;
@@ -3154,6 +3155,10 @@ main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
   scale: 1 !important;
   transition: none !important;
 }
+/* Roocket layout: two vertical stacks; the second stack starts 44px lower. */
+.radman-blog-card:nth-child(3),
+.radman-blog-card:nth-child(4) { margin-top:44px; }
+
 /* Cards share one baseline and stay centered within the 388px panel. */
 .radman-blog-cover {
   display: block;
@@ -3302,9 +3307,12 @@ html[data-theme="dark"] .radman-blog-category { background:rgba(0,205,215,.12);c
     order:1;
     grid-template-columns:repeat(2,minmax(0,1fr));
     grid-template-rows:repeat(2,355px);
+    grid-auto-flow:row;
     gap:15px;
     transform:none;
   }
+  .radman-blog-card:nth-child(3),
+  .radman-blog-card:nth-child(4) { margin-top:0; }
   .radman-blog-card:nth-child(even) { transform:none !important; }
 }
 @media (max-width: 600px) {
