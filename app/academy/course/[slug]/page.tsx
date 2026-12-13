@@ -50,12 +50,12 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
     level: apiCourse.level || "تخصصی",
     lessons: `${apiCourse.lesson_count || 0} جلسه`,
     duration: `${Math.floor((apiCourse.duration_minutes || 0) / 60)} ساعت`,
-    price: apiCourse.access_type === "free" ? "رایگان" : Number(apiCourse.price || 0).toLocaleString("fa-IR"),
+    price: apiCourse.access_type === "free" ? "رایگان" : apiCourse.access_type === "premium" ? "با اشتراک ویژه" : Number(apiCourse.price || 0).toLocaleString("fa-IR"),
     oldPrice: apiCourse.old_price ? Number(apiCourse.old_price).toLocaleString("fa-IR") : "",
     rating: "—", students: "۰", badge: apiCourse.is_featured ? "منتخب" : "آموزشی",
     production: apiCourse.production_status === "recording" ? "در حال ضبط" : apiCourse.production_status === "preregistration" ? "پیش‌ثبت‌نام" : "تکمیل ضبط",
     productionKey: apiCourse.production_status,
-    access: apiCourse.access_type === "free" ? "رایگان" : "ویژه",
+    access: apiCourse.access_type === "free" ? "رایگان" : apiCourse.access_type === "premium" ? "ویژه" : apiCourse.access_type === "purchase" ? "خرید مستقیم" : "ویژه یا خرید مستقیم",
     accessKey: apiCourse.access_type,
     cover: "cover-custom",
     coverImage: apiCourse.cover_image || "",
@@ -139,7 +139,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                   <span className="course-sidebar-eyebrow">هزینه دسترسی به دوره</span>
                   <div className="course-sidebar-price-values">
                     {course.oldPrice && <del><span className="course-sidebar-price-old-label">قیمت اصلی</span>{course.oldPrice}<span>تومان</span></del>}
-                    <p>{course.accessKey === "free" ? "رایگان" : <>{course.price}<span>تومان</span></>}</p>
+                    <p>{course.accessKey === "free" ? "رایگان" : course.accessKey === "premium" ? "با اشتراک ویژه" : <>{course.price}<span>تومان</span></>}</p>
                   </div>
                 </div>
                 <div className="mt-5"><AcademyCourseEnrollment slug={slug} accessType={course.accessKey} price={apiCourse?.price ?? toNumber(course.price)}/></div>
@@ -150,7 +150,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                   <div><dt><span>◷</span> مدت آموزش</dt><dd>{course.duration}</dd></div>
                   <div><dt><span>⌁</span> سطح آموزشی</dt><dd>{course.level}</dd></div>
                   <div><dt><span>♙</span> فراگیران</dt><dd>{course.students} نفر</dd></div>
-                  <div><dt><span>◈</span> نوع دسترسی</dt><dd>{course.accessKey === "free" ? "رایگان" : "ویژه"}</dd></div>
+                  <div><dt><span>◈</span> نوع دسترسی</dt><dd>{course.accessKey === "free" ? "رایگان" : course.accessKey === "premium" ? "اشتراک ویژه" : course.accessKey === "purchase" ? "خرید مستقیم" : "ویژه یا خرید مستقیم"}</dd></div>
                 </dl>
                 <div className="course-sidebar-access-note">با فعال شدن ثبت‌نام، دسترسی فصل‌ها و ویدئوهای آموزشی از پنل کاربری در اختیار شما قرار می‌گیرد.</div>
               </section>
