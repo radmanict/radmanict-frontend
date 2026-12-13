@@ -249,3 +249,13 @@
 @media(max-width:640px) {
   [data-admin-ui] .radman-admin-content { padding:14px 10px 28px; }
 }
+
+/* Preserve light typography inside intentionally dark gradient feature banners. */
+[data-admin-ui] .radman-admin-content { color-scheme:light; }
+[data-admin-ui] .radman-admin-content [class*="bg-gradient-to-"] [class*="text-slate-100"],
+[data-admin-ui] .radman-admin-content [class*="bg-gradient-to-"] [class*="text-slate-200"],
+[data-admin-ui] .radman-admin-content [class*="bg-gradient-to-"] [class*="text-slate-300"] { color:#e7edf4 !important; }
+[data-admin-ui] .radman-admin-content [class*="bg-gradient-to-"] [class*="text-slate-400"] { color:#c1cedb !important; }
+[data-admin-ui] .radman-admin-content [class*="bg-gradient-to-"] [class*="text-slate-500"],
+[data-admin-ui] .radman-admin-content [class*="bg-gradient-to-"] [class*="text-slate-600"] { color:#a5b5c5 !important; }
+[data-admin-ui] .radman-admin-content button:not([class*="h-"]) { min-height:40px; }
