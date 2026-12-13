@@ -82,11 +82,29 @@ export default function AcademyHomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
-        <div className="academy-section-heading"><div><p className="academy-overline">LEARNING YOUR WAY</p><h2>با روش خودت <span>یاد بگیر</span></h2><p className="academy-section-subtitle">فرمت آموزشی متناسب با زمان، هدف و سبک یادگیری خودت را انتخاب کن.</p></div></div>
-        <div className="mt-9 grid gap-5 lg:grid-cols-2">
-          <Link href="/academy/online" className="academy-format-card format-live group"><div className="flex items-center justify-between"><span className="academy-format-icon">◉</span><span className="academy-format-en">LIVE CLASSES</span></div><div><h3>کلاس‌های آنلاین و تعاملی</h3><p>در جلسات زنده شرکت کن، سؤال بپرس و با همراهی مدرس در یک مسیر منظم پیش برو.</p><span className="academy-format-link">مشاهده کلاس‌های آنلاین <Arrow/></span></div></Link>
-          <Link href="/academy/video" className="academy-format-card format-video group"><div className="flex items-center justify-between"><span className="academy-format-icon">▷</span><span className="academy-format-en">VIDEO COURSES</span></div><div><h3>دوره‌های ویدیویی و آفلاین</h3><p>فصل‌ها و جلسه‌ها را هر زمان خواستی تماشا کن و یادگیری را با سرعت خودت ادامه بده.</p><span className="academy-format-link">مشاهده دوره‌های ویدیویی <Arrow/></span></div></Link>
+      <section className="academy-learning-section" aria-labelledby="academy-learning-title">
+        <div className="academy-learning-shell">
+          <div className="academy-learning-intro">
+            <p className="academy-learning-eyebrow"><span/> LEARNING, DESIGNED AROUND YOU</p>
+            <h2 id="academy-learning-title">با روش خودت<br/><em>یاد بگیر.</em></h2>
+            <p>مسیر یادگیری باید با زندگی تو هماهنگ باشد؛ نه برعکس. بین تجربه زنده کلاس و آزادی آموزش ویدیویی، انتخاب با توست.</p>
+            <div className="academy-learning-note"><span>R</span><div><b>YOUR PACE. YOUR PATH.</b><small>دو شیوه، یک هدف: پیشرفت واقعی</small></div></div>
+            <span className="academy-learning-index">02 / LEARNING FORMATS</span>
+          </div>
+          <div className="academy-learning-options">
+            <Link href="/academy/online" className="academy-learning-card academy-learning-live group">
+              <span className="academy-learning-card-number">01</span>
+              <span className="academy-learning-card-top"><span className="academy-learning-symbol">◉</span><span>LIVE EXPERIENCE <i>↗</i></span></span>
+              <span className="academy-learning-card-body"><b>یادگیری در لحظه،<br/>با تعامل واقعی.</b><small>کلاس‌های آنلاین و تعاملی</small><span>در جلسات زنده شرکت کن، سؤال بپرس و با همراهی مدرس قدم‌به‌قدم پیش برو.</span></span>
+              <span className="academy-learning-card-bottom"><b>مشاهده کلاس‌های آنلاین</b><i>←</i></span>
+            </Link>
+            <Link href="/academy/video" className="academy-learning-card academy-learning-video group">
+              <span className="academy-learning-card-number">02</span>
+              <span className="academy-learning-card-top"><span className="academy-learning-symbol">▷</span><span>ON-DEMAND LEARNING <i>↗</i></span></span>
+              <span className="academy-learning-card-body"><b>هر زمان، هر جا؛<br/>با ریتم خودت.</b><small>دوره‌های ویدیویی و آفلاین</small><span>فصل‌ها و جلسه‌ها را هر زمان خواستی تماشا کن و مسیرت را با سرعت دلخواه ادامه بده.</span></span>
+              <span className="academy-learning-card-bottom"><b>مشاهده دوره‌های ویدیویی</b><i>←</i></span>
+            </Link>
+          </div>
         </div>
       </section>
 
