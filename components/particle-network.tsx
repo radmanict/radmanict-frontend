@@ -19,11 +19,15 @@ export default function ParticleNetwork() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const themeRoot = document.documentElement;
 
+    // Keep the particle network bright and neutral on dark surfaces.
     const readTheme = () => {
       const academyTheme = themeRoot.dataset.academyTheme;
-      const light = academyTheme ? academyTheme === "light" : themeRoot.dataset.theme === "light";
+      const academyRoot = document.querySelector<HTMLElement>(".radman-journal.academy-root");
+      const activeTheme = academyTheme || academyRoot?.dataset.academyTheme || themeRoot.dataset.theme;
+      const light = activeTheme === "light";
       ink = light ? "112,121,128" : "255,255,255";
       link = light ? "18,23,30" : "255,255,255";
+      canvas.style.opacity = light ? ".76" : "1";
     };
 
     const resize = () => {
@@ -104,6 +108,8 @@ export default function ParticleNetwork() {
     readTheme();
     const observer = new MutationObserver(readTheme);
     observer.observe(themeRoot, { attributes: true, attributeFilter: ["data-theme", "data-academy-theme"] });
+    const academyRoot = document.querySelector<HTMLElement>(".radman-journal.academy-root");
+    if (academyRoot) observer.observe(academyRoot, { attributes: true, attributeFilter: ["data-academy-theme"] });
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
     const onVisibility = () => document.hidden ? stop() : start();
