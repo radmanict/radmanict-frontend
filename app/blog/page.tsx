@@ -368,7 +368,31 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
         {slug:"ai-data-for-managers",title:"هوش مصنوعی و تحلیل داده برای مدیران",category:"هوش مصنوعی",image:"https://static.wixstatic.com/media/e54946_e5c6a673ba694dc1bc8e7d3fb79b9abf~mv2.png/v1/fill/w_704%2Ch_706%2Cal_c%2Cq_90/e54946_e5c6a673ba694dc1bc8e7d3fb79b9abf~mv2.png",production:"تکمیل ضبط"},
         {slug:"cybersecurity-foundations",title:"مبانی امنیت سایبری و حفاظت از اطلاعات",category:"امنیت اطلاعات",image:"https://nasledie.digital/wp-content/uploads/2025/10/Frame-3-2-23-1024x574.png",production:"تکمیل ضبط"}
       ]} articles={articles} />
-\n      <section className="journal-newsletter"><div className="journal-container journal-newsletter-inner"><div><span>THE RADMAN LETTER</span><h2>یک نگاه تازه، هر بار که می‌خوانید.</h2><p>مجله رادمان را دنبال کنید و از روایت‌های تازه دنیای فناوری جا نمانید.</p></div><Link href="/blog" className="journal-newsletter-link">کاوش در مجله <span>↗</span></Link><div className="journal-newsletter-orbit"/></div></section>
+
+      <section className="journal-consultation" aria-labelledby="journal-consultation-title">
+        <div className="journal-container journal-consultation-shell">
+          <div className="journal-consultation-visual" aria-hidden="true">
+            <div className="journal-consultation-orbit journal-consultation-orbit-one"/>
+            <div className="journal-consultation-orbit journal-consultation-orbit-two"/>
+            <div className="journal-consultation-core"><span>R</span><small>RADMAN<br/>ADVISORY</small></div>
+            <i className="journal-consultation-node journal-consultation-node-one"/>
+            <i className="journal-consultation-node journal-consultation-node-two"/>
+            <i className="journal-consultation-node journal-consultation-node-three"/>
+            <span className="journal-consultation-coordinate">35°41' N&nbsp; / &nbsp;51°25' E</span>
+          </div>
+          <div className="journal-consultation-copy">
+            <div className="journal-consultation-eyebrow"><span/> RADMAN TECHNOLOGY ADVISORY <b>01 / 01</b></div>
+            <h2 id="journal-consultation-title">برای تصمیم‌های مهم فناوری،<br/><em>با یک گفت‌وگوی تخصصی شروع کنید.</em></h2>
+            <p>از طراحی زیرساخت و امنیت شبکه تا توسعه نرم‌افزار، هوش مصنوعی و تحول دیجیتال؛ مسئله‌تان را با ما مطرح کنید تا مسیر درست را با نگاه مهندسی و متناسب با نیاز سازمانتان پیدا کنیم.</p>
+            <div className="journal-consultation-services"><span>استراتژی و زیرساخت IT</span><span>شبکه و امنیت</span><span>توسعه نرم‌افزار</span><span>داده و هوش مصنوعی</span></div>
+            <div className="journal-consultation-actions">
+              <a href="mailto:info@radmanict.ir?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C" className="journal-consultation-primary">درخواست مشاوره تخصصی <span>↗</span></a>
+              <a href="/#about" className="journal-consultation-secondary">آشنایی با راهکارهای رادمان <span>←</span></a>
+            </div>
+            <div className="journal-consultation-footnote"><span/> پاسخ‌گویی به نیازهای فناوری کسب‌وکارها و سازمان‌ها</div>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
