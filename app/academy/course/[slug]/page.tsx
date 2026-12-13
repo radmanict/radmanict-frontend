@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 export const instant = false;
 import AcademyCourseActions from "@/components/academy-course-actions";
-import AcademyCurriculum from "@/components/academy-curriculum";
+import AcademyProtectedCurriculum from "@/components/academy-protected-curriculum";
 import AcademyCourseEnrollment from "@/components/academy-course-enrollment";
 
 const courses = {
@@ -117,7 +117,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
             <section id="course-curriculum" className="academy-detail-panel mt-6">
               <p className="academy-overline">COURSE CURRICULUM</p><h2 className="mt-3 text-xl font-black text-[#202624]">سرفصل‌ها و محتوای دوره</h2>
               <p className="mt-2 text-xs leading-7 text-[#8A928E]">ساختار دوره به‌صورت فصل‌بندی‌شده طراحی شده تا مسیر یادگیری روشن و قابل پیگیری باشد.</p>
-              <div className="mt-6"><AcademyCurriculum chapters={course.chapters} /></div>
+              <div className="mt-6"><AcademyProtectedCurriculum courseSlug={slug} accessType={course.accessKey} initialChapters={course.chapters} /></div>
             </section>
 
             <section id="course-guarantee" className="academy-detail-panel mt-5"><p className="academy-overline">LEARNING SUPPORT</p><h2 className="mt-3 text-xl font-black text-[#202624]">پشتیبانی و ضمانت یادگیری</h2><p className="mt-4 text-sm leading-8 text-[#68716F]">مسیر یادگیری شفاف، فصل‌بندی منظم و پشتیبانی آموزشی برای همراهی شما در طول دوره پیش‌بینی شده است. شرایط دقیق ضمانت هر دوره پس از تعیین سیاست‌های آموزشی رادمان در همین بخش درج می‌شود.</p></section>
