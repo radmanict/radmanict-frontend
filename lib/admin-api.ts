@@ -250,3 +250,9 @@ export async function uploadBlogImage(file:File) {
   if(!response.ok) throw new Error(payload?.message||"بارگذاری تصویر انجام نشد.");
   return payload as {data:{url:string;path:string}};
 }
+
+export async function getBlogTrash() { return request<{data:BlogPost[];meta:{total:number}}>("/api/v1/admin/blog/trash"); }
+export async function restoreBlogPost(id:string) {
+  await csrfCookie(); const token=readCookie("XSRF-TOKEN");
+  return request<{message:string}>(`/api/v1/admin/blog/${encodeURIComponent(id)}/restore`,{method:"POST",headers:token?{"X-XSRF-TOKEN":token}:{}});
+}
