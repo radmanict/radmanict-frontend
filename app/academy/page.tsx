@@ -5,7 +5,7 @@ import ParticleNetwork from "@/components/particle-network";
 import AcademyInstructorsCarousel from "@/components/academy-instructors-carousel";
 import AcademyLatestCoursesCarousel from "@/components/academy-latest-courses-carousel";
 
-const categories = [
+const fallbackCategories = [
   { icon: "⌘", name: "برنامه‌نویسی", detail: "توسعه وب، بک‌اند و نرم‌افزار", count: "۱۲ دوره", slug: "programming" },
   { icon: "⌁", name: "شبکه و زیرساخت", detail: "شبکه، سرور و رایانش ابری", count: "۸ دوره", slug: "network-infrastructure" },
   { icon: "✳", name: "هوش مصنوعی و داده", detail: "AI، تحلیل داده و یادگیری ماشین", count: "۶ دوره", slug: "ai-data" },
@@ -14,7 +14,7 @@ const categories = [
   { icon: "◫", name: "مهارت‌های حرفه‌ای", detail: "ابزارها و مهارت‌های کاربردی", count: "۹ دوره", slug: "professional-skills" },
 ];
 
-const courses = [
+const fallbackCourses = [
   { slug: "laravel-from-zero-to-product", title: "آموزش جامع Laravel؛ از پایه تا ساخت محصول واقعی", category: "برنامه‌نویسی وب", teacher: "تیم آموزشی رادمان", level: "متوسط", lessons: "۴۸ جلسه", duration: "۱۸ ساعت", price: "۱٬۴۹۰٬۰۰۰", oldPrice: "۱٬۹۹۰٬۰۰۰", rating: "۴.۹", students: "۲۴۸", badge: "پرفروش", production: "در حال ضبط", productionKey: "recording", access: "ویژه", accessKey: "premium", image: "laravel", initials: "LARAVEL", avatar: "ر" },
   { slug: "enterprise-network-engineering", title: "مهندسی شبکه و پیاده‌سازی زیرساخت سازمانی", category: "شبکه و زیرساخت", teacher: "دپارتمان شبکه رادمان", level: "پیشرفته", lessons: "۳۲ جلسه", duration: "۱۲ ساعت", price: "۱٬۸۹۰٬۰۰۰", oldPrice: "", rating: "۴.۸", students: "۱۶۲", badge: "پروژه‌محور", production: "پیش‌ثبت‌نام", productionKey: "preregistration", access: "ویژه", accessKey: "premium", image: "network", initials: "NETWORK", avatar: "م" },
   { slug: "ai-data-for-managers", title: "هوش مصنوعی و تحلیل داده برای مدیران", category: "هوش مصنوعی", teacher: "آکادمی رادمان", level: "مقدماتی", lessons: "۲۴ جلسه", duration: "۹ ساعت", price: "رایگان", oldPrice: "", rating: "۴.۹", students: "۳۱۹", badge: "جدید", production: "تکمیل ضبط", productionKey: "completed", access: "رایگان", accessKey: "free", image: "ai", initials: "AI / DATA", avatar: "آ" },
@@ -23,17 +23,39 @@ const courses = [
 
 function Arrow() { return <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>; }
 
-export default function AcademyHomePage() {
+const ACADEMY_API = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+async function academyFetch<T>(path:string):Promise<T|null>{
+  try{const response=await fetch(ACADEMY_API+path,{cache:"no-store",headers:{Accept:"application/json"}});if(!response.ok)return null;return await response.json() as T;}catch{return null;}
+}
+const defaultPageContent={
+ hero:{eyebrow:"RADMAN ACADEMY",title:"مهارت‌های تازه، فرصت‌های بزرگ‌تر.",description:"{page.hero.description}",primary_label:"مشاهده دوره‌ها",primary_href:"/academy/courses",secondary_label:"مسیرهای یادگیری",secondary_href:"/academy/categories"},
+ why_academy:{eyebrow:"THE RADMAN DIFFERENCE",title:"فقط یاد نگیر؛ توانمند شو.",description:"در آکادمی رادمان، یادگیری قرار نیست در تماشای چند ویدئو خلاصه شود؛ قرار است نگاهت را عمیق‌تر و مهارتت را کاربردی‌تر کند.",items:[]},
+ learning_formats:[{key:"online",title:"کلاس‌های آنلاین تعاملی",description:"یادگیری زنده و ارتباط مستقیم با مدرس.",href:"/academy/online",enabled:true},{key:"video",title:"دوره‌های ویدیویی",description:"یادگیری منعطف، فصل‌به‌فصل و در هر زمان.",href:"/academy/video",enabled:true}],
+ sections:{categories:true,courses:true,instructors:true,why_academy:true,learning_formats:true}
+};
+export default async function AcademyHomePage() {
+  const [pageResponse,categoryResponse,courseResponse,instructorResponse]=await Promise.all([
+    academyFetch<{data:any}>("/api/v1/academy/page"),
+    academyFetch<{data:any[]}>("/api/v1/academy/categories"),
+    academyFetch<{data:any[]}>("/api/v1/academy"),
+    academyFetch<{data:any[]}>("/api/v1/academy/instructors")
+  ]);
+  const page={...defaultPageContent,...(pageResponse?.data||{}),hero:{...defaultPageContent.hero,...(pageResponse?.data?.hero||{})},why_academy:{...defaultPageContent.why_academy,...(pageResponse?.data?.why_academy||{})},sections:{...defaultPageContent.sections,...(pageResponse?.data?.sections||{})}};
+  const categories=categoryResponse?.data?.length?categoryResponse.data.map((c:any)=>({icon:c.icon||"◈",name:c.name,detail:c.description||"مسیر یادگیری تخصصی",count:`${c.courses_count||0} دوره`,slug:c.slug})):fallbackCategories;
+  const courses=courseResponse?.data?.length?courseResponse.data.filter((c:any)=>c.show_on_academy_home!==false).map((c:any)=>({slug:c.slug,title:c.title,category:c.category?.name||"آکادمی رادمان",teacher:c.instructor?.name||"تیم آموزشی رادمان",level:c.level||"تخصصی",lessons:`${c.lesson_count||0} جلسه`,duration:`${Math.floor((c.duration_minutes||0)/60)} ساعت`,price:c.access_type==="free"?"رایگان":Number(c.price||0).toLocaleString("fa-IR"),oldPrice:c.old_price?Number(c.old_price).toLocaleString("fa-IR"):"",rating:"—",students:"۰",badge:c.is_featured?"منتخب":"آموزشی",production:c.production_status==="recording"?"در حال ضبط":c.production_status==="preregistration"?"پیش‌ثبت‌نام":"تکمیل ضبط",productionKey:c.production_status,access:c.access_type==="free"?"رایگان":"ویژه",accessKey:c.access_type,image:"custom",imageUrl:c.cover_image||undefined,initials:"RADMAN",avatar:(c.instructor?.name||"ر").slice(0,1)})):fallbackCourses;
+  const instructors=instructorResponse?.data?.length?instructorResponse.data.map((x:any)=>({slug:x.slug,name:x.name,role:(x.title||"RADMAN INSTRUCTOR").toLocaleUpperCase(),field:x.title||"مدرس آکادمی رادمان",tags:x.expertise||[],image:x.avatar||"/images/ali-author.jpg",alt:`تصویر ${x.name}`})):undefined;
+  const whyItems=page.why_academy.items?.length?page.why_academy.items:defaultPageContent.why_academy.items;
+  const whyIcons=["⌘","◇","◎","◷","↗","✳"];
   return (
     <>
       <section className="academy-hero">
         <ParticleNetwork />
         <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:py-16">
           <div className="relative z-10">
-            <div className="academy-kicker"><span className="h-2 w-2 rounded-full bg-[#9B6A2D]" /> آکادمی تخصصی رادمان <span className="text-[#A7AEAA]">/</span> یادگیری برای آینده</div>
-            <h1 className="academy-hero-title mt-7 max-w-[650px] font-black text-[#171918]">مهارت‌های تازه،<br/><span>فرصت‌های بزرگ‌تر.</span></h1>
+            <div className="academy-kicker"><span className="h-2 w-2 rounded-full bg-[#9B6A2D]" /> {page.hero.eyebrow} <span className="text-[#A7AEAA]">/</span> یادگیری برای آینده</div>
+            <h1 className="academy-hero-title mt-7 max-w-[650px] font-black text-[#171918]">{page.hero.title}</h1>
             <p className="mt-5 max-w-xl text-sm leading-9 text-[#68716F] sm:text-base">با دوره‌های تخصصی، مدرس‌های باتجربه و مسیرهای یادگیری هدفمند، قدم بعدی مسیر حرفه‌ای خودتان را آگاهانه انتخاب کنید.</p>
-            <div className="mt-8 flex flex-wrap gap-3"><Link href="/academy/courses" className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">مشاهده دوره‌ها <span>↗</span></Link><Link href="/academy/categories" className="inline-flex items-center gap-2 rounded-xl border border-[#171918]/15 bg-white/70 px-6 py-4 text-sm font-bold text-[#333A38] transition hover:border-[#9B6A2D]/50">مسیرهای یادگیری <span>←</span></Link></div>
+            <div className="mt-8 flex flex-wrap gap-3"><Link href={page.hero.primary_href} className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">{page.hero.primary_label} <span>↗</span></Link><Link href={page.hero.secondary_href} className="inline-flex items-center gap-2 rounded-xl border border-[#171918]/15 bg-white/70 px-6 py-4 text-sm font-bold text-[#333A38] transition hover:border-[#9B6A2D]/50">{page.hero.secondary_label} <span>←</span></Link></div>
             <div className="academy-hero-search"><AcademySearch /></div>
 
           </div>
@@ -45,7 +67,7 @@ export default function AcademyHomePage() {
         </div>
       </section>
 
-      <section className="academy-course-section">
+      {page.sections.courses && <section className="academy-course-section">
         <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
           <div className="academy-section-heading"><div><p className="academy-overline">HANDPICKED FOR YOU</p><h2>آخرین <span>دوره‌های آموزشی</span></h2><p className="academy-section-subtitle">دوره‌هایی برای یادگیری عمیق، تمرین واقعی و پیشرفت حرفه‌ای.</p></div><Link href="/academy/courses" className="academy-more-link">مشاهده همه دوره‌ها <Arrow/></Link></div>
           <AcademyLatestCoursesCarousel courses={courses} />
@@ -58,25 +80,20 @@ export default function AcademyHomePage() {
         <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c,i)=><Link href={`/academy/courses?category=${c.slug}`} key={c.name} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
       </section>
 
-      <section className="academy-why-section" aria-labelledby="academy-why-title">
+      {page.sections.why_academy && <section className="academy-why-section" aria-labelledby="academy-why-title">
         <div className="academy-why-shell">
           <div className="academy-why-intro">
             <div className="academy-why-orbit academy-why-orbit-one"/><div className="academy-why-orbit academy-why-orbit-two"/>
-            <p className="academy-why-eyebrow"><span/> THE RADMAN DIFFERENCE</p>
-            <h2 id="academy-why-title">فقط یاد نگیر؛<br/><em>توانمند شو.</em></h2>
-            <p className="academy-why-lead">در آکادمی رادمان، یادگیری قرار نیست در تماشای چند ویدئو خلاصه شود؛ قرار است نگاهت را عمیق‌تر و مهارتت را کاربردی‌تر کند.</p>
+            <p className="academy-why-eyebrow"><span/> {page.why_academy.eyebrow||"THE RADMAN DIFFERENCE"}</p>
+            <h2 id="academy-why-title">{page.why_academy.title}</h2>
+            <p className="academy-why-lead">{page.why_academy.description}</p>
             <div className="academy-why-signature"><span className="academy-why-signature-mark">R</span><span><b>RADMAN ACADEMY</b><small>LEARN WITH PURPOSE. GROW WITH CONFIDENCE.</small></span></div>
             <span className="academy-why-vertical-note">BUILT FOR WHAT'S NEXT</span>
           </div>
           <div className="academy-why-content">
             <div className="academy-why-heading"><span>چرا آکادمی رادمان؟</span><p>شش دلیل برای اینکه مسیر رشدت را آگاهانه انتخاب کنی.</p></div>
             <div className="academy-why-grid">
-              <article className="academy-why-card academy-why-card-featured"><span className="academy-why-number">01</span><span className="academy-why-icon">⌘</span><h3>یادگیری با نگاه واقعی</h3><p>مفاهیم را در بستر مسئله‌ها و نیازهای واقعی دنیای فناوری یاد بگیر؛ نه فقط در مثال‌های دور از عمل.</p><span className="academy-why-card-line"/></article>
-              <article className="academy-why-card"><span className="academy-why-number">02</span><span className="academy-why-icon">◇</span><h3>مسیر روشن و هدفمند</h3><p>از نقطه شروع تا مهارت بعدی، قدم‌ها را منظم و متناسب با سطح خودت پیش ببر.</p><span className="academy-why-card-line"/></article>
-              <article className="academy-why-card"><span className="academy-why-number">03</span><span className="academy-why-icon">◎</span><h3>مدرس‌های متخصص</h3><p>از تجربه مدرس‌هایی استفاده کن که دانش تخصصی را با تجربه حرفه‌ای پیوند می‌دهند.</p><span className="academy-why-card-line"/></article>
-              <article className="academy-why-card"><span className="academy-why-number">04</span><span className="academy-why-icon">◷</span><h3>آزادی در شیوه یادگیری</h3><p>کلاس آنلاین یا آموزش ویدیویی؛ روشی را انتخاب کن که با برنامه و سبک زندگی‌ات سازگار است.</p><span className="academy-why-card-line"/></article>
-              <article className="academy-why-card"><span className="academy-why-number">05</span><span className="academy-why-icon">↗</span><h3>تمرکز بر مهارت کاربردی</h3><p>دانسته‌ها را به توانایی حل مسئله تبدیل کن و برای قدم بعدی حرفه‌ای آماده‌تر شو.</p><span className="academy-why-card-line"/></article>
-              <article className="academy-why-card"><span className="academy-why-number">06</span><span className="academy-why-icon">✳</span><h3>نگاه فراتر از آموزش</h3><p>فناوری را در پیوند با کسب‌وکار، زیرساخت و نیازهای واقعی سازمان‌ها بشناس.</p><span className="academy-why-card-line"/></article>
+              {whyItems.map((item:any,index:number)=><article key={index} className={`academy-why-card ${index===0?"academy-why-card-featured":""}`}><span className="academy-why-number">{String(index+1).padStart(2,"0")}</span><span className="academy-why-icon">{whyIcons[index%whyIcons.length]}</span><h3>{item.title}</h3><p>{item.description}</p><span className="academy-why-card-line"/></article>)}
             </div>
             <div className="academy-why-foot"><span><i/> KNOWLEDGE THAT MOVES YOU FORWARD</span><Link href="/academy/courses">مسیر یادگیری‌ات را پیدا کن <Arrow/></Link></div>
           </div>
@@ -88,30 +105,24 @@ export default function AcademyHomePage() {
           <div className="academy-learning-intro">
             <p className="academy-learning-eyebrow"><span/> LEARNING, DESIGNED AROUND YOU</p>
             <h2 id="academy-learning-title">با روش خودت<br/><em>یاد بگیر.</em></h2>
-            <p>مسیر یادگیری باید با زندگی تو هماهنگ باشد؛ نه برعکس. بین تجربه زنده کلاس و آزادی آموزش ویدیویی، انتخاب با توست.</p>
+            <p>{page.learning_formats?.[0]?.description||"مسیر یادگیری باید با زندگی تو هماهنگ باشد؛ نه برعکس."}</p>
             <div className="academy-learning-note"><span>R</span><div><b>YOUR PACE. YOUR PATH.</b><small>دو شیوه، یک هدف: پیشرفت واقعی</small></div></div>
             <span className="academy-learning-index">02 / LEARNING FORMATS</span>
           </div>
           <div className="academy-learning-options">
-            <Link href="/academy/online" className="academy-learning-card academy-learning-live group">
-              <span className="academy-learning-card-number">01</span>
-              <span className="academy-learning-card-top"><span className="academy-learning-symbol">◉</span><span>LIVE EXPERIENCE <i>↗</i></span></span>
-              <span className="academy-learning-card-body"><b>یادگیری در لحظه،<br/>با تعامل واقعی.</b><small>کلاس‌های آنلاین و تعاملی</small><span>در جلسات زنده شرکت کن، سؤال بپرس و با همراهی مدرس قدم‌به‌قدم پیش برو.</span></span>
-              <span className="academy-learning-card-bottom"><b>مشاهده کلاس‌های آنلاین</b><i>←</i></span>
-            </Link>
-            <Link href="/academy/video" className="academy-learning-card academy-learning-video group">
-              <span className="academy-learning-card-number">02</span>
-              <span className="academy-learning-card-top"><span className="academy-learning-symbol">▷</span><span>ON-DEMAND LEARNING <i>↗</i></span></span>
-              <span className="academy-learning-card-body"><b>هر زمان، هر جا؛<br/>با ریتم خودت.</b><small>دوره‌های ویدیویی و آفلاین</small><span>فصل‌ها و جلسه‌ها را هر زمان خواستی تماشا کن و مسیرت را با سرعت دلخواه ادامه بده.</span></span>
-              <span className="academy-learning-card-bottom"><b>مشاهده دوره‌های ویدیویی</b><i>←</i></span>
-            </Link>
+            {(page.learning_formats||defaultPageContent.learning_formats).filter((x:any)=>x.enabled).map((format:any,index:number)=><Link key={format.key} href={format.href} className={`academy-learning-card ${format.key==="online"?"academy-learning-live":"academy-learning-video"} group`}>
+              <span className="academy-learning-card-number">{String(index+1).padStart(2,"0")}</span>
+              <span className="academy-learning-card-top"><span className="academy-learning-symbol">{format.key==="online"?"◉":"▷"}</span><span>{format.key==="online"?"LIVE EXPERIENCE":"ON-DEMAND LEARNING"} <i>↗</i></span></span>
+              <span className="academy-learning-card-body"><b>{format.title}</b><small>{format.key==="online"?"کلاس‌های آنلاین و تعاملی":"دوره‌های ویدیویی و آفلاین"}</small><span>{format.description}</span></span>
+              <span className="academy-learning-card-bottom"><b>مشاهده و انتخاب مسیر</b><i>←</i></span>
+            </Link>)}
           </div>
         </div>
       </section>
 
 
       {/* RADMAN ACADEMY — instructor directory inspired by 7Learn */}
-      <section className="academy-instructors-section" aria-labelledby="academy-instructors-title">
+      {page.sections.instructors && <section className="academy-instructors-section" aria-labelledby="academy-instructors-title">
         <div className="academy-instructors-shell">
           <div className="academy-instructors-heading">
             <div>
@@ -121,7 +132,7 @@ export default function AcademyHomePage() {
             </div>
             <Link href="/academy/instructors" className="academy-instructors-all">مشاهده همه اساتید <span>↗</span></Link>
           </div>
-          <AcademyInstructorsCarousel />
+          <AcademyInstructorsCarousel teachers={instructors} />
           <div className="academy-instructors-foot"><span><i/> RADMAN ACADEMY · INSTRUCTORS</span><span>اطلاعات و تصاویر فعلی نمونه و نمایشی هستند.</span></div>
         </div>
       </section>
