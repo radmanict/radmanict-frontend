@@ -2476,3 +2476,9 @@
 }
 .academy-root:not([data-academy-theme="dark"]) .academy-why-foot>a{color:#087f89}
 .academy-root:not([data-academy-theme="dark"]) .academy-why-foot>a:hover{color:#a8793e}
+
+
+/* Latest courses: normalize the like-count numerals without changing the icon or card layout. */
+.academy-root .academy-course-section .academy-latest-card .academy-course-actions button.academy-like-button .academy-like-count{
+  font-weight:400!important;
+}
