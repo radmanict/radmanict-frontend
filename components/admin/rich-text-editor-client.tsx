@@ -9,6 +9,10 @@ import {
   Essentials,
   Heading,
   Italic,
+  Image,
+  ImageToolbar,
+  ImageCaption,
+  ImageStyle,
   Link,
   List,
   Paragraph,
@@ -40,11 +44,11 @@ export default function RichTextEditorClient({
           licenseKey: "GPL",
           language: { ui: "fa", content: "fa" },
           placeholder,
-          plugins: [Essentials, Paragraph, Bold, Italic, Underline, Link, List, Heading, BlockQuote, Table, TableToolbar, Alignment, Undo],
+          plugins: [Essentials, Paragraph, Bold, Italic, Underline, Link, List, Heading, BlockQuote, Table, TableToolbar, Alignment, Image, ImageToolbar, ImageCaption, ImageStyle, Undo],
           toolbar: [
             "undo", "redo", "|", "heading", "|", "bold", "italic", "underline",
             "|", "link", "bulletedList", "numberedList", "|", "alignment",
-            "|", "insertTable", "blockQuote",
+            "|", "insertTable", "imageTextAlternative", "toggleImageCaption", "imageStyle:inline", "imageStyle:block", "blockQuote",
           ],
           heading: {
             options: [
@@ -55,6 +59,7 @@ export default function RichTextEditorClient({
             ],
           },
           table: { contentToolbar: ["tableColumn", "tableRow", "mergeTableCells"] },
+          image: { toolbar: ["imageTextAlternative", "toggleImageCaption", "imageStyle:inline", "imageStyle:block"] },
         }}
         onChange={(_, editor) => onChange(editor.getData())}
       />
