@@ -9,6 +9,7 @@ const overview = [
   { label: "حوزه‌های تخصصی", detail: "ویرایش صفحه اختصاصی هر خدمت، محتوا و انتشار", icon: "◈", href: "/admin/services" },
   { label: "راهکارهای سازمانی", detail: "مدیریت صفحات سازمانی و بلوک‌های محتوایی", icon: "⌘", href: "/admin/solutions" },
   { label: "کتابخانه رسانه", detail: "تصاویر و فایل‌های مورد استفاده سایت", icon: "▧", href: "/admin/media" },
+  { label: "مدیریت وبلاگ", detail: "مقاله‌ها، دسته‌بندی‌ها، تگ‌ها و مطالب منتخب", icon: "✎", href: "/admin/blog" },
 ];
 
 export default function AdminPage() {
