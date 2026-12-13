@@ -265,7 +265,7 @@ export type AcademyChapter = {id?:number;title:string;description?:string;sort_o
 export type AcademyCourse = {
  id:number;category_id:number|null;instructor_id:number|null;type:"online"|"video";schedule_details:string|null;starts_at:string|null;ends_at:string|null;capacity:number|null;meeting_url:string|null;title:string;slug:string;subtitle:string|null;excerpt:string|null;description:string|null;
  cover_image:string|null;cover_alt:string|null;level:string|null;duration_minutes:number;lesson_count:number;
- production_status:"recording"|"preregistration"|"completed";access_type:"free"|"premium";price:string|number;old_price:string|number|null;currency:string;
+ production_status:"recording"|"preregistration"|"completed";access_type:"free"|"premium"|"purchase"|"premium_or_purchase";price:string|number;old_price:string|number|null;currency:string;
  course_status:"draft"|"published"|"scheduled";is_featured:boolean;show_on_academy_home:boolean;show_in_blog:boolean;is_active:boolean;sort_order:number;
  learning_outcomes:string[]|null;requirements:string[]|null;seo:Record<string,string>|null;published_at:string|null;
  category?:AcademyCategory|null;instructor?:AcademyInstructor|null;chapters:AcademyChapter[];
@@ -302,3 +302,12 @@ export async function uploadAcademyImage(file:File){
  const response=await fetch(API_URL+"/api/v1/admin/academy-upload",{method:"POST",credentials:"include",headers:{Accept:"application/json",...(token?{"X-XSRF-TOKEN":token}:{})},body:form});
  const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload?.message||"بارگذاری تصویر انجام نشد.");return payload as {data:{url:string;path:string}};
 }
+
+
+export type AcademyMembershipPlan = {id:number;name:string;slug:string;description:string|null;duration_months:1|3|6|12;price:number;benefits:string[]|null;is_active:boolean;is_featured:boolean;sort_order:number};
+export async function getAcademyMembershipPlans(){return request<{data:AcademyMembershipPlan[]}>("/api/v1/admin/academy/membership-plans");}
+export async function saveAcademyMembershipPlan(data:Partial<AcademyMembershipPlan> & Pick<AcademyMembershipPlan,"name"|"slug"|"duration_months"|"price">,id?:number){
+ await csrfCookie();const token=readCookie("XSRF-TOKEN");
+ return request<{message:string;data:AcademyMembershipPlan}>(id?"/api/v1/admin/academy/membership-plans/"+id:"/api/v1/admin/academy/membership-plans",{method:id?"PUT":"POST",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(data)});
+}
+export async function deleteAcademyMembershipPlan(id:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string}>("/api/v1/admin/academy/membership-plans/"+id,{method:"DELETE",headers:token?{"X-XSRF-TOKEN":token}:{}});}
