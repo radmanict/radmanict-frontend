@@ -256,3 +256,49 @@ export async function restoreBlogPost(id:string) {
   await csrfCookie(); const token=readCookie("XSRF-TOKEN");
   return request<{message:string}>(`/api/v1/admin/blog/${encodeURIComponent(id)}/restore`,{method:"POST",headers:token?{"X-XSRF-TOKEN":token}:{}});
 }
+
+
+export type AcademyCategory = {id:number;name:string;slug:string;icon:string|null;description:string|null;is_active:boolean;sort_order:number;courses_count?:number};
+export type AcademyInstructor = {id:number;name:string;slug:string;title:string|null;avatar:string|null;bio:string|null;expertise:string[]|null;website:string|null;linkedin:string|null;is_active:boolean;sort_order:number;courses_count?:number};
+export type AcademyLesson = {id?:number;title:string;description?:string;video_url?:string;duration_seconds?:number;is_preview?:boolean;is_published?:boolean;sort_order?:number};
+export type AcademyChapter = {id?:number;title:string;description?:string;sort_order?:number;is_preview?:boolean;lessons:AcademyLesson[]};
+export type AcademyCourse = {
+ id:number;category_id:number|null;instructor_id:number|null;type:"online"|"video";title:string;slug:string;subtitle:string|null;excerpt:string|null;description:string|null;
+ cover_image:string|null;cover_alt:string|null;level:string|null;duration_minutes:number;lesson_count:number;
+ production_status:"recording"|"preregistration"|"completed";access_type:"free"|"premium";price:string|number;old_price:string|number|null;currency:string;
+ course_status:"draft"|"published"|"scheduled";is_featured:boolean;show_on_academy_home:boolean;show_in_blog:boolean;is_active:boolean;sort_order:number;
+ learning_outcomes:string[]|null;requirements:string[]|null;seo:Record<string,string>|null;published_at:string|null;
+ category?:AcademyCategory|null;instructor?:AcademyInstructor|null;chapters:AcademyChapter[];
+};
+export type AcademyCourseDraft = Omit<AcademyCourse,"id"|"lesson_count"|"category"|"instructor"|"created_at"|"updated_at"> & {chapters:AcademyChapter[]};
+export type AcademyPageContent = {
+ hero:{eyebrow:string;title:string;description:string;primary_label:string;primary_href:string;secondary_label:string;secondary_href:string};
+ why_academy:{eyebrow:string;title:string;description:string;items:{title:string;description:string}[]};
+ learning_formats:{key:string;title:string;description:string;href:string;enabled:boolean}[];
+ sections:{categories:boolean;courses:boolean;instructors:boolean;why_academy:boolean;learning_formats:boolean};
+ blog:{enabled:boolean;title:string;description:string};
+ seo:{title:string;description:string};
+};
+export async function getAcademyPage(){return request<{data:AcademyPageContent}>("/api/v1/admin/academy/page");}
+export async function saveAcademyPage(data:AcademyPageContent){
+ await csrfCookie();const token=readCookie("XSRF-TOKEN");
+ return request<{message:string;data:AcademyPageContent}>("/api/v1/admin/academy/page",{method:"PUT",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(data)});
+}
+export async function getAcademyCourses(params:Record<string,string>={}){const query=new URLSearchParams(params).toString();return request<{data:AcademyCourse[];meta:{total:number;current_page:number;last_page:number}}>(`/api/v1/admin/academy/courses${query?`?${query}`:""}`);}
+export async function getAcademyCourse(id:string){return request<{data:AcademyCourse}>(`/api/v1/admin/academy/courses/${encodeURIComponent(id)}`);}
+export async function saveAcademyCourse(data:Partial<AcademyCourseDraft>,id?:string){
+ await csrfCookie();const token=readCookie("XSRF-TOKEN");
+ return request<{message:string;data:AcademyCourse}>(id?`/api/v1/admin/academy/courses/${encodeURIComponent(id)}`:"/api/v1/admin/academy/courses",{method:id?"PUT":"POST",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(data)});
+}
+export async function deleteAcademyCourse(id:string){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string}>(`/api/v1/admin/academy/courses/${encodeURIComponent(id)}`,{method:"DELETE",headers:token?{"X-XSRF-TOKEN":token}:{}});}
+export async function getAcademyCategories(){return request<{data:AcademyCategory[]}>("/api/v1/admin/academy/categories");}
+export async function saveAcademyCategory(data:Partial<AcademyCategory>,id?:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string;data:AcademyCategory}>(id?`/api/v1/admin/academy/categories/${id}`:"/api/v1/admin/academy/categories",{method:id?"PUT":"POST",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(data)});}
+export async function deleteAcademyCategory(id:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string}>(`/api/v1/admin/academy/categories/${id}`,{method:"DELETE",headers:token?{"X-XSRF-TOKEN":token}:{}});}
+export async function getAcademyInstructors(){return request<{data:AcademyInstructor[]}>("/api/v1/admin/academy/instructors");}
+export async function saveAcademyInstructor(data:Partial<AcademyInstructor>,id?:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string;data:AcademyInstructor}>(id?`/api/v1/admin/academy/instructors/${id}`:"/api/v1/admin/academy/instructors",{method:id?"PUT":"POST",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(data)});}
+export async function deleteAcademyInstructor(id:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string}>(`/api/v1/admin/academy/instructors/${id}`,{method:"DELETE",headers:token?{"X-XSRF-TOKEN":token}:{}});}
+export async function uploadAcademyImage(file:File){
+ await csrfCookie();const token=readCookie("XSRF-TOKEN");const form=new FormData();form.append("image",file);
+ const response=await fetch(API_URL+"/api/v1/admin/academy-upload",{method:"POST",credentials:"include",headers:{Accept:"application/json",...(token?{"X-XSRF-TOKEN":token}:{})},body:form});
+ const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload?.message||"بارگذاری تصویر انجام نشد.");return payload as {data:{url:string;path:string}};
+}
