@@ -9,7 +9,7 @@ export default function AcademyMembershipAdmin(){
  const [plans,setPlans]=useState<AcademyMembershipPlan[]>([]),[loading,setLoading]=useState(true),[saving,setSaving]=useState<number|null>(null),[error,setError]=useState(""),[success,setSuccess]=useState("");
  const load=()=>getAcademyMembershipPlans().then(r=>setPlans(r.data)).catch(e=>setError(e instanceof Error?e.message:"دریافت پلن‌ها ناموفق بود.")).finally(()=>setLoading(false));
  useEffect(()=>{load();},[]);
- const patch=(id:number,key:keyof AcademyMembershipPlan,value:unknown)=>setPlans(xs=>xs.map(p=>p.id===id?{...p,[key]:value}:p));
+ const patch=(id:number,key:keyof AcademyMembershipPlan,value:AcademyMembershipPlan[keyof AcademyMembershipPlan])=>setPlans(xs=>xs.map(p=>p.id===id?({...p,[key]:value} as AcademyMembershipPlan):p));
  const save=async(p:AcademyMembershipPlan)=>{setSaving(p.id);setError("");setSuccess("");try{await saveAcademyMembershipPlan({...p,benefits:typeof p.benefits==="string"?(p.benefits as unknown as string).split("\n").filter(Boolean):p.benefits},p.id);setSuccess("تنظیمات پلن "+p.name+" ذخیره شد.");await load();}catch(e){setError(e instanceof Error?e.message:"ذخیره پلن انجام نشد.");}finally{setSaving(null);}};
  if(loading)return <p className="p-10 text-center text-sm text-slate-500">در حال دریافت پلن‌های اشتراک...</p>;
  return <main dir="rtl" className="mx-auto max-w-6xl space-y-5">
