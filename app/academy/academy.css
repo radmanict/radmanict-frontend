@@ -2613,3 +2613,18 @@
 .academy-root:not([data-academy-theme="dark"]) .academy-learning-card-bottom{border-color:rgba(38,75,84,.14);color:#284b59}
 .academy-root:not([data-academy-theme="dark"]) .academy-learning-card-bottom i{border-color:rgba(8,139,139,.28);color:#087f83}
 .academy-root:not([data-academy-theme="dark"]) .academy-learning-card:hover .academy-learning-card-bottom i{background:rgba(8,139,139,.08)}
+
+
+/* RADMAN ACADEMY — latest courses continuous rightward draggable carousel */
+.academy-latest-viewport{position:relative;overflow-x:auto;overflow-y:hidden;padding:7px 2px 18px;direction:ltr;cursor:grab;touch-action:pan-y;scrollbar-width:none;overscroll-behavior-x:contain;mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
+.academy-latest-viewport::-webkit-scrollbar{display:none}
+.academy-latest-viewport.is-dragging{cursor:grabbing;user-select:none}
+.academy-latest-viewport.is-dragging .academy-latest-track{pointer-events:none}
+.academy-latest-track{display:flex;width:max-content;gap:20px;animation:radman-latest-marquee 42s linear infinite;will-change:transform}
+.academy-latest-viewport:hover .academy-latest-track,.academy-latest-viewport:focus-within .academy-latest-track,.academy-latest-viewport.is-dragging .academy-latest-track{animation-play-state:paused}
+.academy-latest-track .academy-latest-card{flex:0 0 calc((min(1320px,100vw - 40px) - 60px)/4);min-width:0}
+@keyframes radman-latest-marquee{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+.academy-root[data-academy-theme="dark"] .academy-latest-viewport{mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
+@media(max-width:1100px){.academy-latest-track .academy-latest-card{flex-basis:calc((min(100vw - 40px,900px) - 40px)/3)}}
+@media(max-width:760px){.academy-latest-track .academy-latest-card{flex-basis:76vw}}
+@media(prefers-reduced-motion:reduce){.academy-latest-track{animation:none;transform:none}}
