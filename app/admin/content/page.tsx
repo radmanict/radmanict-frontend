@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getSiteContent, updateSiteContent, uploadBrandLogo } from "@/lib/admin-api";
+import RichTextEditor from "@/components/admin/rich-text-editor";
 import type { HeroCard, MenuItem, MenuTrashItem, SiteContent } from "@/lib/admin-api";
 
 const emptyContent: SiteContent = {
@@ -29,9 +30,9 @@ function Field({ label, value, onChange, hint, multiline = false, dir }: {
   label: string; value: string; onChange: (value: string) => void; hint?: string; multiline?: boolean; dir?: "rtl" | "ltr";
 }) {
   const cls = "mt-2 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-[13px] text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-400 focus:border-sky-500 focus:ring-3 focus:ring-sky-500/10";
-  return <label className="block"><span className="flex items-center gap-2 text-[11px] font-semibold text-slate-700"><span className="h-1 w-1 rounded-full bg-[#D4AF37]/70" />{label}</span>{multiline
-    ? <textarea dir={dir || "rtl"} rows={3} value={value} onChange={(e) => onChange(e.target.value)} className={cls + " resize-y leading-7"} />
-    : <input dir={dir || "rtl"} value={value} onChange={(e) => onChange(e.target.value)} className={cls} />}{hint && <span className="mt-2 block text-[9px] leading-5 text-slate-500">{hint}</span>}</label>;
+  return <div className="block"><label className="mb-2 flex items-center gap-2 text-[11px] font-semibold text-slate-700"><span className="h-1 w-1 rounded-full bg-[#D4AF37]/70" />{label}</label>{multiline
+    ? <RichTextEditor value={value} onChange={onChange} minHeight={190} placeholder="توضیحات را وارد کنید…"/>
+    : <input dir={dir || "rtl"} value={value} onChange={(e) => onChange(e.target.value)} className={cls} />}{hint && <span className="mt-2 block text-[9px] leading-5 text-slate-500">{hint}</span>}</div>;
 }
 
 const iconOptions = [
