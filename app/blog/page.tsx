@@ -284,7 +284,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
   } catch { /* The journal remains available if academy API is offline. */ }
   const learningCourses = blogAcademyCourses.length ? blogAcademyCourses.map((course:any)=>({
     slug:course.slug,title:course.title,category:course.category?.name||"آکادمی رادمان",
-    image:course.cover_image||"/images/academy-course-default.jpg",
+    image:course.cover_image||"https://www.raspibtech.com/services/Web%20Development.jpeg",
     production:course.production_status==="recording"?"در حال ضبط":course.production_status==="preregistration"?"پیش‌ثبت‌نام":"تکمیل ضبط"
   })) : [
     {slug:"laravel-from-zero-to-product",title:"آموزش جامع Laravel؛ از پایه تا ساخت محصول واقعی",category:"برنامه‌نویسی وب",image:"https://www.raspibtech.com/services/Web%20Development.jpeg",production:"در حال ضبط"},
