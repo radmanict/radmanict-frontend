@@ -2773,8 +2773,6 @@ html[data-theme="light"] .radman-journal .journal-news-meta{border-color:rgba(30
 .radman-journal.academy-root:not([data-academy-theme="dark"]) .journal-floating-header .academy-brand-mark{
   background:#102638!important;color:#e8f4f5!important;
 }
-.radman-journal.academy-root:not([data-academy-theme="dark"]) .journal-floating-header .text-\\[17px\\]{color:#17364a!important}
-.radman-journal.academy-root:not([data-academy-theme="dark"]) .journal-floating-header .text-\\[9px\\]{color:#7b909a!important}
 .radman-journal.academy-root:not([data-academy-theme="dark"]) .journal-floating-header .academy-nav-link:hover,
 .radman-journal.academy-root:not([data-academy-theme="dark"]) .journal-floating-header .academy-nav-active,
 .radman-journal.academy-root:not([data-academy-theme="dark"]) .journal-home-link:hover{color:#087f91}
