@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 
-type Props = { chapters: readonly string[] };
+type Lesson = {title:string;description?:string;video_url?:string|null;duration_seconds?:number;is_preview?:boolean;is_published?:boolean};
+type Chapter = string | {id?:number;title:string;description?:string;lessons?:Lesson[];is_preview?:boolean};
+type Props = { chapters: readonly Chapter[] };
 
 function ClockIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/></svg>;
@@ -31,13 +33,15 @@ export default function AcademyCurriculum({ chapters }: Props) {
         {chapters.map((chapter, index) => {
           const isOpen = openChapter === index;
           const chapterNumber = String(index + 1).padStart(2, "0");
+          const chapterTitle = typeof chapter === "string" ? chapter : chapter.title;
+          const lessons = typeof chapter === "string" ? [] : chapter.lessons || [];
           return (
-            <section className={`academy-curriculum-item ${isOpen ? "is-open" : ""}`} key={chapter}>
+            <section className={`academy-curriculum-item ${isOpen ? "is-open" : ""}`} key={typeof chapter === "string" ? chapter : chapter.id || chapterTitle}>
               <button type="button" className="academy-curriculum-trigger" aria-expanded={isOpen} onClick={() => toggle(index)}>
                 <span className="academy-curriculum-number">{chapterNumber}</span>
                 <span className="academy-curriculum-title-wrap">
                   <span className="academy-curriculum-eyebrow">CHAPTER {chapterNumber}</span>
-                  <strong>{chapter}</strong>
+                  <strong>{chapterTitle}</strong>
                   <small>برای مشاهده جلسات این فصل انتخاب کنید</small>
                 </span>
                 <span className="academy-curriculum-count">فصل {index + 1}</span>
@@ -45,18 +49,12 @@ export default function AcademyCurriculum({ chapters }: Props) {
               </button>
               {isOpen && (
                 <div className="academy-curriculum-content">
-                  <div className="academy-curriculum-lesson">
+                  {lessons.length ? lessons.filter(lesson=>lesson.is_published!==false).map((lesson,index)=><div className="academy-curriculum-lesson" key={index}>
                     <span className="academy-curriculum-play" aria-hidden="true">▶</span>
-                    <span className="academy-curriculum-lesson-info">
-                      <b>محتوای آموزشی این فصل</b>
-                      <small>ویدئوها و فایل‌های این فصل پس از بارگذاری در دسترس قرار می‌گیرند.</small>
-                    </span>
-                    <span className="academy-curriculum-duration"><ClockIcon /><span>زمان ویدئو: <b>به‌زودی</b></span></span>
-                    <span className="academy-curriculum-actions" aria-label="امکانات جلسه">
-                      <button type="button" className="academy-curriculum-action is-view" disabled aria-label="مشاهده ویدئو پس از بارگذاری فعال می‌شود" title="مشاهده پس از بارگذاری"><EyeIcon /></button>
-                      <button type="button" className="academy-curriculum-action is-download" disabled aria-label="دانلود فایل پس از بارگذاری فعال می‌شود" title="دانلود پس از بارگذاری"><DownloadIcon /></button>
-                    </span>
-                  </div>
+                    <span className="academy-curriculum-lesson-info"><b>{lesson.title}</b><small>{lesson.description|| (lesson.is_preview?"جلسه پیش‌نمایش":"محتوای آموزشی دوره")}</small></span>
+                    <span className="academy-curriculum-duration"><ClockIcon/><span>{lesson.duration_seconds?Math.floor(lesson.duration_seconds/60)+" دقیقه":"ویدئو"}</span></span>
+                    <span className="academy-curriculum-actions" aria-label="امکانات جلسه">{lesson.video_url?<a href={lesson.video_url} target="_blank" rel="noreferrer" className="academy-curriculum-action is-view" aria-label="مشاهده جلسه" title="مشاهده جلسه"><EyeIcon/></a>:<button type="button" className="academy-curriculum-action is-view" disabled aria-label="لینک ویدئو ثبت نشده" title="لینک ویدئو ثبت نشده"><EyeIcon/></button>}</span>
+                  </div>):<div className="academy-curriculum-lesson"><span className="academy-curriculum-play" aria-hidden="true">▶</span><span className="academy-curriculum-lesson-info"><b>محتوای این فصل</b><small>جلسات این فصل هنوز ثبت نشده‌اند.</small></span></div>}
                 </div>
               )}
             </section>
