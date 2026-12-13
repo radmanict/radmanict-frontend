@@ -10,7 +10,9 @@ const defaultInstructors = [
   { slug:"ali-khakpour", name:"علی خاکپور", role:"AI · TECHNOLOGY · SOFTWARE", field:"مدرس یادگیری ماشین و توسعه نرم‌افزار", tags:["یادگیری ماشین","علم داده","توسعه وب"], image:"/images/ali-author.jpg?v=5da4f10", alt:"پرتره علی خاکپور" },
 ];
 
-type Instructor = {slug:string;name:string;role:string;field:string;tags:string[];image:string;alt:string};\n\nfunction InstructorCard({ teacher, duplicate = false }: { teacher: Instructor; duplicate?: boolean }) {
+type Instructor = {slug:string;name:string;role:string;field:string;tags:string[];image:string;alt:string};
+
+function InstructorCard({ teacher, duplicate = false }: { teacher: Instructor; duplicate?: boolean }) {
   return (
     <article className="academy-instructor-card" aria-hidden={duplicate || undefined}>
       <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-photo" tabIndex={duplicate ? -1 : undefined} aria-label={`رزومه ${teacher.name}`}>
