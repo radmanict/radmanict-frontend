@@ -128,6 +128,18 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               </div>
             </div>
 
+            <div className="mt-4">
+              <Link href="/admin/blog" onClick={() => setMobileOpen(false)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/blog") ? "is-active" : ""}`}>
+                <span className="radman-admin-nav-icon">✎</span><span className="flex-1">مدیریت وبلاگ</span>
+                {pathname.startsWith("/admin/blog") && <span className="radman-admin-active-dot" />}
+              </Link>
+              {pathname.startsWith("/admin/blog") && <div className="radman-admin-subnav">
+                <Link href="/admin/blog" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname === "/admin/blog" ? "is-active" : ""}`}><span className="radman-admin-subnav-marker"/><span className="text-[11px] font-semibold">فهرست مقاله‌ها</span></Link>
+                <Link href="/admin/blog/new" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/new") ? "is-active" : ""}`}><span className="radman-admin-subnav-marker"/><span className="text-[11px] font-semibold">ایجاد مقاله</span></Link>
+                <Link href="/admin/blog/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-marker"/><span className="text-[11px] font-semibold">دسته‌بندی و تگ‌ها</span></Link>
+              </div>}
+            </div>
+
             {navigation.slice(1).map((item) => {
               const active = pathname.startsWith(item.href);
               return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`radman-admin-nav-link ${active ? "is-active" : ""}`}>
