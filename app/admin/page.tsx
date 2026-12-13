@@ -10,6 +10,7 @@ const overview = [
   { label: "راهکارهای سازمانی", detail: "مدیریت صفحات سازمانی و بلوک‌های محتوایی", icon: "⌘", href: "/admin/solutions" },
   { label: "کتابخانه رسانه", detail: "تصاویر و فایل‌های مورد استفاده سایت", icon: "▧", href: "/admin/media" },
   { label: "مدیریت وبلاگ", detail: "مقاله‌ها، دسته‌بندی‌ها، تگ‌ها و مطالب منتخب", icon: "✎", href: "/admin/blog" },
+  { label: "آکادمی رادمان", detail: "دوره‌ها، اساتید، دسته‌بندی‌ها و طراحی صفحه آموزشی", icon: "✧", href: "/admin/academy" },
 ];
 
 export default function AdminPage() {
