@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 export const instant = false;
 import AcademyCourseActions from "@/components/academy-course-actions";
 import AcademyCurriculum from "@/components/academy-curriculum";
+import AcademyCourseEnrollment from "@/components/academy-course-enrollment";
 
 const courses = {
   "laravel-from-zero-to-product": {
@@ -141,8 +142,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                     <p>{course.accessKey === "free" ? "رایگان" : <>{course.price}<span>تومان</span></>}</p>
                   </div>
                 </div>
-                <button type="button" disabled className="course-sidebar-enroll mt-5 w-full cursor-not-allowed rounded-xl px-5 py-4 text-xs font-extrabold text-white opacity-80">ثبت‌نام و تهیه دوره <span aria-hidden="true">←</span></button>
-                <p className="course-sidebar-caption mt-3 text-center">ثبت‌نام آنلاین پس از اتصال درگاه پرداخت و پنل کاربری فعال می‌شود.</p>
+                <div className="mt-5"><AcademyCourseEnrollment slug={slug} accessType={course.accessKey} price={apiCourse?.price ?? toNumber(course.price)}/></div>
                 <div className="course-sidebar-divider"/>
                 <h2 className="course-sidebar-heading">اطلاعات دوره</h2>
                 <dl className="course-sidebar-facts mt-4">
