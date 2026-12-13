@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import AdminShell from "@/components/admin-shell";
+import "ckeditor5/ckeditor5.css";
+import "./admin-ui.css";
 
 function AdminShellFallback() {
   return (
