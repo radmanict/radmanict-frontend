@@ -282,15 +282,11 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
     const response = await fetch(academyApi + "/api/v1/academy/blog-courses", { cache: "no-store" });
     if (response.ok) { const payload = await response.json(); blogAcademyCourses = payload.data || []; }
   } catch { /* The journal remains available if academy API is offline. */ }
-  const learningCourses = blogAcademyCourses.length ? blogAcademyCourses.map((course:any)=>({
+  const learningCourses = blogAcademyCourses.map((course:any)=>({
     slug:course.slug,title:course.title,category:course.category?.name||"آکادمی رادمان",
     image:course.cover_image||"https://www.raspibtech.com/services/Web%20Development.jpeg",
     production:course.production_status==="recording"?"در حال ضبط":course.production_status==="preregistration"?"پیش‌ثبت‌نام":"تکمیل ضبط"
-  })) : [
-    {slug:"laravel-from-zero-to-product",title:"آموزش جامع Laravel؛ از پایه تا ساخت محصول واقعی",category:"برنامه‌نویسی وب",image:"https://www.raspibtech.com/services/Web%20Development.jpeg",production:"در حال ضبط"},
-    {slug:"enterprise-network-engineering",title:"مهندسی شبکه و پیاده‌سازی زیرساخت سازمانی",category:"شبکه و زیرساخت",image:"https://www.vsolpro.com/Stock%20Photos/Data%20Center.jpeg",production:"پیش‌ثبت‌نام"},
-    {slug:"ai-data-for-managers",title:"هوش مصنوعی و تحلیل داده برای مدیران",category:"هوش مصنوعی",image:"https://static.wixstatic.com/media/e54946_e5c6a673ba694dc1bc8e7d3fb79b9abf~mv2.png/v1/fill/w_704%2Ch_706%2Cal_c%2Cq_90/e54946_e5c6a673ba694dc1bc8e7d3fb79b9abf~mv2.png",production:"تکمیل ضبط"}
-  ];
+  }));
 
   return (
     <main className="journal-main">
