@@ -14,6 +14,7 @@ const nav = [
   { href: "/academy/online", label: "کلاس‌های آنلاین" },
   { href: "/academy/categories", label: "مسیرهای یادگیری" },
   { href: "/academy/instructors", label: "مدرس‌ها" },
+  { href: "/academy/membership", label: "عضویت ویژه" },
 ];
 
 export default function AcademyLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -34,11 +35,11 @@ export default function AcademyLayout({ children }: Readonly<{ children: React.R
           </nav>
           <div className="flex shrink-0 items-center gap-2">
             <AcademyPreferences />
-            <Link href="/academy/login" className="academy-login-link inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-extrabold" aria-label="ورود">
+            <Link href="/academy/membership" className="academy-login-link inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-extrabold" aria-label="ورود">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-6"/></svg>
               <span>ورود</span>
             </Link>
-            <Link href="/academy/register" className="academy-register-link inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold" aria-label="ثبت نام">
+            <Link href="/academy/membership" className="academy-register-link inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold" aria-label="ثبت نام">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10-3v6m-3-3h6"/></svg>
               <span>ثبت نام</span>
               <span className="academy-register-arrow" aria-hidden="true">↗</span>
@@ -54,7 +55,7 @@ export default function AcademyLayout({ children }: Readonly<{ children: React.R
       <footer className="academy-footer">
         <div className="mx-auto grid max-w-[1320px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
           <div><div className="text-lg font-black tracking-[.14em] text-white" dir="ltr">RADMAN<span className="text-[#D2A66B]">.</span> ACADEMY</div><p className="mt-4 max-w-sm text-xs leading-8 text-white/55">یادگیری هدفمند برای ساختن مهارت‌های واقعی؛ از آموزش تا تجربه و از تجربه تا آینده حرفه‌ای.</p></div>
-          <div><h2 className="text-xs font-extrabold text-white">دسترسی سریع</h2><div className="mt-4 flex flex-col gap-3 text-xs text-white/55"><Link href="/academy/courses">همه دوره‌ها</Link><Link href="/academy/online">کلاس‌های آنلاین</Link><Link href="/academy/teach">همکاری با ما به‌عنوان مدرس</Link></div></div>
+          <div><h2 className="text-xs font-extrabold text-white">دسترسی سریع</h2><div className="mt-4 flex flex-col gap-3 text-xs text-white/55"><Link href="/academy/courses">همه دوره‌ها</Link><Link href="/academy/online">کلاس‌های آنلاین</Link><Link href="/academy/membership">عضویت ویژه و اشتراک‌ها</Link><Link href="/academy/teach">همکاری با ما به‌عنوان مدرس</Link></div></div>
           <div><h2 className="text-xs font-extrabold text-white">ارتباط با آکادمی</h2><a href="mailto:academy@radmanict.ir" className="mt-4 inline-block text-xs text-[#D2A66B]" dir="ltr">academy@radmanict.ir</a><p className="mt-3 text-[10px] text-white/40">بخشی از خانواده Radman ICT</p></div>
         </div>
         <div className="border-t border-white/10 px-5 py-5 text-center text-[10px] text-white/35">© 2026 Radman Academy. All rights reserved.</div>
