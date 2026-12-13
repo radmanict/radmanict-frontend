@@ -28,7 +28,7 @@ async function academyFetch<T>(path:string):Promise<T|null>{
   try{const response=await fetch(ACADEMY_API+path,{cache:"no-store",headers:{Accept:"application/json"}});if(!response.ok)return null;return await response.json() as T;}catch{return null;}
 }
 const defaultPageContent={
- hero:{eyebrow:"RADMAN ACADEMY",title:"مهارت‌های تازه، فرصت‌های بزرگ‌تر.",description:"{page.hero.description}",primary_label:"مشاهده دوره‌ها",primary_href:"/academy/courses",secondary_label:"مسیرهای یادگیری",secondary_href:"/academy/categories"},
+ hero:{eyebrow:"RADMAN ACADEMY",title:"مهارت‌های تازه، فرصت‌های بزرگ‌تر.",description:"با دوره‌های تخصصی، مدرس‌های باتجربه و مسیرهای یادگیری هدفمند، قدم بعدی مسیر حرفه‌ای خودتان را آگاهانه انتخاب کنید.",primary_label:"مشاهده دوره‌ها",primary_href:"/academy/courses",secondary_label:"مسیرهای یادگیری",secondary_href:"/academy/categories"},
  why_academy:{eyebrow:"THE RADMAN DIFFERENCE",title:"فقط یاد نگیر؛ توانمند شو.",description:"در آکادمی رادمان، یادگیری قرار نیست در تماشای چند ویدئو خلاصه شود؛ قرار است نگاهت را عمیق‌تر و مهارتت را کاربردی‌تر کند.",items:[]},
  learning_formats:[{key:"online",title:"کلاس‌های آنلاین تعاملی",description:"یادگیری زنده و ارتباط مستقیم با مدرس.",href:"/academy/online",enabled:true},{key:"video",title:"دوره‌های ویدیویی",description:"یادگیری منعطف، فصل‌به‌فصل و در هر زمان.",href:"/academy/video",enabled:true}],
  sections:{categories:true,courses:true,instructors:true,why_academy:true,learning_formats:true}
@@ -54,7 +54,7 @@ export default async function AcademyHomePage() {
           <div className="relative z-10">
             <div className="academy-kicker"><span className="h-2 w-2 rounded-full bg-[#9B6A2D]" /> {page.hero.eyebrow} <span className="text-[#A7AEAA]">/</span> یادگیری برای آینده</div>
             <h1 className="academy-hero-title mt-7 max-w-[650px] font-black text-[#171918]">{page.hero.title}</h1>
-            <p className="mt-5 max-w-xl text-sm leading-9 text-[#68716F] sm:text-base">با دوره‌های تخصصی، مدرس‌های باتجربه و مسیرهای یادگیری هدفمند، قدم بعدی مسیر حرفه‌ای خودتان را آگاهانه انتخاب کنید.</p>
+            <p className="mt-5 max-w-xl text-sm leading-9 text-[#68716F] sm:text-base">{page.hero.description}</p>
             <div className="mt-8 flex flex-wrap gap-3"><Link href={page.hero.primary_href} className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">{page.hero.primary_label} <span>↗</span></Link><Link href={page.hero.secondary_href} className="inline-flex items-center gap-2 rounded-xl border border-[#171918]/15 bg-white/70 px-6 py-4 text-sm font-bold text-[#333A38] transition hover:border-[#9B6A2D]/50">{page.hero.secondary_label} <span>←</span></Link></div>
             <div className="academy-hero-search"><AcademySearch /></div>
 
@@ -77,7 +77,7 @@ export default async function AcademyHomePage() {
 
       <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
         <div className="academy-section-heading"><div><p className="academy-overline">EXPLORE TOPICS</p><h2>از کجا شروع <span>می‌کنی؟</span></h2><p className="academy-section-subtitle">دسته مورد علاقه‌ات را انتخاب کن و مسیر یادگیری را بساز.</p></div><Link href="/academy/categories" className="academy-more-link">همه دسته‌بندی‌ها <Arrow/></Link></div>
-        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c,i)=><Link href={`/academy/courses?category=${c.slug}`} key={c.name} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
+        <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c:any,i:number)=><Link href={`/academy/courses?category=${c.slug}`} key={c.slug} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
       </section>
 
       {page.sections.why_academy && <section className="academy-why-section" aria-labelledby="academy-why-title">
@@ -91,7 +91,7 @@ export default async function AcademyHomePage() {
             <span className="academy-why-vertical-note">BUILT FOR WHAT'S NEXT</span>
           </div>
           <div className="academy-why-content">
-            <div className="academy-why-heading"><span>چرا آکادمی رادمان؟</span><p>شش دلیل برای اینکه مسیر رشدت را آگاهانه انتخاب کنی.</p></div>
+            <div className="academy-why-heading"><span>{page.why_academy.title}</span><p>{page.why_academy.description}</p></div>
             <div className="academy-why-grid">
               {whyItems.map((item:any,index:number)=><article key={index} className={`academy-why-card ${index===0?"academy-why-card-featured":""}`}><span className="academy-why-number">{String(index+1).padStart(2,"0")}</span><span className="academy-why-icon">{whyIcons[index%whyIcons.length]}</span><h3>{item.title}</h3><p>{item.description}</p><span className="academy-why-card-line"/></article>)}
             </div>
