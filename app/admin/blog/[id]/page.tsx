@@ -7,7 +7,8 @@ import {getBlogCategories,getBlogTags,getBlogPost,saveBlogPost,uploadBlogImage,t
 
 const blank:BlogDraft={title:"",slug:"",excerpt:"",content:"",cover_image:"",cover_alt:"",status:"draft",is_featured:false,show_on_home:false,seo_title:"",seo_description:"",canonical_url:"",focus_keyword:"",published_at:null,category_ids:[],tag_ids:[]};
 const input="w-full rounded-xl border border-white/10 bg-[#091625] px-4 py-3 text-sm leading-7 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-[#D4AF37]/55 focus:ring-4 focus:ring-[#D4AF37]/[.07]";
-const slugify=(v:string)=>v.trim().toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const slugMap:Record<string,string>={"ا":"a","آ":"a","ب":"b","پ":"p","ت":"t","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ذ":"z","ر":"r","ز":"z","ژ":"zh","س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"gh","ک":"k","گ":"g","ل":"l","م":"m","ن":"n","و":"v","ه":"h","ی":"y","ئ":"y","ء":"","ؤ":"o"," ":"-"};
+const slugify=(v:string)=>v.trim().toLowerCase().split("").map(ch=>slugMap[ch]??ch).join("").normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 export default function BlogEditorPage(){
  const params=useParams<{id:string}>(),router=useRouter(),isNew=params.id==="new",editor=useRef<HTMLDivElement>(null);
  const [draft,setDraft]=useState<BlogDraft>(blank),[categories,setCategories]=useState<BlogCategory[]>([]),[tags,setTags]=useState<BlogTag[]>([]);
