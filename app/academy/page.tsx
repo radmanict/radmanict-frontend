@@ -71,14 +71,13 @@ export default async function AcademyHomePage() {
         <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
           <div className="academy-section-heading"><div><p className="academy-overline">HANDPICKED FOR YOU</p><h2>آخرین <span>دوره‌های آموزشی</span></h2><p className="academy-section-subtitle">دوره‌هایی برای یادگیری عمیق، تمرین واقعی و پیشرفت حرفه‌ای.</p></div><Link href="/academy/courses" className="academy-more-link">مشاهده همه دوره‌ها <Arrow/></Link></div>
           <AcademyLatestCoursesCarousel courses={courses} />
-          <p className="mt-5 text-[10px] text-[#9AA19D]">اطلاعات این کارت‌ها محتوای نمایشی طراحی هستند و پس از اتصال API از پنل مدیریت بارگذاری خواهند شد.</p>
         </div>
-      </section>
+      </section>}
 
-      <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
+      {page.sections.categories && <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
         <div className="academy-section-heading"><div><p className="academy-overline">EXPLORE TOPICS</p><h2>از کجا شروع <span>می‌کنی؟</span></h2><p className="academy-section-subtitle">دسته مورد علاقه‌ات را انتخاب کن و مسیر یادگیری را بساز.</p></div><Link href="/academy/categories" className="academy-more-link">همه دسته‌بندی‌ها <Arrow/></Link></div>
         <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c:any,i:number)=><Link href={`/academy/courses?category=${c.slug}`} key={c.slug} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
-      </section>
+      </section>}
 
       {page.sections.why_academy && <section className="academy-why-section" aria-labelledby="academy-why-title">
         <div className="academy-why-shell">
@@ -98,9 +97,9 @@ export default async function AcademyHomePage() {
             <div className="academy-why-foot"><span><i/> KNOWLEDGE THAT MOVES YOU FORWARD</span><Link href="/academy/courses">مسیر یادگیری‌ات را پیدا کن <Arrow/></Link></div>
           </div>
         </div>
-      </section>
+      </section>}
 
-      <section className="academy-learning-section" aria-labelledby="academy-learning-title">
+      {page.sections.learning_formats && <section className="academy-learning-section" aria-labelledby="academy-learning-title">
         <div className="academy-learning-shell">
           <div className="academy-learning-intro">
             <p className="academy-learning-eyebrow"><span/> LEARNING, DESIGNED AROUND YOU</p>
@@ -118,7 +117,7 @@ export default async function AcademyHomePage() {
             </Link>)}
           </div>
         </div>
-      </section>
+      </section>}
 
 
       {/* RADMAN ACADEMY — instructor directory inspired by 7Learn */}
@@ -135,7 +134,7 @@ export default async function AcademyHomePage() {
           <AcademyInstructorsCarousel teachers={instructors} />
           <div className="academy-instructors-foot"><span><i/> RADMAN ACADEMY · INSTRUCTORS</span><span>اطلاعات و تصاویر فعلی نمونه و نمایشی هستند.</span></div>
         </div>
-      </section>
+      </section>}
 
       <section className="academy-instructor-section">
         <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_auto] lg:py-20">
