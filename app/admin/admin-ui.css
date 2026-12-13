@@ -26,12 +26,10 @@
 [data-admin-ui] label { color: #d7dfeb; }
 [data-admin-ui] :is(h1,h2,h3,h4) { color: #f8fafc; }
 [data-admin-ui] :is(p,small) { text-wrap: pretty; }
-[data-admin-ui] [class*="text-slate-500"] { color: #a0aec0 !important; }
-[data-admin-ui] [class*="text-slate-600"] { color: #8998ad !important; }
-[data-admin-ui] [class*="text-slate-400"] { color: #b0bdcd !important; }
-[data-admin-ui] [class*="text-slate-300"] { color: #d4deeb !important; }
-[data-admin-ui] [class*="text-slate-200"] { color: #e7edf5 !important; }
-[data-admin-ui] [class*="text-slate-100"] { color: #f1f5f9 !important; }
+[data-admin-ui] :is([class*="bg-[#101D2D]"],[class*="bg-[#101f30]"],[class*="bg-[#0B1726]"],[class*="bg-[#0B1929]"],[class*="bg-[#091625]"]) [class*="text-slate-800"],
+[data-admin-ui] :is([class*="bg-[#101D2D]"],[class*="bg-[#101f30]"],[class*="bg-[#0B1726]"],[class*="bg-[#0B1929]"],[class*="bg-[#091625]"]) [class*="text-slate-700"] { color: #e7edf5 !important; }
+[data-admin-ui] :is([class*="bg-[#101D2D]"],[class*="bg-[#101f30]"],[class*="bg-[#0B1726]"],[class*="bg-[#0B1929]"],[class*="bg-[#091625]"]) [class*="text-slate-500"] { color: #a0aec0 !important; }
+[data-admin-ui] :is([class*="bg-[#101D2D]"],[class*="bg-[#101f30]"],[class*="bg-[#0B1726]"],[class*="bg-[#0B1929]"],[class*="bg-[#091625]"]) [class*="text-slate-600"] { color: #93a4b8 !important; }
 [data-admin-ui] :is(button,a) { -webkit-tap-highlight-color: transparent; }
 [data-admin-ui] button:focus-visible, [data-admin-ui] a:focus-visible {
   outline: 2px solid rgba(232,205,121,.85);
