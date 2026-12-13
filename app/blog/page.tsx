@@ -3,6 +3,7 @@ import ParticleNetwork from "@/components/particle-network";
 import BlogSearch from "@/components/blog-search";
 import BlogFeaturedSwiper from "@/components/blog-featured-swiper";
 import BlogLearningNews from "@/components/blog-learning-news";
+import AcademyPreferences from "@/components/academy-preferences";
 
 // The journal reads URL search parameters to filter content; render this route on request.
 export const instant = false;
@@ -291,7 +292,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                 <span className="flex flex-col leading-none"><span className="text-[17px] font-black tracking-[.12em] text-[#171918]" dir="ltr">RADMAN<span className="text-[#9B6A2D]">.</span></span><span className="mt-1.5 text-[9px] font-bold tracking-[.22em] text-[#738996]" dir="ltr">JOURNAL</span></span>
               </Link>
               <div className="journal-popular-tags" aria-label="تگ‌های محبوب"><strong><span aria-hidden="true">#</span> تگ‌های محبوب</strong><div className="journal-popular-tags-list">{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
-              <div className="flex shrink-0 items-center gap-2"><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">نویسندگان <span>↗</span></Link><Link href="/" className="journal-home-link">وب‌سایت رادمان <span>↗</span></Link></div>
+              <div className="flex shrink-0 items-center gap-2"><AcademyPreferences /><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">نویسندگان <span>↗</span></Link><Link href="/" className="journal-home-link">وب‌سایت رادمان <span>↗</span></Link></div>
             </div>
             <div className="journal-popular-tags-mobile" aria-label="تگ‌های محبوب"><strong># تگ‌های محبوب</strong><div>{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
           </div>
