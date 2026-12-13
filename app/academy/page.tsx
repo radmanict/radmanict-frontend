@@ -2,6 +2,7 @@ import Link from "next/link";
 import AcademyCourseActions from "@/components/academy-course-actions";
 import AcademySearch from "@/components/academy-search";
 import ParticleNetwork from "@/components/particle-network";
+import AcademyInstructorsCarousel from "@/components/academy-instructors-carousel";
 
 const categories = [
   { icon: "⌘", name: "برنامه‌نویسی", detail: "توسعه وب، بک‌اند و نرم‌افزار", count: "۱۲ دوره", slug: "programming" },
@@ -101,83 +102,7 @@ export default function AcademyHomePage() {
             </div>
             <Link href="/academy/instructors" className="academy-instructors-all">مشاهده همه اساتید <span>↗</span></Link>
           </div>
-          <div className="academy-instructors-viewport">
-            <div className="academy-instructors-track">
-            <article className="academy-instructor-card">
-              <Link href="/academy/instructors/sara-ahmadi" className="academy-instructor-photo" aria-label="رزومه سارا احمدی">
-                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=720&q=88" alt="تصویر نمونه مدرس سارا احمدی" loading="lazy"/>
-              </Link>
-              <div className="academy-instructor-info">
-                <span className="academy-instructor-role">AI & DATA</span>
-                <h3>سارا احمدی</h3>
-                <p>مدرس هوش مصنوعی و علم داده</p>
-                <div className="academy-instructor-tags"><span>یادگیری ماشین</span><span>تحلیل داده</span></div>
-                <Link href="/academy/instructors/sara-ahmadi" className="academy-instructor-profile">مشاهده رزومه <span>←</span></Link>
-              </div>
-            </article>
-            <article className="academy-instructor-card">
-              <Link href="/academy/instructors/mehrdad-karimi" className="academy-instructor-photo" aria-label="رزومه مهرداد کریمی">
-                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=720&q=88" alt="تصویر نمونه مدرس مهرداد کریمی" loading="lazy"/>
-              </Link>
-              <div className="academy-instructor-info">
-                <span className="academy-instructor-role">SOFTWARE DEVELOPMENT</span>
-                <h3>مهرداد کریمی</h3>
-                <p>مدرس برنامه‌نویسی و توسعه نرم‌افزار</p>
-                <div className="academy-instructor-tags"><span>Laravel</span><span>طراحی API</span></div>
-                <Link href="/academy/instructors/mehrdad-karimi" className="academy-instructor-profile">مشاهده رزومه <span>←</span></Link>
-              </div>
-            </article>
-            <article className="academy-instructor-card">
-              <Link href="/academy/instructors/nima-rahimi" className="academy-instructor-photo" aria-label="رزومه نیما رحیمی">
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=720&q=88" alt="تصویر نمونه مدرس نیما رحیمی" loading="lazy"/>
-              </Link>
-              <div className="academy-instructor-info">
-                <span className="academy-instructor-role">NETWORK & INFRASTRUCTURE</span>
-                <h3>نیما رحیمی</h3>
-                <p>مدرس شبکه و زیرساخت سازمانی</p>
-                <div className="academy-instructor-tags"><span>مهندسی شبکه</span><span>امنیت</span></div>
-                <Link href="/academy/instructors/nima-rahimi" className="academy-instructor-profile">مشاهده رزومه <span>←</span></Link>
-              </div>
-            </article>
-            <article className="academy-instructor-card" aria-hidden="true">
-              <Link href="/academy/instructors/sara-ahmadi" className="academy-instructor-photo" aria-label="رزومه سارا احمدی">
-                <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=720&q=88" alt="تصویر نمونه مدرس سارا احمدی" loading="lazy"/>
-              </Link>
-              <div className="academy-instructor-info">
-                <span className="academy-instructor-role">AI & DATA</span>
-                <h3>سارا احمدی</h3>
-                <p>مدرس هوش مصنوعی و علم داده</p>
-                <div className="academy-instructor-tags"><span>یادگیری ماشین</span><span>تحلیل داده</span></div>
-                <Link href="/academy/instructors/sara-ahmadi" className="academy-instructor-profile">مشاهده رزومه <span>←</span></Link>
-              </div>
-            </article>
-            <article className="academy-instructor-card" aria-hidden="true">
-              <Link href="/academy/instructors/mehrdad-karimi" className="academy-instructor-photo" aria-label="رزومه مهرداد کریمی">
-                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=720&q=88" alt="تصویر نمونه مدرس مهرداد کریمی" loading="lazy"/>
-              </Link>
-              <div className="academy-instructor-info">
-                <span className="academy-instructor-role">SOFTWARE DEVELOPMENT</span>
-                <h3>مهرداد کریمی</h3>
-                <p>مدرس برنامه‌نویسی و توسعه نرم‌افزار</p>
-                <div className="academy-instructor-tags"><span>Laravel</span><span>طراحی API</span></div>
-                <Link href="/academy/instructors/mehrdad-karimi" className="academy-instructor-profile">مشاهده رزومه <span>←</span></Link>
-              </div>
-            </article>
-            <article className="academy-instructor-card" aria-hidden="true">
-              <Link href="/academy/instructors/nima-rahimi" className="academy-instructor-photo" aria-label="رزومه نیما رحیمی">
-                <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=720&q=88" alt="تصویر نمونه مدرس نیما رحیمی" loading="lazy"/>
-              </Link>
-              <div className="academy-instructor-info">
-                <span className="academy-instructor-role">NETWORK & INFRASTRUCTURE</span>
-                <h3>نیما رحیمی</h3>
-                <p>مدرس شبکه و زیرساخت سازمانی</p>
-                <div className="academy-instructor-tags"><span>مهندسی شبکه</span><span>امنیت</span></div>
-                <Link href="/academy/instructors/nima-rahimi" className="academy-instructor-profile">مشاهده رزومه <span>←</span></Link>
-              </div>
-            </article>
-
-            </div>
-          </div>
+          <AcademyInstructorsCarousel />
           <div className="academy-instructors-foot"><span><i/> RADMAN ACADEMY · INSTRUCTORS</span><span>اطلاعات و تصاویر فعلی نمونه و نمایشی هستند.</span></div>
         </div>
       </section>
