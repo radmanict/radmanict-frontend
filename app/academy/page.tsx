@@ -121,7 +121,7 @@ export default async function AcademyHomePage() {
 
 
       {/* RADMAN ACADEMY — instructor directory inspired by 7Learn */}
-      {page.sections.instructors && <section className="academy-instructors-section" aria-labelledby="academy-instructors-title">
+      {page.sections.instructors && (instructors===undefined || instructors.length>0) && <section className="academy-instructors-section" aria-labelledby="academy-instructors-title">
         <div className="academy-instructors-shell">
           <div className="academy-instructors-heading">
             <div>
