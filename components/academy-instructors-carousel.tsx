@@ -44,7 +44,8 @@ export default function AcademyInstructorsCarousel() {
     const drag = dragRef.current;
     const viewport = viewportRef.current;
     if (!drag.active || !viewport || drag.pointerId !== event.pointerId) return;
-    if (Math.abs(event.clientX - drag.x) > 5) drag.moved = true;\n    viewport.scrollLeft = drag.scrollLeft - (event.clientX - drag.x);
+    if (Math.abs(event.clientX - drag.x) > 5) drag.moved = true;
+    viewport.scrollLeft = drag.scrollLeft - (event.clientX - drag.x);
   };
   const stopDragging = (event: React.PointerEvent<HTMLDivElement>) => {
     if (dragRef.current.pointerId !== event.pointerId) return;
