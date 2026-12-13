@@ -56,6 +56,31 @@ export default function AcademyHomePage() {
         <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c,i)=><Link href={`/academy/courses?category=${c.slug}`} key={c.name} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
       </section>
 
+      <section className="academy-why-section" aria-labelledby="academy-why-title">
+        <div className="academy-why-shell">
+          <div className="academy-why-intro">
+            <div className="academy-why-orbit academy-why-orbit-one"/><div className="academy-why-orbit academy-why-orbit-two"/>
+            <p className="academy-why-eyebrow"><span/> THE RADMAN DIFFERENCE</p>
+            <h2 id="academy-why-title">فقط یاد نگیر؛<br/><em>توانمند شو.</em></h2>
+            <p className="academy-why-lead">در آکادمی رادمان، یادگیری قرار نیست در تماشای چند ویدئو خلاصه شود؛ قرار است نگاهت را عمیق‌تر و مهارتت را کاربردی‌تر کند.</p>
+            <div className="academy-why-signature"><span className="academy-why-signature-mark">R</span><span><b>RADMAN ACADEMY</b><small>LEARN WITH PURPOSE. GROW WITH CONFIDENCE.</small></span></div>
+            <span className="academy-why-vertical-note">BUILT FOR WHAT'S NEXT</span>
+          </div>
+          <div className="academy-why-content">
+            <div className="academy-why-heading"><span>چرا آکادمی رادمان؟</span><p>شش دلیل برای اینکه مسیر رشدت را آگاهانه انتخاب کنی.</p></div>
+            <div className="academy-why-grid">
+              <article className="academy-why-card academy-why-card-featured"><span className="academy-why-number">01</span><span className="academy-why-icon">⌘</span><h3>یادگیری با نگاه واقعی</h3><p>مفاهیم را در بستر مسئله‌ها و نیازهای واقعی دنیای فناوری یاد بگیر؛ نه فقط در مثال‌های دور از عمل.</p><span className="academy-why-card-line"/></article>
+              <article className="academy-why-card"><span className="academy-why-number">02</span><span className="academy-why-icon">◇</span><h3>مسیر روشن و هدفمند</h3><p>از نقطه شروع تا مهارت بعدی، قدم‌ها را منظم و متناسب با سطح خودت پیش ببر.</p><span className="academy-why-card-line"/></article>
+              <article className="academy-why-card"><span className="academy-why-number">03</span><span className="academy-why-icon">◎</span><h3>مدرس‌های متخصص</h3><p>از تجربه مدرس‌هایی استفاده کن که دانش تخصصی را با تجربه حرفه‌ای پیوند می‌دهند.</p><span className="academy-why-card-line"/></article>
+              <article className="academy-why-card"><span className="academy-why-number">04</span><span className="academy-why-icon">◷</span><h3>آزادی در شیوه یادگیری</h3><p>کلاس آنلاین یا آموزش ویدیویی؛ روشی را انتخاب کن که با برنامه و سبک زندگی‌ات سازگار است.</p><span className="academy-why-card-line"/></article>
+              <article className="academy-why-card"><span className="academy-why-number">05</span><span className="academy-why-icon">↗</span><h3>تمرکز بر مهارت کاربردی</h3><p>دانسته‌ها را به توانایی حل مسئله تبدیل کن و برای قدم بعدی حرفه‌ای آماده‌تر شو.</p><span className="academy-why-card-line"/></article>
+              <article className="academy-why-card"><span className="academy-why-number">06</span><span className="academy-why-icon">✳</span><h3>نگاه فراتر از آموزش</h3><p>فناوری را در پیوند با کسب‌وکار، زیرساخت و نیازهای واقعی سازمان‌ها بشناس.</p><span className="academy-why-card-line"/></article>
+            </div>
+            <div className="academy-why-foot"><span><i/> KNOWLEDGE THAT MOVES YOU FORWARD</span><Link href="/academy/courses">مسیر یادگیری‌ات را پیدا کن <Arrow/></Link></div>
+          </div>
+        </div>
+      </section>
+
       <section className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
         <div className="academy-section-heading"><div><p className="academy-overline">LEARNING YOUR WAY</p><h2>با روش خودت <span>یاد بگیر</span></h2><p className="academy-section-subtitle">فرمت آموزشی متناسب با زمان، هدف و سبک یادگیری خودت را انتخاب کن.</p></div></div>
         <div className="mt-9 grid gap-5 lg:grid-cols-2">
