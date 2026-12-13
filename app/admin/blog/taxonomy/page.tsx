@@ -3,7 +3,8 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 import {deleteBlogCategory,deleteBlogTag,getBlogCategories,getBlogTags,saveBlogCategory,saveBlogTag,type BlogCategory,type BlogTag} from "@/lib/admin-api";
 const field="w-full rounded-xl border border-white/10 bg-[#091625] px-3 py-2.5 text-xs text-white outline-none focus:border-[#D4AF37]/50";
-const slug=(v:string)=>v.trim().toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const slugMap:Record<string,string>={"ا":"a","آ":"a","ب":"b","پ":"p","ت":"t","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ذ":"z","ر":"r","ز":"z","ژ":"zh","س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"gh","ک":"k","گ":"g","ل":"l","م":"m","ن":"n","و":"v","ه":"h","ی":"y","ئ":"y","ء":"","ؤ":"o"," ":"-"};
+const slug=(v:string)=>v.trim().toLowerCase().split("").map(ch=>slugMap[ch]??ch).join("").normalize("NFKD").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 export default function BlogTaxonomyPage(){
  const [cats,setCats]=useState<BlogCategory[]>([]),[tags,setTags]=useState<BlogTag[]>([]),[name,setName]=useState(""),[categorySlug,setCategorySlug]=useState(""),[description,setDescription]=useState(""),[tagName,setTagName]=useState(""),[tagSlug,setTagSlug]=useState(""),[error,setError]=useState(""),[busy,setBusy]=useState(false);
  async function load(){try{const [c,t]=await Promise.all([getBlogCategories(),getBlogTags()]);setCats(c.data);setTags(t.data);}catch(e){setError(e instanceof Error?e.message:"دریافت اطلاعات ناموفق بود.");}}
