@@ -259,11 +259,11 @@ export async function restoreBlogPost(id:string) {
 
 
 export type AcademyCategory = {id:number;name:string;slug:string;icon:string|null;description:string|null;is_active:boolean;sort_order:number;courses_count?:number};
-export type AcademyInstructor = {id:number;name:string;slug:string;title:string|null;avatar:string|null;bio:string|null;expertise:string[]|null;website:string|null;linkedin:string|null;is_active:boolean;sort_order:number;courses_count?:number};
+export type AcademyInstructor = {id:number;name:string;slug:string;title:string|null;avatar:string|null;bio:string|null;expertise:string[]|null;website:string|null;linkedin:string|null;is_active:boolean;sort_order:number;approval_status:"pending"|"approved"|"rejected";application_notes:string|null;courses_count?:number};
 export type AcademyLesson = {id?:number;title:string;description?:string;video_url?:string;duration_seconds?:number;is_preview?:boolean;is_published?:boolean;sort_order?:number};
 export type AcademyChapter = {id?:number;title:string;description?:string;sort_order?:number;is_preview?:boolean;lessons:AcademyLesson[]};
 export type AcademyCourse = {
- id:number;category_id:number|null;instructor_id:number|null;type:"online"|"video";title:string;slug:string;subtitle:string|null;excerpt:string|null;description:string|null;
+ id:number;category_id:number|null;instructor_id:number|null;type:"online"|"video";schedule_details:string|null;starts_at:string|null;ends_at:string|null;capacity:number|null;meeting_url:string|null;title:string;slug:string;subtitle:string|null;excerpt:string|null;description:string|null;
  cover_image:string|null;cover_alt:string|null;level:string|null;duration_minutes:number;lesson_count:number;
  production_status:"recording"|"preregistration"|"completed";access_type:"free"|"premium";price:string|number;old_price:string|number|null;currency:string;
  course_status:"draft"|"published"|"scheduled";is_featured:boolean;show_on_academy_home:boolean;show_in_blog:boolean;is_active:boolean;sort_order:number;
