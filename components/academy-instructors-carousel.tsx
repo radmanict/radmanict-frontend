@@ -3,14 +3,14 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 
-const instructors = [
+const defaultInstructors = [
   { slug:"sara-ahmadi", name:"سارا احمدی", role:"AI & DATA", field:"مدرس هوش مصنوعی و علم داده", tags:["یادگیری ماشین","تحلیل داده"], image:"https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=720&q=88", alt:"تصویر نمونه مدرس سارا احمدی" },
   { slug:"mehrdad-karimi", name:"مهرداد کریمی", role:"SOFTWARE DEVELOPMENT", field:"مدرس برنامه‌نویسی و توسعه نرم‌افزار", tags:["Laravel","طراحی API"], image:"https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=720&q=88", alt:"تصویر نمونه مدرس مهرداد کریمی" },
   { slug:"nima-rahimi", name:"نیما رحیمی", role:"NETWORK & INFRASTRUCTURE", field:"مدرس شبکه و زیرساخت سازمانی", tags:["مهندسی شبکه","امنیت"], image:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=720&q=88", alt:"تصویر نمونه مدرس نیما رحیمی" },
   { slug:"ali-khakpour", name:"علی خاکپور", role:"AI · TECHNOLOGY · SOFTWARE", field:"مدرس یادگیری ماشین و توسعه نرم‌افزار", tags:["یادگیری ماشین","علم داده","توسعه وب"], image:"/images/ali-author.jpg?v=5da4f10", alt:"پرتره علی خاکپور" },
 ];
 
-function InstructorCard({ teacher, duplicate = false }: { teacher: typeof instructors[number]; duplicate?: boolean }) {
+type Instructor = {slug:string;name:string;role:string;field:string;tags:string[];image:string;alt:string};\n\nfunction InstructorCard({ teacher, duplicate = false }: { teacher: Instructor; duplicate?: boolean }) {
   return (
     <article className="academy-instructor-card" aria-hidden={duplicate || undefined}>
       <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-photo" tabIndex={duplicate ? -1 : undefined} aria-label={`رزومه ${teacher.name}`}>
@@ -27,7 +27,7 @@ function InstructorCard({ teacher, duplicate = false }: { teacher: typeof instru
   );
 }
 
-export default function AcademyInstructorsCarousel() {
+export default function AcademyInstructorsCarousel({ teachers = defaultInstructors }: { teachers?: Instructor[] }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({ active:false, moved:false, pointerId:-1, x:0, scrollLeft:0 });
   const [dragging,setDragging] = useState(false);
