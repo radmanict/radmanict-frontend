@@ -279,13 +279,15 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
   const academyApi = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   let blogAcademyCourses: any[] = [];
   let academyBlogEnabled = true;
+  let academyBlogTitle = "دوره‌های منتخب آکادمی";
+  let academyBlogDescription = "دوره‌هایی که آکادمی رادمان برای معرفی در مجله انتخاب کرده است.";
   try {
     const [coursesResponse,pageResponse] = await Promise.all([
       fetch(academyApi + "/api/v1/academy/blog-courses", { cache: "no-store" }),
       fetch(academyApi + "/api/v1/academy/page", { cache: "no-store" })
     ]);
     if (coursesResponse.ok) { const payload = await coursesResponse.json(); blogAcademyCourses = payload.data || []; }
-    if (pageResponse.ok) { const payload = await pageResponse.json(); academyBlogEnabled = payload.data?.blog?.enabled !== false; }
+    if (pageResponse.ok) { const payload = await pageResponse.json(); academyBlogEnabled = payload.data?.blog?.enabled !== false; academyBlogTitle = payload.data?.blog?.title || academyBlogTitle; academyBlogDescription = payload.data?.blog?.description || academyBlogDescription; }
   } catch { /* The journal remains available if academy API is offline. */ }
   const learningCourses = blogAcademyCourses.map((course:any)=>({
     slug:course.slug,title:course.title,category:course.category?.name||"آکادمی رادمان",
@@ -378,7 +380,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
 
       <BlogFeaturedSwiper articles={[articles[0], articles[4], articles[3], articles[1], articles[5]]} />
 
-      {academyBlogEnabled && <BlogLearningNews courses={learningCourses} articles={articles} />}
+      {academyBlogEnabled && <BlogLearningNews courses={learningCourses} articles={articles} academyTitle={academyBlogTitle} academyDescription={academyBlogDescription} />}
 
       <section className="journal-consultation" aria-labelledby="journal-consultation-title">
         <div className="journal-container journal-consultation-shell">
