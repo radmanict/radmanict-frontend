@@ -28,7 +28,7 @@ async function academyFetch<T>(path:string):Promise<T|null>{
   try{const response=await fetch(ACADEMY_API+path,{cache:"no-store",headers:{Accept:"application/json"}});if(!response.ok)return null;return await response.json() as T;}catch{return null;}
 }
 const defaultPageContent={
- hero:{eyebrow:"RADMAN ACADEMY",title:"مهارت‌های تازه، فرصت‌های بزرگ‌تر.",description:"با دوره‌های تخصصی، مدرس‌های باتجربه و مسیرهای یادگیری هدفمند، قدم بعدی مسیر حرفه‌ای خودتان را آگاهانه انتخاب کنید.",primary_label:"مشاهده دوره‌ها",primary_href:"/academy/courses",secondary_label:"مسیرهای یادگیری",secondary_href:"/academy/categories"},
+ hero:{eyebrow:"RADMAN ACADEMY",title:"مهارت‌های تازه، فرصت‌های بزرگ‌تر.",description:"با دوره‌های تخصصی، مدرس‌های باتجربه و مسیرهای یادگیری هدفمند، قدم بعدی مسیر حرفه‌ای خودتان را آگاهانه انتخاب کنید.",image:"",image_alt:"فضای آموزشی مدرن و یادگیری گروهی با لپ‌تاپ",primary_label:"مشاهده دوره‌ها",primary_href:"/academy/courses",secondary_label:"مسیرهای یادگیری",secondary_href:"/academy/categories"},
  why_academy:{eyebrow:"THE RADMAN DIFFERENCE",title:"فقط یاد نگیر؛ توانمند شو.",description:"در آکادمی رادمان، یادگیری قرار نیست در تماشای چند ویدئو خلاصه شود؛ قرار است نگاهت را عمیق‌تر و مهارتت را کاربردی‌تر کند.",items:[]},
  learning_formats:[{key:"online",title:"کلاس‌های آنلاین تعاملی",description:"یادگیری زنده و ارتباط مستقیم با مدرس.",href:"/academy/online",enabled:true},{key:"video",title:"دوره‌های ویدیویی",description:"یادگیری منعطف، فصل‌به‌فصل و در هر زمان.",href:"/academy/video",enabled:true}],
  sections:{categories:true,courses:true,instructors:true,why_academy:true,learning_formats:true}
@@ -60,7 +60,7 @@ export default async function AcademyHomePage() {
 
           </div>
           <div className="academy-hero-visual">
-            <div className="academy-hero-photo"><img className="academy-hero-image" src="https://img.cuppa.ai/content-gen/AlipfjcYc6xpE9EADCDx7YfAgBEuKcEO.webp" alt="فضای آموزشی مدرن و یادگیری گروهی با لپ‌تاپ" loading="lazy" decoding="async" fetchPriority="low" /><div className="academy-photo-shade"/></div>
+            <div className="academy-hero-photo"><img className="academy-hero-image" src={page.hero.image||"https://img.cuppa.ai/content-gen/AlipfjcYc6xpE9EADCDx7YfAgBEuKcEO.webp"} alt={page.hero.image_alt||"فضای آموزشی مدرن و یادگیری گروهی با لپ‌تاپ"} loading="lazy" decoding="async" fetchPriority="low" /><div className="academy-photo-shade"/></div>
             <div className="academy-floating-note"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#E9E0D3] text-lg text-[#9B6A2D]">✳</span><div><p className="text-[10px] text-[#858D89]">هر روز یک قدم جلوتر</p><p className="mt-1 text-xs font-extrabold text-[#252B29]">مسیر رشد تو از اینجا شروع می‌شود</p></div></div>
             <div className="academy-stamp"><span>RADMAN</span><strong>ACADEMY</strong><small>EST. 2026</small></div>
           </div>
@@ -132,7 +132,7 @@ export default async function AcademyHomePage() {
             <Link href="/academy/instructors" className="academy-instructors-all">مشاهده همه اساتید <span>↗</span></Link>
           </div>
           <AcademyInstructorsCarousel teachers={instructors} />
-          <div className="academy-instructors-foot"><span><i/> RADMAN ACADEMY · INSTRUCTORS</span><span>اطلاعات و تصاویر فعلی نمونه و نمایشی هستند.</span></div>
+          <div className="academy-instructors-foot"><span><i/> RADMAN ACADEMY · INSTRUCTORS</span><span>مدرس‌های تأییدشده آکادمی رادمان</span></div>
         </div>
       </section>}
 
