@@ -27,6 +27,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
+    if (pathname.startsWith("/admin/academy")) setAcademyOpen(true);
+  }, [pathname]);
+
+  useEffect(() => {
     if (isLogin) return;
     let active = true;
     getAdminUser()
