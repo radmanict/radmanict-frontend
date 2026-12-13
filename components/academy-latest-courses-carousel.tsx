@@ -8,14 +8,14 @@ type Course = {
   slug: string; title: string; category: string; teacher: string; level: string;
   lessons: string; duration: string; price: string; oldPrice: string; rating: string;
   students: string; badge: string; production: string; productionKey: string;
-  access: string; accessKey: string; image: string; initials: string; avatar: string;
+  access: string; accessKey: string; image: string; imageUrl?: string; initials: string; avatar: string;
 };
 
 function CourseCard({ course, index, duplicate = false }: { course: Course; index: number; duplicate?: boolean }) {
   return (
     <article className="academy-latest-card group" aria-hidden={duplicate || undefined}>
       <Link href={`/academy/course/${course.slug}`} aria-label={`مشاهده دوره ${course.title}`} className={`academy-latest-cover cover-${course.image}`} tabIndex={duplicate ? -1 : undefined}>
-        <span className="academy-latest-cover-shade"/><span className="academy-latest-index">0{index+1} <i/> RADMAN ACADEMY</span>
+        {course.imageUrl && <img src={course.imageUrl} alt={course.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover"/>}<span className="academy-latest-cover-shade"/><span className="academy-latest-index">0{index+1} <i/> RADMAN ACADEMY</span>
         <span className="academy-latest-badge">{course.badge}</span><span className="academy-latest-word">{course.initials}</span>
         <span className={`academy-latest-production production-${course.productionKey}`}><i/> {course.production}</span>
         <span className={`academy-latest-access access-${course.accessKey}`}>{course.access}</span><span className="academy-latest-open">↗</span>
