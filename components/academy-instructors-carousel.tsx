@@ -29,14 +29,14 @@ function InstructorCard({ teacher, duplicate = false }: { teacher: typeof instru
 
 export default function AcademyInstructorsCarousel() {
   const viewportRef = useRef<HTMLDivElement>(null);
-  const dragRef = useRef({ active:false, pointerId:-1, x:0, scrollLeft:0 });
+  const dragRef = useRef({ active:false, moved:false, pointerId:-1, x:0, scrollLeft:0 });
   const [dragging,setDragging] = useState(false);
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
     const viewport = viewportRef.current;
     if (!viewport) return;
-    dragRef.current = { active:true, pointerId:event.pointerId, x:event.clientX, scrollLeft:viewport.scrollLeft };
+    dragRef.current = { active:true, moved:false, pointerId:event.pointerId, x:event.clientX, scrollLeft:viewport.scrollLeft };
     setDragging(true);
     viewport.setPointerCapture(event.pointerId);
   };
@@ -44,7 +44,7 @@ export default function AcademyInstructorsCarousel() {
     const drag = dragRef.current;
     const viewport = viewportRef.current;
     if (!drag.active || !viewport || drag.pointerId !== event.pointerId) return;
-    viewport.scrollLeft = drag.scrollLeft - (event.clientX - drag.x);
+    if (Math.abs(event.clientX - drag.x) > 5) drag.moved = true;\n    viewport.scrollLeft = drag.scrollLeft - (event.clientX - drag.x);
   };
   const stopDragging = (event: React.PointerEvent<HTMLDivElement>) => {
     if (dragRef.current.pointerId !== event.pointerId) return;
@@ -56,7 +56,7 @@ export default function AcademyInstructorsCarousel() {
   return (
     <div ref={viewportRef} className={`academy-instructors-viewport${dragging ? " is-dragging" : ""}`}
       onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={stopDragging}
-      onPointerCancel={stopDragging} onLostPointerCapture={()=>{dragRef.current.active=false;setDragging(false);}}
+      onPointerCancel={stopDragging} onClickCapture={event=>{if(dragRef.current.moved){event.preventDefault();event.stopPropagation();dragRef.current.moved=false;}}} onLostPointerCapture={()=>{dragRef.current.active=false;setDragging(false);}}
       role="region" aria-label="اسلایدر اساتید رادمان" tabIndex={0}>
       <div className="academy-instructors-track">
         {instructors.map(teacher=><InstructorCard key={teacher.slug} teacher={teacher}/>)}
