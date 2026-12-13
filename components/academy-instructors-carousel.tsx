@@ -60,8 +60,8 @@ export default function AcademyInstructorsCarousel({ teachers = defaultInstructo
       onPointerCancel={stopDragging} onClickCapture={event=>{if(dragRef.current.moved){event.preventDefault();event.stopPropagation();dragRef.current.moved=false;}}} onLostPointerCapture={()=>{dragRef.current.active=false;setDragging(false);}}
       role="region" aria-label="اسلایدر اساتید رادمان" tabIndex={0}>
       <div className="academy-instructors-track">
-        {instructors.map(teacher=><InstructorCard key={teacher.slug} teacher={teacher}/>)}
-        {instructors.map(teacher=><InstructorCard key={`duplicate-${teacher.slug}`} teacher={teacher} duplicate/>)}
+        {teachers.map(teacher=><InstructorCard key={teacher.slug} teacher={teacher}/>)}
+        {teachers.map(teacher=><InstructorCard key={`duplicate-${teacher.slug}`} teacher={teacher} duplicate/>)}
       </div>
     </div>
   );
