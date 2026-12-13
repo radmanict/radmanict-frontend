@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 const instructors = {
   "sara-ahmadi": { name: "سارا احمدی", field: "هوش مصنوعی و علم داده", image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=90", bio: "مدرس حوزه هوش مصنوعی و تحلیل داده با تمرکز بر تبدیل مفاهیم تخصصی به مهارت‌های قابل استفاده در پروژه‌های واقعی.", tags: ["یادگیری ماشین", "تحلیل داده", "Python", "هوش مصنوعی"] },
   "mehrdad-karimi": { name: "مهرداد کریمی", field: "برنامه‌نویسی و توسعه نرم‌افزار", image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=90", bio: "مدرس توسعه نرم‌افزار و طراحی سامانه‌های تحت وب با رویکرد پروژه‌محور و مهارت‌محور.", tags: ["Laravel", "PHP", "طراحی API", "توسعه وب"] },
+  "ali-khakpour": { name: "علی خاکپور", field: "یادگیری ماشین و توسعه نرم‌افزار", image: "/images/ali-author.jpg?v=5da4f10", bio: "مدرس و مشاور حوزه یادگیری ماشین، علم داده و توسعه نرم‌افزار؛ با تمرکز بر پیوند دانش فنی با حل مسئله و پروژه‌های کاربردی.", tags: ["یادگیری ماشین", "علم داده", "توسعه وب", "برنامه‌نویسی"] },
   "nima-rahimi": { name: "نیما رحیمی", field: "شبکه و زیرساخت سازمانی", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=90", bio: "مدرس حوزه شبکه و زیرساخت با تمرکز بر طراحی، پیاده‌سازی و نگهداری راهکارهای سازمانی.", tags: ["مهندسی شبکه", "امنیت", "زیرساخت", "سرور"] },
 };
 
