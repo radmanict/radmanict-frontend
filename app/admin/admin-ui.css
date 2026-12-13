@@ -1,0 +1,94 @@
+/* Radman admin control panel — consistent premium form system */
+[data-admin-ui] {
+  --admin-bg: #080f1b;
+  --admin-panel: #101d2d;
+  --admin-panel-soft: #0b1929;
+  --admin-border: rgba(148, 163, 184, .17);
+  --admin-text: #f1f5f9;
+  --admin-muted: #a8b4c5;
+  color: var(--admin-text);
+  font-family: "IRANYekan", "IRANSans", Tahoma, Arial, sans-serif;
+}
+[data-admin-ui] main, [data-admin-ui] form { color: var(--admin-text); }
+[data-admin-ui] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), textarea, select) {
+  color: #f1f5f9 !important;
+  background-color: #091625 !important;
+  border-color: rgba(148,163,184,.22);
+  caret-color: #e8cd79;
+}
+[data-admin-ui] :is(input,textarea,select)::placeholder { color: #8795a8 !important; opacity: 1; }
+[data-admin-ui] :is(input,textarea,select):focus {
+  border-color: rgba(232,205,121,.72) !important;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(212,175,55,.12);
+}
+[data-admin-ui] select option { color: #f1f5f9; background: #101d2d; }
+[data-admin-ui] label { color: #d7dfeb; }
+[data-admin-ui] :is(h1,h2,h3,h4) { color: #f8fafc; }
+[data-admin-ui] :is(p,small) { text-wrap: pretty; }
+[data-admin-ui] [class*="text-slate-500"] { color: #a0aec0 !important; }
+[data-admin-ui] [class*="text-slate-600"] { color: #8998ad !important; }
+[data-admin-ui] [class*="text-slate-400"] { color: #b0bdcd !important; }
+[data-admin-ui] [class*="text-slate-300"] { color: #d4deeb !important; }
+[data-admin-ui] [class*="text-slate-200"] { color: #e7edf5 !important; }
+[data-admin-ui] [class*="text-slate-100"] { color: #f1f5f9 !important; }
+[data-admin-ui] :is(button,a) { -webkit-tap-highlight-color: transparent; }
+[data-admin-ui] button:focus-visible, [data-admin-ui] a:focus-visible {
+  outline: 2px solid rgba(232,205,121,.85);
+  outline-offset: 3px;
+}
+[data-admin-ui] input[type="checkbox"] { accent-color: #d4af37; }
+[data-admin-ui] input[type="file"] { color: #cbd5e1; }
+.radman-editor-loading {
+  min-height: 220px; display: grid; place-items: center; padding: 24px;
+  border: 1px dashed rgba(232,205,121,.28); border-radius: 14px;
+  color: #b8c5d5; background: #091625; font-size: 12px;
+}
+.radman-rich-editor {
+  --ck-color-base-background: #0b1929;
+  --ck-color-base-foreground: #142438;
+  --ck-color-base-border: rgba(148,163,184,.22);
+  --ck-color-text: #e8eef6;
+  --ck-color-toolbar-background: #122338;
+  --ck-color-toolbar-border: rgba(148,163,184,.18);
+  --ck-color-button-default-hover-background: rgba(232,205,121,.12);
+  --ck-color-button-on-background: rgba(232,205,121,.17);
+  --ck-color-button-on-color: #f3d982;
+  --ck-color-focus-border: #d4af37;
+  --ck-color-shadow-drop: rgba(0,0,0,.24);
+  --ck-border-radius: 12px;
+  direction: rtl;
+  color: #e8eef6;
+}
+.radman-rich-editor .ck.ck-toolbar {
+  border-radius: 12px 12px 0 0 !important;
+  padding: 7px 10px;
+}
+.radman-rich-editor .ck.ck-editor__main > .ck-editor__editable {
+  min-height: var(--radman-editor-min-height, 320px);
+  padding: 18px 22px;
+  background: #091625 !important;
+  color: #e8eef6 !important;
+  border-color: rgba(148,163,184,.22) !important;
+  font-family: "IRANYekan","IRANSans",Tahoma,Arial,sans-serif;
+  font-size: 13px;
+  line-height: 2.15;
+  text-align: right;
+  direction: rtl;
+}
+.radman-rich-editor .ck-content h2 { color: #f8fafc; font-size: 1.45em; font-weight: 800; }
+.radman-rich-editor .ck-content h3,.radman-rich-editor .ck-content h4 { color: #f1f5f9; font-weight: 750; }
+.radman-rich-editor .ck-content a { color: #78d7e8; }
+.radman-rich-editor .ck-content blockquote {
+  border-right: 3px solid #d4af37;
+  border-left: 0;
+  padding-right: 14px;
+  color: #bdc9d8;
+}
+.radman-rich-editor .ck.ck-editor__editable.ck-focused { box-shadow: 0 0 0 2px rgba(212,175,55,.18) !important; }
+.radman-rich-editor .ck.ck-dropdown__panel,
+.radman-rich-editor .ck.ck-list { background: #142438; color: #f1f5f9; }
+@media (max-width: 640px) {
+  .radman-rich-editor .ck.ck-toolbar { padding: 5px; }
+  .radman-rich-editor .ck.ck-editor__main > .ck-editor__editable { padding: 13px; }
+}
