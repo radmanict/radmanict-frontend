@@ -2256,3 +2256,129 @@
 .academy-root[data-academy-theme="dark"] .academy-why-foot>span{color:#91aab5}
 .academy-root[data-academy-theme="dark"] .academy-why-foot>a{color:#75d8d8}
 
+
+
+/* RADMAN ACADEMY — festival-grade editorial stage for the why section */
+.academy-root .academy-why-section{
+  --why-ice:#83e5e2;--why-cyan:#36bdc4;--why-gold:#d9b783;
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:clamp(72px,8.5vw,124px) clamp(14px,2.4vw,34px);
+  background:#081725;
+}
+.academy-root .academy-why-section:before{
+  position:absolute;inset:0;z-index:-2;content:"";
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(26,116,143,.34),transparent 34%),
+    radial-gradient(ellipse at 88% 78%,rgba(21,151,154,.2),transparent 30%),
+    radial-gradient(ellipse at 52% 0%,rgba(205,166,103,.12),transparent 34%),
+    linear-gradient(128deg,#091827 0%,#102b3c 48%,#081725 100%);
+}
+.academy-root .academy-why-section:after{
+  position:absolute;z-index:-1;content:"";width:min(72vw,920px);aspect-ratio:1;
+  top:50%;left:-24%;border:1px solid rgba(112,218,220,.1);border-radius:50%;
+  box-shadow:0 0 0 54px rgba(112,218,220,.025),0 0 0 108px rgba(112,218,220,.018),inset 0 0 90px rgba(42,160,174,.06);
+  transform:translateY(-50%);pointer-events:none;
+}
+.academy-root .academy-why-shell{
+  max-width:1420px;grid-template-columns:minmax(300px,.78fr) minmax(0,1.42fr);
+  overflow:hidden;border:1px solid rgba(159,222,228,.19);border-radius:34px;
+  background:rgba(10,29,44,.68);
+  box-shadow:0 42px 120px rgba(0,0,0,.32),0 0 0 1px rgba(255,255,255,.025),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(18px);
+}
+.academy-root .academy-why-intro{
+  min-height:710px;padding:clamp(38px,5vw,76px);
+  background:
+    radial-gradient(ellipse at 84% 17%,rgba(76,220,215,.22),transparent 35%),
+    radial-gradient(ellipse at 0% 100%,rgba(205,165,102,.17),transparent 40%),
+    linear-gradient(150deg,rgba(18,58,77,.96),rgba(8,28,44,.98) 72%);
+}
+.academy-root .academy-why-intro:before{
+  position:absolute;right:-.06em;bottom:-.24em;z-index:0;content:"R";
+  color:transparent;-webkit-text-stroke:1px rgba(128,221,222,.13);
+  font:900 clamp(260px,34vw,470px)/.9 Georgia,serif;letter-spacing:-.12em;
+  pointer-events:none;transform:rotate(-9deg);
+}
+.academy-root .academy-why-intro:after{
+  background-image:linear-gradient(rgba(196,225,230,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(196,225,230,.065) 1px,transparent 1px);
+  background-size:38px 38px;mask-image:linear-gradient(145deg,black 4%,transparent 78%);
+}
+.academy-root .academy-why-orbit{right:-185px;top:11%;width:490px;height:490px;border-color:rgba(110,226,222,.24);animation:radman-why-orbit 34s linear infinite}
+.academy-root .academy-why-orbit:before{inset:42px;border-color:rgba(110,226,222,.18)}
+.academy-root .academy-why-orbit:after{inset:104px;border-color:rgba(217,183,131,.25)}
+.academy-root .academy-why-orbit-two{right:-85px;top:23%;width:290px;height:290px;border-color:rgba(217,183,131,.3);animation:radman-why-orbit 24s linear infinite reverse}
+.academy-root .academy-why-eyebrow{color:#9ce8e5;letter-spacing:.24em}
+.academy-root .academy-why-intro h2{font-size:clamp(42px,4.7vw,68px);line-height:1.42;text-shadow:0 10px 38px rgba(0,0,0,.24)}
+.academy-root .academy-why-intro h2 em{color:#8ce5e1;text-shadow:0 0 34px rgba(76,220,215,.2)}
+.academy-root .academy-why-lead{max-width:410px;color:#c1d3d9;font-size:13px;line-height:2.55}
+.academy-root .academy-why-signature{border-color:rgba(178,219,222,.2)}
+.academy-root .academy-why-signature-mark{border-color:rgba(140,229,225,.65);background:rgba(93,201,200,.08);box-shadow:0 0 28px rgba(71,198,200,.12)}
+.academy-root .academy-why-vertical-note{color:rgba(195,225,229,.48)}
+.academy-root .academy-why-content{
+  position:relative;min-width:0;padding:clamp(32px,4.4vw,66px);
+  background:linear-gradient(145deg,rgba(15,38,55,.72),rgba(9,27,42,.86));
+}
+.academy-root .academy-why-content:before{
+  position:absolute;top:0;right:8%;left:8%;height:1px;content:"";
+  background:linear-gradient(90deg,transparent,rgba(126,222,220,.5),rgba(217,183,131,.42),transparent);
+}
+.academy-root .academy-why-heading{align-items:center;margin-bottom:28px;border-color:rgba(190,218,224,.17)}
+.academy-root .academy-why-heading>span{color:#f1f8fa;font-size:clamp(22px,2.2vw,29px)}
+.academy-root .academy-why-heading p{color:#a7bdc6;font-size:11px}
+.academy-root .academy-why-grid{gap:14px}
+.academy-root .academy-why-card{
+  min-height:198px;padding:24px 23px 22px;
+  border:1px solid rgba(151,205,214,.16);border-radius:19px;
+  background:linear-gradient(145deg,rgba(32,65,82,.72),rgba(17,43,60,.78));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 12px 30px rgba(0,0,0,.1);
+  backdrop-filter:blur(10px);
+}
+.academy-root .academy-why-card:before{height:2px;background:linear-gradient(90deg,#8ce5e1,#36bdc4,#d9b783)}
+.academy-root .academy-why-card:hover{
+  transform:translateY(-6px);border-color:rgba(119,224,220,.48);
+  background:linear-gradient(145deg,rgba(39,84,101,.92),rgba(19,54,71,.94));
+  box-shadow:0 22px 48px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.1);
+}
+.academy-root .academy-why-number{top:20px;left:21px;color:#8daeb9;font-size:11px;letter-spacing:.13em}
+.academy-root .academy-why-icon{
+  width:43px;height:43px;border-color:rgba(119,224,220,.27);border-radius:14px;
+  background:linear-gradient(145deg,rgba(107,220,216,.17),rgba(255,255,255,.035));
+  color:#8ce5e1;font-size:20px;box-shadow:0 7px 22px rgba(33,171,178,.08);
+}
+.academy-root .academy-why-card:hover .academy-why-icon{background:linear-gradient(145deg,#8ce5e1,#43bdc1);color:#082334;box-shadow:0 8px 26px rgba(67,189,193,.24)}
+.academy-root .academy-why-card h3{margin-top:17px;color:#f0f7f8;font-size:14px}
+.academy-root .academy-why-card p{color:#b4c6ce;font-size:11px;line-height:2.2}
+.academy-root .academy-why-card-line{background:linear-gradient(90deg,#8ce5e1,#d9b783)}
+.academy-root .academy-why-foot{border-color:rgba(190,218,224,.17)}
+.academy-root .academy-why-foot>span{color:#9bb2bc;font-size:9px}
+.academy-root .academy-why-foot>a{color:#8ce5e1;font-size:11px}
+.academy-root .academy-why-foot>a:hover{color:#d9b783}
+.academy-root[data-academy-theme="dark"] .academy-why-section{background:#06121e}
+.academy-root[data-academy-theme="dark"] .academy-why-section:before{
+  background:radial-gradient(ellipse at 12% 18%,rgba(26,116,143,.25),transparent 34%),radial-gradient(ellipse at 88% 78%,rgba(21,151,154,.16),transparent 30%),linear-gradient(128deg,#06121e,#0c2333 48%,#06121e)
+}
+.academy-root[data-academy-theme="dark"] .academy-why-shell{border-color:rgba(159,222,228,.16);background:rgba(7,22,35,.76)}
+.academy-root[data-academy-theme="dark"] .academy-why-content{background:linear-gradient(145deg,rgba(11,30,45,.8),rgba(6,20,33,.9))}
+.academy-root[data-academy-theme="dark"] .academy-why-card{border-color:rgba(151,205,214,.14);background:linear-gradient(145deg,rgba(26,55,72,.72),rgba(13,36,53,.82))}
+.academy-root[data-academy-theme="dark"] .academy-why-card:hover{background:linear-gradient(145deg,rgba(35,77,94,.9),rgba(17,49,66,.94))}
+@keyframes radman-why-orbit{to{transform:rotate(360deg)}}
+@media(max-width:900px){
+  .academy-root .academy-why-shell{grid-template-columns:1fr}
+  .academy-root .academy-why-intro{min-height:470px}
+  .academy-root .academy-why-content{padding:38px}
+}
+@media(max-width:600px){
+  .academy-root .academy-why-section{padding:54px 13px}
+  .academy-root .academy-why-shell{border-radius:24px}
+  .academy-root .academy-why-intro{min-height:410px;padding:30px 24px}
+  .academy-root .academy-why-intro h2{font-size:43px}
+  .academy-root .academy-why-orbit{right:-220px;width:420px;height:420px}
+  .academy-root .academy-why-content{padding:27px 17px}
+  .academy-root .academy-why-grid{grid-template-columns:1fr;gap:10px}
+  .academy-root .academy-why-card{min-height:165px;padding:20px}
+  .academy-root .academy-why-card h3{font-size:13px}
+  .academy-root .academy-why-card p{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .academy-root .academy-why-orbit,.academy-root .academy-why-orbit-two{animation:none}
+}
