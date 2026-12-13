@@ -1,0 +1,74 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState } from "react";
+import AcademyCourseActions from "@/components/academy-course-actions";
+
+type Course = {
+  slug: string; title: string; category: string; teacher: string; level: string;
+  lessons: string; duration: string; price: string; oldPrice: string; rating: string;
+  students: string; badge: string; production: string; productionKey: string;
+  access: string; accessKey: string; image: string; initials: string; avatar: string;
+};
+
+function CourseCard({ course, index, duplicate = false }: { course: Course; index: number; duplicate?: boolean }) {
+  return (
+    <article className="academy-latest-card group" aria-hidden={duplicate || undefined}>
+      <Link href={`/academy/course/${course.slug}`} aria-label={`مشاهده دوره ${course.title}`} className={`academy-latest-cover cover-${course.image}`} tabIndex={duplicate ? -1 : undefined}>
+        <span className="academy-latest-cover-shade"/><span className="academy-latest-index">0{index+1} <i/> RADMAN ACADEMY</span>
+        <span className="academy-latest-badge">{course.badge}</span><span className="academy-latest-word">{course.initials}</span>
+        <span className={`academy-latest-production production-${course.productionKey}`}><i/> {course.production}</span>
+        <span className={`academy-latest-access access-${course.accessKey}`}>{course.access}</span><span className="academy-latest-open">↗</span>
+      </Link>
+      <div className="academy-latest-body">
+        <div className="academy-latest-meta"><span>{course.category}</span><span className="academy-latest-rating">★ <b>{course.rating}</b><small>({course.students})</small></span></div>
+        <Link href={`/academy/course/${course.slug}`} className="academy-latest-title-link" tabIndex={duplicate ? -1 : undefined}><h3>{course.title}</h3></Link>
+        <div className="academy-latest-teacher"><span className="academy-latest-avatar">{course.avatar}</span><span>{course.teacher}</span><span className="academy-latest-level">{course.level}</span></div>
+        <div className="academy-latest-facts"><span><i>▤</i>{course.lessons}</span><span><i>◷</i>{course.duration}</span><AcademyCourseActions courseId={course.slug} initialLikes={Number(course.students.replace(/\D/g, "")) % 100 + 38} compact /></div>
+        <div className="academy-latest-footer"><div className="academy-latest-price">{course.oldPrice && <del>{course.oldPrice} تومان</del>}<strong>{course.accessKey === "free" ? "رایگان" : <>{course.price}<small>تومان</small></>}</strong></div><Link href={`/academy/course/${course.slug}`} className="academy-latest-cta" tabIndex={duplicate ? -1 : undefined}>مشاهده دوره <span>←</span></Link></div>
+      </div>
+    </article>
+  );
+}
+
+export default function AcademyLatestCoursesCarousel({ courses }: { courses: Course[] }) {
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef({ active: false, moved: false, pointerId: -1, x: 0, scrollLeft: 0 });
+  const [dragging, setDragging] = useState(false);
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    dragRef.current = { active: true, moved: false, pointerId: event.pointerId, x: event.clientX, scrollLeft: viewport.scrollLeft };
+    setDragging(true);
+    viewport.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const viewport = viewportRef.current;
+    if (!drag.active || !viewport || drag.pointerId !== event.pointerId) return;
+    if (Math.abs(event.clientX - drag.x) > 5) drag.moved = true;
+    viewport.scrollLeft = drag.scrollLeft - (event.clientX - drag.x);
+  };
+  const stopDragging = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (dragRef.current.pointerId !== event.pointerId) return;
+    dragRef.current.active = false;
+    setDragging(false);
+    if (viewportRef.current?.hasPointerCapture(event.pointerId)) viewportRef.current.releasePointerCapture(event.pointerId);
+  };
+
+  return (
+    <div ref={viewportRef} className={`academy-latest-viewport mt-10${dragging ? " is-dragging" : ""}`}
+      onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={stopDragging}
+      onPointerCancel={stopDragging}
+      onClickCapture={event => { if (dragRef.current.moved) { event.preventDefault(); event.stopPropagation(); dragRef.current.moved = false; } }}
+      onLostPointerCapture={() => { dragRef.current.active = false; setDragging(false); }}
+      role="region" aria-label="اسلایدر آخرین دوره‌های آموزشی" tabIndex={0}>
+      <div className="academy-latest-track">
+        {courses.map((course, index) => <CourseCard key={course.slug} course={course} index={index}/>)}
+        {courses.map((course, index) => <CourseCard key={`duplicate-${course.slug}`} course={course} index={index} duplicate/>)}
+      </div>
+    </div>
+  );
+}
