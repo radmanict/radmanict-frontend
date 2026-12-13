@@ -2582,3 +2582,34 @@
 @media(max-width:900px){.academy-learning-shell{grid-template-columns:1fr;gap:35px}.academy-learning-intro>p:not(.academy-learning-eyebrow){max-width:620px}.academy-learning-index{display:none}}
 @media(max-width:600px){.academy-learning-section{padding:62px 17px}.academy-learning-options{grid-template-columns:1fr}.academy-learning-card{min-height:340px;padding:22px}.academy-learning-card-body{margin-top:34px}.academy-learning-intro h2{font-size:42px}}
 @media(prefers-reduced-motion:reduce){.academy-learning-card,.academy-learning-card:before,.academy-learning-card:after,.academy-learning-card-bottom i{transition:none}}
+
+
+/* Learning formats: distinct light and dark palettes */
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-section{background:#edf3f2;color:#193044}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-section:before{background:radial-gradient(ellipse at 82% 18%,rgba(17,151,151,.14),transparent 34%),radial-gradient(ellipse at 12% 90%,rgba(201,160,103,.16),transparent 32%),linear-gradient(115deg,#f5f7f3,#e7f0ef 58%,#f3eee5)}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-section:after{opacity:.22;background-image:linear-gradient(rgba(31,66,79,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(31,66,79,.09) 1px,transparent 1px)}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-eyebrow{color:#087f83}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-eyebrow span{background:#b88a4c;box-shadow:0 0 14px rgba(184,138,76,.35)}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-intro h2{color:#193044}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-intro h2 em{color:#078b8b}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-intro>p:not(.academy-learning-eyebrow){color:#647780}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-note>span{border-color:#b88a4c80;color:#9a713b}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-note b{color:#244657}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-note small{color:#788b91}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-index{color:#8a9b9b}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card{border-color:rgba(38,75,84,.14);background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(235,244,241,.88) 72%);box-shadow:0 18px 48px rgba(31,66,79,.09)}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card:before{border-color:rgba(8,139,139,.16);box-shadow:0 0 0 24px rgba(8,139,139,.035),0 0 0 50px rgba(8,139,139,.025)}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card:after{background:linear-gradient(90deg,transparent,#078b8b,#b88a4c)}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card:hover{border-color:rgba(8,139,139,.42);box-shadow:0 26px 62px rgba(31,66,79,.16)}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card-number{color:rgba(25,65,75,.055)}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-symbol{border-color:rgba(8,139,139,.22);background:rgba(8,139,139,.08);color:#087f83;box-shadow:inset 0 0 22px rgba(8,139,139,.04)}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-video .academy-learning-symbol{border-color:rgba(184,138,76,.3);background:rgba(184,138,76,.1);color:#98703b}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card-top>span:last-child{color:#71878d}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card-top i{color:#a67b42}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card-body>b{color:#193044}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card-body>small{color:#087f83}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-video .academy-learning-card-body>small{color:#9a713b}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card-body>span{color:#687c83}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card-bottom{border-color:rgba(38,75,84,.14);color:#284b59}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card-bottom i{border-color:rgba(8,139,139,.28);color:#087f83}
+.academy-root:not([data-academy-theme="dark"]) .academy-learning-card:hover .academy-learning-card-bottom i{background:rgba(8,139,139,.08)}
