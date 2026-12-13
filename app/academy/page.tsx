@@ -89,6 +89,32 @@ export default function AcademyHomePage() {
         </div>
       </section>
 
+
+      {/* RADMAN ACADEMY — featured instructors showcase */}
+      <section className="academy-instructors-section" aria-labelledby="academy-instructors-title">
+        <div className="academy-instructors-shell">
+          <div className="academy-instructors-heading">
+            <div><p className="academy-overline">MEET THE MINDS BEHIND THE SKILLS</p><h2 id="academy-instructors-title">اساتید <span>رادمان</span></h2><p>یادگیری از تجربه کسانی که دانش را در پروژه‌های واقعی به مهارت تبدیل کرده‌اند.</p></div>
+            <Link href="/academy/instructors" className="academy-instructors-all">آشنایی با همه مدرس‌ها <span>↗</span></Link>
+          </div>
+          <div className="academy-instructors-grid">
+            <article className="academy-instructor-card instructor-card-lead">
+              <Link href="/academy/instructors/sara-ahmadi" className="academy-instructor-photo" aria-label="صفحه شخصی سارا احمدی"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=88" alt="تصویر نمونه مدرس سارا احمدی" loading="lazy"/><span className="academy-instructor-photo-index">01 / INSTRUCTOR</span><span className="academy-instructor-photo-arrow">↗</span></Link>
+              <div className="academy-instructor-info"><span className="academy-instructor-role">LEAD INSTRUCTOR</span><h3>سارا احمدی</h3><p>هوش مصنوعی و علم داده</p><div className="academy-instructor-tags"><span>یادگیری ماشین</span><span>تحلیل داده</span></div><Link href="/academy/instructors/sara-ahmadi" className="academy-instructor-profile">مشاهده صفحه شخصی مدرس <span>←</span></Link></div>
+            </article>
+            <article className="academy-instructor-card">
+              <Link href="/academy/instructors/mehrdad-karimi" className="academy-instructor-photo" aria-label="صفحه شخصی مهرداد کریمی"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=88" alt="تصویر نمونه مدرس مهرداد کریمی" loading="lazy"/><span className="academy-instructor-photo-index">02 / INSTRUCTOR</span><span className="academy-instructor-photo-arrow">↗</span></Link>
+              <div className="academy-instructor-info"><span className="academy-instructor-role">TECHNOLOGY & DEVELOPMENT</span><h3>مهرداد کریمی</h3><p>برنامه‌نویسی و توسعه نرم‌افزار</p><div className="academy-instructor-tags"><span>Laravel</span><span>طراحی API</span></div><Link href="/academy/instructors/mehrdad-karimi" className="academy-instructor-profile">مشاهده صفحه شخصی مدرس <span>←</span></Link></div>
+            </article>
+            <article className="academy-instructor-card">
+              <Link href="/academy/instructors/nima-rahimi" className="academy-instructor-photo" aria-label="صفحه شخصی نیما رحیمی"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=88" alt="تصویر نمونه مدرس نیما رحیمی" loading="lazy"/><span className="academy-instructor-photo-index">03 / INSTRUCTOR</span><span className="academy-instructor-photo-arrow">↗</span></Link>
+              <div className="academy-instructor-info"><span className="academy-instructor-role">INFRASTRUCTURE EXPERT</span><h3>نیما رحیمی</h3><p>شبکه و زیرساخت سازمانی</p><div className="academy-instructor-tags"><span>مهندسی شبکه</span><span>امنیت</span></div><Link href="/academy/instructors/nima-rahimi" className="academy-instructor-profile">مشاهده صفحه شخصی مدرس <span>←</span></Link></div>
+            </article>
+          </div>
+          <div className="academy-instructors-foot"><span>RADMAN ACADEMY <i/> KNOWLEDGE. EXPERIENCE. IMPACT.</span><span>مدرس‌های نمونه · اطلاعات نمایشی</span></div>
+        </div>
+      </section>
+
       <section className="academy-instructor-section">
         <div className="mx-auto grid max-w-[1320px] items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1fr_auto] lg:py-20">
           <div><p className="academy-overline">BECOME AN INSTRUCTOR</p><h2 className="mt-4 text-3xl font-black leading-[1.6] text-[#F7F7F4] sm:text-4xl">تجربه‌ات را به <span className="text-[#D9B783]">دانش ماندگار</span> تبدیل کن.</h2><p className="mt-4 max-w-2xl text-sm leading-8 text-white/60">اگر در حوزه تخصصی خود تجربه و مهارت دارید، برای تدریس در آکادمی رادمان درخواست بدهید. پس از بررسی و تأیید، مسیر طراحی و انتشار دوره در اختیارتان قرار می‌گیرد.</p></div>
