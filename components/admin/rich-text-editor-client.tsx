@@ -1,6 +1,7 @@
 "use client";
 
 import { CKEditor } from "@ckeditor/ckeditor5-react";
+import type { CSSProperties } from "react";
 import {
   Alignment,
   BlockQuote,
@@ -18,7 +19,6 @@ import {
   ClassicEditor,
 } from "ckeditor5";
 
-import "ckeditor5/ckeditor5.css";
 
 export default function RichTextEditorClient({
   value,
@@ -32,7 +32,7 @@ export default function RichTextEditorClient({
   placeholder?: string;
 }) {
   return (
-    <div className="radman-rich-editor" style={{ "--radman-editor-min-height": `${minHeight}px` } as React.CSSProperties}>
+    <div className="radman-rich-editor" style={{ "--radman-editor-min-height": `${minHeight}px` } as CSSProperties}>
       <CKEditor
         editor={ClassicEditor}
         data={value || ""}
