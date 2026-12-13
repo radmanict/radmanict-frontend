@@ -272,7 +272,7 @@ export type AcademyCourse = {
 };
 export type AcademyCourseDraft = Omit<AcademyCourse,"id"|"lesson_count"|"category"|"instructor"|"created_at"|"updated_at"> & {chapters:AcademyChapter[]};
 export type AcademyPageContent = {
- hero:{eyebrow:string;title:string;description:string;primary_label:string;primary_href:string;secondary_label:string;secondary_href:string};
+ hero:{eyebrow:string;title:string;description:string;image:string;image_alt:string;primary_label:string;primary_href:string;secondary_label:string;secondary_href:string};
  why_academy:{eyebrow:string;title:string;description:string;items:{title:string;description:string}[]};
  learning_formats:{key:string;title:string;description:string;href:string;enabled:boolean}[];
  sections:{categories:boolean;courses:boolean;instructors:boolean;why_academy:boolean;learning_formats:boolean};
