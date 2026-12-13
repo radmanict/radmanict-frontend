@@ -3,8 +3,8 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 type Lesson={id?:number;title:string;description?:string;video_url?:string|null;duration_seconds?:number;is_preview?:boolean;is_published?:boolean};
 type Chapter=string|{id?:number;title:string;description?:string;lessons?:Lesson[]};
-export default function AcademyProtectedCurriculum({courseSlug,accessType,initialChapters}:{courseSlug:string;accessType:string;initialChapters:Chapter[]}){
- const [chapters,setChapters]=useState<Chapter[]>(initialChapters||[]);
+export default function AcademyProtectedCurriculum({courseSlug,accessType,initialChapters}:{courseSlug:string;accessType:string;initialChapters:readonly Chapter[]}){
+ const [chapters,setChapters]=useState<Chapter[]>([...(initialChapters||[])]);
  const [state,setState]=useState<"locked"|"ready"|"error">("locked");
  useEffect(()=>{const token=localStorage.getItem("radman_academy_token");if(!token){setState("locked");return;}const api=(process.env.NEXT_PUBLIC_API_URL||"http://localhost:8000").replace(/\/$/,"");fetch(api+"/api/v1/academy/"+encodeURIComponent(courseSlug)+"/content",{headers:{Accept:"application/json",Authorization:"Bearer "+token},cache:"no-store"}).then(async response=>{const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload?.message||"دسترسی تأیید نشد");setChapters(payload.data||[]);setState("ready");}).catch(()=>setState("error"));},[courseSlug]);
  return <div className="space-y-4" dir="rtl">
