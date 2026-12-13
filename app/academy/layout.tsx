@@ -35,11 +35,11 @@ export default function AcademyLayout({ children }: Readonly<{ children: React.R
           </nav>
           <div className="flex shrink-0 items-center gap-2">
             <AcademyPreferences />
-            <Link href="/academy/membership" className="academy-login-link inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-extrabold" aria-label="ورود">
+            <Link href="/academy/membership?mode=login" className="academy-login-link inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-extrabold" aria-label="ورود">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3m9-8h6a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-6"/></svg>
               <span>ورود</span>
             </Link>
-            <Link href="/academy/membership" className="academy-register-link inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold" aria-label="ثبت نام">
+            <Link href="/academy/membership?mode=register" className="academy-register-link inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-extrabold" aria-label="ثبت نام">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm10-3v6m-3-3h6"/></svg>
               <span>ثبت نام</span>
               <span className="academy-register-arrow" aria-hidden="true">↗</span>
