@@ -32,8 +32,42 @@ type CourseSlug = keyof typeof courses;
 
 export default async function AcademyCoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  if (!(slug in courses)) notFound();
-  const course = courses[slug as CourseSlug];
+  const fallbackCourse = slug in courses ? courses[slug as CourseSlug] : null;
+  const academyApi = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+  let apiCourse: any = null;
+  try {
+    const response = await fetch(`${academyApi}/api/v1/academy/${encodeURIComponent(slug)}`, { cache: "no-store", headers: { Accept: "application/json" } });
+    if (response.ok) { const payload = await response.json(); apiCourse = payload.data; }
+  } catch { /* Keep the local demo course as a safe fallback. */ }
+  if (!apiCourse && !fallbackCourse) notFound();
+  const course: any = apiCourse ? {
+    title: apiCourse.title,
+    category: apiCourse.category?.name || "آکادمی رادمان",
+    teacher: apiCourse.instructor?.name || "تیم آموزشی رادمان",
+    teacherAvatar: apiCourse.instructor?.avatar || null,
+    teacherTitle: apiCourse.instructor?.title || "",
+    level: apiCourse.level || "تخصصی",
+    lessons: `${apiCourse.lesson_count || 0} جلسه`,
+    duration: `${Math.floor((apiCourse.duration_minutes || 0) / 60)} ساعت`,
+    price: apiCourse.access_type === "free" ? "رایگان" : Number(apiCourse.price || 0).toLocaleString("fa-IR"),
+    oldPrice: apiCourse.old_price ? Number(apiCourse.old_price).toLocaleString("fa-IR") : "",
+    rating: "—", students: "۰", badge: apiCourse.is_featured ? "منتخب" : "آموزشی",
+    production: apiCourse.production_status === "recording" ? "در حال ضبط" : apiCourse.production_status === "preregistration" ? "پیش‌ثبت‌نام" : "تکمیل ضبط",
+    productionKey: apiCourse.production_status,
+    access: apiCourse.access_type === "free" ? "رایگان" : "ویژه",
+    accessKey: apiCourse.access_type,
+    cover: "cover-custom",
+    coverImage: apiCourse.cover_image || "",
+    intro: apiCourse.excerpt || (apiCourse.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(),
+    outcomes: apiCourse.learning_outcomes || [],
+    chapters: (apiCourse.chapters || []).map((chapter: any) => ({...chapter, lessons: chapter.lessons || []})),
+    type: apiCourse.type,
+    scheduleDetails: apiCourse.schedule_details,
+    startsAt: apiCourse.starts_at,
+    endsAt: apiCourse.ends_at,
+    capacity: apiCourse.capacity,
+    meetingUrl: apiCourse.meeting_url
+  } : fallbackCourse;
 
   return (
     <div className="academy-course-detail-page bg-[#F7F7F4]">
@@ -44,6 +78,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
           <div className="min-w-0">
             <div className={`course-hero relative flex min-h-[340px] items-end overflow-hidden rounded-[26px] p-7 sm:min-h-[430px] sm:p-10 ${course.cover}`}>
+              {course.coverImage && <img src={course.coverImage} alt={course.title} className="absolute inset-0 h-full w-full object-cover"/>}
               <div className="course-hero-shade absolute inset-0"/>
               <div className="course-hero-art" aria-hidden="true">
                 <div className="course-hero-orbit course-hero-orbit-one"/>
@@ -62,15 +97,16 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
             </div>
 
             <div className="course-meta-strip mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#171918]/[.07] bg-white p-4 sm:px-6">
-              <div className="course-instructor flex items-center gap-3"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#EAE5DC] font-black text-[#9B6A2D]">ر</span><div><p className="text-[9px] text-[#929A95]">مدرس دوره</p><p className="mt-1 text-xs font-extrabold text-[#303835]">{course.teacher}</p></div></div>
+              <div className="course-instructor flex items-center gap-3">{course.teacherAvatar?<img src={course.teacherAvatar} alt={course.teacher} className="h-11 w-11 rounded-full object-cover"/>:<span className="grid h-11 w-11 place-items-center rounded-full bg-[#EAE5DC] font-black text-[#9B6A2D]">{course.teacher.slice(0,1)}</span>}<div><p className="text-[9px] text-[#929A95]">مدرس دوره</p><p className="mt-1 text-xs font-extrabold text-[#303835]">{course.teacher}</p></div></div>
               <div className="course-meta-stats flex items-center gap-4 text-[10px] text-[#737D78]">
                 <span className="course-meta-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><b className="text-[#9B6A2D]">{course.rating}</b></span>
                 <span className="course-meta-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 20c.4-3.2 2.2-5 5.5-5s5.1 1.8 5.5 5M16 5.5a3 3 0 0 1 0 5.8M17 15c2.2.5 3.4 2.1 3.6 4.5"/></svg>{course.students} دانشجو</span>
-                <span className="course-meta-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg>{course.level}</span>
+                <span className="course-meta-stat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-7"/></svg>{course.level}</span><span className="course-meta-stat">{course.type==="online"?"کلاس آنلاین":course.type==="video"?"دوره ویدیویی":""}</span>
               </div>
             </div>
 
             <nav className="academy-detail-tabs mt-7" aria-label="بخش‌های دوره"><a href="#course-description">توضیحات دوره</a><a href="#course-guarantee">ضمانت و پشتیبانی</a><a href="#course-curriculum">جلسات دوره</a><a href="#course-reviews">دیدگاه و پرسش</a></nav>
+            {course.type==="online"&&<section className="academy-detail-panel mt-5"><p className="academy-overline">LIVE CLASS DETAILS</p><h2 className="mt-3 text-xl font-black text-[#202624]">برنامه برگزاری کلاس آنلاین</h2><p className="mt-3 text-sm leading-8 text-[#68716F]">{course.scheduleDetails||"جزئیات زمان‌بندی کلاس به‌زودی اعلام می‌شود."}</p><div className="mt-4 grid gap-3 sm:grid-cols-2 text-xs text-[#68716F]">{course.startsAt&&<p>شروع: {new Date(course.startsAt).toLocaleString("fa-IR")}</p>}{course.endsAt&&<p>پایان: {new Date(course.endsAt).toLocaleString("fa-IR")}</p>}{course.capacity&&<p>ظرفیت: {course.capacity} نفر</p>}</div></section>}
             <section id="course-description" className="academy-detail-panel mt-6">
               <p className="academy-overline">ABOUT THIS COURSE</p><h2 className="mt-3 text-xl font-black text-[#202624]">در این دوره چه چیزی یاد می‌گیرید؟</h2>
               <p className="mt-4 text-sm leading-9 text-[#68716F]">{course.intro}</p>
@@ -138,9 +174,9 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
               <section className="course-sidebar-card course-sidebar-teacher">
                 <span className="course-sidebar-card-kicker">YOUR COURSE INSTRUCTOR</span>
                 <div className="course-sidebar-teacher-row">
-                  <span className="course-sidebar-teacher-avatar" aria-hidden="true">ر</span>
+                  {course.teacherAvatar?<img src={course.teacherAvatar} alt={course.teacher} className="course-sidebar-teacher-avatar rounded-full object-cover"/>:<span className="course-sidebar-teacher-avatar" aria-hidden="true">{course.teacher.slice(0,1)}</span>}
                   <div className="course-teacher-details">
-                    <span className="course-teacher-meta"><small>مدرس / تیم آموزشی</small></span>
+                    <span className="course-teacher-meta"><small>{course.teacherTitle||"مدرس / تیم آموزشی"}</small></span>
                     <h3>{course.teacher}</h3>
                     <span className="course-teacher-academy">آکادمی رادمان</span>
                   </div>
