@@ -23,7 +23,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [loading, setLoading] = useState(!isLogin);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [contentOpen, setContentOpen] = useState(pathname.startsWith("/admin/content"));
-  const [pagesOpen, setPagesOpen] = useState(pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions"));\n  const [academyOpen, setAcademyOpen] = useState(pathname.startsWith("/admin/academy"));
+  const [pagesOpen, setPagesOpen] = useState(pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions"));
+  const [academyOpen, setAcademyOpen] = useState(pathname.startsWith("/admin/academy"));
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
@@ -53,7 +54,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }
 
   const pageTitle = pathname === "/admin" ? "نمای کلی" :
-    pathname.startsWith("/admin/academy") ? "مدیریت آکادمی" :\n    pathname.startsWith("/admin/blog") ? "مدیریت وبلاگ" :
+    pathname.startsWith("/admin/academy") ? "مدیریت آکادمی" :
+    pathname.startsWith("/admin/blog") ? "مدیریت وبلاگ" :
     pathname.startsWith("/admin/content") ? "محتوای وب‌سایت" :
     pathname.startsWith("/admin/services") ? "حوزه‌های تخصصی" :
     pathname.startsWith("/admin/solutions") ? "راهکارهای سازمانی" :
