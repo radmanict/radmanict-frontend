@@ -314,3 +314,7 @@
 [data-admin-ui] .radman-admin-sidebar .radman-admin-subnav-link.is-active .radman-admin-subnav-marker {
   background: #8ee4e8; box-shadow: 0 0 0 3px rgba(102,211,217,.12);
 }
+
+/* Gradient actions use white labels; the Radman gold CTA remains dark for contrast. */
+[data-admin-ui] .radman-admin-content button[class*="bg-gradient-to-"] { color: #fff !important; }
+[data-admin-ui] .radman-admin-content button[class*="from-[#E8CD79]"] { color: #172638 !important; }
