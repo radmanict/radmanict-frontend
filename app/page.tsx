@@ -145,7 +145,73 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="about" className="relative border-y border-white/[.07] bg-[#0d1b2a] py-24 lg:py-28"><div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:px-10"><div><p className="mb-4 text-[11px] font-semibold tracking-[.3em] text-[#D4AF37]" dir="ltr">ABOUT RADMAN</p><h2 className="text-3xl font-bold leading-[1.7] sm:text-4xl">نگاه مهندسی،<br /><span className="text-[#D4AF37]">راهکار ماندگار.</span></h2><p className="mt-6 max-w-xl text-sm leading-9 text-white/50">در رادمان، فناوری فقط مجموعه‌ای از ابزارها نیست؛ بستری برای تصمیم‌گیری بهتر، عملکرد پایدارتر و خلق ارزش واقعی است. ما با ترکیب دانش فنی، شناخت نیاز سازمان و اجرای منظم، راهکارهایی متناسب با امروز و آماده برای فردا ارائه می‌کنیم.</p><a href="#contact" className="mt-7 inline-flex items-center gap-3 text-sm font-semibold text-[#D4AF37]">همکاری با رادمان <span>←</span></a></div><div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{["تحلیل و طراحی زیرساخت","پیاده‌سازی شبکه‌های امن","توسعه سامانه‌های اختصاصی","پشتیبانی و نگهداری مستمر"].map((item,i)=><div key={item} className="flex min-h-32 flex-col justify-between rounded-xl border border-white/[.08] bg-white/[.025] p-6"><span className="text-xs text-[#D4AF37]/70">0{i+1}</span><span className="text-sm font-semibold text-white/80">{item}</span></div>)}</div></div></section>
+      <section id="about" dir={english ? "ltr" : "rtl"} className="relative isolate overflow-hidden border-y border-white/[.07] bg-[#0a1524] py-24 sm:py-28 lg:py-36">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.16]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.12) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.12) 1px, transparent 1px)",backgroundSize:"56px 56px"}} />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-48 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full bg-[#1B50B2]/15 blur-[110px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#F80C1A]/[.07] blur-[100px]" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[.95fr_1.05fr] lg:gap-20 lg:px-10">
+          <div className="relative mx-auto w-full max-w-[540px] lg:order-1">
+            <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-white/10 bg-[#0e1d30]/80 shadow-[0_35px_100px_rgba(0,0,0,.32)]">
+              <div aria-hidden="true" className="absolute inset-0" style={{background:"radial-gradient(circle at 50% 48%, rgba(27,80,178,.22), transparent 48%),linear-gradient(145deg,rgba(255,255,255,.035),transparent 55%)"}} />
+              <svg viewBox="0 0 520 520" className="absolute inset-0 h-full w-full" fill="none" aria-hidden="true">
+                <defs><linearGradient id="aboutOrbit" x1="70" y1="70" x2="450" y2="450"><stop stopColor="#00D4FF" stopOpacity=".75"/><stop offset="1" stopColor="#D4AF37" stopOpacity=".2"/></linearGradient><linearGradient id="aboutCore" x1="190" y1="170" x2="330" y2="350"><stop stopColor="#1B50B2"/><stop offset="1" stopColor="#342855"/></linearGradient><filter id="aboutGlow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+                <circle cx="260" cy="260" r="190" stroke="url(#aboutOrbit)" strokeOpacity=".3" strokeDasharray="2 9"/>
+                <circle cx="260" cy="260" r="150" stroke="#9CA3AF" strokeOpacity=".18"/>
+                <circle cx="260" cy="260" r="112" stroke="#00D4FF" strokeOpacity=".28" strokeDasharray="5 8"/>
+                <path d="M260 70V450M70 260H450M126 126L394 394M394 126L126 394" stroke="#94A3B8" strokeOpacity=".12"/>
+                <path d="M260 110C343 110 410 177 410 260C410 343 343 410 260 410C177 410 110 343 110 260" stroke="#D4AF37" strokeOpacity=".55" strokeWidth="1.5" strokeLinecap="round" strokeDasharray="3 8"/>
+                <path d="M260 110C343 110 410 177 410 260" stroke="#00D4FF" strokeWidth="2" strokeLinecap="round"/>
+                <circle cx="260" cy="110" r="5" fill="#00D4FF"/><circle cx="410" cy="260" r="5" fill="#D4AF37"/><circle cx="110" cy="260" r="5" fill="#F80C1A"/>
+                <circle cx="260" cy="260" r="83" fill="#00D4FF" fillOpacity=".12" filter="url(#aboutGlow)"/>
+                <circle cx="260" cy="260" r="72" fill="url(#aboutCore)" stroke="#00D4FF" strokeOpacity=".45"/>
+                <circle cx="260" cy="260" r="59" stroke="white" strokeOpacity=".13"/>
+                <path d="M229 299V220L260 275L291 220V299" stroke="#F8FAFC" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M215 320H305" stroke="#D4AF37" strokeWidth="2" strokeLinecap="round"/>
+                <g fill="#E2E8F0" fillOpacity=".65"><circle cx="160" cy="160" r="2"/><circle cx="360" cy="160" r="2"/><circle cx="160" cy="360" r="2"/><circle cx="360" cy="360" r="2"/></g>
+                <path d="M92 174L142 174L158 158M362 362L378 346L428 346" stroke="#00D4FF" strokeOpacity=".6" strokeWidth="1.5"/>
+                <circle cx="92" cy="174" r="3" fill="#00D4FF"/><circle cx="428" cy="346" r="3" fill="#00D4FF"/>
+              </svg>
+              <div className="absolute left-5 top-5 rounded-full border border-white/10 bg-[#081321]/80 px-3 py-2 text-[9px] font-semibold tracking-[.25em] text-cyan-100/70" dir="ltr">RADMAN / EST. 2020</div>
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4">
+                <div><p className="text-[9px] tracking-[.25em] text-[#D4AF37]" dir="ltr">{english ? "ENGINEERED FOR WHAT'S NEXT" : "ENGINEERED FOR WHAT'S NEXT"}</p><p className="mt-2 text-sm font-semibold text-white/80">{english ? "Clarity. Reliability. Progress." : "شفافیت؛ اتکا؛ پیشرفت."}</p></div>
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cyan-300/25 text-lg text-cyan-200">↗</span>
+              </div>
+            </div>
+            <div className="absolute -bottom-5 -right-4 hidden rounded-2xl border border-[#D4AF37]/25 bg-[#111f30] px-5 py-4 shadow-2xl sm:block">
+              <span className="block text-[9px] tracking-[.2em] text-[#D4AF37]" dir="ltr">OUR MINDSET</span><span className="mt-1 block text-xs font-semibold text-white/80">{english ? "Built around your mission" : "طراحی‌شده پیرامون مأموریت شما"}</span>
+            </div>
+          </div>
+          <div className="relative lg:order-2">
+            <div className="mb-7 flex items-center gap-4"><span className="h-px w-10 bg-[#D4AF37]"/><p className="text-[10px] font-bold tracking-[.32em] text-[#D4AF37]" dir="ltr">ABOUT RADMAN</p><span className="text-[10px] tracking-[.18em] text-white/25" dir="ltr">01 — WHO WE ARE</span></div>
+            <h2 className="max-w-2xl text-4xl font-black leading-[1.45] tracking-tight text-white sm:text-5xl lg:text-[3.55rem]">
+              {english ? <>Technology with<br/><span className="bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">purpose. Impact that lasts.</span></> : <>فناوری با هدف،<br/><span className="bg-gradient-to-l from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">اثری ماندگار.</span></>}
+            </h2>
+            <p className="mt-7 max-w-2xl text-sm leading-[2.35] text-slate-300/75 sm:text-base">
+              {english ? "Radman Iranian Technology Development brings strategy, engineering and execution together. We help organizations turn complex technology needs into dependable digital capabilities — from infrastructure and secure networks to intelligent systems and custom software." : "شرکت توسعه فناوری رادمان ایرانیان، نگاه راهبردی را با مهندسی دقیق و اجرای مسئولانه پیوند می‌دهد. ما به سازمان‌ها کمک می‌کنیم نیازهای پیچیده فناوری را به توانمندی‌های دیجیتال قابل اتکا تبدیل کنند؛ از زیرساخت و شبکه‌های امن تا سامانه‌های هوشمند و نرم‌افزارهای اختصاصی."}
+            </p>
+            <div className="mt-9 grid gap-3 sm:grid-cols-2">
+              {(english ? [
+                ["01","Understand","We begin with your goals, constraints and real operating context."],
+                ["02","Architect","We shape a secure, scalable solution around the actual problem."],
+                ["03","Deliver","We turn the design into a documented, dependable outcome."],
+                ["04","Evolve","We stay alongside you as needs grow and technology changes."]
+              ] : [
+                ["01","شناخت دقیق","با اهداف، محدودیت‌ها و واقعیت‌های عملیاتی سازمان آغاز می‌کنیم."],
+                ["02","طراحی هوشمندانه","راهکاری امن و توسعه‌پذیر متناسب با مسئله طراحی می‌کنیم."],
+                ["03","اجرای مهندسی","طرح را به نتیجه‌ای مستند، پایدار و قابل اتکا تبدیل می‌کنیم."],
+                ["04","همراهی مستمر","هم‌زمان با رشد نیازها و تغییر فناوری، کنار شما می‌مانیم."]
+              ]).map(([number,title,description]) => <article key={number} className="group relative overflow-hidden rounded-2xl border border-white/[.09] bg-white/[.025] p-5 transition duration-500 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-white/[.045]">
+                <div className="mb-5 flex items-center justify-between"><span className="text-[10px] font-bold tracking-[.2em] text-[#D4AF37]" dir="ltr">{number} / 04</span><span className="h-px w-9 bg-white/15 transition-all duration-500 group-hover:w-16 group-hover:bg-cyan-300/70"/></div>
+                <h3 className="text-sm font-bold text-white">{title}</h3><p className="mt-2 text-xs leading-7 text-slate-400">{description}</p>
+              </article>)}
+            </div>
+            <div className="mt-9 flex flex-wrap items-center gap-6">
+              <a href="#contact" className="group inline-flex items-center gap-4 rounded-full bg-[#D4AF37] px-6 py-3.5 text-xs font-extrabold text-[#101820] shadow-[0_12px_35px_rgba(212,175,55,.16)] transition duration-500 hover:-translate-y-1 hover:bg-[#efd477]">{english ? "Start a conversation" : "شروع یک گفت‌وگوی تخصصی"}<span className="text-base transition-transform duration-300 group-hover:-translate-x-1">↖</span></a>
+              <span className="text-[10px] tracking-[.16em] text-white/35" dir="ltr">{english ? "STRATEGY  /  ENGINEERING  /  PARTNERSHIP" : "STRATEGY  /  ENGINEERING  /  PARTNERSHIP"}</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="process" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-28"><div className="mb-12"><p className="mb-4 text-[11px] font-semibold tracking-[.3em] text-[#D4AF37]" dir="ltr">HOW WE WORK</p><h2 className="text-3xl font-bold sm:text-4xl">از ایده تا <span className="text-white/35">نتیجه</span></h2></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{steps.map(([n,t,d])=><div key={n} className="border-t border-[#D4AF37]/30 py-6"><span className="text-xs text-[#D4AF37]" dir="ltr">{n}</span><h3 className="mt-7 text-lg font-bold">{t}</h3><p className="mt-3 text-sm leading-7 text-white/40">{d}</p></div>)}</div></section>
 
