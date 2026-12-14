@@ -25,10 +25,12 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [contentOpen, setContentOpen] = useState(pathname.startsWith("/admin/content"));
   const [pagesOpen, setPagesOpen] = useState(pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions"));
   const [academyOpen, setAcademyOpen] = useState(pathname.startsWith("/admin/academy"));
+  const [blogOpen, setBlogOpen] = useState(pathname.startsWith("/admin/blog"));
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
     if (pathname.startsWith("/admin/academy")) setAcademyOpen(true);
+    if (pathname.startsWith("/admin/blog")) setBlogOpen(true);
   }, [pathname]);
 
   useEffect(() => {
@@ -110,10 +112,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <Link href="/admin/academy/courses" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/academy/courses") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">03</span><span>مدیریت دوره‌ها</span></Link>
               <Link href="/admin/academy/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">04</span><span>دسته‌بندی و اساتید</span></Link>
             </div>}
-            <Link href="/admin/blog" onClick={() => setMobileOpen(false)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/blog") ? "is-active" : ""}`}>
-              <span className="radman-admin-nav-icon">✎</span><span>وبلاگ و مقالات</span>
-            </Link>
-            {pathname.startsWith("/admin/blog") && <div className="radman-admin-subnav">
+            <button type="button" aria-expanded={blogOpen} onClick={() => setBlogOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/blog") ? "is-active" : ""}`}>
+              <span className="radman-admin-nav-icon">✎</span><span>وبلاگ و مقالات</span><span className={`radman-admin-chevron ${blogOpen ? "is-open" : ""}`}>⌄</span>
+            </button>
+            {blogOpen && <div className="radman-admin-subnav">
               <Link href="/admin/blog" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname === "/admin/blog" ? "is-active" : ""}`}><span className="radman-admin-subnav-number">01</span><span>فهرست مقاله‌ها</span></Link>
               <Link href="/admin/blog/new" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/new") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">02</span><span>ایجاد مقاله</span></Link>
               <Link href="/admin/blog/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">03</span><span>دسته‌بندی و تگ‌ها</span></Link>
