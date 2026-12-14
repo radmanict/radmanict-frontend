@@ -306,7 +306,7 @@ export default async function Home() {
                   {english ? homepageSections.contact.button_en : homepageSections.contact.button_fa}
                   <span className="text-lg transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
                 </a>
-                <a href="mailto:info@radmanict.ir" className="text-xs tracking-[.08em] text-white/45 transition hover:text-cyan-200" dir="ltr"{homepageSections.contact.email}</a>
+                <a href="mailto:info@radmanict.ir" className="text-xs tracking-[.08em] text-white/45 transition hover:text-cyan-200" dir="ltr">{homepageSections.contact.email}</a>
                 <span className="text-[9px] tracking-[.25em] text-white/20" dir="ltr">RADMAN ICT  /  LET&apos;S MOVE FORWARD</span>
               </div>
             </div>
