@@ -105,7 +105,7 @@ export default function RichTextEditorClient({
             FindAndReplace, RemoveFormat, SelectAll, ShowBlocks, SourceEditing,
             SpecialCharacters, SpecialCharactersEssentials, PasteFromOffice,
             Image, ImageCaption, ImageInsert, ImageResize, ImageStyle, ImageToolbar,
-            MediaEmbed, HtmlEmbed, Table, TableCaption, TableCellProperties,
+            MediaEmbed, Table, TableCaption, TableCellProperties,
             TableProperties, TableToolbar, Undo, WordCount,
           ],
           toolbar: {
