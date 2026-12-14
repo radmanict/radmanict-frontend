@@ -16,7 +16,41 @@ const steps = [
   ["04", "پشتیبانی", "همراهی برای پایداری و توسعه مستمر"],
 ];
 
-export default function Home() {
+type PublicBlogPost = {
+  id: number;
+  title: string;
+  slug: string;
+  excerpt: string | null;
+  cover_image: string | null;
+  cover_alt: string | null;
+  reading_minutes: number;
+  published_at: string | null;
+  created_at: string;
+  author?: { id: number; name: string } | null;
+  categories?: { id: number; name: string; slug: string }[];
+};
+
+async function getLatestBlogPosts(): Promise<PublicBlogPost[]> {
+  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+  try {
+    const response = await fetch(apiUrl + "/api/v1/blog?per_page=4", { cache: "no-store" });
+    if (!response.ok) return [];
+    const payload = await response.json();
+    return Array.isArray(payload?.data) ? payload.data.slice(0, 4) : [];
+  } catch {
+    return [];
+  }
+}
+
+function formatBlogDate(value: string | null | undefined) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "short", day: "numeric" }).format(date);
+}
+
+export default async function Home() {
+  const latestBlogPosts = await getLatestBlogPosts();
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#0b1220] text-[#f4f5ef]">
       <ParticleNetwork />
@@ -74,44 +108,31 @@ export default function Home() {
                 <Link href="/blog" className="radman-blog-all">مشاهده همه مطالب <span>←</span></Link>
               </div>
             </div>
-          <div className="radman-blog-grid">
-            <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="/blog?article=vibe-coding-open-source" aria-label="Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است"><img src="https://mdb.ad-hoc-news.de/bild/bild-2530596_1200_675.webp" alt="Vibe Coding و پروژه‌های متن‌باز" loading="lazy"/></Link>
-              <div className="radman-blog-card-body">
-                <div className="radman-blog-title-wrap"><h3><Link href="/blog?article=vibe-coding-open-source">Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است</Link></h3></div>
-                <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><Link href="/blog/authors/arastoo-abbasi" aria-label="مشاهده صفحه نویسنده">ارسطو عباسی</Link></div><Link className="radman-blog-category" href="/blog?category=artificial-intelligence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg><span>هوش مصنوعی</span></Link></div>
-                <AcademyBlogActions articleUrl="/blog" initialComments={0} initialLikes={8} readingTime="10 دقیقه"/>
-              </div>
-            </article>
-            <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="/blog?article=nodejs-event-loop-integration" aria-label="چرا ادغام Event Loopها کار ساده‌ای نیست؟"><img src="https://admin.wac.co/uploads/Node_js_Architecture_7486a783aa.jpg" alt="کدنویسی و Event Loop در Node.js" loading="lazy"/></Link>
-              <div className="radman-blog-card-body">
-                <div className="radman-blog-title-wrap"><h3><Link href="/blog?article=nodejs-event-loop-integration">چرا ادغام Event Loopها کار ساده‌ای نیست؟</Link></h3></div>
-                <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><Link href="/blog/authors/arastoo-abbasi" aria-label="مشاهده صفحه نویسنده">ارسطو عباسی</Link></div><Link className="radman-blog-category" href="/blog?category=nodejs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-12-2 14"/></svg><span>نودجی‌اس</span></Link></div>
-                <AcademyBlogActions articleUrl="/blog" initialComments={0} initialLikes={4} readingTime="14 دقیقه"/>
-              </div>
-            </article>
-            <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="/blog?article=gomobile-one-year" aria-label="تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile"><img src="https://www.mytectra.com/hubfs/mytectra%20blog/Go-Language-Building-Scalable-and-High-Performance-Applications.jpg" alt="توسعه اپلیکیشن موبایل با GoMobile" loading="lazy"/></Link>
-              <div className="radman-blog-card-body">
-                <div className="radman-blog-title-wrap"><h3><Link href="/blog?article=gomobile-one-year">تجربه یک سال توسعه اپلیکیشن موبایل با GoMobile</Link></h3></div>
-                <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><Link href="/blog/authors/arastoo-abbasi" aria-label="مشاهده صفحه نویسنده">ارسطو عباسی</Link></div><Link className="radman-blog-category" href="/blog?category=mobile-development"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 5h4m-3 13h2"/></svg><span>برنامه‌نویسی موبایل</span></Link></div>
-                <AcademyBlogActions articleUrl="/blog" initialComments={0} initialLikes={6} readingTime="17 دقیقه"/>
-              </div>
-            </article>
-            <article className="radman-blog-card">
-              <Link className="radman-blog-cover" href="/blog?article=openai-postgresql-scale" aria-label="چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟"><img src="https://miro.medium.com/1%2AnWRMecCtdOLeLGQTGgkakw.png" alt="پایگاه داده PostgreSQL" loading="lazy"/></Link>
-              <div className="radman-blog-card-body">
-                <div className="radman-blog-title-wrap"><h3><Link href="/blog?article=openai-postgresql-scale">چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟</Link></h3></div>
-                <div className="radman-blog-author-row"><div className="radman-blog-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><Link href="/blog/authors/arastoo-abbasi" aria-label="مشاهده صفحه نویسنده">ارسطو عباسی</Link></div><Link className="radman-blog-category" href="/blog?category=database"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>دیتابیس</span></Link></div>
-                <AcademyBlogActions articleUrl="/blog" initialComments={0} initialLikes={5} readingTime="20 دقیقه"/>
-              </div>
-            </article>
-          </div>
+            <div className="radman-blog-grid">
+              {latestBlogPosts.length ? latestBlogPosts.map((post) => {
+                const category = post.categories?.[0];
+                const authorName = post.author?.name || "تیم تحریریه رادمان";
+                const readingTime = `${Math.max(1, post.reading_minutes || 1)} دقیقه`;
+                return (
+                  <article className="radman-blog-card" key={post.id}>
+                    <Link className="radman-blog-cover" href={`/blog?article=${encodeURIComponent(post.slug)}`} aria-label={post.title}>
+                      {post.cover_image ? <img src={post.cover_image} alt={post.cover_alt || post.title} loading="lazy" /> : <span className="radman-blog-cover-placeholder" aria-hidden="true" /> }
+                    </Link>
+                    <div className="radman-blog-card-body">
+                      <div className="radman-blog-title-wrap"><h3><Link href={`/blog?article=${encodeURIComponent(post.slug)}`}>{post.title}</Link></h3></div>
+                      <div className="radman-blog-author-row">
+                        <div className="radman-blog-author"><span className="radman-blog-author-initial" aria-hidden="true">{authorName.trim().charAt(0)}</span><span>{authorName}</span></div>
+                        {category ? <Link className="radman-blog-category" href={`/blog?category=${encodeURIComponent(category.slug)}`}><span>{category.name}</span></Link> : null}
+                      </div>
+                      <AcademyBlogActions articleUrl={`/blog?article=${encodeURIComponent(post.slug)}`} initialComments={0} initialLikes={0} readingTime={readingTime} />
+                    </div>
+                  </article>
+                );
+              }) : <p className="radman-blog-empty">هنوز مقاله‌ای برای نمایش منتشر نشده است.</p>}
+            </div>
           </div>
         </div>
       </section>
-
 
       <section id="about" className="relative border-y border-white/[.07] bg-[#0d1b2a] py-24 lg:py-28"><div className="mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:px-10"><div><p className="mb-4 text-[11px] font-semibold tracking-[.3em] text-[#D4AF37]" dir="ltr">ABOUT RADMAN</p><h2 className="text-3xl font-bold leading-[1.7] sm:text-4xl">نگاه مهندسی،<br /><span className="text-[#D4AF37]">راهکار ماندگار.</span></h2><p className="mt-6 max-w-xl text-sm leading-9 text-white/50">در رادمان، فناوری فقط مجموعه‌ای از ابزارها نیست؛ بستری برای تصمیم‌گیری بهتر، عملکرد پایدارتر و خلق ارزش واقعی است. ما با ترکیب دانش فنی، شناخت نیاز سازمان و اجرای منظم، راهکارهایی متناسب با امروز و آماده برای فردا ارائه می‌کنیم.</p><a href="#contact" className="mt-7 inline-flex items-center gap-3 text-sm font-semibold text-[#D4AF37]">همکاری با رادمان <span>←</span></a></div><div className="grid grid-cols-1 gap-3 sm:grid-cols-2">{["تحلیل و طراحی زیرساخت","پیاده‌سازی شبکه‌های امن","توسعه سامانه‌های اختصاصی","پشتیبانی و نگهداری مستمر"].map((item,i)=><div key={item} className="flex min-h-32 flex-col justify-between rounded-xl border border-white/[.08] bg-white/[.025] p-6"><span className="text-xs text-[#D4AF37]/70">0{i+1}</span><span className="text-sm font-semibold text-white/80">{item}</span></div>)}</div></div></section>
 
