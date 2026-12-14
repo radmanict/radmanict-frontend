@@ -12,13 +12,6 @@ import AcademyBlogActions from "@/components/academy-blog-actions";
 import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
-const steps = [
-  ["01", "شناخت نیاز", "شنیدن، تحلیل و تعریف دقیق مسئله"],
-  ["02", "طراحی راهکار", "انتخاب معماری متناسب و آینده‌نگر"],
-  ["03", "اجرا و استقرار", "پیاده‌سازی دقیق همراه با مستندسازی"],
-  ["04", "پشتیبانی", "همراهی برای پایداری و توسعه مستمر"],
-];
-
 type PublicBlogPost = {
   id: number;
   title: string;
