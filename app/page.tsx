@@ -12,6 +12,31 @@ import AcademyBlogActions from "@/components/academy-blog-actions";
 import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
+type HomepageSectionContent = {
+  about: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string };
+  process: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string };
+  contact: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string; button_fa:string; button_en:string; email:string };
+};
+const defaultHomepageSections: HomepageSectionContent = {
+  about: { title_fa:"فناوری با هدف،", highlight_fa:"اثری ماندگار.", description_fa:"شرکت توسعه فناوری رادمان ایرانیان، نگاه راهبردی را با مهندسی دقیق و اجرای مسئولانه پیوند می‌دهد. ما به سازمان‌ها کمک می‌کنیم نیازهای پیچیده فناوری را به توانمندی‌های دیجیتال قابل اتکا تبدیل کنند؛ از زیرساخت و شبکه‌های امن تا سامانه‌های هوشمند و نرم‌افزارهای اختصاصی.", title_en:"Technology with", highlight_en:"purpose. Impact that lasts.", description_en:"Radman Iranian Technology Development brings strategy, engineering and execution together. We help organizations turn complex technology needs into dependable digital capabilities — from infrastructure and secure networks to intelligent systems and custom software." },
+  process: { title_fa:"از ایده تا نتیجه؛", highlight_fa:"با مسیری روشن و مهندسی‌شده.", description_fa:"فرآیندی مشارکتی که نیازهای پیچیده را به پیشرفتی قابل اتکا و قابل سنجش تبدیل می‌کند؛ با شفافیت در تمام مراحل.", title_en:"A clear path.", highlight_en:"A meaningful outcome.", description_en:"A collaborative process that turns complex needs into reliable, measurable progress — with clarity at every step." },
+  contact: { title_fa:"برای ساختن گام بعدی", highlight_fa:"آماده‌اید؟", description_fa:"از هدف‌ها و چالش‌های سازمانتان برای ما بگویید؛ با هم مسیری روشن و عملی برای تبدیل نیازهای امروز به توانمندی‌های فردا طراحی می‌کنیم.", title_en:"Ready to turn your next", highlight_en:"big idea into real impact?", description_en:"Tell us what you are aiming to achieve. We will help you find a clear, practical path from today's challenge to tomorrow's capability.", button_fa:"ارتباط با رادمان", button_en:"Start a conversation", email:"info@radmanict.ir" }
+};
+async function getHomepageSections(): Promise<HomepageSectionContent> {
+  const apiRoot = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  try {
+    const response = await fetch(apiRoot.replace(/\/$/, "") + "/api/v1/site-content", { cache: "no-store" });
+    if (!response.ok) return defaultHomepageSections;
+    const payload = await response.json();
+    const stored = payload?.data?.homepage_sections || {};
+    return {
+      about: { ...defaultHomepageSections.about, ...(stored.about || {}) },
+      process: { ...defaultHomepageSections.process, ...(stored.process || {}) },
+      contact: { ...defaultHomepageSections.contact, ...(stored.contact || {}) },
+    };
+  } catch { return defaultHomepageSections; }
+}
+
 type PublicBlogPost = {
   id: number;
   title: string;
@@ -51,6 +76,7 @@ export default async function Home() {
   const locale = await getPublicLocale();
   const english = locale === "en";
   const latestBlogPosts = await getLatestBlogPosts();
+  const homepageSections = await getHomepageSections();
   const blogApiRoot = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
   const blogApiUrl = blogApiRoot.endsWith("/") ? blogApiRoot.slice(0, -1) : blogApiRoot;
   return (
@@ -177,10 +203,10 @@ export default async function Home() {
           <div className="relative lg:order-2">
             <div className="mb-7 flex items-center gap-4"><span className="h-px w-10 bg-[#D4AF37]"/><p className="text-[10px] font-bold tracking-[.32em] text-[#D4AF37]" dir="ltr">ABOUT RADMAN</p><span className="text-[10px] tracking-[.18em] text-white/25" dir="ltr">01 — WHO WE ARE</span></div>
             <h2 className="max-w-2xl text-4xl font-black leading-[1.45] tracking-tight text-white sm:text-5xl lg:text-[3.55rem]">
-              {english ? <>Technology with<br/><span className="bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">purpose. Impact that lasts.</span></> : <>فناوری با هدف،<br/><span className="bg-gradient-to-l from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">اثری ماندگار.</span></>}
+              {english ? <>{homepageSections.about.title_en}<br/><span className="bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">{homepageSections.about.highlight_en}</span></> : <>{homepageSections.about.title_fa}<br/><span className="bg-gradient-to-l from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">{homepageSections.about.highlight_fa}</span></>}
             </h2>
             <p className="mt-7 max-w-2xl text-sm leading-[2.35] text-slate-300/75 sm:text-base">
-              {english ? "Radman Iranian Technology Development brings strategy, engineering and execution together. We help organizations turn complex technology needs into dependable digital capabilities — from infrastructure and secure networks to intelligent systems and custom software." : "شرکت توسعه فناوری رادمان ایرانیان، نگاه راهبردی را با مهندسی دقیق و اجرای مسئولانه پیوند می‌دهد. ما به سازمان‌ها کمک می‌کنیم نیازهای پیچیده فناوری را به توانمندی‌های دیجیتال قابل اتکا تبدیل کنند؛ از زیرساخت و شبکه‌های امن تا سامانه‌های هوشمند و نرم‌افزارهای اختصاصی."}
+              {english ? homepageSections.about.description_en : homepageSections.about.description_fa}
             </p>
             <div className="mt-9 grid gap-3 sm:grid-cols-2">
               {(english ? [
@@ -214,9 +240,9 @@ export default async function Home() {
           <div className="mb-14 grid items-end gap-8 lg:mb-20 lg:grid-cols-[1fr_auto]">
             <div>
               <div className="mb-6 flex items-center gap-4"><span className="h-px w-10 bg-[#D4AF37]"/><p className="text-[10px] font-bold tracking-[.34em] text-[#D4AF37]" dir="ltr">HOW WE WORK</p><span className="text-[10px] tracking-[.2em] text-white/25" dir="ltr">02 — OUR PROCESS</span></div>
-              <h2 className="max-w-3xl text-4xl font-black leading-[1.4] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">{english ? <>A clear path.<br/><span className="bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">A meaningful outcome.</span></> : <>از ایده تا نتیجه؛<br/><span className="bg-gradient-to-l from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">با مسیری روشن و مهندسی‌شده.</span></>}</h2>
+              <h2 className="max-w-3xl text-4xl font-black leading-[1.4] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">{english ? <>{homepageSections.process.title_en}<br/><span className="bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">{homepageSections.process.highlight_en}</span></> : <>{homepageSections.process.title_fa}<br/><span className="bg-gradient-to-l from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">{homepageSections.process.highlight_fa}</span></>}</h2>
             </div>
-            <p className="max-w-sm text-sm leading-8 text-slate-300/60 lg:pb-2">{english ? "A collaborative process that turns complex needs into reliable, measurable progress — with clarity at every step." : "فرآیندی مشارکتی که نیازهای پیچیده را به پیشرفتی قابل اتکا و قابل سنجش تبدیل می‌کند؛ با شفافیت در تمام مراحل."}</p>
+            <p className="max-w-sm text-sm leading-8 text-slate-300/60 lg:pb-2">{english ? homepageSections.process.description_en : homepageSections.process.description_fa}</p>
           </div>
           <div className="relative grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <div aria-hidden="true" className="pointer-events-none absolute left-[8%] right-[8%] top-[2.15rem] hidden h-px bg-gradient-to-r from-[#00D4FF]/0 via-[#00D4FF]/35 to-[#D4AF37]/0 xl:block"/>
@@ -266,21 +292,21 @@ export default async function Home() {
                   <span className="text-[10px] tracking-[.2em] text-white/25" dir="ltr">03 — YOUR NEXT MOVE</span>
                 </div>
                 <h2 className="text-3xl font-black leading-[1.55] tracking-tight text-white sm:text-4xl lg:text-[3.25rem]">
-                  {english ? <>Ready to turn your next<br/><span className="bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">big idea into real impact?</span></> : <>برای ساختن گام بعدی<br/><span className="bg-gradient-to-l from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">آماده‌اید؟</span></>}
+                  {english ? <>{homepageSections.contact.title_en}<br/><span className="bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">{homepageSections.contact.highlight_en}</span></> : <>{homepageSections.contact.title_fa}<br/><span className="bg-gradient-to-l from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">{homepageSections.contact.highlight_fa}</span></>}
                 </h2>
                 <p className="mt-6 max-w-2xl text-sm leading-[2.25] text-slate-300/65 sm:text-base">
-                  {english ? "Tell us what you are aiming to achieve. We will help you find a clear, practical path from today's challenge to tomorrow's capability." : "از هدف‌ها و چالش‌های سازمانتان برای ما بگویید؛ با هم مسیری روشن و عملی برای تبدیل نیازهای امروز به توانمندی‌های فردا طراحی می‌کنیم."}
+                  {english ? homepageSections.contact.description_en : homepageSections.contact.description_fa}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[9px] font-semibold tracking-[.2em] text-white/35" dir="ltr">
                   <span>STRATEGY</span><span className="h-1 w-1 rounded-full bg-[#00D4FF]" /><span>ENGINEERING</span><span className="h-1 w-1 rounded-full bg-[#D4AF37]" /><span>PARTNERSHIP</span>
                 </div>
               </div>
               <div className="relative flex flex-col items-start gap-5 lg:items-end">
-                <a href="mailto:info@radmanict.ir" className="group inline-flex min-w-[210px] items-center justify-between gap-8 rounded-full bg-[#D4AF37] px-7 py-4 text-sm font-extrabold text-[#101820] shadow-[0_14px_45px_rgba(212,175,55,.18)] transition duration-500 hover:-translate-y-1 hover:bg-[#f0d477] hover:shadow-[0_18px_55px_rgba(212,175,55,.25)]">
-                  {english ? "Start a conversation" : "ارتباط با رادمان"}
+                <a href={`mailto:${homepageSections.contact.email}`} className="group inline-flex min-w-[210px] items-center justify-between gap-8 rounded-full bg-[#D4AF37] px-7 py-4 text-sm font-extrabold text-[#101820] shadow-[0_14px_45px_rgba(212,175,55,.18)] transition duration-500 hover:-translate-y-1 hover:bg-[#f0d477] hover:shadow-[0_18px_55px_rgba(212,175,55,.25)]">
+                  {english ? homepageSections.contact.button_en : homepageSections.contact.button_fa}
                   <span className="text-lg transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
                 </a>
-                <a href="mailto:info@radmanict.ir" className="text-xs tracking-[.08em] text-white/45 transition hover:text-cyan-200" dir="ltr">info@radmanict.ir</a>
+                <a href="mailto:info@radmanict.ir" className="text-xs tracking-[.08em] text-white/45 transition hover:text-cyan-200" dir="ltr"{homepageSections.contact.email}</a>
                 <span className="text-[9px] tracking-[.25em] text-white/20" dir="ltr">RADMAN ICT  /  LET&apos;S MOVE FORWARD</span>
               </div>
             </div>
