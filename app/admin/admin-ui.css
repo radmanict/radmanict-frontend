@@ -125,8 +125,6 @@
 [data-admin-ui] .radman-admin-content button[class*="bg-[#D4AF37]"],
 [data-admin-ui] .radman-admin-content button[class*="from-[#E8CD79]"],
 [data-admin-ui] .radman-admin-content button[class*="bg-[#D4AF37]/"] { color:#172638 !important; border-color:#c49a32 !important; background:#e9cf83 !important; box-shadow:0 3px 9px rgba(181,139,37,.15); }
-[data-admin-ui] .radman-admin-content button[class*="bg-rose"],
-[data-admin-ui] .radman-admin-content button[class*="bg-red"] { color:#fff !important; border-color:#d94d4d !important; background:#d94d4d !important; }
 [data-admin-ui] .radman-admin-content a[class*="bg-[#D4AF37]"] { color:#172638 !important; }
 [data-admin-ui] .radman-admin-content a[class*="border-white/"] { border-color:#d6e0e9 !important; }
 [data-admin-ui] .radman-admin-content :is(button,a):focus-visible { outline:3px solid rgba(8,127,145,.24); outline-offset:2px; }
