@@ -231,7 +231,7 @@ export default async function Home() {
               ["03","اجرا و استقرار","پیاده‌سازی، یکپارچه‌سازی و تحویل با انضباط مهندسی و مستندات روشن.","EXECUTION"],
               ["04","پشتیبانی و توسعه","ارزیابی، پشتیبانی و بهبود مستمر هم‌زمان با رشد سازمان شما.","CONTINUITY"]
             ]).map(([number,title,description,tag], index) => <article key={number} className="radman-process-card group relative min-h-[285px] overflow-hidden rounded-[1.6rem] border border-white/[.09] bg-gradient-to-br from-[#14263a]/70 via-white/[.025] to-[#0b1220]/35 p-6 shadow-[0_20px_65px_rgba(0,0,0,.14)] transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-3 hover:border-cyan-200/40 hover:shadow-[0_30px_85px_rgba(0,0,0,.4)] sm:p-7">
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-7 text-[7rem] font-black leading-none tracking-tighter text-white/[.009] transition duration-500 group-hover:text-cyan-200/[.028] sm:text-[7.5rem]">{number}</div>
+              
               <div className="radman-process-card-top relative z-10 flex items-center justify-between">
                 <span className="text-[10px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">STEP / {number}</span>
                 <span className="radman-process-icon grid h-11 w-11 place-items-center rounded-full border border-cyan-300/20 bg-cyan-300/[.06] text-cyan-200 transition duration-700 group-hover:rotate-[135deg] group-hover:scale-110 group-hover:border-cyan-200/60 group-hover:bg-cyan-300/15">{index === 0 ? "⌕" : index === 1 ? "⌘" : index === 2 ? "↗" : "∞"}</span>
@@ -249,7 +249,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="contact" dir={english ? "ltr" : "rtl"} className="relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+      <section id="contact" dir={english ? "ltr" : "rtl"} className="radman-contact-section relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.07]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.18) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.18) 1px, transparent 1px)",backgroundSize:"48px 48px"}} />
         <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[64rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1B50B2]/15 blur-[120px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-[#F80C1A]/[.07] blur-[100px]" />
