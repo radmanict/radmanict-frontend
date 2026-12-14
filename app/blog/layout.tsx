@@ -4,10 +4,13 @@ import "./blog.css";
 import "../academy/academy.css";
 import { getPublicLocale } from "@/lib/server-locale";
 
-export const metadata: Metadata = {
-  title: "مجله رادمان | روایت فناوری، ایده و تجربه",
-  description: "مجله تخصصی رادمان؛ یادداشت‌ها، تحلیل‌ها و تجربه‌های دنیای فناوری، {english ? "Software development" : "برنامه‌نویسی"} و زیرساخت.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const english = (await getPublicLocale()) === "en";
+  return {
+    title: english ? "Radman Journal | Technology, Ideas & Experience" : "مجله رادمان | روایت فناوری، ایده و تجربه",
+    description: english ? "Radman Journal: insights, analysis and experience across technology, software development and infrastructure." : "مجله تخصصی رادمان؛ یادداشت‌ها، تحلیل‌ها و تجربه‌های دنیای فناوری، برنامه‌نویسی و زیرساخت.",
+  };
+}
 
 export default function BlogLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
