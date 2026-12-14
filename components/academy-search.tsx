@@ -18,7 +18,8 @@ function ArrowIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>;
 }
 
-export default function AcademySearch({ locale = "fa" }: { locale?: "fa" | "en" }) {\n  const en = locale === "en";
+export default function AcademySearch({ locale = "fa" }: { locale?: "fa" | "en" }) {
+  const en = locale === "en";
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchItem[]>([]);
   const [loading, setLoading] = useState(false);
