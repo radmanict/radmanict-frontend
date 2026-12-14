@@ -2,7 +2,7 @@
 
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import type { CSSProperties } from "react";
-import { FileRepository, ImageUpload } from "ckeditor5";
+import { ImageUpload } from "ckeditor5";
 import { uploadBlogImage } from "@/lib/admin-api";
 import {
   Alignment,
@@ -58,18 +58,19 @@ import {
 
 class BlogImageUploadAdapter {
   private loader: any;
+  private controller = new AbortController();
   constructor(loader: any) { this.loader = loader; }
   async upload() {
     const file = await this.loader.file;
     if (!file) throw new Error("فایل تصویر انتخاب نشده است.");
-    const result = await uploadBlogImage(file);
+    const result = await uploadBlogImage(file, this.controller.signal);
     return { default: result.data.url };
   }
-  abort() {}
+  abort() { this.controller.abort(); }
 }
 
 function BlogUploadAdapterPlugin(editor: any) {
-  const repository = editor.plugins.get(FileRepository);
+  const repository = editor.plugins.get("FileRepository");
   repository.createUploadAdapter = (loader: any) => new BlogImageUploadAdapter(loader);
 }
 
