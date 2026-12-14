@@ -87,6 +87,11 @@ export type SiteContent = {
     menu: MenuItem[];
   };
   menu_trash: MenuTrashItem[];
+  homepage_sections?: {
+    about: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string };
+    process: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string };
+    contact: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string; button_fa:string; button_en:string; email:string };
+  };
   hero: {
     eyebrow: string;
     title_line1: string;
