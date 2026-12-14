@@ -245,7 +245,7 @@ export const categories = [
 ];
 
 async function getPublicArticle(slug: string): Promise<Article | undefined> {
-  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");
+  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   try {
     const response = await fetch(apiUrl + "/api/v1/blog/" + encodeURIComponent(slug), { cache: "no-store" });
     if (!response.ok) return undefined;
@@ -264,7 +264,7 @@ async function getPublicArticle(slug: string): Promise<Article | undefined> {
       category: category?.slug || "",
       categoryLabel: category?.name || "مطالب فناوری",
       excerpt: post.excerpt || "",
-      image: post.cover_image || "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+      image: post.cover_image ? (post.cover_image.startsWith("/") ? apiUrl + post.cover_image : post.cover_image) : "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
       imageAlt: post.cover_alt || post.title || "مقاله وبلاگ رادمان",
       author: post.author?.name || "تیم تحریریه رادمان",
       date,
