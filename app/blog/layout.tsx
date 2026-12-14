@@ -12,9 +12,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function BlogLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function BlogLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const english = (await getPublicLocale()) === "en";
   return (
-    <div className="radman-journal academy-root" lang="fa" dir="rtl">
+    <div className="radman-journal academy-root" lang={english ? "en" : "fa"} dir={english ? "ltr" : "rtl"}>
       {children}
       <footer className="journal-footer">
         <div className="journal-container journal-footer-main">
