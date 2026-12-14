@@ -12,6 +12,7 @@ type Course = {
 };
 
 function CourseCard({ course, index, duplicate = false }: { course: Course; index: number; duplicate?: boolean }) {
+  const en = course.locale === "en";
   return (
     <article className="academy-latest-card group" aria-hidden={duplicate || undefined}>
       <Link href={`/academy/course/${course.slug}`} aria-label={en ? `View course ${course.title}` : `مشاهده دوره ${course.title}`} className={`academy-latest-cover cover-${course.image}`} tabIndex={duplicate ? -1 : undefined}>
