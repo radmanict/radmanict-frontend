@@ -340,9 +340,9 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
   const params = await searchParams;
   const query = (params.q || "").trim();
   const cmsArticles = await getPublicArticles();
-  const articleSource = cmsArticles.length ? cmsArticles : articles;
+  const articleSource = cmsArticles;
   const selectedArticle = params.article ? (articleSource.find(article => article.slug === params.article) || await getPublicArticle(params.article)) : undefined;
-  const filtered = articleSource.filter(article => !query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase()));
+  const filtered = articleSource.filter(article => (!params.category || article.category === params.category) && (!query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase())));
   const visibleArticles = filtered.slice(0, 6);
   const academyApi = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   let blogAcademyCourses: any[] = [];
@@ -439,16 +439,16 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                     </Link>
                   ))}
                 </div>
-              ) : <p className="journal-empty">مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید.</p>}
+              ) : <p className="journal-empty">{cmsArticles.length === 0 ? "هنوز مقاله‌ای منتشر نشده است." : "مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید."}</p>}
 
             </div>
           </div>
         </div>
       </section>
 
-      <BlogFeaturedSwiper articles={[articles[0], articles[4], articles[3], articles[1], articles[5]]} />
+      {cmsArticles.length > 0 && <BlogFeaturedSwiper articles={(cmsArticles.filter(article => article.featured).length ? cmsArticles.filter(article => article.featured) : cmsArticles).slice(0, 5)} />}
 
-      {academyBlogEnabled && <BlogLearningNews courses={learningCourses} articles={articles} academyTitle={academyBlogTitle} academyDescription={academyBlogDescription} />}
+      {academyBlogEnabled && <BlogLearningNews courses={learningCourses} articles={cmsArticles} academyTitle={academyBlogTitle} academyDescription={academyBlogDescription} />}
 
       <section className="journal-consultation" aria-labelledby="journal-consultation-title">
         <div className="journal-container journal-consultation-shell">
