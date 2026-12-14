@@ -169,3 +169,49 @@
   .radman-admin-sidebar,.radman-admin-nav-link,.radman-admin-view-site,.radman-admin-content button { transition:none !important; }
   .radman-admin-spinner { animation:none; }
 }
+
+
+/* Consistent operation icon buttons across every admin section */
+[data-admin-ui] .radman-admin-content button:has(> svg),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide) {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  min-width:35px; min-height:35px; padding:7px 9px;
+  color:#52677d !important; background:#f3f6fa !important;
+  border:1px solid #e1e8ef !important; box-shadow:none !important;
+}
+[data-admin-ui] .radman-admin-content button:has(> svg) > svg,
+[data-admin-ui] .radman-admin-content button:has(svg.lucide) svg {
+  width:16px; height:16px; flex:0 0 auto; color:currentColor !important;
+  stroke:currentColor;
+}
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-pencil),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-pen),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-square-pen),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-edit),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-edit-2) {
+  color:#2563eb !important; background:#eff6ff !important; border-color:#dbeafe !important;
+}
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash-2),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash2) {
+  color:#dc2626 !important; background:#fff1f2 !important; border-color:#ffe0e4 !important;
+}
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-eye),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-external-link) {
+  color:#0f766e !important; background:#ecfdf5 !important; border-color:#d1fae5 !important;
+}
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-plus),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-plus-circle) {
+  color:#087f91 !important; background:#ecfeff !important; border-color:#cffafe !important;
+}
+[data-admin-ui] .radman-admin-content button:has(> svg):hover:not(:disabled),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide):hover:not(:disabled) {
+  transform:translateY(-1px); box-shadow:0 3px 9px rgba(29,51,74,.08) !important;
+  filter:brightness(.98);
+}
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-pencil):hover:not(:disabled),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-pen):hover:not(:disabled),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-square-pen):hover:not(:disabled) { background:#dbeafe !important; }
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash):hover:not(:disabled),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash-2):hover:not(:disabled),
+[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash2):hover:not(:disabled) { background:#ffe4e6 !important; }
