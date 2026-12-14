@@ -113,7 +113,7 @@ export default async function Home() {
                 const category = post.categories?.[0];
                 const authorName = post.author?.name || "تیم تحریریه رادمان";
                 const readingTime = `${Math.max(1, post.reading_minutes || 1)} دقیقه`;
-                const coverImage = post.cover_image ? (post.cover_image.startsWith("/") ? (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "") + post.cover_image : post.cover_image) : null;
+                const coverImage = post.cover_image ? (post.cover_image.startsWith("/") ? (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "") + post.cover_image : post.cover_image) : null;
                 return (
                   <article className="radman-blog-card" key={post.id}>
                     <Link className="radman-blog-cover" href={`/blog?article=${encodeURIComponent(post.slug)}`} aria-label={post.title}>
