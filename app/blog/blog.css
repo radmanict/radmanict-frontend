@@ -3052,3 +3052,40 @@ html[data-theme="light"] .radman-journal .journal-news-meta{border-color:rgba(30
   .radman-journal .journal-saved-course:hover .journal-saved-thumb img{transform:none}
 }
 
+
+
+/* Full article body from the editorial CMS. */
+.journal-selected-content {
+  grid-column:1/-1; margin-top:34px; padding-top:28px;
+  border-top:1px solid rgba(16,38,56,.12); color:#43545d;
+  font-size:14px; line-height:2.25; overflow-wrap:anywhere;
+}
+.journal-selected-content > * { max-width:100%; }
+.journal-selected-content p { margin:0 0 1.25em; color:#43545d; font-size:14px; line-height:2.25; }
+.journal-selected-content h1,.journal-selected-content h2,.journal-selected-content h3,
+.journal-selected-content h4,.journal-selected-content h5,.journal-selected-content h6 {
+  margin:1.8em 0 .7em; color:#173548; font-weight:900; line-height:1.8;
+}
+.journal-selected-content h1 {font-size:27px}
+.journal-selected-content h2 {font-size:23px}
+.journal-selected-content h3 {font-size:19px}
+.journal-selected-content h4,.journal-selected-content h5,.journal-selected-content h6 {font-size:16px}
+.journal-selected-content a {color:#087f91;text-decoration:underline;text-underline-offset:3px}
+.journal-selected-content ul,.journal-selected-content ol {margin:0 0 1.4em;padding-right:2em}
+.journal-selected-content li {margin:.45em 0;padding-right:.25em}
+.journal-selected-content blockquote {margin:1.5em 0;padding:16px 20px;border-right:3px solid #087f91;background:rgba(8,127,145,.06);color:#34505d}
+.journal-selected-content figure {max-width:100%;margin:1.6em auto;text-align:center}
+.journal-selected-content figure img,.journal-selected-content img {max-width:100%;height:auto;border-radius:12px}
+.journal-selected-content figcaption {margin-top:8px;color:#7a8a91;font-size:11px}
+.journal-selected-content table {width:100%;margin:1.5em 0;border-collapse:collapse;display:block;overflow-x:auto}
+.journal-selected-content th,.journal-selected-content td {padding:10px 12px;border:1px solid rgba(16,38,56,.14);text-align:right}
+.journal-selected-content th {background:rgba(8,127,145,.08);color:#173548}
+.journal-selected-content pre {margin:1.5em 0;padding:18px;overflow-x:auto;border-radius:12px;background:#102638;color:#e8f1f5;direction:ltr;text-align:left}
+.journal-selected-content code {font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+@media (max-width:760px) {
+  .journal-selected-content {margin-top:24px;padding-top:20px;font-size:13px}
+  .journal-selected-content p {font-size:13px}
+  .journal-selected-content h1 {font-size:22px}
+  .journal-selected-content h2 {font-size:20px}
+  .journal-selected-content h3 {font-size:17px}
+}
