@@ -5,7 +5,8 @@ import Link from "next/link";
 
 const overview = [
   { label: "مدیریت هدر و منو", detail: "لوگو، لینک‌ها و دکمه‌های سربرگ", icon: "⌘", href: "/admin/content" },
-  { label: "مدیریت بخش Hero", detail: "عنوان، توضیحات، تصاویر و کارت‌ها", icon: "✧", href: "/admin/content" },
+  { label: "مدیریت بخش Hero", detail: "عنوان، توضیحات، تصاویر و کارت‌ها", icon: "✧", href: "/admin/content/hero" },
+  { label: "سه بخش شاخص صفحه اصلی", detail: "ABOUT RADMAN، HOW WE WORK و بخش ارتباط", icon: "◉", href: "/admin/homepage-sections" },
   { label: "حوزه‌های تخصصی", detail: "ویرایش صفحه اختصاصی هر خدمت، محتوا و انتشار", icon: "◈", href: "/admin/services" },
   { label: "راهکارهای سازمانی", detail: "مدیریت صفحات سازمانی و بلوک‌های محتوایی", icon: "⌘", href: "/admin/solutions" },
   { label: "کتابخانه رسانه", detail: "تصاویر و فایل‌های مورد استفاده سایت", icon: "▧", href: "/admin/media" },
