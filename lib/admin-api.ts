@@ -243,9 +243,9 @@ export async function deleteBlogTag(id:number) {
   await csrfCookie(); const token=readCookie("XSRF-TOKEN");
   return request<{message:string}>(`/api/v1/admin/blog-tags/${id}`,{method:"DELETE",headers:token?{"X-XSRF-TOKEN":token}:{}});
 }
-export async function uploadBlogImage(file:File) {
+export async function uploadBlogImage(file:File, signal?:AbortSignal) {
   await csrfCookie(); const token=readCookie("XSRF-TOKEN"); const form=new FormData(); form.append("image",file);
-  const response=await fetch(API_URL+"/api/v1/admin/blog-upload",{method:"POST",credentials:"include",headers:{Accept:"application/json",...(token?{"X-XSRF-TOKEN":token}:{})},body:form});
+  const response=await fetch(API_URL+"/api/v1/admin/blog-upload",{method:"POST",credentials:"include",headers:{Accept:"application/json",...(token?{"X-XSRF-TOKEN":token}:{})},body:form,signal});
   const payload=await response.json().catch(()=>({}));
   if(!response.ok) {
     const validationMessage = payload?.errors ? Object.values(payload.errors as Record<string,string[]>).flat()[0] : null;
