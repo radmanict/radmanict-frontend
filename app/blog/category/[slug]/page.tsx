@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPublicArticles, getPublicCategories, ArticleCard } from "../../page";\nimport { getPublicLocale } from "@/lib/server-locale";
+import { getPublicArticles, getPublicCategories, ArticleCard } from "../../page";
+import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
 
 export default async function BlogCategoryPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;\n  const english = (await getPublicLocale()) === "en";
+  const { slug } = await params;
+  const english = (await getPublicLocale()) === "en";
   const [articles, categories] = await Promise.all([getPublicArticles(), getPublicCategories()]);
   const category = categories.find(item => item.slug === slug);
   if (!category) notFound();
