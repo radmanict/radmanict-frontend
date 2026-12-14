@@ -56,10 +56,13 @@ import {
   ClassicEditor,
 } from "ckeditor5";
 
+type BlogImageLoader = { file: Promise<File | null> };
+type BlogEditorPluginHost = { plugins: { get: (name: string) => { createUploadAdapter: (loader: BlogImageLoader) => BlogImageUploadAdapter } } };
+
 class BlogImageUploadAdapter {
-  private loader: any;
+  private loader: BlogImageLoader;
   private controller = new AbortController();
-  constructor(loader: any) { this.loader = loader; }
+  constructor(loader: BlogImageLoader) { this.loader = loader; }
   async upload() {
     const file = await this.loader.file;
     if (!file) throw new Error("فایل تصویر انتخاب نشده است.");
@@ -69,9 +72,10 @@ class BlogImageUploadAdapter {
   abort() { this.controller.abort(); }
 }
 
-function BlogUploadAdapterPlugin(editor: any) {
-  const repository = editor.plugins.get("FileRepository");
-  repository.createUploadAdapter = (loader: any) => new BlogImageUploadAdapter(loader);
+function BlogUploadAdapterPlugin(editor: unknown) {
+  const host = editor as BlogEditorPluginHost;
+  const repository = host.plugins.get("FileRepository");
+  repository.createUploadAdapter = (loader) => new BlogImageUploadAdapter(loader);
 }
 
 export default function RichTextEditorClient({
