@@ -53,7 +53,7 @@ export default async function AcademyHomePage() {
   const instructors=instructorResponse?instructorResponse.data.map((x:any)=>({slug:x.slug,name:x.name,role:(x.title||"RADMAN INSTRUCTOR").toLocaleUpperCase(),field:x.title||"مدرس آکادمی رادمان",tags:x.expertise||[],image:x.avatar||"/images/ali-author.jpg",alt:`تصویر ${x.name}`})):undefined;
   const whyItems=english?[{title:"Learn by doing",description:"Build practical skills through structured exercises and project-based learning."},{title:"Learn from practitioners",description:"Gain insight from instructors who understand real professional environments."},{title:"A clear learning path",description:"Move from foundational knowledge to confident, applied expertise."}]:(page.why_academy.items?.length?page.why_academy.items:defaultPageContent.why_academy.items);
   const englishCourseCopy: Record<string,any> = {"laravel-from-zero-to-product":{title:"Laravel: From Fundamentals to a Real-World Product",category:"Web Development",teacher:"Radman Education Team",level:"Intermediate",lessons:"48 lessons",duration:"18 hours",badge:"Bestseller",production:"In production",access:"Premium"},"enterprise-network-engineering":{title:"Enterprise Network Engineering & Infrastructure Implementation",category:"Networking & Infrastructure",teacher:"Radman Network Department",level:"Advanced",lessons:"32 lessons",duration:"12 hours",badge:"Project-based",production:"Pre-registration",access:"Premium"},"ai-data-for-managers":{title:"Artificial Intelligence & Data Analytics for Managers",category:"Artificial Intelligence",teacher:"Radman Academy",level:"Beginner",lessons:"24 lessons",duration:"9 hours",price:"Free",badge:"New",production:"Recording complete",access:"Free"},"cybersecurity-foundations":{title:"Cybersecurity Foundations & Information Protection",category:"Information Security",teacher:"Radman Security Department",level:"Intermediate",lessons:"28 lessons",duration:"11 hours",badge:"Featured",production:"Recording complete",access:"Premium"}};
-  const localizedCourses=english?courses.map((course:any)=>({...course,...(englishCourseCopy[course.slug]||{})})):courses;
+  const localizedCourses=courses.map((course:any)=>({...course,...(english?(englishCourseCopy[course.slug]||{}):{}),locale:english?"en":"fa"}));
   const whyIcons=["⌘","◇","◎","◷","↗","✳"];
   return (
     <>
@@ -65,7 +65,7 @@ export default async function AcademyHomePage() {
             <h1 className="academy-hero-title mt-7 max-w-[650px] font-black text-[#171918]">{english ? "New skills. Greater opportunities." : page.hero.title}</h1>
             <p className="mt-5 max-w-xl text-sm leading-9 text-[#68716F] sm:text-base">{english ? "Choose your next professional step with specialist courses, experienced instructors and purposeful learning paths." : page.hero.description}</p>
             <div className="mt-8 flex flex-wrap gap-3"><Link href={page.hero.primary_href} className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">{english ? "Explore courses" : page.hero.primary_label} <span>↗</span></Link><Link href={page.hero.secondary_href} className="inline-flex items-center gap-2 rounded-xl border border-[#171918]/15 bg-white/70 px-6 py-4 text-sm font-bold text-[#333A38] transition hover:border-[#9B6A2D]/50">{english ? "Learning paths" : page.hero.secondary_label} <span>←</span></Link></div>
-            <div className="academy-hero-search"><AcademySearch /></div>
+            <div className="academy-hero-search"><AcademySearch locale={english ? "en" : "fa"} /></div>
 
           </div>
           <div className="academy-hero-visual">
@@ -92,18 +92,18 @@ export default async function AcademyHomePage() {
         <div className="academy-why-shell">
           <div className="academy-why-intro">
             <div className="academy-why-orbit academy-why-orbit-one"/><div className="academy-why-orbit academy-why-orbit-two"/>
-            <p className="academy-why-eyebrow"><span/> {page.why_academy.eyebrow||"THE RADMAN DIFFERENCE"}</p>
+            <p className="academy-why-eyebrow"><span/> {english ? "THE RADMAN DIFFERENCE" : (page.why_academy.eyebrow||"THE RADMAN DIFFERENCE")}</p>
             <h2 id="academy-why-title">{english ? "Don’t just learn. Become capable." : page.why_academy.title}</h2>
             <p className="academy-why-lead">{english ? "At Radman Academy, learning goes beyond watching videos. It deepens your thinking and turns knowledge into practical capability." : page.why_academy.description}</p>
             <div className="academy-why-signature"><span className="academy-why-signature-mark">R</span><span><b>RADMAN ACADEMY</b><small>LEARN WITH PURPOSE. GROW WITH CONFIDENCE.</small></span></div>
             <span className="academy-why-vertical-note">BUILT FOR WHAT'S NEXT</span>
           </div>
           <div className="academy-why-content">
-            <div className="academy-why-heading"><span>{page.why_academy.title}</span><p>{page.why_academy.description}</p></div>
+            <div className="academy-why-heading"><span>{english ? "The Radman learning experience" : page.why_academy.title}</span><p>{english ? "A practical, structured approach to professional learning." : page.why_academy.description}</p></div>
             <div className="academy-why-grid">
               {whyItems.map((item:any,index:number)=><article key={index} className={`academy-why-card ${index===0?"academy-why-card-featured":""}`}><span className="academy-why-number">{String(index+1).padStart(2,"0")}</span><span className="academy-why-icon">{whyIcons[index%whyIcons.length]}</span><h3>{item.title}</h3><p>{item.description}</p><span className="academy-why-card-line"/></article>)}
             </div>
-            <div className="academy-why-foot"><span><i/> KNOWLEDGE THAT MOVES YOU FORWARD</span><Link href={localeHref("/academy/courses")}>مسیر یادگیری‌ات را پیدا کن <Arrow/></Link></div>
+            <div className="academy-why-foot"><span><i/> KNOWLEDGE THAT MOVES YOU FORWARD</span><Link href={localeHref("/academy/courses")}>{english ? "Find your learning path" : "مسیر یادگیری‌ات را پیدا کن"} <Arrow/></Link></div>
           </div>
         </div>
       </section>}
@@ -113,16 +113,16 @@ export default async function AcademyHomePage() {
           <div className="academy-learning-intro">
             <p className="academy-learning-eyebrow"><span/> LEARNING, DESIGNED AROUND YOU</p>
             <h2 id="academy-learning-title">{english ? "Learn in your own " : "با روش خودت"}<br/><em>{english ? "way." : "یاد بگیر."}</em></h2>
-            <p>{page.learning_formats?.[0]?.description||"مسیر یادگیری باید با زندگی تو هماهنگ باشد؛ نه برعکس."}</p>
-            <div className="academy-learning-note"><span>R</span><div><b>YOUR PACE. YOUR PATH.</b><small>دو شیوه، یک هدف: پیشرفت واقعی</small></div></div>
+            <p>{english ? "Choose a format that fits your schedule, learning style and goals." : (page.learning_formats?.[0]?.description||"مسیر یادگیری باید با زندگی تو هماهنگ باشد؛ نه برعکس.")}</p>
+            <div className="academy-learning-note"><span>R</span><div><b>YOUR PACE. YOUR PATH.</b><small>{english ? "Two formats. One goal: real progress." : "دو شیوه، یک هدف: پیشرفت واقعی"}</small></div></div>
             <span className="academy-learning-index">02 / LEARNING FORMATS</span>
           </div>
           <div className="academy-learning-options">
             {(page.learning_formats||defaultPageContent.learning_formats).filter((x:any)=>x.enabled).map((format:any,index:number)=><Link key={format.key} href={format.href} className={`academy-learning-card ${format.key==="online"?"academy-learning-live":"academy-learning-video"} group`}>
               <span className="academy-learning-card-number">{String(index+1).padStart(2,"0")}</span>
               <span className="academy-learning-card-top"><span className="academy-learning-symbol">{format.key==="online"?"◉":"▷"}</span><span>{format.key==="online"?"LIVE EXPERIENCE":"ON-DEMAND LEARNING"} <i>↗</i></span></span>
-              <span className="academy-learning-card-body"><b>{format.title}</b><small>{format.key==="online"?"کلاس‌های آنلاین و تعاملی":"دوره‌های ویدیویی و آفلاین"}</small><span>{format.description}</span></span>
-              <span className="academy-learning-card-bottom"><b>مشاهده و انتخاب مسیر</b><i>←</i></span>
+              <span className="academy-learning-card-body"><b>{format.title}</b><small>{english?(format.key==="online"?"Live and interactive classes":"On-demand video courses"):(format.key==="online"?"کلاس‌های آنلاین و تعاملی":"دوره‌های ویدیویی و آفلاین")}</small><span>{english?(format.key==="online"?"Learn in real time with direct instructor interaction.":"Study flexibly, chapter by chapter, whenever it suits you."):format.description}</span></span>
+              <span className="academy-learning-card-bottom"><b>{english?"Explore this format":"مشاهده و انتخاب مسیر"}</b><i>←</i></span>
             </Link>)}
           </div>
         </div>
@@ -141,7 +141,7 @@ export default async function AcademyHomePage() {
             <Link href={localeHref("/academy/instructors")} className="academy-instructors-all">{english ? "Meet all instructors" : "مشاهده همه اساتید"} <span>↗</span></Link>
           </div>
           <AcademyInstructorsCarousel teachers={instructors} />
-          <div className="academy-instructors-foot"><span><i/> RADMAN ACADEMY · INSTRUCTORS</span><span>مدرس‌های تأییدشده آکادمی رادمان</span></div>
+          <div className="academy-instructors-foot"><span><i/> RADMAN ACADEMY · INSTRUCTORS</span><span>{english?"Verified Radman Academy instructors":"مدرس‌های تأییدشده آکادمی رادمان"}</span></div>
         </div>
       </section>}
 
