@@ -5,6 +5,8 @@ import ParticleNetwork from "@/components/particle-network";
 import AcademyInstructorsCarousel from "@/components/academy-instructors-carousel";
 import AcademyLatestCoursesCarousel from "@/components/academy-latest-courses-carousel";
 
+export const instant = false;
+
 const fallbackCategories = [
   { icon: "⌘", name: "برنامه‌نویسی", detail: "توسعه وب، بک‌اند و نرم‌افزار", count: "۱۲ دوره", slug: "programming" },
   { icon: "⌁", name: "شبکه و زیرساخت", detail: "شبکه، سرور و رایانش ابری", count: "۸ دوره", slug: "network-infrastructure" },
