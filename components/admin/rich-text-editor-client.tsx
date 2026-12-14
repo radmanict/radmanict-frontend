@@ -2,6 +2,8 @@
 
 import { CKEditor } from "@ckeditor/ckeditor5-react";
 import type { CSSProperties } from "react";
+import { FileRepository, ImageUpload } from "ckeditor5";
+import { uploadBlogImage } from "@/lib/admin-api";
 import {
   Alignment,
   Autoformat,
@@ -54,6 +56,23 @@ import {
   ClassicEditor,
 } from "ckeditor5";
 
+class BlogImageUploadAdapter {
+  private loader: any;
+  constructor(loader: any) { this.loader = loader; }
+  async upload() {
+    const file = await this.loader.file;
+    if (!file) throw new Error("فایل تصویر انتخاب نشده است.");
+    const result = await uploadBlogImage(file);
+    return { default: result.data.url };
+  }
+  abort() {}
+}
+
+function BlogUploadAdapterPlugin(editor: any) {
+  const repository = editor.plugins.get(FileRepository);
+  repository.createUploadAdapter = (loader: any) => new BlogImageUploadAdapter(loader);
+}
+
 export default function RichTextEditorClient({
   value,
   onChange,
@@ -75,7 +94,7 @@ export default function RichTextEditorClient({
           language: { ui: "fa", content: "fa" },
           placeholder,
           plugins: [
-            Essentials, Autoformat, AutoImage, AutoLink, Paragraph, Heading,
+            Essentials, Autoformat, AutoImage, AutoLink, Paragraph, Heading, ImageUpload, BlogUploadAdapterPlugin,
             Bold, Italic, Underline, Strikethrough, Subscript, Superscript,
             Code, CodeBlock, Font, Highlight, Alignment, Indent, IndentBlock,
             Link, List, ListProperties, TodoList, BlockQuote, HorizontalLine,
