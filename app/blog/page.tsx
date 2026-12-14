@@ -388,7 +388,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
   const params = await searchParams;
   const query = (params.q || "").trim();
   const [cmsArticles, cmsCategories] = await Promise.all([getPublicArticles(), getPublicCategories()]);
-  const categorySource = cmsCategories.length ? cmsCategories : categories;
+  const fallbackCategoryTranslations: Record<string,{label:string;description:string}> = {\n    "artificial-intelligence":{label:"Artificial intelligence",description:"Machine learning, AI tools and what comes next"},nodejs:{label:"Software development",description:"Languages, frameworks and software architecture"},"mobile-development":{label:"Mobile development",description:"Apps, user experience and digital products"},database:{label:"Data & databases",description:"Data engineering, performance and scalability"},"network-security":{label:"Network security",description:"Infrastructure security and access control"},"data-engineering":{label:"Data engineering",description:"Data pipelines and analytics infrastructure"}\n  };\n  const categorySource = cmsCategories.length ? cmsCategories : (english ? categories.map((item)=>({...item,...fallbackCategoryTranslations[item.slug]})) : categories);
   const articleSource = cmsArticles;
   const selectedArticle = params.article ? (await getPublicArticle(params.article) || articleSource.find(article => article.slug === params.article)) : undefined;
   const filtered = articleSource.filter(article => (!params.category || article.category === params.category) && (!query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase())));
@@ -400,16 +400,16 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
   let academyBlogDescription = "دوره‌هایی که آکادمی رادمان برای معرفی در مجله انتخاب کرده است.";
   try {
     const [coursesResponse,pageResponse] = await Promise.all([
-      fetch(academyApi + "/api/v1/academy/blog-courses", { cache: "no-store" }),
+      fetch(academyApi + "/api/v1/academy/blog-courses?locale=" + (english ? "en" : "fa"), { cache: "no-store" }),
       fetch(academyApi + "/api/v1/academy/page", { cache: "no-store" })
     ]);
     if (coursesResponse.ok) { const payload = await coursesResponse.json() as { data?: CmsAcademyBlogCourse[] }; blogAcademyCourses = Array.isArray(payload.data) ? payload.data : []; }
     if (pageResponse.ok) { const payload = await pageResponse.json() as { data?: CmsAcademyPage }; academyBlogEnabled = payload.data?.blog?.enabled !== false; academyBlogTitle = payload.data?.blog?.title || academyBlogTitle; academyBlogDescription = payload.data?.blog?.description || academyBlogDescription; }
   } catch { /* The journal remains available if academy API is offline. */ }
   const learningCourses = blogAcademyCourses.map((course)=>({
-    slug:course.slug,title:course.title,category:course.category?.name||"آکادمی رادمان",
+    slug:course.slug,title:(english&&course.title_en)||course.title,category:(english&&course.category?.name_en)||course.category?.name||(english?"Radman Academy":"آکادمی رادمان"),
     image:course.cover_image||"https://www.raspibtech.com/services/Web%20Development.jpeg",
-    production:course.production_status==="recording"?"در حال ضبط":course.production_status==="preregistration"?"پیش‌ثبت‌نام":"تکمیل ضبط"
+    production:course.production_status==="recording"?(english?"Recording":"در حال ضبط"):course.production_status==="preregistration"?(english?"Pre-registration":"پیش‌ثبت‌نام"):(english?"Completed":"تکمیل ضبط")
   }));
 
   return (
