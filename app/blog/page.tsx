@@ -426,7 +426,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                 <span className="academy-brand-mark grid h-11 w-11 place-items-center rounded-2xl bg-[#171918] text-xl font-black text-[#E8D9C6]">R</span>
                 <span className="flex flex-col leading-none"><span className="text-[17px] font-black tracking-[.12em] text-[#171918]" dir="ltr">RADMAN<span className="text-[#9B6A2D]">.</span></span><span className="mt-1.5 text-[9px] font-bold tracking-[.22em] text-[#738996]" dir="ltr">JOURNAL</span></span>
               </Link>
-              <div className="journal-popular-tags" aria-label="{english ? "Popular tags" : "تگ‌های محبوب"}"><strong><span aria-hidden="true">#</span> {english ? "Popular tags" : "تگ‌های محبوب"}</strong><div className="journal-popular-tags-list">{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
+              <div className="journal-popular-tags" aria-label={english ? "Popular tags" : "تگ‌های محبوب"}><strong><span aria-hidden="true">#</span> {english ? "Popular tags" : "تگ‌های محبوب"}</strong><div className="journal-popular-tags-list">{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
               <div className="flex shrink-0 items-center gap-2"><AcademyPreferences /><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">{english ? "Authors" : "نویسندگان"} <span>↗</span></Link><Link href="/" className="journal-home-link">{english ? "Radman website" : "وب‌سایت رادمان"} <span>↗</span></Link></div>
             </div>
             <div className="journal-popular-tags-mobile" aria-label="{english ? "Popular tags" : "تگ‌های محبوب"}"><strong># {english ? "Popular tags" : "تگ‌های محبوب"}</strong><div>{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
@@ -488,7 +488,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                     </Link>
                   ))}
                 </div>
-              ) : <p className="journal-empty">{cmsArticles.length === 0 ? "{english ? "No articles have been published yet." : "هنوز مقاله‌ای منتشر نشده است."}" : "{english ? "No articles match this search or category. Try another query." : "مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید."}"}</p>}
+              ) : <p className="journal-empty">{cmsArticles.length === 0 ? (english ? "No articles have been published yet." : "هنوز مقاله‌ای منتشر نشده است.") : (english ? "No articles match this search or category. Try another query." : "مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید.")}</p>}
 
             </div>
           </div>
