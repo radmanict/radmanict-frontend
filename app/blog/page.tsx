@@ -58,7 +58,7 @@ export const articles: Article[] = [
     categoryLabel: "هوش مصنوعی",
     excerpt: "وقتی تولید کد سریع‌تر از درک مسئله اتفاق می‌افتد، کیفیت، نگهداشت‌پذیری و آینده پروژه‌های متن‌باز با پرسش‌های تازه‌ای روبه‌رو می‌شود.",
     image: "https://www.automation.com/documents/d/acom/ai-code-news-july-14-2026-web.png",
-    imageAlt: "هوش مصنوعی و آینده توسعه نرم‌افزار",
+    imageAlt: "هوش مصنوعی و آینده {english ? "Software development" : "توسعه نرم‌افزار"}",
     author: "ارسطو عباسی",
     date: "۱۲ آذر ۱۴۰۵",
     reading: "۱۰ دقیقه مطالعه",
@@ -137,7 +137,7 @@ export const articles: Article[] = [
     categoryLabel: "برنامه‌نویسی و توسعه",
     excerpt: "با رشد یک محصول، تغییر API اجتناب‌ناپذیر است. در این مطلب روش‌های نسخه‌بندی، مدیریت سازگاری و طراحی مسیر مهاجرت کلاینت‌ها را مرور می‌کنیم.",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=85",
-    imageAlt: "کدنویسی و توسعه نرم‌افزار",
+    imageAlt: "کدنویسی و {english ? "Software development" : "توسعه نرم‌افزار"}",
     author: "ارسطو عباسی",
     date: "۱۴ آذر ۱۴۰۵",
     reading: "۹ دقیقه مطالعه",
@@ -327,9 +327,10 @@ export async function getPublicCategories() {
 }
 
 async function getPublicArticle(slug: string): Promise<Article | undefined> {
+  const locale = await getPublicLocale();
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   try {
-    const response = await fetch(apiUrl + "/api/v1/blog/" + encodeURIComponent(slug), { cache: "no-store" });
+    const response = await fetch(apiUrl + "/api/v1/blog/" + encodeURIComponent(slug) + "?locale=" + locale, { cache: "no-store" });
     if (!response.ok) return undefined;
     const payload = await response.json() as { data?: CmsBlogPost };
     const post = payload.data;
@@ -338,20 +339,20 @@ async function getPublicArticle(slug: string): Promise<Article | undefined> {
     const publishedAt = post.published_at || post.created_at;
     const parsedDate = publishedAt ? new Date(publishedAt) : null;
     const date = parsedDate && !Number.isNaN(parsedDate.getTime())
-      ? new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "long", day: "numeric" }).format(parsedDate)
+      ? new Intl.DateTimeFormat(locale === "en" ? "en-US" : "fa-IR", { year: "numeric", month: "long", day: "numeric" }).format(parsedDate)
       : "";
     return {
       slug: post.slug,
       title: post.title || "",
       category: category?.slug || "",
-      categoryLabel: category?.name || "مطالب فناوری",
+      categoryLabel: category?.name || (locale === "en" ? "Technology" : "مطالب فناوری"),
       excerpt: post.excerpt || "",
       content: post.content || "",
       image: post.cover_image ? (post.cover_image.startsWith("/") ? apiUrl + post.cover_image : post.cover_image) : "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
       imageAlt: post.cover_alt || post.title || "مقاله وبلاگ رادمان",
-      author: post.author?.name || "تیم تحریریه رادمان",
+      author: post.author?.name || (locale === "en" ? "Radman Editorial Team" : "تیم تحریریه رادمان"),
       date,
-      reading: Math.max(1, Number(post.reading_minutes) || 1) + " دقیقه مطالعه",
+      reading: locale === "en" ? Math.max(1, Number(post.reading_minutes) || 1) + " min read" : Math.max(1, Number(post.reading_minutes) || 1) + " دقیقه مطالعه",
       likes: 0,
     };
   } catch {
@@ -412,7 +413,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
   }));
 
   return (
-    <main className="journal-main">
+    <main lang={english ? "en" : "fa"} dir={english ? "ltr" : "rtl"} className="journal-main">
       <section className="academy-hero journal-academy-hero">
         <ParticleNetwork />
         <header className="academy-header journal-floating-header">
@@ -425,23 +426,23 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                 <span className="academy-brand-mark grid h-11 w-11 place-items-center rounded-2xl bg-[#171918] text-xl font-black text-[#E8D9C6]">R</span>
                 <span className="flex flex-col leading-none"><span className="text-[17px] font-black tracking-[.12em] text-[#171918]" dir="ltr">RADMAN<span className="text-[#9B6A2D]">.</span></span><span className="mt-1.5 text-[9px] font-bold tracking-[.22em] text-[#738996]" dir="ltr">JOURNAL</span></span>
               </Link>
-              <div className="journal-popular-tags" aria-label="تگ‌های محبوب"><strong><span aria-hidden="true">#</span> تگ‌های محبوب</strong><div className="journal-popular-tags-list">{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
-              <div className="flex shrink-0 items-center gap-2"><AcademyPreferences /><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">نویسندگان <span>↗</span></Link><Link href="/" className="journal-home-link">وب‌سایت رادمان <span>↗</span></Link></div>
+              <div className="journal-popular-tags" aria-label="{english ? "Popular tags" : "تگ‌های محبوب"}"><strong><span aria-hidden="true">#</span> {english ? "Popular tags" : "تگ‌های محبوب"}</strong><div className="journal-popular-tags-list">{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
+              <div className="flex shrink-0 items-center gap-2"><AcademyPreferences /><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">{english ? "Authors" : "نویسندگان"} <span>↗</span></Link><Link href="/" className="journal-home-link">{english ? "Radman website" : "وب‌سایت رادمان"} <span>↗</span></Link></div>
             </div>
-            <div className="journal-popular-tags-mobile" aria-label="تگ‌های محبوب"><strong># تگ‌های محبوب</strong><div>{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
+            <div className="journal-popular-tags-mobile" aria-label="{english ? "Popular tags" : "تگ‌های محبوب"}"><strong># {english ? "Popular tags" : "تگ‌های محبوب"}</strong><div>{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
           </div>
         </header>
         <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:py-16">
           <div className="relative z-10">
-            <div className="academy-kicker"><span className="h-2 w-2 rounded-full bg-[#9B6A2D]" /> مجله تخصصی رادمان <span className="text-[#A7AEAA]">/</span> بینش، فناوری و تجربه</div>
-            <h1 className="academy-hero-title mt-7 max-w-[650px] font-black text-[#171918]">نگاهی تازه،<br/><span>به دنیای فناوری.</span></h1>
-            <p className="mt-5 max-w-xl text-sm leading-9 text-[#68716F] sm:text-base">تحلیل‌ها، تجربه‌ها و ایده‌های تخصصی درباره فناوری، برنامه‌نویسی، شبکه و داده؛ برای درک عمیق‌تر دنیای دیجیتال.</p>
-            <div className="mt-8 flex flex-wrap gap-3"><a href="#journal-latest" className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">مطالعه تازه‌ترین مطالب <span>↗</span></a><a href="#journal-latest" className="inline-flex items-center gap-2 rounded-xl border border-[#171918]/15 bg-white/70 px-6 py-4 text-sm font-bold text-[#333A38] transition hover:border-[#9B6A2D]/50">مرور مقاله‌ها <span>←</span></a></div>
+            <div className="academy-kicker"><span className="h-2 w-2 rounded-full bg-[#9B6A2D]" /> {english ? "RADMAN JOURNAL" : "مجله تخصصی رادمان"} <span className="text-[#A7AEAA]">/</span> {english ? "Insights, technology & experience" : "بینش، فناوری و تجربه"}</div>
+            <h1 className="academy-hero-title mt-7 max-w-[650px] font-black text-[#171918]">{english ? "A fresh perspective," : "نگاهی تازه،"}<br/><span>{english ? "on the world of technology." : "به دنیای فناوری."}</span></h1>
+            <p className="mt-5 max-w-xl text-sm leading-9 text-[#68716F] sm:text-base">{english ? "Insights, experience and ideas on technology, software, networking and data — for a deeper understanding of the digital world." : "تحلیل‌ها، تجربه‌ها و ایده‌های تخصصی درباره فناوری، برنامه‌نویسی، شبکه و داده؛ برای درک عمیق‌تر دنیای دیجیتال."}</p>
+            <div className="mt-8 flex flex-wrap gap-3"><a href="#journal-latest" className="academy-button-primary inline-flex items-center gap-3 rounded-xl px-6 py-4 text-sm font-extrabold">{english ? "Explore the latest articles" : "مطالعه تازه‌ترین مطالب"} <span>↗</span></a><a href="#journal-latest" className="inline-flex items-center gap-2 rounded-xl border border-[#171918]/15 bg-white/70 px-6 py-4 text-sm font-bold text-[#333A38] transition hover:border-[#9B6A2D]/50">{english ? "Browse articles" : "مرور مقاله‌ها"} <span>←</span></a></div>
             <div className="academy-hero-search"><BlogSearch/></div>
           </div>
           <div className="academy-hero-visual">
             <div className="academy-hero-photo"><img className="academy-hero-image" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1800&q=88" alt="فضای کاری برنامه‌نویسی با نمایشگر کدنویسی" loading="lazy" decoding="async" fetchPriority="low" /><div className="academy-photo-shade"/></div>
-            <div className="academy-floating-note"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#E9E0D3] text-lg text-[#9B6A2D]">✳</span><div><p className="text-[10px] text-[#858D89]">دانش، تحلیل و نگاه تازه</p><p className="mt-1 text-xs font-extrabold text-[#252B29]">هر مقاله، دریچه‌ای به یک ایده تازه</p></div></div>
+            <div className="academy-floating-note"><span className="grid h-11 w-11 place-items-center rounded-full bg-[#E9E0D3] text-lg text-[#9B6A2D]">✳</span><div><p className="text-[10px] text-[#858D89]">{english ? "Knowledge, analysis and fresh perspectives" : "دانش، تحلیل و نگاه تازه"}</p><p className="mt-1 text-xs font-extrabold text-[#252B29]">{english ? "Every article opens a new perspective" : "هر مقاله، دریچه‌ای به یک ایده تازه"}</p></div></div>
             <div className="academy-stamp"><span>RADMAN</span><strong>JOURNAL</strong><small>EST. 2026</small></div>
           </div>
         </div>
@@ -453,8 +454,8 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
             <aside className="journal-category-sidebar">
               <div className="journal-sidebar-heading">
                 <span>EXPLORE TOPICS</span>
-                <h2>دسته‌بندی مطالب</h2>
-                <p>موضوع مورد علاقه‌ات را انتخاب کن و عمیق‌تر بخوان.</p>
+                <h2>{english ? "Explore topics" : "دسته‌بندی مطالب"}</h2>
+                <p>{english ? "Choose a topic and explore it in depth." : "موضوع مورد علاقه‌ات را انتخاب کن و عمیق‌تر بخوان."}</p>
               </div>
               <nav className="journal-category-vertical" aria-label="دسته‌بندی مقالات">
                 {categorySource.map((category,index) => (
@@ -465,12 +466,12 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                   </Link>
                 ))}
               </nav>
-              <div className="journal-sidebar-note"><span>RADMAN JOURNAL</span><b>دانش، فراتر از خبر</b><p>روایت‌هایی برای یادگیری، تحلیل و نگاه دقیق‌تر به فناوری.</p></div>
+              <div className="journal-sidebar-note"><span>RADMAN JOURNAL</span><b>{english ? "Knowledge beyond the headlines" : "دانش، فراتر از خبر"}</b><p>{english ? "Stories that help you learn, analyze and understand technology." : "روایت‌هایی برای یادگیری، تحلیل و نگاه دقیق‌تر به فناوری."}</p></div>
             </aside>
 
             <div className="journal-latest-content">
               {selectedArticle ? (
-                <div className="journal-selected-article"><Link href="/blog" className="journal-back-link">← بازگشت به همه مطالب</Link><div className="journal-selected-grid"><img src={selectedArticle.image} alt={selectedArticle.imageAlt}/><div><span className="journal-feature-label">{selectedArticle.categoryLabel}</span><h2>{selectedArticle.title}</h2><p>{selectedArticle.excerpt}</p><div className="journal-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{selectedArticle.author}</span></Link><span className="journal-card-date">{selectedArticle.date} · {selectedArticle.reading}</span></div>{selectedArticle.content ? <div className="journal-selected-content" dangerouslySetInnerHTML={{__html:selectedArticle.content}} /> : <p className="journal-preview-note">متن کامل این مقاله هنوز در سامانه ثبت نشده است.</p>}</div></div></div>
+                <div className="journal-selected-article"><Link href="/blog" className="journal-back-link">{english ? "← Back to all articles" : "← بازگشت به همه مطالب"}</Link><div className="journal-selected-grid"><img src={selectedArticle.image} alt={selectedArticle.imageAlt}/><div><span className="journal-feature-label">{selectedArticle.categoryLabel}</span><h2>{selectedArticle.title}</h2><p>{selectedArticle.excerpt}</p><div className="journal-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{selectedArticle.author}</span></Link><span className="journal-card-date">{selectedArticle.date} · {selectedArticle.reading}</span></div>{selectedArticle.content ? <div className="journal-selected-content" dangerouslySetInnerHTML={{__html:selectedArticle.content}} /> : <p className="journal-preview-note">{english ? "The full text of this article has not been added yet." : "متن کامل این مقاله هنوز در سامانه ثبت نشده است."}</p>}</div></div></div>
               ) : filtered.length ? (
                 <div className="journal-latest-grid">
                   {visibleArticles.map((article, index) => (
@@ -487,7 +488,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                     </Link>
                   ))}
                 </div>
-              ) : <p className="journal-empty">{cmsArticles.length === 0 ? "هنوز مقاله‌ای منتشر نشده است." : "مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید."}</p>}
+              ) : <p className="journal-empty">{cmsArticles.length === 0 ? "{english ? "No articles have been published yet." : "هنوز مقاله‌ای منتشر نشده است."}" : "{english ? "No articles match this search or category. Try another query." : "مطلبی با این عبارت یا دسته‌بندی پیدا نشد. عبارت دیگری جست‌وجو کنید."}"}</p>}
 
             </div>
           </div>
@@ -511,14 +512,14 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
           </div>
           <div className="journal-consultation-copy">
             <div className="journal-consultation-eyebrow"><span/> RADMAN TECHNOLOGY ADVISORY <b>01 / 01</b></div>
-            <h2 id="journal-consultation-title">برای تصمیم‌های مهم فناوری،<br/><em>با یک گفت‌وگوی تخصصی شروع کنید.</em></h2>
-            <p>از طراحی زیرساخت و امنیت شبکه تا توسعه نرم‌افزار، هوش مصنوعی و تحول دیجیتال؛ مسئله‌تان را با ما مطرح کنید تا مسیر درست را با نگاه مهندسی و متناسب با نیاز سازمانتان پیدا کنیم.</p>
-            <div className="journal-consultation-services"><span>استراتژی و زیرساخت IT</span><span>شبکه و امنیت</span><span>توسعه نرم‌افزار</span><span>داده و هوش مصنوعی</span></div>
+            <h2 id="journal-consultation-title">{english ? "For important technology decisions," : "برای تصمیم‌های مهم فناوری،"}<br/><em>{english ? "start with an expert conversation." : "با یک گفت‌وگوی تخصصی شروع کنید."}</em></h2>
+            <p>{english ? "From infrastructure and network security to software, AI and digital transformation, share your challenge with us and we will help define an engineering-led path for your organization." : "از طراحی زیرساخت و امنیت شبکه تا {english ? "Software development" : "توسعه نرم‌افزار"}، هوش مصنوعی و تحول دیجیتال؛ مسئله‌تان را با ما مطرح کنید تا مسیر درست را با نگاه مهندسی و متناسب با نیاز سازمانتان پیدا کنیم."}</p>
+            <div className="journal-consultation-services"><span>{english ? "IT strategy & infrastructure" : "استراتژی و زیرساخت IT"}</span><span>{english ? "Networking & security" : "شبکه و امنیت"}</span><span>{english ? "Software development" : "توسعه نرم‌افزار"}</span><span>{english ? "Data & AI" : "داده و هوش مصنوعی"}</span></div>
             <div className="journal-consultation-actions">
-              <a href="mailto:info@radmanict.ir?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C" className="journal-consultation-primary">درخواست مشاوره تخصصی <span>↗</span></a>
-              <Link href="/#about" className="journal-consultation-secondary">آشنایی با راهکارهای رادمان <span>←</span></Link>
+              <a href="mailto:info@radmanict.ir?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C" className="journal-consultation-primary">{english ? "Request an expert consultation" : "درخواست مشاوره تخصصی"} <span>↗</span></a>
+              <Link href="/#about" className="journal-consultation-secondary">{english ? "Explore Radman solutions" : "آشنایی با راهکارهای رادمان"} <span>←</span></Link>
             </div>
-            <div className="journal-consultation-footnote"><span/> پاسخ‌گویی به نیازهای فناوری کسب‌وکارها و سازمان‌ها</div>
+            <div className="journal-consultation-footnote"><span/> {english ? "Technology solutions for businesses and organizations" : "پاسخ‌گویی به نیازهای فناوری کسب‌وکارها و سازمان‌ها"}</div>
           </div>
         </div>
       </section>
