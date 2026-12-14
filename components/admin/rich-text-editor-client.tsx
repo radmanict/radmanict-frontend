@@ -19,7 +19,6 @@ import {
   Heading,
   Highlight,
   HorizontalLine,
-  HtmlEmbed,
   Image,
   ImageCaption,
   ImageInsert,
@@ -119,7 +118,7 @@ export default function RichTextEditorClient({
               "alignment", "outdent", "indent", "|",
               "bulletedList", "numberedList", "todoList", "|",
               "link", "insertImage", "mediaEmbed", "insertTable", "blockQuote", "horizontalLine", "specialCharacters", "|",
-              "codeBlock", "htmlEmbed", "sourceEditing", "showBlocks",
+              "codeBlock", "sourceEditing", "showBlocks",
             ],
             shouldNotGroupWhenFull: true,
           },
@@ -182,7 +181,6 @@ export default function RichTextEditorClient({
             ],
           },
           mediaEmbed: { previewsInData: true },
-          htmlEmbed: { showPreviews: true },
           wordCount: {
             onUpdate: (stats: { words: number; characters: number }) => {
               const node = document.querySelector(".radman-editor-word-count");
