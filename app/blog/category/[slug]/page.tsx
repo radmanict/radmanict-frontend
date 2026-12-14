@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { articles, categories, ArticleCard } from "../../page";
+import { getPublicArticles, getPublicCategories, ArticleCard } from "../../page";
 
 export const instant = false;
 
 export default async function BlogCategoryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const [articles, categories] = await Promise.all([getPublicArticles(), getPublicCategories()]);
   const category = categories.find(item => item.slug === slug);
   if (!category) notFound();
 
