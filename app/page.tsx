@@ -9,6 +9,7 @@ import BusinessDomains from "@/components/business-domains";
 import HomeEnterpriseSolutions from "@/components/home-enterprise-solutions";
 import AcademySection from "@/components/academy-section";
 import AcademyBlogActions from "@/components/academy-blog-actions";
+import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
 const steps = [
@@ -33,10 +34,11 @@ type PublicBlogPost = {
 };
 
 async function getLatestBlogPosts(): Promise<PublicBlogPost[]> {
+  const locale = await getPublicLocale();
   const apiRoot = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
   const apiUrl = apiRoot.endsWith("/") ? apiRoot.slice(0, -1) : apiRoot;
   try {
-    const response = await fetch(apiUrl + "/api/v1/blog?per_page=4", { cache: "no-store" });
+    const response = await fetch(apiUrl + "/api/v1/blog?per_page=4&locale=" + locale, { cache: "no-store" });
     if (!response.ok) return [];
     const payload = await response.json();
     return Array.isArray(payload?.data) ? payload.data.slice(0, 4) : [];

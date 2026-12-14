@@ -146,7 +146,8 @@ export default function SiteHeader() {
       setBrandLogo(data.header.logo);
     });
     const savedLocale = window.localStorage.getItem("radman-locale");
-    const initialLocale = savedLocale === "en" ? "en" : "fa";
+    const cookieLocale = document.cookie.split("; ").find((item) => item.startsWith("radman-locale="))?.split("=")[1];
+    const initialLocale = cookieLocale === "en" || savedLocale === "en" ? "en" : "fa";
     setLocale(initialLocale);
     document.documentElement.lang = initialLocale;
     document.documentElement.dir = initialLocale === "en" ? "ltr" : "rtl";
@@ -174,11 +175,12 @@ export default function SiteHeader() {
   }, []);
 
   function changeLocale(nextLocale: "fa" | "en") {
-    setLocale(nextLocale);
     window.localStorage.setItem("radman-locale", nextLocale);
+    document.cookie = `radman-locale=${nextLocale}; Max-Age=31536000; Path=/; SameSite=Lax`;
     document.documentElement.lang = nextLocale;
     document.documentElement.dir = nextLocale === "en" ? "ltr" : "rtl";
     document.documentElement.dataset.locale = nextLocale;
+    window.location.reload();
   }
 
   function changeTheme() {

@@ -4,6 +4,7 @@ import BlogSearch from "@/components/blog-search";
 import BlogFeaturedSwiper from "@/components/blog-featured-swiper";
 import BlogLearningNews from "@/components/blog-learning-news";
 import AcademyPreferences from "@/components/academy-preferences";
+import { getPublicLocale } from "@/lib/server-locale";
 
 // The journal reads URL search parameters to filter content; render this route on request.
 export const instant = false;
@@ -271,9 +272,10 @@ export const categories = [
 ];
 
 export async function getPublicArticles(): Promise<Article[]> {
+  const locale = await getPublicLocale();
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   try {
-    const response = await fetch(apiUrl + "/api/v1/blog?per_page=24", { cache: "no-store" });
+    const response = await fetch(apiUrl + "/api/v1/blog?per_page=24&locale=" + locale, { cache: "no-store" });
     if (!response.ok) return [];
     const payload = await response.json() as { data?: CmsBlogPost[] };
     if (!Array.isArray(payload.data)) return [];
