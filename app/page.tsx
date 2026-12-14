@@ -138,7 +138,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="about" dir={english ? "ltr" : "rtl"} className="relative isolate overflow-hidden border-y border-white/[.055] bg-[#0b1220]/55 py-24 backdrop-blur-[2px] sm:py-28 lg:py-36">
+      <section id="about" dir={english ? "ltr" : "rtl"} className="radman-signature-section radman-about-section relative isolate overflow-hidden border-y border-white/[.055] bg-[#0b1220]/30 py-24 backdrop-blur-[1px] sm:py-28 lg:py-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.075]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.16) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.16) 1px, transparent 1px)",backgroundSize:"56px 56px"}} />
         <div aria-hidden="true" className="pointer-events-none absolute -left-48 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full bg-[#1B50B2]/15 blur-[110px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#F80C1A]/[.07] blur-[100px]" />
@@ -193,7 +193,7 @@ export default async function Home() {
                 ["02","طراحی هوشمندانه","راهکاری امن و توسعه‌پذیر متناسب با مسئله طراحی می‌کنیم."],
                 ["03","اجرای مهندسی","طرح را به نتیجه‌ای مستند، پایدار و قابل اتکا تبدیل می‌کنیم."],
                 ["04","همراهی مستمر","هم‌زمان با رشد نیازها و تغییر فناوری، کنار شما می‌مانیم."]
-              ]).map(([number,title,description]) => <article key={number} className="group relative overflow-hidden rounded-2xl border border-white/[.09] bg-white/[.025] p-5 transition duration-500 hover:-translate-y-1 hover:border-cyan-300/30 hover:bg-white/[.045]">
+              ]).map(([number,title,description]) => <article key={number} className="radman-about-step group relative overflow-hidden rounded-2xl border border-white/[.09] bg-gradient-to-br from-[#14263a]/65 via-white/[.025] to-[#0b1220]/35 p-5 transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-2 hover:border-cyan-200/35 hover:bg-[#14263a]/65">
                 <div className="mb-5 flex items-center justify-between"><span className="text-[10px] font-bold tracking-[.2em] text-[#D4AF37]" dir="ltr">{number} / 04</span><span className="h-px w-9 bg-white/15 transition-all duration-500 group-hover:w-16 group-hover:bg-cyan-300/70"/></div>
                 <h3 className="text-sm font-bold text-white">{title}</h3><p className="mt-2 text-xs leading-7 text-slate-400">{description}</p>
               </article>)}
@@ -206,7 +206,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="process" dir={english ? "ltr" : "rtl"} className="relative isolate overflow-hidden border-y border-white/[.055] bg-[#0b1220]/48 py-24 backdrop-blur-[2px] sm:py-28 lg:py-36">
+      <section id="process" dir={english ? "ltr" : "rtl"} className="radman-signature-section radman-process-section relative isolate overflow-hidden border-y border-white/[.055] bg-[#0b1220]/28 py-24 backdrop-blur-[1px] sm:py-28 lg:py-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.065]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.15) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.15) 1px, transparent 1px)",backgroundSize:"52px 52px"}} />
         <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-[#1B50B2]/15 blur-[110px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#F80C1A]/[.07] blur-[100px]" />
@@ -230,11 +230,11 @@ export default async function Home() {
               ["02","طراحی راهکار","معماری راهکاری متناسب با اهداف، شرایط و نیازهای آینده سازمان.","STRATEGY"],
               ["03","اجرا و استقرار","پیاده‌سازی، یکپارچه‌سازی و تحویل با انضباط مهندسی و مستندات روشن.","EXECUTION"],
               ["04","پشتیبانی و توسعه","ارزیابی، پشتیبانی و بهبود مستمر هم‌زمان با رشد سازمان شما.","CONTINUITY"]
-            ]).map(([number,title,description,tag], index) => <article key={number} className="group relative min-h-[285px] overflow-hidden rounded-[1.6rem] border border-white/[.09] bg-gradient-to-br from-white/[.055] to-white/[.015] p-6 shadow-[0_20px_65px_rgba(0,0,0,.14)] transition-all duration-500 hover:-translate-y-2 hover:border-cyan-300/35 hover:shadow-[0_28px_75px_rgba(0,0,0,.28)] sm:p-7">
+            ]).map(([number,title,description,tag], index) => <article key={number} className="radman-process-card group relative min-h-[285px] overflow-hidden rounded-[1.6rem] border border-white/[.09] bg-gradient-to-br from-[#14263a]/70 via-white/[.025] to-[#0b1220]/35 p-6 shadow-[0_20px_65px_rgba(0,0,0,.14)] transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-3 hover:border-cyan-200/40 hover:shadow-[0_30px_85px_rgba(0,0,0,.4)] sm:p-7">
               <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-7 text-[7rem] font-black leading-none tracking-tighter text-white/[.009] transition duration-500 group-hover:text-cyan-200/[.028] sm:text-[7.5rem]">{number}</div>
-              <div className="relative z-10 flex items-center justify-between">
+              <div className="radman-process-card-top relative z-10 flex items-center justify-between">
                 <span className="text-[10px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">STEP / {number}</span>
-                <span className="grid h-11 w-11 place-items-center rounded-full border border-cyan-300/20 bg-cyan-300/[.06] text-cyan-200 transition duration-500 group-hover:rotate-45 group-hover:border-cyan-200/50 group-hover:bg-cyan-300/10">{index === 0 ? "⌕" : index === 1 ? "⌘" : index === 2 ? "↗" : "∞"}</span>
+                <span className="radman-process-icon grid h-11 w-11 place-items-center rounded-full border border-cyan-300/20 bg-cyan-300/[.06] text-cyan-200 transition duration-700 group-hover:rotate-[135deg] group-hover:scale-110 group-hover:border-cyan-200/60 group-hover:bg-cyan-300/15">{index === 0 ? "⌕" : index === 1 ? "⌘" : index === 2 ? "↗" : "∞"}</span>
               </div>
               <div className="relative z-10 mt-10 flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-[#00D4FF] to-[#D4AF37] transition-all duration-500 group-hover:w-14"/><span className="text-[9px] font-semibold tracking-[.22em] text-white/30" dir="ltr">{tag}</span></div>
               <h3 className="relative z-10 mt-5 text-xl font-extrabold text-white transition-colors duration-300 group-hover:text-cyan-100">{title}</h3>
