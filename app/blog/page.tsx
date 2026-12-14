@@ -244,7 +244,7 @@ export const categories = [
   { slug: "data-engineering", label: "مهندسی داده", description: "خطوط لوله داده و زیرساخت تحلیل", icon: "⌘" },
 ];
 
-async function getPublicArticles(): Promise<Article[]> {
+export async function getPublicArticles(): Promise<Article[]> {
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   try {
     const response = await fetch(apiUrl + "/api/v1/blog?per_page=24", { cache: "no-store" });
@@ -273,6 +273,25 @@ async function getPublicArticles(): Promise<Article[]> {
         featured: Boolean(post.is_featured),
       };
     });
+  } catch {
+    return [];
+  }
+}
+
+export async function getPublicCategories() {
+  const apiRoot = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+  const apiUrl = apiRoot.endsWith("/") ? apiRoot.slice(0, -1) : apiRoot;
+  try {
+    const response = await fetch(apiUrl + "/api/v1/blog-categories", { cache: "no-store" });
+    if (!response.ok) return [];
+    const payload = await response.json();
+    if (!Array.isArray(payload?.data)) return [];
+    return payload.data.map((item: any) => ({
+      slug: item.slug,
+      label: item.name,
+      description: item.description || "مطالب و نوشته‌های تخصصی رادمان",
+      icon: "◈",
+    }));
   } catch {
     return [];
   }
@@ -339,7 +358,8 @@ export function ArticleCard({ article }: { article: Article }) {
 export default async function BlogHomePage({ searchParams }: { searchParams: Promise<{ category?: string; q?: string; article?: string }> }) {
   const params = await searchParams;
   const query = (params.q || "").trim();
-  const cmsArticles = await getPublicArticles();
+  const [cmsArticles, cmsCategories] = await Promise.all([getPublicArticles(), getPublicCategories()]);
+  const categorySource = cmsCategories.length ? cmsCategories : categories;
   const articleSource = cmsArticles;
   const selectedArticle = params.article ? (articleSource.find(article => article.slug === params.article) || await getPublicArticle(params.article)) : undefined;
   const filtered = articleSource.filter(article => (!params.category || article.category === params.category) && (!query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase())));
@@ -409,7 +429,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
                 <p>موضوع مورد علاقه‌ات را انتخاب کن و عمیق‌تر بخوان.</p>
               </div>
               <nav className="journal-category-vertical" aria-label="دسته‌بندی مقالات">
-                {categories.map((category,index) => (
+                {categorySource.map((category,index) => (
                   <Link key={category.slug} href={`/blog/category/${category.slug}`} className="journal-category-row">
                     <span className="journal-category-icon" aria-hidden="true">{category.icon}</span>
                     <span className="journal-category-text"><b>{category.label}</b><small>{category.description}</small></span>
