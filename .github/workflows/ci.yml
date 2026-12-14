@@ -50,6 +50,8 @@ jobs:
           components/admin/rich-text-editor-client.tsx
           lib/admin-api.ts
           app/blog/page.tsx
+          'app/blog/category/[slug]/page.tsx'
+          app/page.tsx
           app/academy/layout.tsx
           app/academy/page.tsx
           'app/academy/[...slug]/page.tsx'
