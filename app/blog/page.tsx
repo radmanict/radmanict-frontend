@@ -284,20 +284,20 @@ export async function getPublicArticles(): Promise<Article[]> {
       const publishedAt = post.published_at || post.created_at;
       const parsedDate = publishedAt ? new Date(publishedAt) : null;
       const date = parsedDate && !Number.isNaN(parsedDate.getTime())
-        ? new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "long", day: "numeric" }).format(parsedDate)
+        ? new Intl.DateTimeFormat(locale === "en" ? "en-US" : "fa-IR", { year: "numeric", month: "long", day: "numeric" }).format(parsedDate)
         : "";
       return {
         slug: post.slug,
         title: post.title || "",
         category: category?.slug || "",
-        categoryLabel: category?.name || "مطالب فناوری",
+        categoryLabel: category?.name || (locale === "en" ? "Technology" : "مطالب فناوری"),
         excerpt: post.excerpt || "",
         content: post.content || "",
         image: post.cover_image ? (post.cover_image.startsWith("/") ? apiUrl + post.cover_image : post.cover_image) : "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
         imageAlt: post.cover_alt || post.title || "مقاله وبلاگ رادمان",
-        author: post.author?.name || "تیم تحریریه رادمان",
+        author: post.author?.name || (locale === "en" ? "Radman Editorial Team" : "تیم تحریریه رادمان"),
         date,
-        reading: Math.max(1, Number(post.reading_minutes) || 1) + " دقیقه مطالعه",
+        reading: locale === "en" ? Math.max(1, Number(post.reading_minutes) || 1) + " min read" : Math.max(1, Number(post.reading_minutes) || 1) + " دقیقه مطالعه",
         likes: Number(post.likes_count) || 0,
         featured: Boolean(post.is_featured),
       };
@@ -311,7 +311,7 @@ export async function getPublicCategories() {
   const apiRoot = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
   const apiUrl = apiRoot.endsWith("/") ? apiRoot.slice(0, -1) : apiRoot;
   try {
-    const response = await fetch(apiUrl + "/api/v1/blog-categories", { cache: "no-store" });
+    const response = await fetch(apiUrl + "/api/v1/blog-categories?locale=" + await getPublicLocale(), { cache: "no-store" });
     if (!response.ok) return [];
     const payload = await response.json() as { data?: CmsBlogCategory[] };
     if (!Array.isArray(payload.data)) return [];

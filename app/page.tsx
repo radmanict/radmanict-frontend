@@ -47,14 +47,16 @@ async function getLatestBlogPosts(): Promise<PublicBlogPost[]> {
   }
 }
 
-function formatBlogDate(value: string | null | undefined) {
+function formatBlogDate(value: string | null | undefined, locale: "fa" | "en" = "fa") {
   if (!value) return "";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "";
-  return new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "short", day: "numeric" }).format(date);
+  return new Intl.DateTimeFormat(locale === "en" ? "en-US" : "fa-IR", { year: "numeric", month: "short", day: "numeric" }).format(date);
 }
 
 export default async function Home() {
+  const locale = await getPublicLocale();
+  const english = locale === "en";
   const latestBlogPosts = await getLatestBlogPosts();
   const blogApiRoot = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
   const blogApiUrl = blogApiRoot.endsWith("/") ? blogApiRoot.slice(0, -1) : blogApiRoot;
@@ -110,16 +112,16 @@ export default async function Home() {
             <span aria-hidden="true" className="radman-blog-orbit radman-blog-orbit-small" />
             <div className="radman-blog-intro">
               <div>
-                <h2 className="keep-heading-layout">از گوشه و اطراف دنیای برنامه‌نویسی</h2>
-                <p>ایده‌ها، تجربه‌ها و تازه‌ترین مطالب دنیای فناوری و برنامه‌نویسی را دنبال کنید؛ مجموعه‌ای از نوشته‌های منتخب برای الهام گرفتن و به‌روز ماندن.</p>
-                <Link href="/blog" className="radman-blog-all">مشاهده همه مطالب <span>←</span></Link>
+                <h2 className="keep-heading-layout">{english ? "From the World of Programming" : "از گوشه و اطراف دنیای برنامه‌نویسی"}</h2>
+                <p>{english ? "Explore ideas, practical experience and the latest perspectives from technology and software development." : "ایده‌ها، تجربه‌ها و تازه‌ترین مطالب دنیای فناوری و برنامه‌نویسی را دنبال کنید؛ مجموعه‌ای از نوشته‌های منتخب برای الهام گرفتن و به‌روز ماندن."}</p>
+                <Link href="/blog" className="radman-blog-all">{english ? "Explore all articles" : "مشاهده همه مطالب"} <span>←</span></Link>
               </div>
             </div>
             <div className="radman-blog-grid">
               {latestBlogPosts.length ? latestBlogPosts.map((post) => {
                 const category = post.categories?.[0];
-                const authorName = post.author?.name || "تیم تحریریه رادمان";
-                const readingTime = `${Math.max(1, post.reading_minutes || 1)} دقیقه`;
+                const authorName = post.author?.name || (english ? "Radman Editorial Team" : "تیم تحریریه رادمان");
+                const readingTime = english ? `${Math.max(1, post.reading_minutes || 1)} min read` : `${Math.max(1, post.reading_minutes || 1)} دقیقه`;
                 const coverImage = post.cover_image ? (post.cover_image.startsWith("/") ? blogApiUrl + post.cover_image : post.cover_image) : null;
                 return (
                   <article className="radman-blog-card" key={post.id}>
@@ -131,13 +133,13 @@ export default async function Home() {
                       <div className="radman-blog-author-row">
                         <div className="radman-blog-author"><span className="radman-blog-author-initial" aria-hidden="true">{authorName.trim().charAt(0)}</span><span>{authorName}</span></div>
                         {category ? <Link className="radman-blog-category" href={`/blog?category=${encodeURIComponent(category.slug)}`}><span>{category.name}</span></Link> : null}
-                        <span className="radman-blog-date">{formatBlogDate(post.published_at || post.created_at)}</span>
+                        <span className="radman-blog-date">{formatBlogDate(post.published_at || post.created_at, locale)}</span>
                       </div>
                       <AcademyBlogActions articleUrl={`/blog?article=${encodeURIComponent(post.slug)}`} initialComments={0} initialLikes={0} readingTime={readingTime} />
                     </div>
                   </article>
                 );
-              }) : <p className="radman-blog-empty">هنوز مقاله‌ای برای نمایش منتشر نشده است.</p>}
+              }) : <p className="radman-blog-empty">{english ? "No articles have been published yet." : "هنوز مقاله‌ای برای نمایش منتشر نشده است."}</p>}
             </div>
           </div>
         </div>
