@@ -6,20 +6,36 @@ import { cookies } from "next/headers";
 
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "رادمان | راهکارهای هوشمند فناوری اطلاعات",
-  description: "توسعه فناوری رادمان ایرانیان؛ راهکارهای سازمانی در شبکه و زیرساخت، امنیت اطلاعات، سیستم‌های نظارتی، نرم‌افزار و پشتیبانی فناوری اطلاعات.",
-  applicationName: "Radman ICT",
-  metadataBase: new URL("https://radmanict.ir"),
-  openGraph: {
-    title: "رادمان | راهکارهای هوشمند فناوری اطلاعات",
-    description: "فناوری را به مزیت رقابتی تبدیل کنید.",
-    url: "https://radmanict.ir",
-    siteName: "Radman ICT",
-    locale: "fa_IR",
-    type: "website",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const english = (await cookies()).get("radman-locale")?.value === "en";
+  const title = english
+    ? "Radman ICT | Intelligent Technology Solutions"
+    : "رادمان | راهکارهای هوشمند فناوری اطلاعات";
+  const description = english
+    ? "Radman Iranian Technology Development Company delivers enterprise solutions in IT infrastructure, networking, cybersecurity, smart surveillance, software and managed IT services."
+    : "توسعه فناوری رادمان ایرانیان؛ راهکارهای سازمانی در شبکه و زیرساخت، امنیت اطلاعات، سیستم‌های نظارتی، نرم‌افزار و پشتیبانی فناوری اطلاعات.";
+
+  return {
+    title,
+    description,
+    applicationName: "Radman ICT",
+    metadataBase: new URL("https://radmanict.ir"),
+    alternates: {
+      languages: {
+        fa: "/fa",
+        en: "/en",
+      },
+    },
+    openGraph: {
+      title,
+      description,
+      url: english ? "https://radmanict.ir/en" : "https://radmanict.ir/fa",
+      siteName: "Radman ICT",
+      locale: english ? "en_US" : "fa_IR",
+      type: "website",
+    },
+  };
+}
 
 
 
