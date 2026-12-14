@@ -4,6 +4,8 @@ import "./hero-callouts.css";
 import ThemeBootstrap from "@/components/theme-bootstrap";
 import { cookies } from "next/headers";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "رادمان | راهکارهای هوشمند فناوری اطلاعات",
   description: "توسعه فناوری رادمان ایرانیان؛ راهکارهای سازمانی در شبکه و زیرساخت، امنیت اطلاعات، سیستم‌های نظارتی، نرم‌افزار و پشتیبانی فناوری اطلاعات.",
