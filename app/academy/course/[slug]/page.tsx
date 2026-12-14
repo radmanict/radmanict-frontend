@@ -111,7 +111,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
             <section id="course-description" className="academy-detail-panel mt-6">
               <p className="academy-overline">ABOUT THIS COURSE</p><h2 className="mt-3 text-xl font-black text-[#202624]">در این دوره چه چیزی یاد می‌گیرید؟</h2>
               <p className="mt-4 text-sm leading-9 text-[#68716F]">{course.intro}</p>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">{course.outcomes.map((item) => <div key={item} className="course-outcome flex items-center gap-3 rounded-xl bg-[#F7F7F4] p-3 text-xs font-semibold text-[#414A46]"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#E9E0D3] text-[10px] font-black text-[#9B6A2D]">✓</span>{item}</div>)}</div>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2">{course.outcomes.map((item: string) => <div key={item} className="course-outcome flex items-center gap-3 rounded-xl bg-[#F7F7F4] p-3 text-xs font-semibold text-[#414A46]"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#E9E0D3] text-[10px] font-black text-[#9B6A2D]">✓</span>{item}</div>)}</div>
             </section>
 
             <section id="course-curriculum" className="academy-detail-panel mt-6">
