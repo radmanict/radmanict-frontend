@@ -3325,3 +3325,60 @@ html[data-theme="light"] .radman-blog-panel {
   grid-column:1/-1;display:flex;min-height:180px;align-items:center;justify-content:center;
   border:1px dashed rgba(193,211,228,.2);border-radius:13px;color:#aab8c8;font-size:13px;
 }
+
+
+/* Radman signature language: paired orbital semicircles shared by About and Process */
+.radman-signature-section { isolation:isolate; }
+.radman-signature-section::before,
+.radman-signature-section::after {
+  content:""; position:absolute; z-index:-1; pointer-events:none; border-radius:9999px;
+  width:clamp(300px,38vw,610px); aspect-ratio:1;
+  border:1px solid rgba(0,212,255,.13);
+  box-shadow:inset 0 0 70px rgba(0,212,255,.025),0 0 80px rgba(0,212,255,.025);
+  transition:transform 1.2s cubic-bezier(.2,.8,.2,1),border-color .8s ease,opacity .8s ease;
+}
+.radman-signature-section::before { left:-19%; top:8%; clip-path:inset(0 0 0 50%); opacity:.72; }
+.radman-signature-section::after { left:-14%; top:17%; width:clamp(240px,30vw,470px); clip-path:inset(0 0 0 50%); border-color:rgba(212,175,55,.15); opacity:.62; }
+.radman-signature-section:hover::before { transform:translateX(18px) scale(1.035); border-color:rgba(0,212,255,.24); }
+.radman-signature-section:hover::after { transform:translateX(12px) scale(1.045); border-color:rgba(212,175,55,.25); }
+.radman-about-section::before,.radman-about-section::after { left:auto; right:-18%; clip-path:inset(0 50% 0 0); }
+.radman-about-section::after { right:-13%; }
+.radman-process-section::before,.radman-process-section::after { left:-19%; right:auto; clip-path:inset(0 0 0 50%); }
+.radman-about-section > div[aria-hidden="true"],
+.radman-process-section > div[aria-hidden="true"] { opacity:.45 !important; }
+.radman-about-step { isolation:isolate; }
+.radman-about-step::before,.radman-process-card::before {
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(125deg,rgba(0,212,255,.12),transparent 34%,transparent 65%,rgba(212,175,55,.10));
+  opacity:0; transition:opacity .7s ease;
+}
+.radman-about-step::after,.radman-process-card::after {
+  content:""; position:absolute; top:-80%; left:-65%; width:42%; height:260%;
+  pointer-events:none; transform:rotate(24deg); opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.10),transparent);
+  transition:left .95s cubic-bezier(.2,.8,.2,1),opacity .4s ease;
+}
+.radman-about-step:hover::before,.radman-process-card:hover::before { opacity:1; }
+.radman-about-step:hover::after,.radman-process-card:hover::after { left:135%; opacity:1; }
+.radman-about-step h3,.radman-about-step p,
+.radman-process-card h3,.radman-process-card p { transition:transform .65s cubic-bezier(.2,.8,.2,1),color .5s ease; }
+.radman-about-step:hover h3,.radman-process-card:hover h3 { transform:translateX(-3px); color:#d9f8ff; }
+.radman-about-step:hover p,.radman-process-card:hover p { transform:translateX(-2px); color:rgba(226,240,248,.82); }
+.radman-process-card .radman-process-card-top > span:first-child { transition:letter-spacing .6s ease,color .5s ease; }
+.radman-process-card:hover .radman-process-card-top > span:first-child { letter-spacing:.3em; color:#f0d477; }
+.radman-process-card .radman-process-icon { box-shadow:0 0 0 0 rgba(0,212,255,0); }
+.radman-process-card:hover .radman-process-icon { box-shadow:0 0 30px rgba(0,212,255,.18); }
+.radman-process-card > div[aria-hidden="true"].absolute { transition:opacity .7s ease,transform .7s ease; }
+.radman-process-card:hover > div[aria-hidden="true"].absolute { transform:translate(-5px,-5px) scale(1.04); }
+@media (max-width:767px) {
+ .radman-signature-section::before { width:330px; left:-245px; opacity:.42; }
+ .radman-signature-section::after { width:260px; left:-190px; opacity:.36; }
+ .radman-about-section::before { left:auto; right:-245px; }
+ .radman-about-section::after { left:auto; right:-190px; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .radman-signature-section::before,.radman-signature-section::after,
+ .radman-about-step,.radman-about-step::before,.radman-about-step::after,
+ .radman-process-card,.radman-process-card::before,.radman-process-card::after,
+ .radman-process-card * { transition:none !important; }
+}
