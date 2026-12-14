@@ -213,7 +213,48 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="process" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-28"><div className="mb-12"><p className="mb-4 text-[11px] font-semibold tracking-[.3em] text-[#D4AF37]" dir="ltr">HOW WE WORK</p><h2 className="text-3xl font-bold sm:text-4xl">از ایده تا <span className="text-white/35">نتیجه</span></h2></div><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{steps.map(([n,t,d])=><div key={n} className="border-t border-[#D4AF37]/30 py-6"><span className="text-xs text-[#D4AF37]" dir="ltr">{n}</span><h3 className="mt-7 text-lg font-bold">{t}</h3><p className="mt-3 text-sm leading-7 text-white/40">{d}</p></div>)}</div></section>
+      <section id="process" dir={english ? "ltr" : "rtl"} className="relative isolate overflow-hidden border-y border-white/[.07] bg-[#091321] py-24 sm:py-28 lg:py-36">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.14]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.13) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.13) 1px, transparent 1px)",backgroundSize:"52px 52px"}} />
+        <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-[#1B50B2]/15 blur-[110px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#F80C1A]/[.07] blur-[100px]" />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="mb-14 grid items-end gap-8 lg:mb-20 lg:grid-cols-[1fr_auto]">
+            <div>
+              <div className="mb-6 flex items-center gap-4"><span className="h-px w-10 bg-[#D4AF37]"/><p className="text-[10px] font-bold tracking-[.34em] text-[#D4AF37]" dir="ltr">HOW WE WORK</p><span className="text-[10px] tracking-[.2em] text-white/25" dir="ltr">02 — OUR PROCESS</span></div>
+              <h2 className="max-w-3xl text-4xl font-black leading-[1.4] tracking-tight text-white sm:text-5xl lg:text-[3.6rem]">{english ? <>A clear path.<br/><span className="bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">A meaningful outcome.</span></> : <>از ایده تا نتیجه؛<br/><span className="bg-gradient-to-l from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">با مسیری روشن و مهندسی‌شده.</span></>}</h2>
+            </div>
+            <p className="max-w-sm text-sm leading-8 text-slate-300/60 lg:pb-2">{english ? "A collaborative process that turns complex needs into reliable, measurable progress — with clarity at every step." : "فرآیندی مشارکتی که نیازهای پیچیده را به پیشرفتی قابل اتکا و قابل سنجش تبدیل می‌کند؛ با شفافیت در تمام مراحل."}</p>
+          </div>
+          <div className="relative grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div aria-hidden="true" className="pointer-events-none absolute left-[8%] right-[8%] top-[2.15rem] hidden h-px bg-gradient-to-r from-[#00D4FF]/0 via-[#00D4FF]/35 to-[#D4AF37]/0 xl:block"/>
+            {(english ? [
+              ["01","Discover","Listen, investigate and define the real challenge before choosing a direction.","DISCOVERY"],
+              ["02","Design","Shape the right architecture around your goals, context and future needs.","STRATEGY"],
+              ["03","Deliver","Build, integrate and deploy with engineering discipline and clear documentation.","EXECUTION"],
+              ["04","Evolve","Measure, support and continuously improve as your organization moves forward.","CONTINUITY"]
+            ] : [
+              ["01","شناخت و تحلیل","شنیدن، بررسی و تعریف دقیق مسئله پیش از انتخاب مسیر و راهکار.","DISCOVERY"],
+              ["02","طراحی راهکار","معماری راهکاری متناسب با اهداف، شرایط و نیازهای آینده سازمان.","STRATEGY"],
+              ["03","اجرا و استقرار","پیاده‌سازی، یکپارچه‌سازی و تحویل با انضباط مهندسی و مستندات روشن.","EXECUTION"],
+              ["04","پشتیبانی و توسعه","ارزیابی، پشتیبانی و بهبود مستمر هم‌زمان با رشد سازمان شما.","CONTINUITY"]
+            ]).map(([number,title,description,tag], index) => <article key={number} className="group relative min-h-[285px] overflow-hidden rounded-[1.6rem] border border-white/[.09] bg-gradient-to-br from-white/[.055] to-white/[.015] p-6 shadow-[0_20px_65px_rgba(0,0,0,.14)] transition-all duration-500 hover:-translate-y-2 hover:border-cyan-300/35 hover:shadow-[0_28px_75px_rgba(0,0,0,.28)] sm:p-7">
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-7 text-[9rem] font-black leading-none tracking-tighter text-white/[.025] transition duration-500 group-hover:text-cyan-200/[.07]">{number}</div>
+              <div className="relative z-10 flex items-center justify-between">
+                <span className="text-[10px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">STEP / {number}</span>
+                <span className="grid h-11 w-11 place-items-center rounded-full border border-cyan-300/20 bg-cyan-300/[.06] text-cyan-200 transition duration-500 group-hover:rotate-45 group-hover:border-cyan-200/50 group-hover:bg-cyan-300/10">{index === 0 ? "⌕" : index === 1 ? "⌘" : index === 2 ? "↗" : "∞"}</span>
+              </div>
+              <div className="relative z-10 mt-10 flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-[#00D4FF] to-[#D4AF37] transition-all duration-500 group-hover:w-14"/><span className="text-[9px] font-semibold tracking-[.22em] text-white/30" dir="ltr">{tag}</span></div>
+              <h3 className="relative z-10 mt-5 text-xl font-extrabold text-white transition-colors duration-300 group-hover:text-cyan-100">{title}</h3>
+              <p className="relative z-10 mt-3 max-w-[19rem] text-xs leading-[2.2] text-slate-300/55 transition-colors duration-300 group-hover:text-slate-200/75 sm:text-sm">{description}</p>
+              <div className="absolute bottom-0 left-0 right-0 h-[2px] origin-right scale-x-0 bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F80C1A] transition-transform duration-700 group-hover:scale-x-100"/>
+            </article>)}
+          </div>
+          <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[.08] pt-6">
+            <span className="text-[9px] font-semibold tracking-[.24em] text-white/25" dir="ltr">CLARITY  /  CRAFT  /  CONTINUITY</span>
+            <span className="flex items-center gap-3 text-[10px] text-white/35"><span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_12px_rgba(0,212,255,.8)]"/>{english ? "One connected process, from first conversation to what comes next." : "یک مسیر پیوسته؛ از نخستین گفتگو تا گام‌های بعدی."}</span>
+          </div>
+        </div>
+      </section>
 
       <section id="contact" className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:px-10"><div className="rounded-[2rem] border border-[#D4AF37]/15 bg-gradient-to-br from-[#172018] to-[#0b1220] p-8 sm:p-14"><p className="mb-4 text-[11px] font-semibold tracking-[.3em] text-[#D4AF37]" dir="ltr">LET&apos;S BUILD WHAT&apos;S NEXT</p><div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><div><h2 className="max-w-2xl text-3xl font-bold leading-[1.6] sm:text-4xl">برای قدم بعدی کسب‌وکارتان آماده‌اید؟</h2><p className="mt-4 text-sm leading-8 text-white/50">درباره نیاز سازمانتان با ما گفتگو کنید.</p></div><a href="mailto:info@radmanict.ir" className="inline-flex w-fit items-center gap-4 rounded-full bg-[#D4AF37] px-7 py-4 text-sm font-bold text-[#10140e] transition hover:bg-[#E5C76B]">ارتباط با رادمان <span>↖</span></a></div></div></section>
 
