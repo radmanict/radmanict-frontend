@@ -12,7 +12,8 @@ const contentSections = [
   { href: "/admin/content/header", label: "هویت و هدر", number: "01" },
   { href: "/admin/content/menu", label: "منوی اصلی", number: "02" },
   { href: "/admin/content/hero", label: "بخش اصلی سایت", number: "03" },
-  { href: "/admin/content/trash", label: "سطل زباله", number: "04" },
+  { href: "/admin/homepage-sections", label: "بخش‌های شاخص صفحه اصلی", number: "04" },
+  { href: "/admin/content/trash", label: "سطل زباله", number: "05" },
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
@@ -22,7 +23,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [user, setUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(!isLogin);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [contentOpen, setContentOpen] = useState(pathname.startsWith("/admin/content"));
+  const [contentOpen, setContentOpen] = useState(pathname.startsWith("/admin/content") || pathname.startsWith("/admin/homepage-sections"));
   const [pagesOpen, setPagesOpen] = useState(pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions"));
   const [academyOpen, setAcademyOpen] = useState(pathname.startsWith("/admin/academy"));
   const [blogOpen, setBlogOpen] = useState(pathname.startsWith("/admin/blog"));
@@ -58,7 +59,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const pageTitle = pathname === "/admin" ? "نمای کلی" :
     pathname.startsWith("/admin/academy") ? "مدیریت آکادمی" :
     pathname.startsWith("/admin/blog") ? "مدیریت وبلاگ" :
-    pathname.startsWith("/admin/content") ? "محتوای وب‌سایت" :
+    pathname.startsWith("/admin/content") || pathname.startsWith("/admin/homepage-sections") ? "محتوای وب‌سایت" :
     pathname.startsWith("/admin/services") ? "حوزه‌های تخصصی" :
     pathname.startsWith("/admin/solutions") ? "راهکارهای سازمانی" :
     pathname.startsWith("/admin/media") ? "کتابخانه رسانه" :
@@ -88,7 +89,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             </Link>
 
             <p className="radman-admin-nav-label">مدیریت وب‌سایت</p>
-            <button type="button" aria-expanded={contentOpen} onClick={() => setContentOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/content") ? "is-active" : ""}`}>
+            <button type="button" aria-expanded={contentOpen} onClick={() => setContentOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/content") || pathname.startsWith("/admin/homepage-sections") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon">▤</span><span>محتوای وب‌سایت</span><span className={`radman-admin-chevron ${contentOpen ? "is-open" : ""}`}>⌄</span>
             </button>
             {contentOpen && <div className="radman-admin-subnav">{contentSections.map(item =>
