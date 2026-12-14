@@ -41,6 +41,29 @@ function withSolutionMenu(items: PublicMenuItem[]): PublicMenuItem[] {
     : item);
 }
 
+const academyMenuChildren: PublicMenuLink[] = [
+  { type: "link", label: "صفحه اصلی آکادمی", href: "/academy" },
+  { type: "link", label: "همه دوره‌های آموزشی", href: "/academy/courses" },
+  { type: "link", label: "کلاس‌های آنلاین", href: "/academy/online" },
+  { type: "link", label: "دوره‌های ویدیویی", href: "/academy/video" },
+  { type: "link", label: "دسته‌بندی دوره‌ها", href: "/academy/categories" },
+  { type: "link", label: "اساتید آکادمی", href: "/academy/instructors" },
+  { type: "link", label: "اشتراک ویژه", href: "/academy/membership" },
+];
+
+function withAcademyMenu(items: PublicMenuItem[]): PublicMenuItem[] {
+  return items.map((item) => item.label === "آموزش و آکادمی"
+    ? {
+        type: "category",
+        label: item.label,
+        href: "/academy",
+        children: [...academyMenuChildren, ...(item.type === "category"
+          ? item.children.filter((child) => !academyMenuChildren.some((academy) => academy.href === child.href))
+          : [])],
+      }
+    : item);
+}
+
 function withServiceMenu(items: PublicMenuItem[]): PublicMenuItem[] {
   return items.map((item) => item.type === "category" && item.label === "خدمات"
     ? { ...item, href: "/services", children: [...serviceMenuChildren, ...item.children.filter((child) => !serviceMenuChildren.some((service) => service.href === child.href))] }
@@ -124,7 +147,7 @@ export default function SiteHeader() {
     let active = true;
     fetchPublicSiteContent().then((data) => {
       if (!active || !data?.header) return;
-      setSiteLinks(withSolutionMenu(withServiceMenu(data.header.menu)));
+      setSiteLinks(withAcademyMenu(withSolutionMenu(withServiceMenu(data.header.menu))));
       setBrandName(data.header.brand_name);
       setBrandSubtitle(data.header.brand_subtitle);
       setBrandLogo(data.header.logo);
