@@ -387,7 +387,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
   const [cmsArticles, cmsCategories] = await Promise.all([getPublicArticles(), getPublicCategories()]);
   const categorySource = cmsCategories.length ? cmsCategories : categories;
   const articleSource = cmsArticles;
-  const selectedArticle = params.article ? (articleSource.find(article => article.slug === params.article) || await getPublicArticle(params.article)) : undefined;
+  const selectedArticle = params.article ? (await getPublicArticle(params.article) || articleSource.find(article => article.slug === params.article)) : undefined;
   const filtered = articleSource.filter(article => (!params.category || article.category === params.category) && (!query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase())));
   const visibleArticles = filtered.slice(0, 6);
   const academyApi = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
