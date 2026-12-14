@@ -24,6 +24,31 @@ type Article = {
   featured?: boolean;
 };
 
+type CmsBlogPost = {
+  slug: string;
+  title?: string;
+  excerpt?: string | null;
+  content?: string | null;
+  cover_image?: string | null;
+  cover_alt?: string | null;
+  published_at?: string | null;
+  created_at?: string;
+  reading_minutes?: number;
+  likes_count?: number;
+  is_featured?: boolean;
+  author?: { name?: string } | null;
+  categories?: { name?: string; slug?: string }[];
+};
+type CmsBlogCategory = { slug: string; name: string; description?: string | null };
+type CmsAcademyBlogCourse = {
+  slug: string;
+  title: string;
+  cover_image?: string | null;
+  production_status?: string;
+  category?: { name?: string } | null;
+};
+type CmsAcademyPage = { blog?: { enabled?: boolean; title?: string; description?: string } };
+
 export const articles: Article[] = [
   {
     slug: "vibe-coding-open-source",
@@ -250,9 +275,9 @@ export async function getPublicArticles(): Promise<Article[]> {
   try {
     const response = await fetch(apiUrl + "/api/v1/blog?per_page=24", { cache: "no-store" });
     if (!response.ok) return [];
-    const payload = await response.json();
-    if (!Array.isArray(payload?.data)) return [];
-    return payload.data.map((post: any): Article => {
+    const payload = await response.json() as { data?: CmsBlogPost[] };
+    if (!Array.isArray(payload.data)) return [];
+    return payload.data.map((post): Article => {
       const category = post.categories?.[0];
       const publishedAt = post.published_at || post.created_at;
       const parsedDate = publishedAt ? new Date(publishedAt) : null;
@@ -286,9 +311,9 @@ export async function getPublicCategories() {
   try {
     const response = await fetch(apiUrl + "/api/v1/blog-categories", { cache: "no-store" });
     if (!response.ok) return [];
-    const payload = await response.json();
-    if (!Array.isArray(payload?.data)) return [];
-    return payload.data.map((item: any) => ({
+    const payload = await response.json() as { data?: CmsBlogCategory[] };
+    if (!Array.isArray(payload.data)) return [];
+    return payload.data.map((item) => ({
       slug: item.slug,
       label: item.name,
       description: item.description || "مطالب و نوشته‌های تخصصی رادمان",
@@ -304,8 +329,8 @@ async function getPublicArticle(slug: string): Promise<Article | undefined> {
   try {
     const response = await fetch(apiUrl + "/api/v1/blog/" + encodeURIComponent(slug), { cache: "no-store" });
     if (!response.ok) return undefined;
-    const payload = await response.json();
-    const post = payload?.data;
+    const payload = await response.json() as { data?: CmsBlogPost };
+    const post = payload.data;
     if (!post?.slug) return undefined;
     const category = post.categories?.[0];
     const publishedAt = post.published_at || post.created_at;
@@ -331,8 +356,6 @@ async function getPublicArticle(slug: string): Promise<Article | undefined> {
     return undefined;
   }
 }
-
-function Arrow() { return <span aria-hidden="true">↗</span>; }
 
 
 export function ArticleCard({ article }: { article: Article }) {
@@ -368,7 +391,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
   const filtered = articleSource.filter(article => (!params.category || article.category === params.category) && (!query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase())));
   const visibleArticles = filtered.slice(0, 6);
   const academyApi = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
-  let blogAcademyCourses: any[] = [];
+  let blogAcademyCourses: CmsAcademyBlogCourse[] = [];
   let academyBlogEnabled = true;
   let academyBlogTitle = "دوره‌های منتخب آکادمی";
   let academyBlogDescription = "دوره‌هایی که آکادمی رادمان برای معرفی در مجله انتخاب کرده است.";
@@ -377,10 +400,10 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
       fetch(academyApi + "/api/v1/academy/blog-courses", { cache: "no-store" }),
       fetch(academyApi + "/api/v1/academy/page", { cache: "no-store" })
     ]);
-    if (coursesResponse.ok) { const payload = await coursesResponse.json(); blogAcademyCourses = payload.data || []; }
-    if (pageResponse.ok) { const payload = await pageResponse.json(); academyBlogEnabled = payload.data?.blog?.enabled !== false; academyBlogTitle = payload.data?.blog?.title || academyBlogTitle; academyBlogDescription = payload.data?.blog?.description || academyBlogDescription; }
+    if (coursesResponse.ok) { const payload = await coursesResponse.json() as { data?: CmsAcademyBlogCourse[] }; blogAcademyCourses = Array.isArray(payload.data) ? payload.data : []; }
+    if (pageResponse.ok) { const payload = await pageResponse.json() as { data?: CmsAcademyPage }; academyBlogEnabled = payload.data?.blog?.enabled !== false; academyBlogTitle = payload.data?.blog?.title || academyBlogTitle; academyBlogDescription = payload.data?.blog?.description || academyBlogDescription; }
   } catch { /* The journal remains available if academy API is offline. */ }
-  const learningCourses = blogAcademyCourses.map((course:any)=>({
+  const learningCourses = blogAcademyCourses.map((course)=>({
     slug:course.slug,title:course.title,category:course.category?.name||"آکادمی رادمان",
     image:course.cover_image||"https://www.raspibtech.com/services/Web%20Development.jpeg",
     production:course.production_status==="recording"?"در حال ضبط":course.production_status==="preregistration"?"پیش‌ثبت‌نام":"تکمیل ضبط"
@@ -482,7 +505,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
             <i className="journal-consultation-node journal-consultation-node-one"/>
             <i className="journal-consultation-node journal-consultation-node-two"/>
             <i className="journal-consultation-node journal-consultation-node-three"/>
-            <span className="journal-consultation-coordinate">35°41' N&nbsp; / &nbsp;51°25' E</span>
+            <span className="journal-consultation-coordinate">35°41&apos; N&nbsp; / &nbsp;51°25' E</span>
           </div>
           <div className="journal-consultation-copy">
             <div className="journal-consultation-eyebrow"><span/> RADMAN TECHNOLOGY ADVISORY <b>01 / 01</b></div>
