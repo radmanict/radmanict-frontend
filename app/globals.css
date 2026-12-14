@@ -3382,3 +3382,50 @@ html[data-theme="light"] .radman-blog-panel {
  .radman-process-card,.radman-process-card::before,.radman-process-card::after,
  .radman-process-card * { transition:none !important; }
 }
+
+
+/* Homepage signature sections: requested soft Radman gradient, while retaining the existing grid lines and orbital semicircles. */
+.radman-about-section,
+.radman-process-section,
+.radman-contact-section {
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(8,127,145,.085),transparent 35%),
+    radial-gradient(ellipse at 8% 90%,rgba(152,115,33,.065),transparent 32%),
+    linear-gradient(135deg,#f8fafb 0%,#edf3f6 55%,#f8f7f1 100%) !important;
+}
+.radman-about-section,
+.radman-process-section { color:#26394d; }
+.radman-about-section > div[aria-hidden="true"],
+.radman-process-section > div[aria-hidden="true"],
+.radman-contact-section > div[aria-hidden="true"] { opacity:.52 !important; }
+.radman-about-section h2,
+.radman-process-section h2 { color:#1b3044 !important; }
+.radman-about-section > div.relative > div.relative h3,
+.radman-process-section h3 { color:#23394d !important; }
+.radman-about-section p:not([dir="ltr"]),
+.radman-process-section p:not([dir="ltr"]) { color:#536b7d !important; }
+.radman-about-step,
+.radman-process-card {
+  border-color:rgba(30,55,78,.13) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(240,246,249,.88)) !important;
+  box-shadow:0 14px 36px rgba(30,55,78,.075),inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+.radman-about-step h3,
+.radman-process-card h3 { color:#20384d !important; }
+.radman-about-step p,
+.radman-process-card p { color:#607488 !important; }
+.radman-process-card .radman-process-card-top > span:first-child { color:#987321 !important; }
+.radman-process-card .radman-process-card-top .radman-process-icon {
+  border-color:rgba(8,127,145,.24) !important;
+  background:rgba(8,127,145,.07) !important;
+  color:#087f91 !important;
+}
+.radman-process-card > div[aria-hidden="true"].absolute { opacity:.12; }
+.radman-about-section .text-white\/25,
+.radman-process-section .text-white\/25 { color:rgba(35,57,77,.42) !important; }
+.radman-contact-section > div.relative > div.relative {
+  border-color:rgba(8,127,145,.2) !important;
+}
+@media (prefers-reduced-motion:reduce) {
+  .radman-about-step,.radman-process-card { transition:none !important; }
+}
