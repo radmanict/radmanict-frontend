@@ -385,6 +385,8 @@ export function ArticleCard({ article }: { article: Article }) {
 }
 
 export default async function BlogHomePage({ searchParams }: { searchParams: Promise<{ category?: string; q?: string; article?: string }> }) {
+  const locale = await getPublicLocale();
+  const english = locale === "en";
   const params = await searchParams;
   const query = (params.q || "").trim();
   const [cmsArticles, cmsCategories] = await Promise.all([getPublicArticles(), getPublicCategories()]);
