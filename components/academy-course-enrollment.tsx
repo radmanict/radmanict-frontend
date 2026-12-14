@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-export default function AcademyCourseEnrollment({slug,accessType,price,locale="fa"}:{slug:string;accessType:string;price:string|number;locale?:"fa"|"en"}){\n const en=locale==="en";
+export default function AcademyCourseEnrollment({slug,accessType,price,locale="fa"}:{slug:string;accessType:string;price:string|number;locale?:"fa"|"en"}){
+ const en=locale==="en";
  const isFree=accessType==="free";
  const canBuy=accessType==="purchase"||accessType==="premium_or_purchase";
  const href=isFree?"#course-curriculum":canBuy?"/academy/membership?course="+encodeURIComponent(slug):"/academy/membership";
