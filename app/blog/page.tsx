@@ -244,6 +244,38 @@ export const categories = [
   { slug: "data-engineering", label: "مهندسی داده", description: "خطوط لوله داده و زیرساخت تحلیل", icon: "⌘" },
 ];
 
+async function getPublicArticle(slug: string): Promise<Article | undefined> {
+  const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");
+  try {
+    const response = await fetch(apiUrl + "/api/v1/blog/" + encodeURIComponent(slug), { cache: "no-store" });
+    if (!response.ok) return undefined;
+    const payload = await response.json();
+    const post = payload?.data;
+    if (!post?.slug) return undefined;
+    const category = post.categories?.[0];
+    const publishedAt = post.published_at || post.created_at;
+    const parsedDate = publishedAt ? new Date(publishedAt) : null;
+    const date = parsedDate && !Number.isNaN(parsedDate.getTime())
+      ? new Intl.DateTimeFormat("fa-IR", { year: "numeric", month: "long", day: "numeric" }).format(parsedDate)
+      : "";
+    return {
+      slug: post.slug,
+      title: post.title || "",
+      category: category?.slug || "",
+      categoryLabel: category?.name || "مطالب فناوری",
+      excerpt: post.excerpt || "",
+      image: post.cover_image || "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
+      imageAlt: post.cover_alt || post.title || "مقاله وبلاگ رادمان",
+      author: post.author?.name || "تیم تحریریه رادمان",
+      date,
+      reading: Math.max(1, Number(post.reading_minutes) || 1) + " دقیقه مطالعه",
+      likes: 0,
+    };
+  } catch {
+    return undefined;
+  }
+}
+
 function Arrow() { return <span aria-hidden="true">↗</span>; }
 
 
@@ -273,7 +305,7 @@ export function ArticleCard({ article }: { article: Article }) {
 export default async function BlogHomePage({ searchParams }: { searchParams: Promise<{ category?: string; q?: string; article?: string }> }) {
   const params = await searchParams;
   const query = (params.q || "").trim();
-  const selectedArticle = articles.find(article => article.slug === params.article);
+  const selectedArticle = params.article ? (articles.find(article => article.slug === params.article) || await getPublicArticle(params.article)) : undefined;
   const filtered = articles.filter(article => !query || `${article.title} ${article.excerpt} ${article.categoryLabel}`.toLowerCase().includes(query.toLowerCase()));
   const visibleArticles = filtered.slice(0, 6);
   const academyApi = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
