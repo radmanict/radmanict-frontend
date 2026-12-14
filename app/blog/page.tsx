@@ -505,7 +505,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
             <i className="journal-consultation-node journal-consultation-node-one"/>
             <i className="journal-consultation-node journal-consultation-node-two"/>
             <i className="journal-consultation-node journal-consultation-node-three"/>
-            <span className="journal-consultation-coordinate">35°41&apos; N&nbsp; / &nbsp;51°25' E</span>
+            <span className="journal-consultation-coordinate">35°41&apos; N&nbsp; / &nbsp;51°25&apos; E</span>
           </div>
           <div className="journal-consultation-copy">
             <div className="journal-consultation-eyebrow"><span/> RADMAN TECHNOLOGY ADVISORY <b>01 / 01</b></div>
@@ -514,7 +514,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
             <div className="journal-consultation-services"><span>استراتژی و زیرساخت IT</span><span>شبکه و امنیت</span><span>توسعه نرم‌افزار</span><span>داده و هوش مصنوعی</span></div>
             <div className="journal-consultation-actions">
               <a href="mailto:info@radmanict.ir?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C" className="journal-consultation-primary">درخواست مشاوره تخصصی <span>↗</span></a>
-              <a href="/#about" className="journal-consultation-secondary">آشنایی با راهکارهای رادمان <span>←</span></a>
+              <Link href="/#about" className="journal-consultation-secondary">آشنایی با راهکارهای رادمان <span>←</span></Link>
             </div>
             <div className="journal-consultation-footnote"><span/> پاسخ‌گویی به نیازهای فناوری کسب‌وکارها و سازمان‌ها</div>
           </div>
