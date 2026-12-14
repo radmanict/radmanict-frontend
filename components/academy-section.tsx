@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPublicLocale } from "@/lib/server-locale";
 
 const programs = [
   {
@@ -47,9 +48,16 @@ function ProgramIcon({ type }: { type: string }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" {...common}><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M8 13h3M8 16h8M15 13h1"/></svg>;
 }
 
-export default function AcademySection() {
+export default async function AcademySection() {
+  const english = (await getPublicLocale()) === "en";
+  const englishPrograms = [
+    {title:"Professional Courses",description:"From programming and AI to networking and management — practical skills you can apply to real projects.",action:"Explore courses"},
+    {title:"Live Online Classes",description:"Learn with instructors in real time, ask questions and make progress step by step.",action:"View class schedule"},
+    {title:"Teach with Radman",description:"Turn your expertise into valuable learning experiences and join the Radman instructor community.",action:"Apply to teach"},
+    {title:"Corporate Learning",description:"Learning programs tailored to your organization’s needs, goals and teams.",action:"Explore corporate learning"}
+  ];
   return (
-    <section id="academy" dir="rtl" className="academy-home relative isolate overflow-hidden border-y py-16 text-white sm:py-20 lg:py-24">
+    <section id="academy" dir={english ? "ltr" : "rtl"} className="academy-home relative isolate overflow-hidden border-y py-16 text-white sm:py-20 lg:py-24">
       <div aria-hidden="true" className="academy-home-atmosphere pointer-events-none absolute inset-0" />
       <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
         <div className="academy-home-heading mb-10 flex flex-col justify-between gap-6 border-b pb-8 sm:mb-12 sm:pb-10 lg:flex-row lg:items-end">
@@ -58,14 +66,14 @@ export default function AcademySection() {
               <span className="h-px w-8 bg-current" /> RADMAN ACADEMY <span className="text-white/30">—</span> LEARN & GROW
             </div>
             <h2 className="academy-home-title whitespace-nowrap text-[clamp(1.15rem,3.15vw,2.65rem)] font-bold leading-[1.45] tracking-tight text-white">
-              یادگیری هدفمند، <span className="text-[#00D4FF]">پیشرفت واقعی.</span>
+              {english ? "Purposeful learning," : "یادگیری هدفمند،"} <span className="text-[#00D4FF]">{english ? "real progress." : "پیشرفت واقعی."}</span>
             </h2>
             <p className="mt-4 max-w-[640px] text-sm leading-8 text-white/60 sm:text-[15px]">
-              آکادمی رادمان؛ نقطه اتصال دانش تخصصی، تجربه عملی و فرصت‌های تازه برای رشد فردی و سازمانی.
+              {english ? "Radman Academy connects specialist knowledge, hands-on experience and new opportunities for individual and organizational growth." : "آکادمی رادمان؛ نقطه اتصال دانش تخصصی، تجربه عملی و فرصت‌های تازه برای رشد فردی و سازمانی."}
             </p>
           </div>
-          <Link href="/academy" className="academy-home-enter group inline-flex w-fit shrink-0 items-center gap-4 rounded-full border px-5 py-3.5 text-xs font-semibold transition">
-            ورود به آکادمی <span aria-hidden="true" className="text-base transition-transform duration-300 group-hover:-translate-x-1">←</span>
+          <Link href={english ? "/en/academy" : "/academy"} className="academy-home-enter group inline-flex w-fit shrink-0 items-center gap-4 rounded-full border px-5 py-3.5 text-xs font-semibold transition">
+            {english ? "Explore the Academy" : "ورود به آکادمی"} <span aria-hidden="true" className="text-base transition-transform duration-300 group-hover:-translate-x-1">←</span>
           </Link>
         </div>
 
@@ -81,10 +89,10 @@ export default function AcademySection() {
               </div>
               <div className="mt-auto pt-12">
                 <p className="academy-home-eyebrow text-[9px] font-semibold tracking-[.17em]" dir="ltr">{item.eyebrow}</p>
-                <h3 className="academy-home-card-title mt-2 text-base font-bold leading-7 text-white">{item.title}</h3>
-                <p className="academy-home-description mt-3 min-h-[5.25rem] text-xs leading-7">{item.description}</p>
+                <h3 className="academy-home-card-title mt-2 text-base font-bold leading-7 text-white">{english ? englishPrograms[index].title : item.title}</h3>
+                <p className="academy-home-description mt-3 min-h-[5.25rem] text-xs leading-7">{english ? englishPrograms[index].description : item.description}</p>
                 <div className="academy-home-tile-footer mt-5 flex items-center justify-between border-t pt-4 text-[10px] font-semibold">
-                  <span>{item.action}</span>
+                  <span>{english ? englishPrograms[index].action : item.action}</span>
                   <span aria-hidden="true" className="text-base transition-transform duration-300 group-hover:-translate-x-1">←</span>
                 </div>
               </div>
@@ -93,8 +101,8 @@ export default function AcademySection() {
         </div>
 
         <div className="academy-home-bottom mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
-          <p className="text-[10px] leading-6">ویدیویی و آفلاین <span>/</span> کلاس زنده <span>/</span> مسیرهای تخصصی <span>/</span> توسعه سازمانی</p>
-          <Link href="/academy/courses" className="text-[10px] font-bold tracking-[.12em] transition hover:text-white" dir="ltr">START LEARNING <span className="mr-2">↗</span></Link>
+          <p className="text-[10px] leading-6">{english ? "On-demand video" : "ویدیویی و آفلاین"} <span>/</span> {english ? "Live classes" : "کلاس زنده"} <span>/</span> {english ? "Specialist learning paths" : "مسیرهای تخصصی"} <span>/</span> {english ? "Corporate development" : "توسعه سازمانی"}</p>
+          <Link href={english ? "/en/academy/courses" : "/academy/courses"} className="text-[10px] font-bold tracking-[.12em] transition hover:text-white" dir="ltr">START LEARNING <span className="mr-2">↗</span></Link>
         </div>
       </div>
       <style>{`

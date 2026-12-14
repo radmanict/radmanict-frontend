@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getPublicLocale } from "@/lib/server-locale";
 
 type Domain = { number: string; slug: string; code: string; title: string; description: string; services: string[]; icon: "network" | "shield" | "code" | "data" | "server" | "compass" | "support"; accent: "cyan" | "emerald" | "violet" | "blue" | "amber" | "rose"; featured?: boolean };
 
@@ -118,12 +119,13 @@ function DomainIcon({ name }: { name: (typeof domains)[number]["icon"] }) {
 }
 
 export default async function BusinessDomains() {
+  const english = (await getPublicLocale()) === "en";
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
-  const payload = await fetch(apiUrl + "/api/v1/services", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  const payload = await fetch(apiUrl + "/api/v1/services?locale=" + (english ? "en" : "fa"), { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
   const liveDomains = Array.isArray(payload?.data) ? payload.data : null;
   const visibleDomains: Domain[] = liveDomains ? liveDomains.map((item: any, index: number): Domain => {
     const fallback = domains.find((domain) => domain.slug === item.slug) || domains[index % domains.length];
-    return { ...fallback, number: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || fallback.code, title: item.title, description: item.description, services: item.features?.length ? item.features.slice(0, 4) : fallback.services };
+    return { ...fallback, number: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || fallback.code, title: english ? (item.title_en || ({ "network-infrastructure":"Network & Infrastructure","security-surveillance":"Security & Smart Surveillance","software-web-development":"Software & Web Development","artificial-intelligence-data":"Artificial Intelligence & Data","servers-datacenter":"Servers & Data Centers","enterprise-it-consulting":"Enterprise IT Consulting","it-support-maintenance":"Managed IT Support" }[item.slug] || item.title)) : item.title, description: english ? (item.description_en || ({ "network-infrastructure":"Design and delivery of resilient communications infrastructure, enterprise networks and secure architectures for uninterrupted information flow.","security-surveillance":"Integrated physical and digital protection — from video surveillance to access control and intelligent monitoring.","software-web-development":"Digital experiences and custom platforms designed around real business processes.","artificial-intelligence-data":"Turn data into actionable insight through analytics, intelligent automation and data-driven solutions.","servers-datacenter":"Deployment, maintenance and optimization of mission-critical services, servers and enterprise storage.","enterprise-it-consulting":"Technology decision support, from assessment and roadmaps to solution selection, delivery and ongoing support.","it-support-maintenance":"Specialist, proactive support that keeps equipment and services reliable through troubleshooting, preventive maintenance and infrastructure monitoring." }[item.slug] || item.description)) : item.description, services: english ? ({ "network-infrastructure":["Network design","Infrastructure security","Enterprise support"],"security-surveillance":["CCTV","Access control","Monitoring"],"software-web-development":["Web design","Custom platforms","API development"],"artificial-intelligence-data":["Data analytics","AI solutions","Automation"],"servers-datacenter":["Virtualization","Storage","Service monitoring"],"enterprise-it-consulting":["IT consulting","Technology roadmap","Project management"],"it-support-maintenance":["Help desk","Preventive maintenance","Monitoring & support"] }[item.slug] || fallback.services) : (item.features?.length ? item.features.slice(0, 4) : fallback.services) };
   }) : domains;
   return (
     <section id="services" aria-labelledby="business-domains-title" className="business-domains bd-section relative isolate overflow-hidden border-y border-white/[.06] bg-[#091321]">
@@ -142,16 +144,16 @@ export default async function BusinessDomains() {
               <p dir="ltr" className="text-[10px] font-bold tracking-[.34em] text-[#D4AF37]">RADMAN BUSINESS DOMAINS</p>
             </div>
             <h2 id="business-domains-title" className="bd-heading text-3xl font-bold leading-[1.65] tracking-tight text-white sm:text-4xl lg:text-[2.8rem]">
-              تخصص‌های ما، <span className="bd-heading-muted">زیرساخت آینده شما</span>
+              {english ? "Our expertise," : "تخصص‌های ما،"} <span className="bd-heading-muted">{english ? "building your future." : "زیرساخت آینده شما"}</span>
             </h2>
             <p className="bd-intro mt-5 max-w-2xl text-sm leading-9 text-white/50 sm:text-[15px]">
-              هفت حوزه تخصصی، یک نگاه یکپارچه؛ رادمان فناوری را به راهکاری قابل اتکا برای رشد و تحول سازمان‌ها تبدیل می‌کند.
+              {english ? "Seven areas of expertise, one connected vision. We turn technology into a dependable foundation for organizational growth and transformation." : "هفت حوزه تخصصی، یک نگاه یکپارچه؛ رادمان فناوری را به راهکاری قابل اتکا برای رشد و تحول سازمان‌ها تبدیل می‌کند."}
             </p>
           </div>
           <div className="bd-count flex items-center gap-4 border-t border-white/10 pt-5 lg:border-r lg:border-t-0 lg:pr-7 lg:pt-0">
             <span dir="ltr" className="bd-count-number text-5xl font-light tracking-[-.08em] text-white/90">07</span>
             <div>
-              <p className="bd-count-label text-xs font-semibold text-white/75">حوزه تخصصی</p>
+              <p className="bd-count-label text-xs font-semibold text-white/75">{english ? "Areas of expertise" : "حوزه تخصصی"}</p>
               <p dir="ltr" className="bd-count-note mt-1 text-[9px] tracking-[.2em] text-white/30">ONE CONNECTED VISION</p>
             </div>
           </div>
@@ -160,7 +162,7 @@ export default async function BusinessDomains() {
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-12">
           {visibleDomains.map((domain: Domain) => (
             <Link
-              href={`/services/${domain.slug}`}
+              href={`${english ? "/en" : ""}/services/${domain.slug}`}
               key={domain.number}
               className={`domain-card bd-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-gradient-to-br from-white/[.045] via-white/[.02] to-transparent p-6 shadow-[0_12px_40px_rgba(0,0,0,.10)] transition duration-500 ease-out hover:-translate-y-1 ${accentStyles[domain.accent]} hover:shadow-[0_20px_55px_rgba(0,0,0,.28)] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : domain.number === "06" || domain.number === "07" ? "xl:col-span-6" : "xl:col-span-4"}` }
             >
@@ -193,9 +195,9 @@ export default async function BusinessDomains() {
         </div>
 
         <div className="bd-cta mt-9 flex flex-col gap-5 rounded-2xl border border-white/[.07] bg-white/[.018] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="bd-cta-copy text-xs leading-7 text-white/45 sm:text-sm">برای هر چالش، یک راهکار متناسب؛ از مشاوره اولیه تا اجرا و پشتیبانی در کنار شما هستیم.</p>
+          <p className="bd-cta-copy text-xs leading-7 text-white/45 sm:text-sm">{english ? "A solution for every challenge — from initial consultation through delivery and ongoing support." : "برای هر چالش، یک راهکار متناسب؛ از مشاوره اولیه تا اجرا و پشتیبانی در کنار شما هستیم."}</p>
           <Link href="#contact" className="bd-cta-link inline-flex w-fit shrink-0 items-center gap-3 text-xs font-bold text-[#D4AF37] transition hover:gap-5 hover:text-[#E8CD78]">
-            گفتگو درباره نیاز سازمان شما <span aria-hidden="true" className="text-lg">←</span>
+            {english ? "Discuss your organization’s needs" : "گفتگو درباره نیاز سازمان شما"} <span aria-hidden="true" className="text-lg">←</span>
           </Link>
         </div>
       </div>
