@@ -58,7 +58,7 @@ export const articles: Article[] = [
     categoryLabel: "هوش مصنوعی",
     excerpt: "وقتی تولید کد سریع‌تر از درک مسئله اتفاق می‌افتد، کیفیت، نگهداشت‌پذیری و آینده پروژه‌های متن‌باز با پرسش‌های تازه‌ای روبه‌رو می‌شود.",
     image: "https://www.automation.com/documents/d/acom/ai-code-news-july-14-2026-web.png",
-    imageAlt: "هوش مصنوعی و آینده {english ? "Software development" : "توسعه نرم‌افزار"}",
+    imageAlt: "هوش مصنوعی و آینده توسعه نرم‌افزار",
     author: "ارسطو عباسی",
     date: "۱۲ آذر ۱۴۰۵",
     reading: "۱۰ دقیقه مطالعه",
@@ -137,7 +137,7 @@ export const articles: Article[] = [
     categoryLabel: "برنامه‌نویسی و توسعه",
     excerpt: "با رشد یک محصول، تغییر API اجتناب‌ناپذیر است. در این مطلب روش‌های نسخه‌بندی، مدیریت سازگاری و طراحی مسیر مهاجرت کلاینت‌ها را مرور می‌کنیم.",
     image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=85",
-    imageAlt: "کدنویسی و {english ? "Software development" : "توسعه نرم‌افزار"}",
+    imageAlt: "کدنویسی و توسعه نرم‌افزار",
     author: "ارسطو عباسی",
     date: "۱۴ آذر ۱۴۰۵",
     reading: "۹ دقیقه مطالعه",
@@ -429,7 +429,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
               <div className="journal-popular-tags" aria-label={english ? "Popular tags" : "تگ‌های محبوب"}><strong><span aria-hidden="true">#</span> {english ? "Popular tags" : "تگ‌های محبوب"}</strong><div className="journal-popular-tags-list">{(english ? ["Laravel","Networking","Data mining","Artificial intelligence","Security","Software development"] : ["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"]).map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
               <div className="flex shrink-0 items-center gap-2"><AcademyPreferences /><Link href="/blog/authors/arastoo-abbasi" className="journal-header-cta">{english ? "Authors" : "نویسندگان"} <span>↗</span></Link><Link href="/" className="journal-home-link">{english ? "Radman website" : "وب‌سایت رادمان"} <span>↗</span></Link></div>
             </div>
-            <div className="journal-popular-tags-mobile" aria-label="{english ? "Popular tags" : "تگ‌های محبوب"}"><strong># {english ? "Popular tags" : "تگ‌های محبوب"}</strong><div>{["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"].map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
+            <div className="journal-popular-tags-mobile" aria-label={english ? "Popular tags" : "تگ‌های محبوب"}><strong># {english ? "Popular tags" : "تگ‌های محبوب"}</strong><div>{(english ? ["Laravel","Networking","Data mining","Artificial intelligence","Security","Software development"] : ["لاراول","شبکه","دیتاماینینگ","هوش مصنوعی","امنیت","برنامه‌نویسی"]).map(tag => <Link key={tag} href={`/blog?q=${encodeURIComponent(tag)}`} aria-label={`جست‌وجوی ${tag}`}>#{tag}</Link>)}</div></div>
           </div>
         </header>
         <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:py-16">
@@ -513,7 +513,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
           <div className="journal-consultation-copy">
             <div className="journal-consultation-eyebrow"><span/> RADMAN TECHNOLOGY ADVISORY <b>01 / 01</b></div>
             <h2 id="journal-consultation-title">{english ? "For important technology decisions," : "برای تصمیم‌های مهم فناوری،"}<br/><em>{english ? "start with an expert conversation." : "با یک گفت‌وگوی تخصصی شروع کنید."}</em></h2>
-            <p>{english ? "From infrastructure and network security to software, AI and digital transformation, share your challenge with us and we will help define an engineering-led path for your organization." : "از طراحی زیرساخت و امنیت شبکه تا {english ? "Software development" : "توسعه نرم‌افزار"}، هوش مصنوعی و تحول دیجیتال؛ مسئله‌تان را با ما مطرح کنید تا مسیر درست را با نگاه مهندسی و متناسب با نیاز سازمانتان پیدا کنیم."}</p>
+            <p>{english ? "From infrastructure and network security to software, AI and digital transformation, share your challenge with us and we will help define an engineering-led path for your organization." : "از طراحی زیرساخت و امنیت شبکه تا توسعه نرم‌افزار، هوش مصنوعی و تحول دیجیتال؛ مسئله‌تان را با ما مطرح کنید تا مسیر درست را با نگاه مهندسی و متناسب با نیاز سازمانتان پیدا کنیم."}</p>
             <div className="journal-consultation-services"><span>{english ? "IT strategy & infrastructure" : "استراتژی و زیرساخت IT"}</span><span>{english ? "Networking & security" : "شبکه و امنیت"}</span><span>{english ? "Software development" : "توسعه نرم‌افزار"}</span><span>{english ? "Data & AI" : "داده و هوش مصنوعی"}</span></div>
             <div className="journal-consultation-actions">
               <a href="mailto:info@radmanict.ir?subject=%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA%20%D9%85%D8%B4%D8%A7%D9%88%D8%B1%D9%87%20%D9%81%D9%86%D8%A7%D9%88%D8%B1%DB%8C" className="journal-consultation-primary">{english ? "Request an expert consultation" : "درخواست مشاوره تخصصی"} <span>↗</span></a>
