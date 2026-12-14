@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import AcademyCourseActions from "@/components/academy-course-actions";
 
 type Course = {
-  slug: string; title: string; category: string; teacher: string; level: string;
+  locale?: "fa" | "en"; slug: string; title: string; category: string; teacher: string; level: string;
   lessons: string; duration: string; price: string; oldPrice: string; rating: string;
   students: string; badge: string; production: string; productionKey: string;
   access: string; accessKey: string; image: string; imageUrl?: string; initials: string; avatar: string;
@@ -14,7 +14,7 @@ type Course = {
 function CourseCard({ course, index, duplicate = false }: { course: Course; index: number; duplicate?: boolean }) {
   return (
     <article className="academy-latest-card group" aria-hidden={duplicate || undefined}>
-      <Link href={`/academy/course/${course.slug}`} aria-label={`مشاهده دوره ${course.title}`} className={`academy-latest-cover cover-${course.image}`} tabIndex={duplicate ? -1 : undefined}>
+      <Link href={`/academy/course/${course.slug}`} aria-label={en ? `View course ${course.title}` : `مشاهده دوره ${course.title}`} className={`academy-latest-cover cover-${course.image}`} tabIndex={duplicate ? -1 : undefined}>
         {course.imageUrl && <img src={course.imageUrl} alt={course.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover"/>}<span className="academy-latest-cover-shade"/><span className="academy-latest-index">0{index+1} <i/> RADMAN ACADEMY</span>
         <span className="academy-latest-badge">{course.badge}</span><span className="academy-latest-word">{course.initials}</span>
         <span className={`academy-latest-production production-${course.productionKey}`}><i/> {course.production}</span>
@@ -24,8 +24,8 @@ function CourseCard({ course, index, duplicate = false }: { course: Course; inde
         <div className="academy-latest-meta"><span>{course.category}</span><span className="academy-latest-rating">★ <b>{course.rating}</b><small>({course.students})</small></span></div>
         <Link href={`/academy/course/${course.slug}`} className="academy-latest-title-link" tabIndex={duplicate ? -1 : undefined}><h3>{course.title}</h3></Link>
         <div className="academy-latest-teacher"><span className="academy-latest-avatar">{course.avatar}</span><span>{course.teacher}</span><span className="academy-latest-level">{course.level}</span></div>
-        <div className="academy-latest-facts"><span><i>▤</i>{course.lessons}</span><span><i>◷</i>{course.duration}</span><AcademyCourseActions courseId={course.slug} initialLikes={Number(course.students.replace(/\D/g, "")) % 100 + 38} compact /></div>
-        <div className="academy-latest-footer"><div className="academy-latest-price">{course.oldPrice && <del>{course.oldPrice} تومان</del>}<strong>{course.accessKey === "free" ? "رایگان" : <>{course.price}<small>تومان</small></>}</strong></div><Link href={`/academy/course/${course.slug}`} className="academy-latest-cta" tabIndex={duplicate ? -1 : undefined}>مشاهده دوره <span>←</span></Link></div>
+        <div className="academy-latest-facts"><span><i>▤</i>{course.lessons}</span><span><i>◷</i>{course.duration}</span><AcademyCourseActions courseId={course.slug} initialLikes={Number(course.students.replace(/\D/g, "")) % 100 + 38} compact locale={course.locale || "fa"} /></div>
+        <div className="academy-latest-footer"><div className="academy-latest-price">{course.oldPrice && <del>{course.oldPrice} {en ? "Toman" : "تومان"}</del>}<strong>{course.accessKey === "free" ? (en ? "Free" : "رایگان") : <>{course.price}<small>{en ? "Toman" : "تومان"}</small></>}</strong></div><Link href={`/academy/course/${course.slug}`} className="academy-latest-cta" tabIndex={duplicate ? -1 : undefined}>{en ? "View course" : "مشاهده دوره"} <span>←</span></Link></div>
       </div>
     </article>
   );
@@ -64,7 +64,7 @@ export default function AcademyLatestCoursesCarousel({ courses }: { courses: Cou
       onPointerCancel={stopDragging}
       onClickCapture={event => { if (dragRef.current.moved) { event.preventDefault(); event.stopPropagation(); dragRef.current.moved = false; } }}
       onLostPointerCapture={() => { dragRef.current.active = false; setDragging(false); }}
-      role="region" aria-label="اسلایدر آخرین دوره‌های آموزشی" tabIndex={0}>
+      role="region" aria-label={courses[0]?.locale === "en" ? "Latest courses carousel" : "اسلایدر آخرین دوره‌های آموزشی"} tabIndex={0}>
       <div className="academy-latest-track">
         {courses.map((course, index) => <CourseCard key={course.slug} course={course} index={index}/>)}
         {courses.map((course, index) => <CourseCard key={`duplicate-${course.slug}`} course={course} index={index} duplicate/>)}
