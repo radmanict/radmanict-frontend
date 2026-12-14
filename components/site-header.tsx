@@ -104,10 +104,10 @@ export default function SiteHeader() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [locale, setLocale] = useState<"fa" | "en">("fa");
   const quickMatches = useMemo<SearchResult[]>(() => displayLinks.flatMap((item) => {
-    const own = [{ title: item.label, excerpt: "رفتن به بخش سایت", category: "دسترسی سریع", type: "menu", url: item.href }];
-    const children = item.type === "category" ? item.children.map((child) => ({ title: child.label, excerpt: "زیرمجموعه " + item.label, category: item.label, type: "menu", url: child.href })) : [];
+    const own = [{ title: item.label, excerpt: "رفتن به بخش سایت", category: "دسترسی سریع", type: "menu", url: localePath(item.href, locale) }];
+    const children = item.type === "category" ? item.children.map((child) => ({ title: child.label, excerpt: "زیرمجموعه " + item.label, category: item.label, type: "menu", url: localePath(child.href, locale) })) : [];
     return [...own, ...children];
-  }).slice(0, 5), [displayLinks]);
+  }).slice(0, 5), [displayLinks, locale]);
 
   useEffect(() => {
     const normalized = query.trim();
@@ -263,19 +263,20 @@ export default function SiteHeader() {
           </div>
         </div>
 
-        <nav aria-label="منوی اصلی" className={`rd-primary-nav relative flex min-h-[62px] flex-wrap items-center gap-x-7 gap-y-1 overflow-visible border-t py-2 text-sm ${theme === "dark" ? "border-white/[.08]" : "border-slate-200/80"}`}>
+        <nav aria-label={locale === "en" ? "Main navigation" : "منوی اصلی"} className={`rd-primary-nav relative flex min-h-[62px] flex-wrap items-center gap-x-7 gap-y-1 overflow-visible border-t py-2 text-sm ${theme === "dark" ? "border-white/[.08]" : "border-slate-200/80"}`}>
           {displayLinks.map((item, index) => {
-            const active = item.href === "/" ? pathname === "/" : !item.href.includes("#") && (pathname === item.href || pathname.startsWith(item.href + "/") || (item.type === "category" && item.children.some((child) => pathname === child.href || pathname.startsWith(child.href + "/"))));
+            const normalizedPath = pathname.replace(/^\/(?:fa|en)(?=\/|$)/, "") || "/";
+            const active = item.href === "/" ? normalizedPath === "/" : !item.href.includes("#") && (normalizedPath === item.href || normalizedPath.startsWith(item.href + "/") || (item.type === "category" && item.children.some((child) => normalizedPath === child.href || normalizedPath.startsWith(child.href + "/"))));
             const tone = theme === "dark" ? "text-white/75" : "text-slate-700";
             const activeTone = theme === "dark" ? "text-[#69DCEB]" : "text-[#087F9E]";
             if (item.type === "category") return (
               <div key={"menu-" + index} className={"rd-nav-entry group/menu relative flex shrink-0 items-center " + (active ? activeTone : tone)}>
-                <a href={item.href || "#"} aria-current={active ? "page" : undefined} className={"rd-nav-label " + (active ? "is-current" : "")}>{item.label}</a>
-                <button type="button" aria-label={"نمایش زیرمنوی " + item.label} aria-haspopup="true" className="rd-nav-chevron" >
+                <a href={localePath(item.href || "#", locale)} aria-current={active ? "page" : undefined} className={"rd-nav-label " + (active ? "is-current" : "")}>{item.label}</a>
+                <button type="button" aria-label={locale === "en" ? "Open submenu for " + item.label : "نمایش زیرمنوی " + item.label} aria-haspopup="true" className="rd-nav-chevron" >
                   <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-[850ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/menu:rotate-180 group-focus-within/menu:rotate-180" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
                 </button>
                 {item.children.length > 0 && <div className={"invisible absolute right-0 top-full z-[70] min-w-[230px] translate-y-2 rounded-2xl border p-2 opacity-0 shadow-2xl backdrop-blur-xl transition-all duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover/menu:visible group-hover/menu:translate-y-0 group-hover/menu:opacity-100 group-focus-within/menu:visible group-focus-within/menu:translate-y-0 group-focus-within/menu:opacity-100 " + (theme === "dark" ? "border-white/10 bg-[#101E30]/[.97]" : "border-slate-200 bg-white/[.98]")}>
-                  {item.children.map((child, childIndex) => <a key={"child-" + index + "-" + childIndex} href={child.href} className={"block rounded-xl px-3 py-3 text-[12px] transition-all duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] " + (theme === "dark" ? "text-white/75 hover:bg-white/[.06] hover:text-[#69DCEB]" : "text-slate-700 hover:bg-slate-100 hover:text-[#087F9E]")}>{child.label}<span className="float-left opacity-40">↖</span></a>)}
+                  {item.children.map((child, childIndex) => <a key={"child-" + index + "-" + childIndex} href={localePath(child.href, locale)} className={"block rounded-xl px-3 py-3 text-[12px] transition-all duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] " + (theme === "dark" ? "text-white/75 hover:bg-white/[.06] hover:text-[#69DCEB]" : "text-slate-700 hover:bg-slate-100 hover:text-[#087F9E]")}>{child.label}<span className="float-left opacity-40">↖</span></a>)}
                 </div>}
               </div>
             );

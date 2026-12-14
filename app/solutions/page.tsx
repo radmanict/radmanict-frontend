@@ -29,7 +29,7 @@ async function SolutionsContent() {
     "education-health":{title:"Education & Healthcare",desc:"Resilient, dependable solutions for environments where availability, security and continuity of service are essential.",tags:["Reliable networks","Access control","Video surveillance"]},
     "infrastructure-projects":{title:"Infrastructure Projects",desc:"Technical partnership across the full project lifecycle, from feasibility and architecture to delivery, documentation and maintenance.",tags:["Solution architecture","Delivery & integration","Maintenance"]}
   };
-  const visibleSectors = liveSectors ? liveSectors.map((item: any, index: number) => ({ n: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || "ENTERPRISE", title: english ? (item.title_en || englishSectorCopy[item.slug]?.title || item.title) : item.title, desc: english ? (item.description_en || englishSectorCopy[item.slug]?.desc || item.description) : item.description, tags: english ? (englishSectorCopy[item.slug]?.tags || item.services || []) : (item.services || []), mark: item.icon || "◈" })) : (english ? sectors.map((item:any)=>({...item,...englishSectorCopy[item.slug] || {}})) : sectors);
+  const visibleSectors = liveSectors ? liveSectors.map((item: any, index: number) => ({ n: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || "ENTERPRISE", title: english ? (item.title_en || englishSectorCopy[item.slug]?.title || item.title) : item.title, desc: english ? (item.description_en || englishSectorCopy[item.slug]?.desc || item.description) : item.description, tags: english ? (englishSectorCopy[item.slug]?.tags || item.services || []) : (item.services || []), mark: item.icon || "◈" })) : (english ? sectors.map((item:any)=>({...item,...(englishSectorCopy[item.slug] || {})})) : sectors);
   return (
     <main dir={english ? "ltr" : "rtl"} className="solutions-page min-h-screen overflow-hidden bg-[#091321] text-[#EAF0F6]">
       <SiteHeader />
@@ -118,11 +118,11 @@ async function SolutionsContent() {
           <div className="solutions-cta-glow pointer-events-none absolute -left-10 -top-24 h-72 w-72 rounded-full blur-[90px]" />
           <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
             <div><p className="solutions-kicker text-[10px] font-bold tracking-[.25em]" dir="ltr">LET'S BUILD WHAT'S NEXT</p><h2 className="mt-4 text-2xl font-black sm:text-3xl">{english ? "Let’s design the right foundation for what comes next." : "بیایید زیرساخت آینده را درست طراحی کنیم."}</h2><p className="solutions-muted mt-4 max-w-2xl text-sm leading-8">{english ? "Let’s begin with a discovery conversation to understand your needs and define the right path." : "برای بررسی نیازها و تعریف مسیر مناسب، گفت‌وگو را از یک جلسه شناخت آغاز کنیم."}</p></div>
-            <a href="/#contact" className="solutions-primary inline-flex shrink-0 items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-bold transition hover:-translate-y-1">شروع گفت‌وگو <span aria-hidden="true">↖</span></a>
+            <a href="/#contact" className="solutions-primary inline-flex shrink-0 items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-bold transition hover:-translate-y-1">{english ? "Start a conversation" : "شروع گفت‌وگو"} <span aria-hidden="true">↖</span></a>
           </div>
         </div>
       </section>
-      <footer className="solutions-footer border-t px-5 py-8 text-center text-[10px] sm:text-xs">© <CurrentYear /> Radman ICT <span className="mx-2 opacity-40">·</span> {english ? "Technology engineering" : "مهندسی فناوری"} برای دنیای واقعی</footer>
+      <footer className="solutions-footer border-t px-5 py-8 text-center text-[10px] sm:text-xs">© <CurrentYear /> Radman ICT <span className="mx-2 opacity-40">·</span> {english ? "Technology engineering for the real world" : "مهندسی فناوری برای دنیای واقعی"}</footer>
     </main>
   );
 }

@@ -11,6 +11,7 @@ export function middleware(request: NextRequest) {
 
   const cleanPath = "/" + segments.slice(2).join("/");
   url.pathname = cleanPath === "/" ? "/" : cleanPath;
+  request.cookies.set("radman-locale", locale);
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set("x-radman-locale", locale);
   const response = NextResponse.rewrite(url, { request: { headers: requestHeaders } });
