@@ -171,47 +171,54 @@
 }
 
 
-/* Consistent operation icon buttons across every admin section */
-[data-admin-ui] .radman-admin-content button:has(> svg),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide) {
-  display:inline-flex; align-items:center; justify-content:center; gap:7px;
-  min-width:35px; min-height:35px; padding:7px 9px;
-  color:#52677d !important; background:#f3f6fa !important;
-  border:1px solid #e1e8ef !important; box-shadow:none !important;
+
+/* Semantic operation controls — scoped to actual edit/delete/restore actions */
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label="ویرایش"],
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label^="ویرایش "],
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="text-[#087f91]"] {
+  color:#2563eb !important;
+  background:#eff6ff !important;
+  border-color:#dbeafe !important;
 }
-[data-admin-ui] .radman-admin-content button:has(> svg) > svg,
-[data-admin-ui] .radman-admin-content button:has(svg.lucide) svg {
-  width:16px; height:16px; flex:0 0 auto; color:currentColor !important;
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="text-rose-"],
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="hover:border-rose"],
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label*="حذف"],
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label*="زباله‌دان"] {
+  color:#dc2626 !important;
+  background:#fff1f2 !important;
+  border-color:#ffe0e4 !important;
+}
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="text-emerald-"],
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label*="بازیابی"] {
+  color:#047857 !important;
+  background:#ecfdf5 !important;
+  border-color:#d1fae5 !important;
+}
+/* Keep icon glyphs and SVG strokes in the operation's semantic color. */
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label="ویرایش"] svg,
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label^="ویرایش "] svg,
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="text-[#087f91]"] svg,
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="text-rose-"] svg,
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="hover:border-rose"] svg,
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label*="حذف"] svg,
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label*="زباله‌دان"] svg,
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="text-emerald-"] svg,
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label*="بازیابی"] svg {
+  color:currentColor !important;
   stroke:currentColor;
 }
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-pencil),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-pen),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-square-pen),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-edit),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-edit-2) {
-  color:#2563eb !important; background:#eff6ff !important; border-color:#dbeafe !important;
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label="ویرایش"]:hover:not(:disabled),
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label^="ویرایش "]:hover:not(:disabled),
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="text-[#087f91]"]:hover:not(:disabled) {
+  color:#1d4ed8 !important; background:#dbeafe !important; border-color:#bfdbfe !important;
 }
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash-2),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash2) {
-  color:#dc2626 !important; background:#fff1f2 !important; border-color:#ffe0e4 !important;
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="text-rose-"]:hover:not(:disabled),
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="hover:border-rose"]:hover:not(:disabled),
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label*="حذف"]:hover:not(:disabled),
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label*="زباله‌دان"]:hover:not(:disabled) {
+  color:#b91c1c !important; background:#ffe4e6 !important; border-color:#fecdd3 !important;
 }
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-eye),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-external-link) {
-  color:#0f766e !important; background:#ecfdf5 !important; border-color:#d1fae5 !important;
+[data-admin-ui] .radman-admin-content :is(button,a)[class*="text-emerald-"]:hover:not(:disabled),
+[data-admin-ui] .radman-admin-content :is(button,a)[aria-label*="بازیابی"]:hover:not(:disabled) {
+  color:#065f46 !important; background:#d1fae5 !important; border-color:#a7f3d0 !important;
 }
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-plus),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-plus-circle) {
-  color:#087f91 !important; background:#ecfeff !important; border-color:#cffafe !important;
-}
-[data-admin-ui] .radman-admin-content button:has(> svg):hover:not(:disabled),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide):hover:not(:disabled) {
-  transform:translateY(-1px); box-shadow:0 3px 9px rgba(29,51,74,.08) !important;
-  filter:brightness(.98);
-}
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-pencil):hover:not(:disabled),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-pen):hover:not(:disabled),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-square-pen):hover:not(:disabled) { background:#dbeafe !important; }
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash):hover:not(:disabled),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash-2):hover:not(:disabled),
-[data-admin-ui] .radman-admin-content button:has(svg.lucide-trash2):hover:not(:disabled) { background:#ffe4e6 !important; }
