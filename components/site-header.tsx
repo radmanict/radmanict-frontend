@@ -53,14 +53,7 @@ const academyMenuChildren: PublicMenuLink[] = [
 
 function withAcademyMenu(items: PublicMenuItem[]): PublicMenuItem[] {
   return items.map((item) => item.label === "آموزش و آکادمی"
-    ? {
-        type: "category",
-        label: item.label,
-        href: "/academy",
-        children: [...academyMenuChildren, ...(item.type === "category"
-          ? item.children.filter((child) => !academyMenuChildren.some((academy) => academy.href === child.href))
-          : [])],
-      }
+    ? { type: "link", label: item.label, href: "/academy" }
     : item);
 }
 
