@@ -2,6 +2,8 @@ import SiteHeader from "@/components/site-header";
 import CurrentYear from "@/components/current-year";
 import { getPublicLocale } from "@/lib/server-locale";
 
+export const instant = false;
+
 const valuesFa = [
   ["01", "مسئله‌محوری", "راهکار را از شناخت دقیق نیاز و شرایط واقعی سازمان آغاز می‌کنیم."],
   ["02", "کیفیت مهندسی", "در طراحی و اجرا، امنیت، پایداری، مستندسازی و قابلیت توسعه را جدی می‌گیریم."],
