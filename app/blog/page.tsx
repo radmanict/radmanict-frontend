@@ -14,6 +14,7 @@ type Article = {
   category: string;
   categoryLabel: string;
   excerpt: string;
+  content?: string;
   image: string;
   imageAlt: string;
   author: string;
@@ -264,6 +265,7 @@ export async function getPublicArticles(): Promise<Article[]> {
         category: category?.slug || "",
         categoryLabel: category?.name || "مطالب فناوری",
         excerpt: post.excerpt || "",
+        content: post.content || "",
         image: post.cover_image ? (post.cover_image.startsWith("/") ? apiUrl + post.cover_image : post.cover_image) : "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
         imageAlt: post.cover_alt || post.title || "مقاله وبلاگ رادمان",
         author: post.author?.name || "تیم تحریریه رادمان",
@@ -317,6 +319,7 @@ async function getPublicArticle(slug: string): Promise<Article | undefined> {
       category: category?.slug || "",
       categoryLabel: category?.name || "مطالب فناوری",
       excerpt: post.excerpt || "",
+      content: post.content || "",
       image: post.cover_image ? (post.cover_image.startsWith("/") ? apiUrl + post.cover_image : post.cover_image) : "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=80",
       imageAlt: post.cover_alt || post.title || "مقاله وبلاگ رادمان",
       author: post.author?.name || "تیم تحریریه رادمان",
@@ -442,7 +445,7 @@ export default async function BlogHomePage({ searchParams }: { searchParams: Pro
 
             <div className="journal-latest-content">
               {selectedArticle ? (
-                <div className="journal-selected-article"><Link href="/blog" className="journal-back-link">← بازگشت به همه مطالب</Link><div className="journal-selected-grid"><img src={selectedArticle.image} alt={selectedArticle.imageAlt}/><div><span className="journal-feature-label">{selectedArticle.categoryLabel}</span><h2>{selectedArticle.title}</h2><p>{selectedArticle.excerpt}</p><div className="journal-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{selectedArticle.author}</span></Link><span className="journal-card-date">{selectedArticle.date} · {selectedArticle.reading}</span></div><p className="journal-preview-note">پیش‌نمایش مطلب — متن کامل مقاله پس از اتصال محتوای تحریریه نمایش داده خواهد شد.</p></div></div></div>
+                <div className="journal-selected-article"><Link href="/blog" className="journal-back-link">← بازگشت به همه مطالب</Link><div className="journal-selected-grid"><img src={selectedArticle.image} alt={selectedArticle.imageAlt}/><div><span className="journal-feature-label">{selectedArticle.categoryLabel}</span><h2>{selectedArticle.title}</h2><p>{selectedArticle.excerpt}</p><div className="journal-card-footer"><Link href="/blog/authors/arastoo-abbasi" className="journal-author"><img src="/images/ali-author.jpg?v=5da4f10" alt="ارسطو عباسی"/><span>{selectedArticle.author}</span></Link><span className="journal-card-date">{selectedArticle.date} · {selectedArticle.reading}</span></div>{selectedArticle.content ? <div className="journal-selected-content" dangerouslySetInnerHTML={{__html:selectedArticle.content}} /> : <p className="journal-preview-note">متن کامل این مقاله هنوز در سامانه ثبت نشده است.</p>}</div></div></div>
               ) : filtered.length ? (
                 <div className="journal-latest-grid">
                   {visibleArticles.map((article, index) => (
