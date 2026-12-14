@@ -252,7 +252,24 @@ export async function uploadBlogImage(file:File, signal?:AbortSignal) {
     throw new Error(validationMessage || payload?.message || "بارگذاری تصویر انجام نشد.");
   }
   const result = payload as {data:{url:string;path:string}};
-  if (result.data?.url?.startsWith("/")) result.data.url = API_URL + result.data.url;
+  const uploadedUrl = result.data?.url;
+  if (uploadedUrl) {
+    // Laravel may return an absolute localhost URL based on APP_URL (often missing :8000).
+    // Rebuild local storage URLs against the configured API origin so previews and CKEditor use the real backend port.
+    if (uploadedUrl.startsWith("/")) {
+      result.data.url = API_URL + uploadedUrl;
+    } else {
+      try {
+        const parsed = new URL(uploadedUrl);
+        if (parsed.pathname.startsWith("/storage/") && ["localhost", "127.0.0.1"].includes(parsed.hostname)) {
+          result.data.url = API_URL + parsed.pathname + parsed.search + parsed.hash;
+        }
+      } catch {
+        throw new Error("آدرس تصویر برگشتی از سرور معتبر نیست.");
+      }
+    }
+  }
+  if (!result.data?.url) throw new Error("سرور تصویر را ذخیره کرد اما آدرس آن را برنگرداند.");
   return result;
 }
 
