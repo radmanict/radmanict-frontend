@@ -103,6 +103,7 @@ export default function SiteHeader() {
   const [mode, setMode] = useState<"auto" | "light" | "dark">("auto");
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [locale, setLocale] = useState<"fa" | "en">("fa");
+  const displayLinks = useMemo<PublicMenuItem[]>(() => locale === "en" ? localizedMenu(siteLinks) : siteLinks, [locale, siteLinks]);
   const quickMatches = useMemo<SearchResult[]>(() => displayLinks.flatMap((item) => {
     const own = [{ title: item.label, excerpt: "رفتن به بخش سایت", category: "دسترسی سریع", type: "menu", url: localePath(item.href, locale) }];
     const children = item.type === "category" ? item.children.map((child) => ({ title: child.label, excerpt: "زیرمجموعه " + item.label, category: item.label, type: "menu", url: localePath(child.href, locale) })) : [];
