@@ -247,8 +247,13 @@ export async function uploadBlogImage(file:File) {
   await csrfCookie(); const token=readCookie("XSRF-TOKEN"); const form=new FormData(); form.append("image",file);
   const response=await fetch(API_URL+"/api/v1/admin/blog-upload",{method:"POST",credentials:"include",headers:{Accept:"application/json",...(token?{"X-XSRF-TOKEN":token}:{})},body:form});
   const payload=await response.json().catch(()=>({}));
-  if(!response.ok) throw new Error(payload?.message||"بارگذاری تصویر انجام نشد.");
-  return payload as {data:{url:string;path:string}};
+  if(!response.ok) {
+    const validationMessage = payload?.errors ? Object.values(payload.errors as Record<string,string[]>).flat()[0] : null;
+    throw new Error(validationMessage || payload?.message || "بارگذاری تصویر انجام نشد.");
+  }
+  const result = payload as {data:{url:string;path:string}};
+  if (result.data?.url?.startsWith("/")) result.data.url = API_URL + result.data.url;
+  return result;
 }
 
 export async function getBlogTrash() { return request<{data:BlogPost[];meta:{total:number}}>("/api/v1/admin/blog/trash"); }
