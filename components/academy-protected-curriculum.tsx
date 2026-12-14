@@ -3,7 +3,8 @@ import {useEffect,useState} from "react";
 import Link from "next/link";
 type Lesson={id?:number;title:string;title_en?:string;description?:string;description_en?:string;video_url?:string|null;duration_seconds?:number;is_preview?:boolean;is_published?:boolean};
 type Chapter=string|{id?:number;title:string;title_en?:string;description?:string;description_en?:string;lessons?:Lesson[]};
-export default function AcademyProtectedCurriculum({courseSlug,accessType,initialChapters,locale="fa"}:{courseSlug:string;accessType:string;initialChapters:readonly Chapter[];locale?:"fa"|"en"}){\n const en=locale==="en";
+export default function AcademyProtectedCurriculum({courseSlug,accessType,initialChapters,locale="fa"}:{courseSlug:string;accessType:string;initialChapters:readonly Chapter[];locale?:"fa"|"en"}){
+ const en=locale==="en";
  const [chapters,setChapters]=useState<Chapter[]>([...(initialChapters||[])]);
  const [state,setState]=useState<"locked"|"ready"|"error">("locked");
  const [meetingUrl,setMeetingUrl]=useState("");
