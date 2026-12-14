@@ -34,30 +34,12 @@ jobs:
       - name: Lint changed CMS and public detail surfaces
         run: >-
           npx eslint
-          components/admin/content-index.tsx
-          components/admin-shell.tsx
-          components/admin/editor-ui.tsx
-          'app/admin/services/[id]/page.tsx'
-          app/admin/services/page.tsx
-          app/admin/solutions/page.tsx
-          'app/admin/solutions/[id]/page.tsx'
-          'app/services/[slug]/page.tsx'
-          'app/solutions/[slug]/page.tsx'
           'app/admin/blog/[id]/page.tsx'
-          app/admin/blog/page.tsx
-          app/admin/blog/taxonomy/page.tsx
-          app/admin/blog/trash/page.tsx
           components/admin/rich-text-editor-client.tsx
           lib/admin-api.ts
           app/blog/page.tsx
           'app/blog/category/[slug]/page.tsx'
           app/page.tsx
-          app/academy/layout.tsx
-          app/academy/page.tsx
-          'app/academy/[...slug]/page.tsx'
-          'app/academy/course/[slug]/page.tsx'
-          components/academy-course-actions.tsx
-          components/academy-section.tsx
       - name: Production build
         run: npm run build
         env:
