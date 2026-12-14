@@ -138,8 +138,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="about" dir={english ? "ltr" : "rtl"} className="relative isolate overflow-hidden border-y border-white/[.07] bg-[#0a1524] py-24 sm:py-28 lg:py-36">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.16]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.12) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.12) 1px, transparent 1px)",backgroundSize:"56px 56px"}} />
+      <section id="about" dir={english ? "ltr" : "rtl"} className="relative isolate overflow-hidden border-y border-white/[.055] bg-[#0b1220]/55 py-24 backdrop-blur-[2px] sm:py-28 lg:py-36">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.075]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.16) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.16) 1px, transparent 1px)",backgroundSize:"56px 56px"}} />
         <div aria-hidden="true" className="pointer-events-none absolute -left-48 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full bg-[#1B50B2]/15 blur-[110px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[28rem] w-[28rem] rounded-full bg-[#F80C1A]/[.07] blur-[100px]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[.95fr_1.05fr] lg:gap-20 lg:px-10">
@@ -206,8 +206,8 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="process" dir={english ? "ltr" : "rtl"} className="relative isolate overflow-hidden border-y border-white/[.07] bg-[#091321] py-24 sm:py-28 lg:py-36">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.14]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.13) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.13) 1px, transparent 1px)",backgroundSize:"52px 52px"}} />
+      <section id="process" dir={english ? "ltr" : "rtl"} className="relative isolate overflow-hidden border-y border-white/[.055] bg-[#0b1220]/48 py-24 backdrop-blur-[2px] sm:py-28 lg:py-36">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.065]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.15) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.15) 1px, transparent 1px)",backgroundSize:"52px 52px"}} />
         <div aria-hidden="true" className="pointer-events-none absolute -left-40 top-1/3 h-[30rem] w-[30rem] rounded-full bg-[#1B50B2]/15 blur-[110px]" />
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 bottom-0 h-[26rem] w-[26rem] rounded-full bg-[#F80C1A]/[.07] blur-[100px]" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -231,7 +231,7 @@ export default async function Home() {
               ["03","اجرا و استقرار","پیاده‌سازی، یکپارچه‌سازی و تحویل با انضباط مهندسی و مستندات روشن.","EXECUTION"],
               ["04","پشتیبانی و توسعه","ارزیابی، پشتیبانی و بهبود مستمر هم‌زمان با رشد سازمان شما.","CONTINUITY"]
             ]).map(([number,title,description,tag], index) => <article key={number} className="group relative min-h-[285px] overflow-hidden rounded-[1.6rem] border border-white/[.09] bg-gradient-to-br from-white/[.055] to-white/[.015] p-6 shadow-[0_20px_65px_rgba(0,0,0,.14)] transition-all duration-500 hover:-translate-y-2 hover:border-cyan-300/35 hover:shadow-[0_28px_75px_rgba(0,0,0,.28)] sm:p-7">
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-7 text-[9rem] font-black leading-none tracking-tighter text-white/[.025] transition duration-500 group-hover:text-cyan-200/[.07]">{number}</div>
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-12 -right-7 text-[7rem] font-black leading-none tracking-tighter text-white/[.009] transition duration-500 group-hover:text-cyan-200/[.028] sm:text-[7.5rem]">{number}</div>
               <div className="relative z-10 flex items-center justify-between">
                 <span className="text-[10px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">STEP / {number}</span>
                 <span className="grid h-11 w-11 place-items-center rounded-full border border-cyan-300/20 bg-cyan-300/[.06] text-cyan-200 transition duration-500 group-hover:rotate-45 group-hover:border-cyan-200/50 group-hover:bg-cyan-300/10">{index === 0 ? "⌕" : index === 1 ? "⌘" : index === 2 ? "↗" : "∞"}</span>
@@ -249,7 +249,48 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="contact" className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:px-10"><div className="rounded-[2rem] border border-[#D4AF37]/15 bg-gradient-to-br from-[#172018] to-[#0b1220] p-8 sm:p-14"><p className="mb-4 text-[11px] font-semibold tracking-[.3em] text-[#D4AF37]" dir="ltr">LET&apos;S BUILD WHAT&apos;S NEXT</p><div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end"><div><h2 className="max-w-2xl text-3xl font-bold leading-[1.6] sm:text-4xl">برای قدم بعدی کسب‌وکارتان آماده‌اید؟</h2><p className="mt-4 text-sm leading-8 text-white/50">درباره نیاز سازمانتان با ما گفتگو کنید.</p></div><a href="mailto:info@radmanict.ir" className="inline-flex w-fit items-center gap-4 rounded-full bg-[#D4AF37] px-7 py-4 text-sm font-bold text-[#10140e] transition hover:bg-[#E5C76B]">ارتباط با رادمان <span>↖</span></a></div></div></section>
+      <section id="contact" dir={english ? "ltr" : "rtl"} className="relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.07]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.18) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.18) 1px, transparent 1px)",backgroundSize:"48px 48px"}} />
+        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[64rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1B50B2]/15 blur-[120px]" />
+        <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-[#F80C1A]/[.07] blur-[100px]" />
+        <div className="relative mx-auto max-w-7xl">
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/[.11] bg-gradient-to-br from-[#14243a]/95 via-[#101d30]/95 to-[#111827]/95 p-7 shadow-[0_35px_110px_rgba(0,0,0,.32)] sm:rounded-[2.5rem] sm:p-10 lg:p-14">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-60" style={{background:"radial-gradient(ellipse at 12% 10%, rgba(0,212,255,.12), transparent 36%),radial-gradient(ellipse at 88% 90%, rgba(212,175,55,.12), transparent 34%)"}} />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border border-cyan-200/[.09] sm:-right-5 sm:-top-32 sm:h-[26rem] sm:w-[26rem]" />
+            <div aria-hidden="true" className="pointer-events-none absolute -right-1 -top-12 h-56 w-56 rounded-full border border-white/[.055] sm:right-7 sm:-top-20 sm:h-[21rem] sm:w-[21rem]" />
+            <div className="relative grid items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
+              <div className="max-w-3xl">
+                <div className="mb-7 flex items-center gap-4">
+                  <span className="h-px w-10 bg-[#D4AF37]" />
+                  <p className="text-[10px] font-bold tracking-[.34em] text-[#D4AF37]" dir="ltr">LET&apos;S BUILD WHAT&apos;S NEXT</p>
+                  <span className="text-[10px] tracking-[.2em] text-white/25" dir="ltr">03 — YOUR NEXT MOVE</span>
+                </div>
+                <h2 className="text-3xl font-black leading-[1.55] tracking-tight text-white sm:text-4xl lg:text-[3.25rem]">
+                  {english ? <>Ready to turn your next<br/><span className="bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">big idea into real impact?</span></> : <>برای ساختن گام بعدی<br/><span className="bg-gradient-to-l from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">آماده‌اید؟</span></>}
+                </h2>
+                <p className="mt-6 max-w-2xl text-sm leading-[2.25] text-slate-300/65 sm:text-base">
+                  {english ? "Tell us what you are aiming to achieve. We will help you find a clear, practical path from today's challenge to tomorrow's capability." : "از هدف‌ها و چالش‌های سازمانتان برای ما بگویید؛ با هم مسیری روشن و عملی برای تبدیل نیازهای امروز به توانمندی‌های فردا طراحی می‌کنیم."}
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[9px] font-semibold tracking-[.2em] text-white/35" dir="ltr">
+                  <span>STRATEGY</span><span className="h-1 w-1 rounded-full bg-[#00D4FF]" /><span>ENGINEERING</span><span className="h-1 w-1 rounded-full bg-[#D4AF37]" /><span>PARTNERSHIP</span>
+                </div>
+              </div>
+              <div className="relative flex flex-col items-start gap-5 lg:items-end">
+                <a href="mailto:info@radmanict.ir" className="group inline-flex min-w-[210px] items-center justify-between gap-8 rounded-full bg-[#D4AF37] px-7 py-4 text-sm font-extrabold text-[#101820] shadow-[0_14px_45px_rgba(212,175,55,.18)] transition duration-500 hover:-translate-y-1 hover:bg-[#f0d477] hover:shadow-[0_18px_55px_rgba(212,175,55,.25)]">
+                  {english ? "Start a conversation" : "ارتباط با رادمان"}
+                  <span className="text-lg transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
+                </a>
+                <a href="mailto:info@radmanict.ir" className="text-xs tracking-[.08em] text-white/45 transition hover:text-cyan-200" dir="ltr">info@radmanict.ir</a>
+                <span className="text-[9px] tracking-[.25em] text-white/20" dir="ltr">RADMAN ICT  /  LET&apos;S MOVE FORWARD</span>
+              </div>
+            </div>
+            <div className="relative mt-10 flex items-center justify-between border-t border-white/[.09] pt-5">
+              <span className="text-[9px] tracking-[.24em] text-white/25" dir="ltr">GOOD IDEAS DESERVE GREAT EXECUTION.</span>
+              <span className="flex items-center gap-2 text-[9px] tracking-[.16em] text-cyan-100/45" dir="ltr"><span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_12px_rgba(0,212,255,.8)]" /> OPEN TO NEW CHALLENGES</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <footer className="border-t border-white/10 bg-[#080e18]"><div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-10"><div><a href="#" className="text-xl font-black tracking-[.2em]" dir="ltr">RADMAN<span className="text-[#00d4ff]"> ICT.</span></a><p className="mt-4 text-sm leading-8 text-white/40">شرکت توسعه فناوری رادمان ایرانیان<br />راهکارهای هوشمند فناوری اطلاعات</p></div><div className="text-sm text-white/50"><p className="mb-3 text-[10px] tracking-[.2em] text-[#D4AF37]" dir="ltr">CONTACT</p><a href="mailto:info@radmanict.ir" className="text-lg text-white transition hover:text-[#D4AF37]" dir="ltr">info@radmanict.ir</a><p className="mt-5 text-xs text-white/30" dir="ltr">© <CurrentYear /> Radman ICT. All rights reserved.</p></div></div></footer>
     </main>
