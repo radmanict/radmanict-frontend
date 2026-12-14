@@ -8,7 +8,7 @@ import {getBlogCategories,getBlogTags,getBlogPost,saveBlogPost,uploadBlogImage,t
 
 const blank:BlogDraft={title:"",slug:"",excerpt:"",content:"",cover_image:"",cover_alt:"",title_en:"",slug_en:"",excerpt_en:"",content_en:"",cover_alt_en:"",seo_title_en:"",seo_description_en:"",status:"draft",is_featured:false,show_on_home:false,seo_title:"",seo_description:"",canonical_url:"",focus_keyword:"",published_at:null,category_ids:[],tag_ids:[]};
 const input="w-full rounded-xl border border-white/10 bg-[#091625] px-4 py-3 text-sm leading-7 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-[#D4AF37]/55 focus:ring-4 focus:ring-[#D4AF37]/[.07]";
-const slugify=(v:string)=>v.normalize("NFKC").trim().toLowerCase().normalize("NFKD").replace(/[\\u0300-\\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const slugify=(v:string)=>v.normalize("NFKC").trim().toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const toLocalDateTimeInput=(value:string|null)=>{if(!value)return "";const date=new Date(value);if(Number.isNaN(date.getTime()))return "";const pad=(n:number)=>String(n).padStart(2,"0");return date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate())+"T"+pad(date.getHours())+":"+pad(date.getMinutes());};
 export default function BlogEditorPage(){
  const params=useParams<{id:string}>(),router=useRouter(),isNew=params.id==="new";
