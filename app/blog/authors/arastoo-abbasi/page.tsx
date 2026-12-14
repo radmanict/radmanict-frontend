@@ -1,4 +1,5 @@
-import Link from "next/link";\nimport { getPublicLocale } from "@/lib/server-locale";
+import Link from "next/link";
+import { getPublicLocale } from "@/lib/server-locale";
 
 const posts = [
   { title: "Vibe Coding در حال نابود کردن پروژه‌های متن‌باز است", category: "هوش مصنوعی", href: "/blog?article=vibe-coding-open-source" },
