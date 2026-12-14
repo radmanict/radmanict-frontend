@@ -123,6 +123,7 @@ export default async function Home() {
                       <div className="radman-blog-author-row">
                         <div className="radman-blog-author"><span className="radman-blog-author-initial" aria-hidden="true">{authorName.trim().charAt(0)}</span><span>{authorName}</span></div>
                         {category ? <Link className="radman-blog-category" href={`/blog?category=${encodeURIComponent(category.slug)}`}><span>{category.name}</span></Link> : null}
+                        <span className="radman-blog-date">{formatBlogDate(post.published_at || post.created_at)}</span>
                       </div>
                       <AcademyBlogActions articleUrl={`/blog?article=${encodeURIComponent(post.slug)}`} initialComments={0} initialLikes={0} readingTime={readingTime} />
                     </div>
