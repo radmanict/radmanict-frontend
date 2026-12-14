@@ -1,10 +1,72 @@
 import Link from "next/link";
 import { getPublicLocale } from "@/lib/server-locale";
-type Props={type?:"online"|"video";category?:string;title?:string;description?:string};
-const API=(process.env.NEXT_PUBLIC_API_URL||"http://localhost:8000").replace(/\/$/,"");
-async function getCourses(locale:"fa"|"en"){try{const r=await fetch(API+"/api/v1/academy?locale="+locale,{cache:"no-store"});if(!r.ok)return [];const p=await r.json();return p.data||[];}catch{return [];}}
-export default async function AcademyPublicCourseList({type,category,title="دوره‌های آموزشی آکادمی رادمان",description="مسیر یادگیری متناسب با هدف حرفه‌ای خود را انتخاب کنید."}:Props){
- const all=await getCourses();const courses=all.filter((x:any)=>(!type||x.type===type)&&(!category||x.category?.slug===category));
- return <main dir={en?"ltr":"rtl"} className="min-h-[65vh] bg-[#F7F7F4]"><div className="mx-auto max-w-[1320px] px-5 py-12 sm:px-8 lg:py-16"><div className="mb-9 rounded-[26px] bg-gradient-to-l from-[#17334b] to-[#0d263b] p-7 text-white sm:p-10"><p dir="ltr" className="text-[10px] font-bold tracking-[.22em] text-[#dfc47b]">RADMAN ACADEMY / LEARNING PATHS</p><h1 className="mt-4 text-2xl font-black sm:text-3xl">{heading}</h1><p className="mt-3 max-w-2xl text-xs leading-8 text-slate-200/75">{intro}</p><Link href="/academy" className="mt-5 inline-flex text-xs font-bold text-[#e8d18c]">{en?"Back to Academy ←":"بازگشت به آکادمی ←"}</Link></div>
- {courses.length===0?<div className="rounded-2xl border border-slate-200 bg-white p-12 text-center"><p className="text-sm font-bold text-[#1c2d40]">{en?"Learning paths are being prepared":"در حال آماده‌سازی مسیرهای آموزشی"}</p><p className="mt-2 text-xs text-slate-500">{en?"There are no published courses in this section yet.":"هنوز دوره منتشرشده‌ای در این بخش قرار نگرفته است."}</p></div>:<div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">{courses.map((c:any)=><article key={c.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_28px_rgba(20,40,61,.05)] transition hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(20,40,61,.10)]"><Link href={`/academy/course/${c.slug}`} className="relative block h-52 overflow-hidden bg-[#172d43]">{c.cover_image?<img src={c.cover_image} alt={c.cover_alt||(en&&c.title_en)||c.title} className="h-full w-full object-cover transition duration-500 hover:scale-105"/>:<div className="grid h-full place-items-center text-3xl font-black tracking-widest text-[#d9c17b]">RADMAN</div>}<span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold text-[#1c2d40]">{c.production_status==="recording"?"در حال ضبط":c.production_status==="preregistration"?"پیش‌ثبت‌نام":"تکمیل ضبط"}</span><span className="absolute bottom-4 left-4 rounded-full bg-[#0c263b]/90 px-3 py-1.5 text-[10px] font-bold text-white">{en?(c.type==="online"?"Live class":"Video course"):(c.type==="online"?"کلاس آنلاین":"دوره ویدیویی")}</span></Link><div className="p-5"><p className="text-[10px] font-bold text-[#087f91]">{((en&&c.category?.name_en)||c.category?.name|| (en?"Radman Academy":"آکادمی رادمان"))} · {c.level||"تخصصی"}</p><Link href={`/academy/course/${c.slug}`}><h2 className="mt-3 min-h-[56px] text-sm font-extrabold leading-7 text-[#1c2d40]">{c.title}</h2></Link><p className="mt-2 line-clamp-2 min-h-[42px] text-[11px] leading-6 text-slate-500">{(en&&c.excerpt_en)||c.excerpt||(en?"A practical, career-focused course from Radman Academy.":"دوره‌ای تخصصی با رویکرد کاربردی از آکادمی رادمان.")}</p><div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4"><span className="text-[10px] text-slate-500">{c.instructor?.name||en?"Radman Academy Team":"تیم آموزشی رادمان"}</span><strong className="text-xs text-[#087f91]">{c.access_type==="free"?en?"Free":c.access_type==="premium"?"Premium access":Number(c.price||0).toLocaleString("en-US")+" Toman" : c.access_type==="free"?"رایگان":c.access_type==="premium"?"با اشتراک ویژه":Number(c.price||0).toLocaleString("fa-IR")+" تومان"}</strong></div><Link href={`/academy/course/${c.slug}`} className="mt-4 block rounded-xl bg-[#087f91] py-3 text-center text-xs font-bold text-white transition hover:bg-[#066879]">{en?"View course details →":"مشاهده جزئیات دوره ←"}</Link></div></article>)}</div>}</div></main>;
+
+type Props = { type?: "online" | "video"; category?: string; title?: string; description?: string };
+const API = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+
+async function getCourses(locale: "fa" | "en") {
+  try {
+    const response = await fetch(`${API}/api/v1/academy?locale=${locale}`, { cache: "no-store" });
+    if (!response.ok) return [];
+    const payload = await response.json();
+    return payload.data || [];
+  } catch {
+    return [];
+  }
+}
+
+export default async function AcademyPublicCourseList({ type, category, title, description }: Props) {
+  const locale = await getPublicLocale();
+  const en = locale === "en";
+  const all = await getCourses(locale);
+  const heading = title || (en ? "Radman Academy courses" : "دوره‌های آموزشی آکادمی رادمان");
+  const intro = description || (en ? "Choose a learning path that supports your professional goals." : "مسیر یادگیری متناسب با هدف حرفه‌ای خود را انتخاب کنید.");
+  const courses = all.filter((course: any) => (!type || course.type === type) && (!category || course.category?.slug === category));
+
+  return (
+    <main dir={en ? "ltr" : "rtl"} className="min-h-[65vh] bg-[#F7F7F4]">
+      <div className="mx-auto max-w-[1320px] px-5 py-12 sm:px-8 lg:py-16">
+        <div className="mb-9 rounded-[26px] bg-gradient-to-r from-[#0d263b] to-[#17334b] p-7 text-white sm:p-10">
+          <p dir="ltr" className="text-[10px] font-bold tracking-[.22em] text-[#dfc47b]">RADMAN ACADEMY / LEARNING PATHS</p>
+          <h1 className="mt-4 text-2xl font-black sm:text-3xl">{heading}</h1>
+          <p className="mt-3 max-w-2xl text-xs leading-8 text-slate-200/75">{intro}</p>
+          <Link href="/academy" className="mt-5 inline-flex text-xs font-bold text-[#e8d18c]">{en ? "Back to Academy →" : "بازگشت به آکادمی ←"}</Link>
+        </div>
+
+        {courses.length === 0 ? (
+          <div className="rounded-2xl border border-slate-200 bg-white p-12 text-center">
+            <p className="text-sm font-bold text-[#1c2d40]">{en ? "Learning paths are being prepared" : "در حال آماده‌سازی مسیرهای آموزشی"}</p>
+            <p className="mt-2 text-xs text-slate-500">{en ? "There are no published courses in this section yet." : "هنوز دوره منتشرشده‌ای در این بخش قرار نگرفته است."}</p>
+          </div>
+        ) : (
+          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {courses.map((course: any) => {
+              const courseTitle = (en && course.title_en) || course.title;
+              const courseExcerpt = (en && course.excerpt_en) || course.excerpt || (en ? "A practical, career-focused course from Radman Academy." : "دوره‌ای تخصصی با رویکرد کاربردی از آکادمی رادمان.");
+              const categoryName = (en && course.category?.name_en) || course.category?.name || (en ? "Radman Academy" : "آکادمی رادمان");
+              const instructor = course.instructor?.name || (en ? "Radman Academy Team" : "تیم آموزشی رادمان");
+              const status = course.production_status === "recording" ? (en ? "Recording" : "در حال ضبط") : course.production_status === "preregistration" ? (en ? "Pre-registration" : "پیش‌ثبت‌نام") : (en ? "Completed" : "تکمیل ضبط");
+              const price = course.access_type === "free" ? (en ? "Free" : "رایگان") : course.access_type === "premium" ? (en ? "Premium access" : "با اشتراک ویژه") : `${Number(course.price || 0).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "Toman" : "تومان"}`;
+              return (
+                <article key={course.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_28px_rgba(20,40,61,.05)] transition hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(20,40,61,.10)]">
+                  <Link href={`/academy/course/${course.slug}`} className="relative block h-52 overflow-hidden bg-[#172d43]">
+                    {course.cover_image ? <img src={course.cover_image} alt={course.cover_alt || courseTitle} className="h-full w-full object-cover transition duration-500 hover:scale-105" /> : <div className="grid h-full place-items-center text-3xl font-black tracking-widest text-[#d9c17b]">RADMAN</div>}
+                    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold text-[#1c2d40]">{status}</span>
+                    <span className="absolute bottom-4 right-4 rounded-full bg-[#0c263b]/90 px-3 py-1.5 text-[10px] font-bold text-white">{course.type === "online" ? (en ? "Live class" : "کلاس آنلاین") : (en ? "Video course" : "دوره ویدیویی")}</span>
+                  </Link>
+                  <div className="p-5">
+                    <p className="text-[10px] font-bold text-[#087f91]">{categoryName} · {course.level || (en ? "Professional" : "تخصصی")}</p>
+                    <Link href={`/academy/course/${course.slug}`}><h2 className="mt-3 min-h-[56px] text-sm font-extrabold leading-7 text-[#1c2d40]">{courseTitle}</h2></Link>
+                    <p className="mt-2 line-clamp-2 min-h-[42px] text-[11px] leading-6 text-slate-500">{courseExcerpt}</p>
+                    <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4"><span className="text-[10px] text-slate-500">{instructor}</span><strong className="text-xs text-[#087f91]">{price}</strong></div>
+                    <Link href={`/academy/course/${course.slug}`} className="mt-4 block rounded-xl bg-[#087f91] py-3 text-center text-xs font-bold text-white transition hover:bg-[#066879]">{en ? "View course details →" : "مشاهده جزئیات دوره ←"}</Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </main>
+  );
 }
