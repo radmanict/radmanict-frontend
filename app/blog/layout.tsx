@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import "./blog.css";
 import "../academy/academy.css";
+import { getPublicLocale } from "@/lib/server-locale";
 
 export const metadata: Metadata = {
   title: "مجله رادمان | روایت فناوری، ایده و تجربه",
-  description: "مجله تخصصی رادمان؛ یادداشت‌ها، تحلیل‌ها و تجربه‌های دنیای فناوری، برنامه‌نویسی و زیرساخت.",
+  description: "مجله تخصصی رادمان؛ یادداشت‌ها، تحلیل‌ها و تجربه‌های دنیای فناوری، {english ? "Software development" : "برنامه‌نویسی"} و زیرساخت.",
 };
 
 export default function BlogLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -14,11 +15,11 @@ export default function BlogLayout({ children }: Readonly<{ children: React.Reac
       {children}
       <footer className="journal-footer">
         <div className="journal-container journal-footer-main">
-          <div><Link href="/blog" className="journal-footer-brand">RADMAN<span>.</span> JOURNAL</Link><p>روایتی مستقل از فناوری؛ برای کسانی که فراتر از خبر، به فهم عمیق‌تر دنیای دیجیتال فکر می‌کنند.</p></div>
-          <div className="journal-footer-links"><strong>دسترسی سریع</strong><Link href="/blog">صفحه اصلی مجله</Link><Link href="/blog?category=artificial-intelligence">هوش مصنوعی</Link><Link href="/blog?category=nodejs">برنامه‌نویسی</Link></div>
-          <div className="journal-footer-links"><strong>رادمان</strong><Link href="/">وب‌سایت اصلی</Link><Link href="/academy">آکادمی رادمان</Link><a href="mailto:info@radmanict.ir">ارتباط با ما</a></div>
+          <div><Link href="/blog" className="journal-footer-brand">RADMAN<span>.</span> JOURNAL</Link><p>{english ? "An independent perspective on technology for curious minds who look beyond the headlines." : "روایتی مستقل از فناوری؛ برای کسانی که فراتر از خبر، به فهم عمیق‌تر دنیای دیجیتال فکر می‌کنند."}</p></div>
+          <div className="journal-footer-links"><strong>{english ? "Quick links" : "دسترسی سریع"}</strong><Link href="/blog">{english ? "Journal home" : "صفحه اصلی مجله"}</Link><Link href="/blog?category=artificial-intelligence">{english ? "Artificial intelligence" : "هوش مصنوعی"}</Link><Link href="/blog?category=nodejs">{english ? "Software development" : "برنامه‌نویسی"}</Link></div>
+          <div className="journal-footer-links"><strong>رادمان</strong><Link href="/">{english ? "Main website" : "وب‌سایت اصلی"}</Link><Link href="/academy">{english ? "Radman Academy" : "آکادمی رادمان"}</Link><a href="mailto:info@radmanict.ir">{english ? "Contact us" : "ارتباط با ما"}</a></div>
         </div>
-        <div className="journal-footer-bottom"><div className="journal-container"><span>© 2026 RADMAN JOURNAL</span><span>بخشی از خانواده توسعه فناوری رادمان ایرانیان</span></div></div>
+        <div className="journal-footer-bottom"><div className="journal-container"><span>© 2026 RADMAN JOURNAL</span><span>{english ? "Part of Radman Iranian Technology Development Company" : "بخشی از خانواده توسعه فناوری رادمان ایرانیان"}</span></div></div>
       </footer>
     </div>
   );
