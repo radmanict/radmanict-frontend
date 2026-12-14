@@ -10,7 +10,7 @@ export default function AcademyPreferences() {
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem("radman-academy-theme");
-    const savedLanguage = window.localStorage.getItem("radman-academy-language");
+    const savedLanguage = window.location.pathname.match(/^\/(en|fa)(?:\/|$)/)?.[1] || window.localStorage.getItem("radman-locale");
     const nextTheme: ThemeMode = savedTheme === "dark" || savedTheme === "light" || savedTheme === "auto" ? savedTheme : "auto";
     const nextLanguage = savedLanguage === "en" ? "en" : "fa";
     setTheme(nextTheme);
@@ -50,11 +50,9 @@ export default function AcademyPreferences() {
 
   function toggleLanguage() {
     const next = language === "fa" ? "en" : "fa";
-    setLanguage(next);
-    window.localStorage.setItem("radman-academy-language", next);
-    document.documentElement.lang = next;
-    document.documentElement.dir = next === "en" ? "ltr" : "rtl";
-    document.querySelector(".academy-root")?.setAttribute("dir", next === "en" ? "ltr" : "rtl");
+    window.localStorage.setItem("radman-locale", next);
+    const clean = window.location.pathname.replace(/^\/(?:fa|en)(?=\/|$)/, "") || "/";
+    window.location.assign((next === "en" ? "/en" : "/fa") + (clean === "/" ? "" : clean) + window.location.search + window.location.hash);
   }
 
   return (

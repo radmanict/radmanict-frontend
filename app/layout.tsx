@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./hero-callouts.css";
 import ThemeBootstrap from "@/components/theme-bootstrap";
+import { cookies } from "next/headers";
 
 export const metadata: Metadata = {
   title: "رادمان | راهکارهای هوشمند فناوری اطلاعات",
@@ -20,9 +21,10 @@ export const metadata: Metadata = {
 
 
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const locale = (await cookies()).get("radman-locale")?.value === "en" ? "en" : "fa";
   return (
-    <html lang="fa" dir="rtl" suppressHydrationWarning>
+    <html lang={locale} dir={locale === "en" ? "ltr" : "rtl"} suppressHydrationWarning>
       <head>
         <link rel="preload" href="/fonts/IranSans.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/IRANYekan.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />

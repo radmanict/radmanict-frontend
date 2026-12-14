@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import SiteHeader from "@/components/site-header";
 import Link from "next/link";
 import CurrentYear from "@/components/current-year";
+import { getPublicLocale } from "@/lib/server-locale";
 
 const sectors = [
   { n: "01", code: "PUBLIC SECTOR", title: "شهرداری‌ها و سازمان‌های عمومی", desc: "زیرساخت ارتباطی امن، نظارت تصویری یکپارچه و سامانه‌های فناوری متناسب با فرایندهای خدمات شهری و سازمانی.", tags: ["شبکه و ارتباطات", "نظارت هوشمند", "پشتیبانی مستمر"], mark: "◈" },
@@ -15,14 +16,22 @@ const stages = [
   ["03", "اجرا و یکپارچه‌سازی", "پیاده‌سازی مرحله‌ای، کنترل کیفیت و هماهنگی اجزای راهکار."],
   ["04", "تحویل و پشتیبانی", "مستندسازی، انتقال دانش و پشتیبانی برای تداوم عملکرد."],
 ];
+const englishStages = [["01","Discovery","Stakeholder conversations and a clear understanding of goals, context and constraints."],["02","Analysis & Design","Assess the current environment and define an architecture and roadmap that fit the need."],["03","Delivery & Integration","Implement in phases, validate quality and coordinate every part of the solution."],["04","Handover & Support","Document the outcome, transfer knowledge and support long-term operations."]];
 
 async function SolutionsContent() {
+  const english = (await getPublicLocale()) === "en";
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
   const apiSolutions = await fetch(apiUrl + "/api/v1/solutions", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
   const liveSectors = Array.isArray(apiSolutions?.data) ? apiSolutions.data : null;
-  const visibleSectors = liveSectors ? liveSectors.map((item: any, index: number) => ({ n: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || "ENTERPRISE", title: item.title, desc: item.description, tags: item.services || [], mark: item.icon || "◈" })) : sectors;
+  const englishSectorCopy: Record<string, {title:string;desc:string;tags:string[]}> = {
+    "public-sector":{title:"Municipalities & Public Sector",desc:"Secure communications, integrated video surveillance and technology platforms tailored to municipal and public-service operations.",tags:["Networking","Smart surveillance","Ongoing support"]},
+    "enterprise":{title:"Businesses & Enterprises",desc:"Turn technology into an operational advantage — from networking and information security to custom software and digital platforms.",tags:["IT infrastructure","Information security","Digital transformation"]},
+    "education-health":{title:"Education & Healthcare",desc:"Resilient, dependable solutions for environments where availability, security and continuity of service are essential.",tags:["Reliable networks","Access control","Video surveillance"]},
+    "infrastructure-projects":{title:"Infrastructure Projects",desc:"Technical partnership across the full project lifecycle, from feasibility and architecture to delivery, documentation and maintenance.",tags:["Solution architecture","Delivery & integration","Maintenance"]}
+  };
+  const visibleSectors = liveSectors ? liveSectors.map((item: any, index: number) => ({ n: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || "ENTERPRISE", title: english ? (item.title_en || englishSectorCopy[item.slug]?.title || item.title) : item.title, desc: english ? (item.description_en || englishSectorCopy[item.slug]?.desc || item.description) : item.description, tags: english ? (englishSectorCopy[item.slug]?.tags || item.services || []) : (item.services || []), mark: item.icon || "◈" })) : (english ? sectors.map((item:any)=>({...item,...englishSectorCopy[item.slug] || {}})) : sectors);
   return (
-    <main dir="rtl" className="solutions-page min-h-screen overflow-hidden bg-[#091321] text-[#EAF0F6]">
+    <main dir={english ? "ltr" : "rtl"} className="solutions-page min-h-screen overflow-hidden bg-[#091321] text-[#EAF0F6]">
       <SiteHeader />
       <section className="solutions-hero relative mx-auto max-w-[1320px] px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:px-12 lg:pb-28">
         <div className="solutions-glow pointer-events-none absolute -left-24 top-8 h-[420px] w-[420px] rounded-full blur-[110px]" />
@@ -32,25 +41,25 @@ async function SolutionsContent() {
               <span className="h-px w-9 bg-[#69D5E7]" /> RADMAN / ENTERPRISE SOLUTIONS
             </div>
             <h1 className="max-w-3xl text-[2.55rem] font-black leading-[1.55] tracking-tight sm:text-5xl lg:text-[4.15rem]">
-              فناوری، وقتی ارزشمند است که
-              <span className="solutions-accent block">مسئله‌ای واقعی را حل کند.</span>
+              {english ? "Technology creates value when it" : "فناوری، وقتی ارزشمند است که"}
+              <span className="solutions-accent block">{english ? "solves a real problem." : "مسئله‌ای واقعی را حل کند."}</span>
             </h1>
             <p className="solutions-muted mt-7 max-w-2xl text-sm leading-9 sm:text-base sm:leading-10">
-              راهکارهای سازمانی رادمان، ترکیبی از شناخت کسب‌وکار، مهندسی زیرساخت و اجرای دقیق است؛
-              برای سازمان‌هایی که به فناوری قابل اتکا، امن و توسعه‌پذیر نیاز دارند.
+              {english ? "Radman’s enterprise solutions combine business understanding, infrastructure engineering and disciplined delivery;" : "راهکارهای سازمانی رادمان، ترکیبی از شناخت کسب‌وکار، مهندسی زیرساخت و اجرای دقیق است؛"}
+              {english ? "for organizations that need dependable, secure and scalable technology." : "برای سازمان‌هایی که به فناوری قابل اتکا، امن و توسعه‌پذیر نیاز دارند."}
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a href="/#contact" className="solutions-primary inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-bold transition hover:-translate-y-1">
-                درخواست مشاوره <span aria-hidden="true">↖</span>
+                {english ? "Request a consultation" : "درخواست مشاوره"} <span aria-hidden="true">↖</span>
               </a>
               <a href="#sectors" className="solutions-secondary inline-flex items-center gap-2 rounded-full px-5 py-4 text-sm transition hover:gap-3">
-                بررسی حوزه‌ها <span aria-hidden="true">↓</span>
+                {english ? "Explore sectors" : "بررسی حوزه‌ها"} <span aria-hidden="true">↓</span>
               </a>
             </div>
             <div className="mt-14 grid max-w-xl grid-cols-3 gap-4 border-t border-white/10 pt-6">
-              <div><strong className="block text-2xl font-black text-[#D8BD70]">360°</strong><span className="solutions-muted mt-2 block text-[11px]">نگاه یکپارچه</span></div>
-              <div><strong className="block text-2xl font-black text-[#D8BD70]">E2E</strong><span className="solutions-muted mt-2 block text-[11px]">از طراحی تا پشتیبانی</span></div>
-              <div><strong className="block text-2xl font-black text-[#D8BD70]">IT</strong><span className="solutions-muted mt-2 block text-[11px]">مهندسی فناوری</span></div>
+              <div><strong className="block text-2xl font-black text-[#D8BD70]">360°</strong><span className="solutions-muted mt-2 block text-[11px]">{english ? "Integrated vision" : "نگاه یکپارچه"}</span></div>
+              <div><strong className="block text-2xl font-black text-[#D8BD70]">E2E</strong><span className="solutions-muted mt-2 block text-[11px]">{english ? "Design to support" : "از طراحی تا پشتیبانی"}</span></div>
+              <div><strong className="block text-2xl font-black text-[#D8BD70]">IT</strong><span className="solutions-muted mt-2 block text-[11px]">{english ? "Technology engineering" : "مهندسی فناوری"}</span></div>
             </div>
           </div>
           <div className="solutions-blueprint relative mx-auto aspect-square w-full max-w-[510px]">
@@ -73,8 +82,8 @@ async function SolutionsContent() {
       <section id="sectors" className="solutions-sector-section border-y border-white/[.07] py-20 sm:py-28">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div><p className="solutions-kicker text-[10px] font-bold tracking-[.28em]" dir="ltr">WHO WE WORK WITH</p><h2 className="mt-4 text-3xl font-black sm:text-4xl">برای هر سازمان، <span className="solutions-accent">راهکار متناسب</span></h2></div>
-            <p className="solutions-muted max-w-lg text-sm leading-8">نسخه یکسانی برای همه وجود ندارد. راهکار از مسئله و اولویت‌های واقعی هر مجموعه آغاز می‌شود.</p>
+            <div><p className="solutions-kicker text-[10px] font-bold tracking-[.28em]" dir="ltr">WHO WE WORK WITH</p><h2 className="mt-4 text-3xl font-black sm:text-4xl">{english ? "A solution for" : "برای هر سازمان،"} <span className="solutions-accent">{english ? "every organization" : "راهکار متناسب"}</span></h2></div>
+            <p className="solutions-muted max-w-lg text-sm leading-8">{english ? "There is no one-size-fits-all approach. Every solution starts with an organization’s real challenges and priorities." : "نسخه یکسانی برای همه وجود ندارد. راهکار از مسئله و اولویت‌های واقعی هر مجموعه آغاز می‌شود."}</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {visibleSectors.map((sector: any) => (
@@ -88,7 +97,7 @@ async function SolutionsContent() {
                 <p className="solutions-muted mt-4 max-w-xl text-sm leading-8">{sector.description || sector.desc}</p>
                 <div className="mt-7 flex flex-wrap gap-2">{sector.tags.map((tag: string) => <span key={tag} className="solutions-tag rounded-full px-3 py-1.5 text-[10px]">{tag}</span>)}</div>
                 <div className="solutions-card-line absolute bottom-0 right-8 left-8 h-px origin-right scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
-                <span className="mt-6 inline-flex text-xs font-bold text-cyan-300">مشاهده جزئیات <span className="mr-2">←</span></span>
+                <span className="mt-6 inline-flex text-xs font-bold text-cyan-300">{english ? "Explore solution" : "مشاهده جزئیات"} <span className="mr-2">←</span></span>
               </Link>
             ))}
           </div>
@@ -97,9 +106,9 @@ async function SolutionsContent() {
 
       <section className="solutions-process-section py-20 sm:py-28">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-          <div className="max-w-2xl"><p className="solutions-kicker text-[10px] font-bold tracking-[.28em]" dir="ltr">HOW WE DELIVER</p><h2 className="mt-4 text-3xl font-black sm:text-4xl">از مسئله تا <span className="solutions-accent">راهکار پایدار</span></h2><p className="solutions-muted mt-5 text-sm leading-8">فرایندی شفاف و مرحله‌ای که کیفیت، امنیت و قابلیت توسعه را در تمام مسیر در نظر می‌گیرد.</p></div>
+          <div className="max-w-2xl"><p className="solutions-kicker text-[10px] font-bold tracking-[.28em]" dir="ltr">HOW WE DELIVER</p><h2 className="mt-4 text-3xl font-black sm:text-4xl">{english ? "From challenge to" : "از مسئله تا"} <span className="solutions-accent">{english ? "lasting solutions" : "راهکار پایدار"}</span></h2><p className="solutions-muted mt-5 text-sm leading-8">{english ? "A transparent, phased process that puts quality, security and scalability at the center of every stage." : "فرایندی شفاف و مرحله‌ای که کیفیت، امنیت و قابلیت توسعه را در تمام مسیر در نظر می‌گیرد."}</p></div>
           <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {stages.map(([n,title,desc]) => <div key={n} className="solutions-stage relative border-t pt-6"><span className="solutions-number text-xs tracking-[.2em]" dir="ltr">{n}</span><h3 className="mt-7 text-lg font-bold">{title}</h3><p className="solutions-muted mt-3 text-xs leading-8">{desc}</p></div>)}
+            {(english ? englishStages : stages).map(([n,title,desc]) => <div key={n} className="solutions-stage relative border-t pt-6"><span className="solutions-number text-xs tracking-[.2em]" dir="ltr">{n}</span><h3 className="mt-7 text-lg font-bold">{title}</h3><p className="solutions-muted mt-3 text-xs leading-8">{desc}</p></div>)}
           </div>
         </div>
       </section>
@@ -108,12 +117,12 @@ async function SolutionsContent() {
         <div className="solutions-cta relative overflow-hidden rounded-[30px] border p-8 sm:p-12 lg:p-16">
           <div className="solutions-cta-glow pointer-events-none absolute -left-10 -top-24 h-72 w-72 rounded-full blur-[90px]" />
           <div className="relative flex flex-col justify-between gap-8 md:flex-row md:items-center">
-            <div><p className="solutions-kicker text-[10px] font-bold tracking-[.25em]" dir="ltr">LET'S BUILD WHAT'S NEXT</p><h2 className="mt-4 text-2xl font-black sm:text-3xl">بیایید زیرساخت آینده را درست طراحی کنیم.</h2><p className="solutions-muted mt-4 max-w-2xl text-sm leading-8">برای بررسی نیازها و تعریف مسیر مناسب، گفت‌وگو را از یک جلسه شناخت آغاز کنیم.</p></div>
+            <div><p className="solutions-kicker text-[10px] font-bold tracking-[.25em]" dir="ltr">LET'S BUILD WHAT'S NEXT</p><h2 className="mt-4 text-2xl font-black sm:text-3xl">{english ? "Let’s design the right foundation for what comes next." : "بیایید زیرساخت آینده را درست طراحی کنیم."}</h2><p className="solutions-muted mt-4 max-w-2xl text-sm leading-8">{english ? "Let’s begin with a discovery conversation to understand your needs and define the right path." : "برای بررسی نیازها و تعریف مسیر مناسب، گفت‌وگو را از یک جلسه شناخت آغاز کنیم."}</p></div>
             <a href="/#contact" className="solutions-primary inline-flex shrink-0 items-center justify-center gap-3 rounded-full px-7 py-4 text-sm font-bold transition hover:-translate-y-1">شروع گفت‌وگو <span aria-hidden="true">↖</span></a>
           </div>
         </div>
       </section>
-      <footer className="solutions-footer border-t px-5 py-8 text-center text-[10px] sm:text-xs">© <CurrentYear /> Radman ICT <span className="mx-2 opacity-40">·</span> مهندسی فناوری برای دنیای واقعی</footer>
+      <footer className="solutions-footer border-t px-5 py-8 text-center text-[10px] sm:text-xs">© <CurrentYear /> Radman ICT <span className="mx-2 opacity-40">·</span> {english ? "Technology engineering" : "مهندسی فناوری"} برای دنیای واقعی</footer>
     </main>
   );
 }
