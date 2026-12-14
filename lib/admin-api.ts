@@ -202,6 +202,7 @@ export type BlogCategory = { id:number; name:string; slug:string; description:st
 export type BlogTag = { id:number; name:string; slug:string; posts_count?:number };
 export type BlogPost = {
   id:number; author_id:number|null; title:string; slug:string; excerpt:string|null; content:string|null;
+  title_en:string|null; slug_en:string|null; excerpt_en:string|null; content_en:string|null; cover_alt_en:string|null; seo_title_en:string|null; seo_description_en:string|null;
   cover_image:string|null; cover_alt:string|null; status:"draft"|"published"|"scheduled";
   is_featured:boolean; show_on_home:boolean; seo_title:string|null; seo_description:string|null;
   canonical_url:string|null; focus_keyword:string|null; reading_minutes:number; views_count:number;
@@ -209,7 +210,7 @@ export type BlogPost = {
   author?:{id:number;name:string}|null; categories:BlogCategory[]; tags:BlogTag[];
   category_ids:number[]; tag_ids:number[];
 };
-export type BlogDraft = Pick<BlogPost,"title"|"slug"|"excerpt"|"content"|"cover_image"|"cover_alt"|"status"|"is_featured"|"show_on_home"|"seo_title"|"seo_description"|"canonical_url"|"focus_keyword"|"published_at"> & {category_ids:number[];tag_ids:number[]};
+export type BlogDraft = Pick<BlogPost,"title"|"slug"|"excerpt"|"content"|"cover_image"|"cover_alt"|"title_en"|"slug_en"|"excerpt_en"|"content_en"|"cover_alt_en"|"seo_title_en"|"seo_description_en"|"status"|"is_featured"|"show_on_home"|"seo_title"|"seo_description"|"canonical_url"|"focus_keyword"|"published_at"> & {category_ids:number[];tag_ids:number[]};
 export async function getBlogPosts(params:Record<string,string>={}) {
   const query=new URLSearchParams(params).toString();
   return request<{data:BlogPost[];meta:{current_page:number;last_page:number;total:number}}>(`/api/v1/admin/blog${query?`?${query}`:""}`);
