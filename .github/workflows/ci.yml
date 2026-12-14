@@ -30,7 +30,7 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Lint changed CMS and public detail surfaces
         run: >-
           npx eslint
@@ -43,6 +43,13 @@ jobs:
           'app/admin/solutions/[id]/page.tsx'
           'app/services/[slug]/page.tsx'
           'app/solutions/[slug]/page.tsx'
+          'app/admin/blog/[id]/page.tsx'
+          app/admin/blog/page.tsx
+          app/admin/blog/taxonomy/page.tsx
+          app/admin/blog/trash/page.tsx
+          components/admin/rich-text-editor-client.tsx
+          lib/admin-api.ts
+          app/blog/page.tsx
           app/academy/layout.tsx
           app/academy/page.tsx
           'app/academy/[...slug]/page.tsx'
