@@ -7,7 +7,14 @@ export function middleware(request: NextRequest) {
   const segments = url.pathname.split("/");
   const locale = segments[1];
 
-  if (!LOCALES.has(locale)) return NextResponse.next();
+  if (!LOCALES.has(locale)) {
+    const preferredLocale = request.cookies.get("radman-locale")?.value;
+    if (preferredLocale && LOCALES.has(preferredLocale)) {
+      url.pathname = "/" + preferredLocale + (url.pathname === "/" ? "" : url.pathname);
+      return NextResponse.redirect(url);
+    }
+    return NextResponse.next();
+  }
 
   const cleanPath = "/" + segments.slice(2).join("/");
   url.pathname = cleanPath === "/" ? "/" : cleanPath;
