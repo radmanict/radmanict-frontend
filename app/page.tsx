@@ -1,5 +1,3 @@
-export const instant = false;
-
 import { Suspense } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
@@ -11,6 +9,8 @@ import BusinessDomains from "@/components/business-domains";
 import HomeEnterpriseSolutions from "@/components/home-enterprise-solutions";
 import AcademySection from "@/components/academy-section";
 import AcademyBlogActions from "@/components/academy-blog-actions";
+
+export const instant = false;
 const steps = [
   ["01", "شناخت نیاز", "شنیدن، تحلیل و تعریف دقیق مسئله"],
   ["02", "طراحی راهکار", "انتخاب معماری متناسب و آینده‌نگر"],
