@@ -72,7 +72,7 @@ async function ServiceDetailContent({ params }: { params: Promise<{ slug: string
   const localeHref = (href: string) => (english ? "/en" : "/fa") + (href === "/" ? "" : href);
   const fallback = services[slug as ServiceSlug];
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
-  const payload = await fetch(apiUrl + "/api/v1/services", { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
+  const payload = await fetch(apiUrl + "/api/v1/services?locale=" + (english ? "en" : "fa"), { cache: "no-store" }).then((r) => r.ok ? r.json() : null).catch(() => null);
   const live = Array.isArray(payload?.data) ? payload.data.find((entry: {slug:string}) => entry.slug === slug) : null;
   if (Array.isArray(payload?.data) && !live) notFound();
   const baseService: { number: string; code: string; title: string; lead: string; description: string; items: readonly string[]; outcome: string; page_sections?: import("@/lib/admin-api").PageSection[] } | undefined = live ? { number: String(live.sort_order || "01").padStart(2,"0"), code: live.english_title || "RADMAN SERVICE", title: live.title, lead: live.lead || fallback?.lead || live.description, description: live.content || live.description, items: live.features?.length ? live.features : fallback?.items || [], outcome: live.outcomes?.join(english ? ", " : "، ") || fallback?.outcome || "", page_sections: live.page_sections || [] } : fallback;

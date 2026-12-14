@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import PublicPageSections from "@/components/public-page-sections";
+import { getPublicLocale } from "@/lib/server-locale";
+
+export const instant = false;
 
 const pages = {
   "public-sector": { number:"01", code:"PUBLIC SECTOR", title:"شهرداری‌ها و سازمان‌های عمومی", lead:"زیرساخت فناوری قابل اتکا برای خدمات عمومی هوشمند، امن و پیوسته.", intro:"رادمان با شناخت فرایندهای سازمانی و الزامات خدمات شهری، راهکارهایی یکپارچه برای ارتباطات، نظارت تصویری، امنیت و سامانه‌های عملیاتی ارائه می‌کند.", services:["طراحی و توسعه شبکه‌های سازمانی و بین‌سازمانی","نظارت تصویری، ذخیره‌سازی و مدیریت متمرکز تصاویر","کنترل دسترسی و پایش هوشمند اماکن","پشتیبانی، نگهداری و مدیریت خدمات فناوری اطلاعات"], outcomes:["افزایش پایداری و دسترس‌پذیری خدمات","مدیریت متمرکز و دید عملیاتی بهتر","ارتقای امنیت اطلاعات و زیرساخت","کاهش اختلال و هزینه‌های نگهداری"] },
@@ -12,6 +15,13 @@ const pages = {
 } as const;
 
 export function generateStaticParams() { return Object.keys(pages).map((slug) => ({ slug })); }
+
+const englishSolutionCopy: Record<string,{title:string;lead:string;intro:string;services:string[];outcomes:string[]}> = {
+  "public-sector":{title:"Municipalities & Public Sector",lead:"Technology that strengthens public services and urban operations.",intro:"Secure communications, integrated surveillance and purpose-built digital platforms help public organizations deliver dependable services and coordinate complex operations.",services:["Secure network and communications infrastructure","Integrated video surveillance and monitoring","Public-service portals and workflow platforms","Managed support and operational continuity"],outcomes:["More reliable public services","Better operational visibility","Stronger security and continuity"]},
+  "enterprise":{title:"Businesses & Enterprises",lead:"Technology built to make business operations more agile, secure and scalable.",intro:"From infrastructure and cybersecurity to custom software, Radman connects technology decisions with business priorities and measurable operational outcomes.",services:["Enterprise IT infrastructure","Information security and access control","Custom software and digital platforms","Managed support and technology consulting"],outcomes:["Operational agility","Stronger information security","Scalable digital capabilities"]},
+  "education-health":{title:"Education & Healthcare",lead:"Resilient technology for environments where every service matters.",intro:"We design dependable network, access-control and surveillance solutions for education and healthcare environments where availability, privacy and continuity are essential.",services:["Reliable network infrastructure","Access control and identity management","Video surveillance and monitoring","Maintenance and responsive support"],outcomes:["Improved service availability","Safer environments","More dependable operations"]},
+  "infrastructure-projects":{title:"Infrastructure Projects",lead:"Engineering partnership throughout the full project lifecycle.",intro:"From feasibility and architecture to procurement, implementation, integration and maintenance, Radman supports infrastructure projects with clear engineering practices and accountable delivery.",services:["Feasibility studies and solution architecture","Equipment sourcing and implementation","Systems integration and commissioning","Documentation and long-term maintenance"],outcomes:["Lower delivery risk","Clearer project handover","Scalable infrastructure"]}
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
