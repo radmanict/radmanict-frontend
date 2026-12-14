@@ -32,24 +32,27 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 async function SolutionDetailContent({ params }: { params: Promise<{slug:string}> }) {
   const {slug}=await params;
+  const english=(await getPublicLocale())==="en";
+  const localeHref=(href:string)=>(english?"/en":"/fa")+(href==="/"?"":href);
   const fallback=pages[slug as keyof typeof pages];
   const apiUrl=(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
-  const payload=await fetch(apiUrl+"/api/v1/solutions",{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const payload=await fetch(apiUrl+"/api/v1/solutions?locale="+(english?"en":"fa"),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const live=Array.isArray(payload?.data)?payload.data.find((entry:{slug:string})=>entry.slug===slug):null;
   if(Array.isArray(payload?.data) && !live) notFound();
-  const item=live ? {number:String(live.sort_order||"01").padStart(2,"0"),code:live.english_title||"ENTERPRISE SOLUTION",title:live.title,lead:live.lead,intro:live.description,services:live.services||[],outcomes:live.outcomes||[]} : fallback;
-  if(!item) return <main className="min-h-screen bg-[#0b1220] text-white"><SiteHeader/><div className="mx-auto max-w-4xl px-6 py-28 text-center"><h1 className="text-3xl font-bold">صفحه موردنظر پیدا نشد</h1><Link href="/solutions" className="mt-8 inline-block text-cyan-300">بازگشت به راهکارهای سازمانی</Link></div></main>;
-  return <main dir="rtl" className="min-h-screen bg-[#0b1220] text-slate-100"><SiteHeader/>
+  const baseItem=live ? {number:String(live.sort_order||"01").padStart(2,"0"),code:live.english_title||"ENTERPRISE SOLUTION",title:live.title,lead:live.lead,intro:live.description,services:live.services||[],outcomes:live.outcomes||[]} : fallback;
+  const item=english&&baseItem?{...baseItem,...(englishSolutionCopy[slug]||{})}:baseItem;
+  if(!item) return <main dir={english?"ltr":"rtl"} className="min-h-screen bg-[#0b1220] text-white"><SiteHeader/><div className="mx-auto max-w-4xl px-6 py-28 text-center"><h1 className="text-3xl font-bold">{english?"Page not found":"صفحه موردنظر پیدا نشد"}</h1><Link href={localeHref("/solutions")} className="mt-8 inline-block text-cyan-300">{english?"Back to enterprise solutions":"بازگشت به راهکارهای سازمانی"}</Link></div></main>;
+  return <main dir={english?"ltr":"rtl"} className="min-h-screen bg-[#0b1220] text-slate-100"><SiteHeader/>
     <section className="mx-auto max-w-7xl px-5 pb-20 pt-16 sm:px-8 lg:px-10 lg:pt-24">
-      <Link href="/solutions" className="text-xs text-cyan-300 transition-colors duration-500 hover:text-amber-300">← همه راهکارهای سازمانی</Link>
+      <Link href="/solutions" className="text-xs text-cyan-300 transition-colors duration-500 hover:text-amber-300">{english?"All enterprise solutions →":"← همه راهکارهای سازمانی"}</Link>
       <div className="mt-12 grid gap-12 lg:grid-cols-[1.1fr_.9fr] lg:items-center">
-        <div><p dir="ltr" className="text-[10px] font-bold tracking-[.28em] text-cyan-300">{item.code} / RADMAN ICT</p><h1 className="mt-6 text-3xl font-black leading-[1.6] sm:text-4xl lg:text-5xl">{item.title}</h1><p className="mt-6 text-lg font-semibold leading-9 text-cyan-100/85">{item.lead}</p><p className="mt-5 text-sm leading-9 text-slate-400">{item.intro}</p><Link href="/#contact" className="mt-8 inline-flex rounded-full bg-[#D4AF37] px-7 py-3.5 text-sm font-bold text-slate-950 transition-all duration-500 hover:-translate-y-1 hover:bg-[#e6c96d]">درخواست مشاوره تخصصی ↖</Link></div>
+        <div><p dir="ltr" className="text-[10px] font-bold tracking-[.28em] text-cyan-300">{item.code} / RADMAN ICT</p><h1 className="mt-6 text-3xl font-black leading-[1.6] sm:text-4xl lg:text-5xl">{item.title}</h1><p className="mt-6 text-lg font-semibold leading-9 text-cyan-100/85">{item.lead}</p><p className="mt-5 text-sm leading-9 text-slate-400">{item.intro}</p><Link href={english?"/en/#contact":"/#contact"} className="mt-8 inline-flex rounded-full bg-[#D4AF37] px-7 py-3.5 text-sm font-bold text-slate-950 transition-all duration-500 hover:-translate-y-1 hover:bg-[#e6c96d]">{english?"Request an expert consultation ↖":"درخواست مشاوره تخصصی ↖"}</Link></div>
         <div className="relative overflow-hidden rounded-[30px] border border-cyan-300/15 bg-gradient-to-br from-[#18344a] to-[#101d2b] p-8 sm:p-10"><div className="absolute -left-20 -top-20 h-64 w-64 rounded-full border border-cyan-200/10"/><span className="text-6xl font-black text-cyan-100/15">{item.number}</span><div className="mt-10 grid grid-cols-2 gap-3">{item.outcomes.map((v: string,i: number)=><div key={v} className="rounded-2xl border border-white/10 bg-white/[.04] p-4"><span className="text-[10px] text-amber-300">0{i+1}</span><p className="mt-3 text-xs leading-7 text-slate-200">{v}</p></div>)}</div></div>
       </div>
     </section>
-    <section className="border-y border-white/[.07] bg-white/[.02] py-20"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10"><p dir="ltr" className="text-[10px] font-bold tracking-[.25em] text-cyan-300">SCOPE OF SOLUTIONS</p><h2 className="mt-4 text-2xl font-black sm:text-3xl">دامنه خدمات و تخصص‌ها</h2><div className="mt-10 grid gap-3 sm:grid-cols-2">{item.services.map((v: string,i: number)=><div key={v} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#111f30] p-5"><span className="text-xs text-amber-300">0{i+1}</span><p className="text-sm leading-7 text-slate-200">{v}</p></div>)}</div></div></section>
+    <section className="border-y border-white/[.07] bg-white/[.02] py-20"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10"><p dir="ltr" className="text-[10px] font-bold tracking-[.25em] text-cyan-300">SCOPE OF SOLUTIONS</p><h2 className="mt-4 text-2xl font-black sm:text-3xl">{english?"Solution scope & capabilities":"دامنه خدمات و تخصص‌ها"}</h2><div className="mt-10 grid gap-3 sm:grid-cols-2">{item.services.map((v: string,i: number)=><div key={v} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#111f30] p-5"><span className="text-xs text-amber-300">0{i+1}</span><p className="text-sm leading-7 text-slate-200">{v}</p></div>)}</div></div></section>
     <PublicPageSections sections={live?.page_sections || []} />
-    <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10"><Link href="/solutions" className="text-sm font-semibold text-cyan-300 transition-colors duration-500 hover:text-amber-300">بازگشت به راهکارهای سازمانی ←</Link></div>
+    <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10"><Link href="/solutions" className="text-sm font-semibold text-cyan-300 transition-colors duration-500 hover:text-amber-300">{english?"Back to enterprise solutions ←":"بازگشت به راهکارهای سازمانی ←"}</Link></div>
   </main>;
 }
 
