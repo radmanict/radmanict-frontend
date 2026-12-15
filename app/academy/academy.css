@@ -2658,3 +2658,36 @@
 [dir="ltr"].academy-course-detail-page .course-related-item { text-align: left; }
 [dir="ltr"].academy-root .academy-footer,
 [dir="ltr"].academy-root .academy-footer a { text-align: left; }
+
+
+/* Distinctive learning footer — Radman Academy */
+.academy-footer-premium{position:relative;isolation:isolate;overflow:hidden;margin-top:0;padding:0;background:radial-gradient(ellipse at 10% 12%,rgba(26,151,143,.16),transparent 35%),radial-gradient(ellipse at 90% 80%,rgba(191,151,99,.13),transparent 33%),#17221f;color:#f5f2e9}
+.academy-footer-orbit{position:absolute;z-index:-1;border:1px solid rgba(216,184,137,.13);border-radius:50%;pointer-events:none}
+.academy-footer-orbit-one{width:430px;height:430px;top:-250px;right:-170px;box-shadow:0 0 0 30px rgba(216,184,137,.025),0 0 0 65px rgba(216,184,137,.018)}
+.academy-footer-orbit-two{width:330px;height:330px;bottom:-235px;left:-100px;border-color:rgba(75,197,181,.16);box-shadow:0 0 0 26px rgba(75,197,181,.025)}
+.academy-footer-promise{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:40px 0;border-bottom:1px solid rgba(255,255,255,.13)}
+.academy-footer-promise>div>span{color:#d5b681;font-size:9px;font-weight:900;letter-spacing:.19em}
+.academy-footer-promise h2{max-width:660px;margin-top:12px;color:#f6f2e8;font-size:clamp(20px,3vw,31px);font-weight:900;line-height:1.7}
+.academy-footer-promise>a{display:inline-flex;flex-shrink:0;align-items:center;gap:22px;padding:14px 18px;border:1px solid rgba(213,182,129,.48);border-radius:12px;background:rgba(213,182,129,.08);color:#f3dfbb;font-size:11px;font-weight:900;transition:.25s}
+.academy-footer-promise>a:hover{transform:translateY(-3px);background:rgba(213,182,129,.16);border-color:#d5b681}
+.academy-footer-promise>a b{font-size:17px}
+.academy-footer-grid{display:grid;grid-template-columns:1.3fr .8fr .9fr 1fr;gap:42px;padding:50px 0}
+.academy-footer-logo{color:#f5f2e9;font-size:19px;font-weight:950;letter-spacing:.12em}
+.academy-footer-logo span{color:#d5b681}
+.academy-footer-identity>p{max-width:330px;margin-top:17px;color:rgba(238,240,229,.62);font-size:11px;line-height:2.25}
+.academy-footer-socials{display:flex;gap:8px;margin-top:22px}
+.academy-footer-socials a{display:grid;width:34px;height:34px;place-items:center;border:1px solid rgba(255,255,255,.2);border-radius:50%;color:#e4e6dc;font-size:10px;font-weight:900;transition:.25s}
+.academy-footer-socials a:hover{transform:translateY(-3px);border-color:#69c9b9;background:rgba(105,201,185,.12);color:#80dfce}
+.academy-footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.academy-footer-column h3,.academy-footer-help h3{margin-bottom:7px;color:#f5f2e9;font-size:12px;font-weight:900}
+.academy-footer-column a{color:rgba(238,240,229,.59);font-size:11px;transition:color .2s,transform .2s}
+.academy-footer-column a:hover{transform:translateX(-3px);color:#80dfce}
+.academy-footer-help p{max-width:250px;color:rgba(238,240,229,.59);font-size:11px;line-height:2.2}
+.academy-footer-help>a{display:inline-flex;align-items:center;gap:15px;margin-top:17px;color:#d9bd8f;font-size:11px;font-weight:800}
+.academy-footer-help>a b{font-size:17px}
+.academy-footer-help>span{display:block;margin-top:17px;color:rgba(238,240,229,.34);font-size:9px}
+.academy-footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid rgba(255,255,255,.13);padding:19px 0;color:rgba(238,240,229,.42);font-size:8px;letter-spacing:.08em}
+.academy-footer-bottom a{color:#d9bd8f;font-weight:900}
+.academy-footer-premium a:focus-visible{outline:2px solid #80dfce;outline-offset:4px}
+@media(max-width:950px){.academy-footer-grid{grid-template-columns:1.2fr 1fr;gap:34px}.academy-footer-identity,.academy-footer-help{grid-column:auto}}
+@media(max-width:600px){.academy-footer-promise{align-items:flex-start;flex-direction:column;padding:30px 0}.academy-footer-promise>a{width:100%;justify-content:space-between}.academy-footer-grid{grid-template-columns:1fr 1fr;gap:30px 18px;padding:35px 0}.academy-footer-identity,.academy-footer-help{grid-column:1/-1}.academy-footer-bottom{flex-wrap:wrap;line-height:1.9}.academy-footer-bottom span:last-child{width:100%}}
