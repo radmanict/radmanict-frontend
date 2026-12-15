@@ -4034,3 +4034,70 @@ html[data-theme="light"] .radman-footer-contact-link{border-color:rgba(167,123,3
   .radman-footer-description,.radman-footer-nav a{font-size:12px}
   .radman-footer-contact p{font-size:11px}
 }
+
+/* Shared floating back-to-top control for the main site, Journal and Academy. */
+.radman-back-to-top{
+  position:fixed;
+  z-index:9999;
+  right:max(22px,env(safe-area-inset-right));
+  bottom:max(22px,env(safe-area-inset-bottom));
+  display:grid;
+  width:50px;
+  height:50px;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:17px;
+  color:#fff;
+  background:linear-gradient(135deg,#4055df 0%,#00a99d 100%);
+  box-shadow:0 12px 30px rgba(20,54,104,.24),0 3px 9px rgba(0,0,0,.12);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(14px) scale(.92);
+  transition:opacity .28s ease,visibility .28s ease,transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.radman-back-to-top.is-visible{
+  opacity:1;
+  visibility:visible;
+  pointer-events:auto;
+  transform:translateY(0) scale(1);
+}
+.radman-back-to-top:hover{
+  transform:translateY(-4px) scale(1.04);
+  box-shadow:0 16px 34px rgba(20,54,104,.3),0 4px 12px rgba(0,0,0,.14);
+}
+.radman-back-to-top:focus-visible{
+  outline:3px solid rgba(0,212,255,.65);
+  outline-offset:4px;
+}
+.radman-back-to-top svg{
+  width:23px;
+  height:23px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.radman-journal .radman-back-to-top{
+  background:linear-gradient(135deg,#397f78 0%,#1d9d91 100%);
+  box-shadow:0 12px 30px rgba(30,93,82,.24),0 3px 9px rgba(0,0,0,.12);
+}
+.academy-root:not(.radman-journal) .radman-back-to-top{
+  background:linear-gradient(135deg,#286b56 0%,#68a985 100%);
+  box-shadow:0 12px 30px rgba(34,91,67,.25),0 3px 9px rgba(0,0,0,.12);
+}
+@media(max-width:640px){
+  .radman-back-to-top{
+    right:max(16px,env(safe-area-inset-right));
+    bottom:max(16px,env(safe-area-inset-bottom));
+    width:46px;
+    height:46px;
+    border-radius:15px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .radman-back-to-top{transition:none}
+}
