@@ -3725,3 +3725,46 @@ html[data-theme="light"] body main .radman-process-card:hover .radman-card-orbit
     height:120px !important;
   }
 }
+
+/* HOW WE WORK: place the paired downward semicircles directly beneath each card icon. */
+html[data-theme="dark"] body main .radman-process-card .radman-card-orbits,
+html[data-theme="light"] body main .radman-process-card .radman-card-orbits {
+  top:44px !important;
+  right:15px !important;
+  left:auto !important;
+  width:70px !important;
+  height:70px !important;
+  transform:none !important;
+  opacity:.9;
+  z-index:0;
+}
+html[data-theme="dark"] body main .radman-process-card .radman-card-orbits i,
+html[data-theme="light"] body main .radman-process-card .radman-card-orbits i {
+  top:0 !important;
+  right:0 !important;
+  width:100% !important;
+  height:100% !important;
+  clip-path:inset(50% 0 0 0) !important;
+  border-radius:50%;
+}
+html[data-theme="dark"] body main .radman-process-card .radman-card-orbits i:nth-child(2),
+html[data-theme="light"] body main .radman-process-card .radman-card-orbits i:nth-child(2) {
+  top:11% !important;
+  right:11% !important;
+  width:78% !important;
+  height:78% !important;
+}
+html[data-theme="dark"] body main .radman-process-card:hover .radman-card-orbits,
+html[data-theme="light"] body main .radman-process-card:hover .radman-card-orbits {
+  transform:translateY(4px) scale(1.06) !important;
+  opacity:1;
+}
+@media(max-width:767px) {
+  html[data-theme="dark"] body main .radman-process-card .radman-card-orbits,
+  html[data-theme="light"] body main .radman-process-card .radman-card-orbits {
+    top:44px !important;
+    right:15px !important;
+    width:64px !important;
+    height:64px !important;
+  }
+}
