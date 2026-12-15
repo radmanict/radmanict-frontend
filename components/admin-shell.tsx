@@ -13,7 +13,7 @@ const contentSections = [
   { href: "/admin/content/menu", label: "منوی اصلی", number: "02" },
   { href: "/admin/content/hero", label: "بخش اصلی سایت", number: "03" },
   { href: "/admin/homepage-sections", label: "بخش‌های شاخص صفحه اصلی", number: "04" },
-  { href: "/admin/content/footer", label: "مدیریت فوترها", number: "05" },
+  { href: "/admin/content/footer", label: "فوتر وب‌سایت اصلی", number: "05" },
   { href: "/admin/content/trash", label: "سطل زباله", number: "06" },
 ];
 
@@ -137,6 +137,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <Link href="/admin/academy/page" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/page") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">02</span><span>محتوای صفحه آکادمی</span></Link>
               <Link href="/admin/academy/courses" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/academy/courses") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">03</span><span>مدیریت دوره‌ها</span></Link>
               <Link href="/admin/academy/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">04</span><span>دسته‌بندی و اساتید</span></Link>
+              <Link href="/admin/academy/footer" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/academy/footer") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">05</span><span>فوتر آکادمی</span></Link>
             </div>}
             <button type="button" aria-expanded={blogOpen} onClick={() => setBlogOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/blog") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon">✎</span><span>وبلاگ و مقالات</span><span className={`radman-admin-chevron ${blogOpen ? "is-open" : ""}`}>⌄</span>
@@ -146,6 +147,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <Link href="/admin/blog/new" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/new") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">02</span><span>ایجاد مقاله</span></Link>
               <Link href="/admin/blog/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">03</span><span>دسته‌بندی و تگ‌ها</span></Link>
               <Link href="/admin/blog/trash" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/trash") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">04</span><span>زباله‌دان</span></Link>
+              <Link href="/admin/blog/footer" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/blog/footer") ? "is-active" : ""}`}><span className="radman-admin-subnav-number">05</span><span>فوتر مجله</span></Link>
             </div>}
 
             <p className="radman-admin-nav-label">ابزارها و سامانه</p>
