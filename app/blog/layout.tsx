@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import "./blog.css";
 import "../academy/academy.css";
 import PublicFooter from "@/components/public-footer";
