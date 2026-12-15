@@ -1,11 +1,11 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { ReactNode } from "react";\nimport { getPublicLocale } from "@/lib/server-locale";
 
-type FooterLink = { label: string; href: string };
+type FooterLink = { label: string; label_en?: string; href: string };
 type SocialLink = FooterLink & { icon?: string };
 type FooterData = {
   enabled: boolean; brand_title: string; description: string;
-  columns: { title: string; links: FooterLink[] }[];
+  columns: { title: string; title_en?: string; links: FooterLink[] }[];
   contact: { email: string; phone: string; address: string };
   socials: SocialLink[]; legal_links: FooterLink[]; copyright: string;
 };
@@ -40,9 +40,9 @@ const iconPaths: Record<string, ReactNode> = {
   globe:<><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></>
 };
 
-function Socials({items, className}:{items:SocialLink[];className:string}) {
+function Socials({items, className, english = false}:{items:SocialLink[];className:string;english?:boolean}) {
   if (!items.length) return null;
-  return <div className={className} aria-label="شبکه‌های اجتماعی">{items.map((item,index)=><a key={index} href={item.href} target="_blank" rel="noreferrer" aria-label={item.label} title={item.label}><svg className="footer-social-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{iconPaths[item.icon || "globe"] || iconPaths.globe}</svg></a>)}</div>;
+  return <div className={className} aria-label={english ? "Social media" : "شبکه‌های اجتماعی"}>{items.map((item,index)=><a key={index} href={item.href} target="_blank" rel="noreferrer" aria-label={item.label} title={item.label}><svg className="footer-social-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{iconPaths[item.icon || "globe"] || iconPaths.globe}</svg></a>)}</div>;
 }
 
 function FooterLinkItem({item}: {item:FooterLink}) {
@@ -50,7 +50,7 @@ function FooterLinkItem({item}: {item:FooterLink}) {
 }
 
 export default async function PublicFooter({site}:{site:"main"|"blog"|"academy"}) {
-  const data = await loadFooter(site);
+  const locale = await getPublicLocale();\n  const english = locale === "en";\n  const rawData = await loadFooter(site);\n  const academyEnglish = { brand_title: "Radman Academy", description: "Practical skills, project-based education and guidance for your professional growth.", columns: [{title:"Learning",links:[{label:"All courses",href:"/academy/courses"},{label:"Learning paths",href:"/academy/categories"},{label:"Instructors",href:"/academy/instructors"}]},{title:"Connect",links:[{label:"Teach with Radman",href:"/academy/teach"},{label:"Radman Journal",href:"/blog"},{label:"Main website",href:"/"}]}], copyright:"© All rights reserved by Radman Academy." };\n  const data: FooterData = english && site === "academy" ? { ...rawData, brand_title: (rawData as any).brand_title_en || academyEnglish.brand_title, description: (rawData as any).description_en || academyEnglish.description, columns: academyEnglish.columns.map((fallbackColumn,index)=>({ title:(rawData.columns[index] as any)?.title_en || fallbackColumn.title, links:fallbackColumn.links.map((fallbackLink,linkIndex)=>({ ...fallbackLink, label:(rawData.columns[index]?.links[linkIndex] as any)?.label_en || fallbackLink.label })) })), copyright:(rawData as any).copyright_en || academyEnglish.copyright } : rawData;
   if (!data.enabled) return null;
   const isMain=site==="main", isBlog=site==="blog";
   const footerClass=isMain?"radman-footer relative isolate overflow-hidden border-t":isBlog?"journal-footer journal-footer-premium":"academy-footer academy-footer-premium";
@@ -64,39 +64,39 @@ export default async function PublicFooter({site}:{site:"main"|"blog"|"academy"}
     {isBlog && <div className="journal-container journal-footer-topline"><span className="journal-footer-kicker">RADMAN JOURNAL / IDEAS INTO INSIGHT</span><span>Technology · Engineering · Perspective</span></div>}
     <div className={isMain?"relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10":isBlog?"journal-container":"academy-footer-shell mx-auto max-w-[1320px] px-5 sm:px-8"}>
       {isMain && <div className="radman-footer-valuebar grid grid-cols-2 gap-4 border-b py-7 sm:grid-cols-4 sm:gap-6 sm:py-8">{[["۰۱","نگاه سازمان‌محور","راهکار بر پایه نیاز واقعی و شرایط عملیاتی."],["۰۲","طراحی هدفمند","معماری روشن و متناسب با اهداف شما."],["۰۳","اجرای مهندسی","پیاده‌سازی دقیق، یکپارچه و مستند."],["۰۴","همراهی بلندمدت","پشتیبانی و توسعه فراتر از زمان تحویل."]].map(([n,t,d])=><div key={n} className="radman-footer-value"><span className="radman-footer-value-number">{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div>}
-      {!isMain && !isBlog && <div className="academy-footer-promise"><div><span>RADMAN ACADEMY / LEARN WITH PURPOSE</span><h2>{data.brand_title}</h2></div><Link href="/academy/courses">مشاهده دوره‌ها <b>↗</b></Link></div>}
+      {!isMain && !isBlog && <div className="academy-footer-promise"><div><span>RADMAN ACADEMY / LEARN WITH PURPOSE</span><h2>{data.brand_title}</h2></div><Link href="/academy/courses">{english ? "Explore courses" : "مشاهده دوره‌ها"} <b>↗</b></Link></div>}
       <div className={isMain?"grid gap-12 py-12 sm:py-14 lg:grid-cols-[1.35fr_.8fr_.8fr_.95fr] lg:gap-10 lg:py-16":isBlog?"journal-footer-main":"academy-footer-grid"}>
         <div className={identityClass}>
           <Link href={isMain?"/":isBlog?"/blog":"/academy"} className={logoClass} dir="ltr">{isMain?<><span className="radman-footer-monogram">R</span><span>RADMAN<span className="radman-footer-wordmark-accent"> ICT.</span></span></>:isBlog?<>RADMAN<span>.</span> JOURNAL</>:<>RADMAN<span>.</span> ACADEMY</>}</Link>
           <p className={isMain?"radman-footer-company":undefined}>{data.brand_title}</p>
           <p className={isMain?"radman-footer-description":undefined}>{data.description}</p>
           {data.contact.email && <a className={isMain?"radman-footer-email":undefined} href={"mailto:"+data.contact.email} dir="ltr">{data.contact.email}</a>}
-          <Socials items={data.socials} className={socialClass}/>
+          <Socials items={data.socials} className={socialClass} english={english}/>
         </div>
         {data.columns.map((column,index)=><nav key={index} className={columnsClass}><h3>{column.title}</h3>{column.links.map((item,i)=><FooterLinkItem key={i} item={item}/>)}</nav>)}
         <div className={isMain?"radman-footer-contact":isBlog?"journal-footer-contact":"academy-footer-help"}>
-          <h3>{isMain?"با ما در ارتباط باشید":isBlog?"HAVE A STORY OR IDEA?":"به راهنمایی نیاز دارید؟"}</h3>
+          <h3>{isMain?(english?"Contact us":"با ما در ارتباط باشید"):isBlog?(english?"HAVE A STORY OR IDEA?":"ایده یا پیشنهادی دارید؟"):(english?"Need help?":"به راهنمایی نیاز دارید؟")}</h3>
           <p>{data.contact.phone}{data.contact.phone&&data.contact.address?" · ":""}{data.contact.address}</p>
           {data.contact.email&&<a href={"mailto:"+data.contact.email} dir="ltr">{data.contact.email} <b>↗</b></a>}
         </div>
       </div>
-      <section className={`footer-trust-placeholders footer-trust-${site}`} aria-label="محل درج نمادها و مجوزهای رسمی">
+      <section className={`footer-trust-placeholders footer-trust-${site}`} aria-label={english?"Official seals and certifications":"محل درج نمادها و مجوزهای رسمی"}>
         <div className="footer-trust-heading">
-          <span>اعتماد و اعتبار</span>
-          <p>نمادها و مجوزهای رسمی</p>
+          <span>{english?"Trust & credibility":"اعتماد و اعتبار"}</span>
+          <p>{english?"Official seals and certifications":"نمادها و مجوزهای رسمی"}</p>
         </div>
         <div className="footer-trust-slots">
-          <div className="footer-trust-slot" aria-label="محل درج نماد اعتماد الکترونیکی">
+          <div className="footer-trust-slot" aria-label={english?"Electronic trust seal placeholder":"محل درج نماد اعتماد الکترونیکی"}>
             <span className="footer-trust-slot-mark" aria-hidden="true">EN</span>
-            <span>نماد اعتماد الکترونیکی</span>
+            <span>{english?"Electronic trust seal":"نماد اعتماد الکترونیکی"}</span>
           </div>
-          <div className="footer-trust-slot" aria-label="محل درج نشان رسانه‌های دیجیتال">
+          <div className="footer-trust-slot" aria-label={english?"Digital media seal placeholder":"محل درج نشان رسانه‌های دیجیتال"}>
             <span className="footer-trust-slot-mark" aria-hidden="true">DM</span>
-            <span>رسانه‌های دیجیتال</span>
+            <span>{english?"Digital media seal":"رسانه‌های دیجیتال"}</span>
           </div>
-          <div className="footer-trust-slot" aria-label="محل درج مجوز یا گواهی رسمی">
+          <div className="footer-trust-slot" aria-label={english?"Official license or certificate placeholder":"محل درج مجوز یا گواهی رسمی"}>
             <span className="footer-trust-slot-mark" aria-hidden="true">+</span>
-            <span>مجوز / گواهی رسمی</span>
+            <span>{english?"Official license / certificate":"مجوز / گواهی رسمی"}</span>
           </div>
         </div>
       </section>
