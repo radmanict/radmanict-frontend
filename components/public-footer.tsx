@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { ReactNode } from "react";\nimport { getPublicLocale } from "@/lib/server-locale";
+import type { ReactNode } from "react";
+import { getPublicLocale } from "@/lib/server-locale";
 
 type FooterLink = { label: string; label_en?: string; href: string };
 type SocialLink = FooterLink & { icon?: string };
@@ -50,7 +51,11 @@ function FooterLinkItem({item}: {item:FooterLink}) {
 }
 
 export default async function PublicFooter({site}:{site:"main"|"blog"|"academy"}) {
-  const locale = await getPublicLocale();\n  const english = locale === "en";\n  const rawData = await loadFooter(site);\n  const academyEnglish = { brand_title: "Radman Academy", description: "Practical skills, project-based education and guidance for your professional growth.", columns: [{title:"Learning",links:[{label:"All courses",href:"/academy/courses"},{label:"Learning paths",href:"/academy/categories"},{label:"Instructors",href:"/academy/instructors"}]},{title:"Connect",links:[{label:"Teach with Radman",href:"/academy/teach"},{label:"Radman Journal",href:"/blog"},{label:"Main website",href:"/"}]}], copyright:"© All rights reserved by Radman Academy." };\n  const data: FooterData = english && site === "academy" ? { ...rawData, brand_title: (rawData as any).brand_title_en || academyEnglish.brand_title, description: (rawData as any).description_en || academyEnglish.description, columns: academyEnglish.columns.map((fallbackColumn,index)=>({ title:(rawData.columns[index] as any)?.title_en || fallbackColumn.title, links:fallbackColumn.links.map((fallbackLink,linkIndex)=>({ ...fallbackLink, label:(rawData.columns[index]?.links[linkIndex] as any)?.label_en || fallbackLink.label })) })), copyright:(rawData as any).copyright_en || academyEnglish.copyright } : rawData;
+  const locale = await getPublicLocale();
+  const english = locale === "en";
+  const rawData = await loadFooter(site);
+  const academyEnglish = { brand_title: "Radman Academy", description: "Practical skills, project-based education and guidance for your professional growth.", columns: [{title:"Learning",links:[{label:"All courses",href:"/academy/courses"},{label:"Learning paths",href:"/academy/categories"},{label:"Instructors",href:"/academy/instructors"}]},{title:"Connect",links:[{label:"Teach with Radman",href:"/academy/teach"},{label:"Radman Journal",href:"/blog"},{label:"Main website",href:"/"}]}], copyright:"© All rights reserved by Radman Academy." };
+  const data: FooterData = english && site === "academy" ? { ...rawData, brand_title: (rawData as any).brand_title_en || academyEnglish.brand_title, description: (rawData as any).description_en || academyEnglish.description, columns: academyEnglish.columns.map((fallbackColumn,index)=>({ title:(rawData.columns[index] as any)?.title_en || fallbackColumn.title, links:fallbackColumn.links.map((fallbackLink,linkIndex)=>({ ...fallbackLink, label:(rawData.columns[index]?.links[linkIndex] as any)?.label_en || fallbackLink.label })) })), copyright:(rawData as any).copyright_en || academyEnglish.copyright } : rawData;
   if (!data.enabled) return null;
   const isMain=site==="main", isBlog=site==="blog";
   const footerClass=isMain?"radman-footer relative isolate overflow-hidden border-t":isBlog?"journal-footer journal-footer-premium":"academy-footer academy-footer-premium";
