@@ -8,7 +8,16 @@ const posts = [
   { title: "چگونه OpenAI با PostgreSQL به ۸۰۰ میلیون کاربر رسید؟", category: "پایگاه داده", href: "/blog?article=openai-postgresql-scale" },
 ];
 
-export default function JournalAuthorPage() {
+const englishPosts = [
+  { title: "Vibe Coding Is Undermining Open-Source Projects", category: "Artificial intelligence", href: "/blog?article=vibe-coding-open-source" },
+  { title: "Why Combining Event Loops Is Not That Simple", category: "Node.js", href: "/blog?article=nodejs-event-loop-integration" },
+  { title: "One Year of Mobile App Development with GoMobile", category: "Mobile development", href: "/blog?article=gomobile-one-year" },
+  { title: "How OpenAI Scaled PostgreSQL for 800 Million Users", category: "Databases", href: "/blog?article=openai-postgresql-scale" },
+];
+
+export default async function JournalAuthorPage() {
+  const locale = await getPublicLocale();
+  const english = locale === "en";
   return (
     <main lang={english?"en":"fa"} dir={english?"ltr":"rtl"} className="journal-content-section min-h-[65vh]">
       <div className="journal-container">
