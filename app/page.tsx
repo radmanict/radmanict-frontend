@@ -9,6 +9,7 @@ import BusinessDomains from "@/components/business-domains";
 import HomeEnterpriseSolutions from "@/components/home-enterprise-solutions";
 import AcademySection from "@/components/academy-section";
 import AcademyBlogActions from "@/components/academy-blog-actions";
+import PublicFooter from "@/components/public-footer";
 import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
@@ -301,84 +302,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="radman-footer relative isolate overflow-hidden border-t">
-        <div aria-hidden="true" className="radman-footer-glow radman-footer-glow-one" />
-        <div aria-hidden="true" className="radman-footer-glow radman-footer-glow-two" />
-        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-          <div className="radman-footer-valuebar grid grid-cols-2 gap-4 border-b py-7 sm:grid-cols-4 sm:gap-6 sm:py-8">
-            {(english ? [
-              ["01","Organization-first","Solutions shaped around real operational needs."],
-              ["02","Purposeful design","Clear architecture, built for your goals."],
-              ["03","Engineering-led","Thoughtful implementation and integration."],
-              ["04","Long-term partnership","Support and evolution beyond delivery."]
-            ] : [
-              ["۰۱","نگاه سازمان‌محور","راهکار بر پایه نیاز واقعی و شرایط عملیاتی."],
-              ["۰۲","طراحی هدفمند","معماری روشن و متناسب با اهداف شما."],
-              ["۰۳","اجرای مهندسی","پیاده‌سازی دقیق، یکپارچه و مستند."],
-              ["۰۴","همراهی بلندمدت","پشتیبانی و توسعه فراتر از زمان تحویل."]
-            ]).map(([number,title,description]) => (
-              <div key={number} className="radman-footer-value">
-                <span className="radman-footer-value-number" dir="ltr">{number}</span>
-                <h3>{title}</h3>
-                <p>{description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid gap-12 py-12 sm:py-14 lg:grid-cols-[1.35fr_.8fr_.8fr_.95fr] lg:gap-10 lg:py-16">
-            <div className="radman-footer-brand">
-              <a href="#" aria-label={english ? "Radman ICT home" : "صفحه اصلی رادمان"} className="radman-footer-wordmark" dir="ltr">
-                <span className="radman-footer-monogram">R</span>
-                <span>RADMAN<span className="radman-footer-wordmark-accent"> ICT.</span></span>
-              </a>
-              <p className="radman-footer-company">{english ? "Radman Iranian Technology Development Company" : "شرکت توسعه فناوری رادمان ایرانیان"}</p>
-              <p className="radman-footer-description">{english ? "We connect strategy, engineering and technology to build dependable digital capabilities for organizations." : "پیوند راهبرد، مهندسی و فناوری برای ساخت توانمندی‌های دیجیتال قابل اتکا؛ همراه سازمان‌ها از شناخت مسئله تا اجرا و توسعه."}</p>
-              <a className="radman-footer-email" href="mailto:info@radmanict.ir" dir="ltr"><span aria-hidden="true">✉</span> info@radmanict.ir</a>
-              <div className="radman-footer-social-block">
-                <span className="radman-footer-social-heading">{english ? "FOLLOW RADMAN" : "رادمان را دنبال کنید"}</span>
-                <div className="radman-footer-socials">
-                  <a href="https://instagram.com/radmanict.ir" target="_blank" rel="noreferrer" aria-label="Instagram" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.7" cy="6.6" r="1" className="social-icon-fill"/></svg></a>
-                  {process.env.NEXT_PUBLIC_SOCIAL_TELEGRAM_URL ? <a href={process.env.NEXT_PUBLIC_SOCIAL_TELEGRAM_URL} target="_blank" rel="noreferrer" aria-label="Telegram" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11.4 17.1-7-3.1 16.2-5.2-4.1-2.8 2.7.4-5.2 8.2-7.3-10.1 6.2L3 11.4Z"/></svg></a> : <span className="social-link-unconfigured" role="img" aria-label="Telegram (link not configured)" title="Telegram">{<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11.4 17.1-7-3.1 16.2-5.2-4.1-2.8 2.7.4-5.2 8.2-7.3-10.1 6.2L3 11.4Z"/></svg>}</span>}
-                  {process.env.NEXT_PUBLIC_SOCIAL_WHATSAPP_URL ? <a href={process.env.NEXT_PUBLIC_SOCIAL_WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 11.7a8.1 8.1 0 0 1-12 7.1L3 20l1.3-4.8a8.1 8.1 0 1 1 15.8-3.5Z"/><path d="M8.2 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.2.7-2 .5-1-.2-2.3-.8-3.7-2-1.2-1-2.1-2.3-2.4-3.3-.3-.9 0-1.7.6-2.4Z"/></svg></a> : <span className="social-link-unconfigured" role="img" aria-label="WhatsApp (link not configured)" title="WhatsApp">{<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.1 11.7a8.1 8.1 0 0 1-12 7.1L3 20l1.3-4.8a8.1 8.1 0 1 1 15.8-3.5Z"/><path d="M8.2 7.8c.2-.5.5-.5.8-.5h.5c.2 0 .4.1.5.4l.8 1.8c.1.3.1.5-.1.7l-.6.7c-.2.2-.2.4 0 .7.5.8 1.2 1.5 2 2 .3.2.5.2.7 0l.8-.9c.2-.2.4-.2.7-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.7 1.6-.5.5-1.2.7-2 .5-1-.2-2.3-.8-3.7-2-1.2-1-2.1-2.3-2.4-3.3-.3-.9 0-1.7.6-2.4Z"/></svg>}</span>}
-                  {process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL ? <a href={process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM3.5 10h3v10h-3zM10 10h2.9v1.4h.1c.4-.8 1.4-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V20h-3v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20h-3z"/></svg></a> : <span className="social-link-unconfigured" role="img" aria-label="LinkedIn (link not configured)" title="LinkedIn">{<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM3.5 10h3v10h-3zM10 10h2.9v1.4h.1c.4-.8 1.4-1.7 3-1.7 3.2 0 3.8 2.1 3.8 4.8V20h-3v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6V20h-3z"/></svg>}</span>}
-                  {process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE_URL ? <a href={process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE_URL} target="_blank" rel="noreferrer" aria-label="YouTube" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.2a2.5 2.5 0 0 0-1.8-1.8C17.6 5 12 5 12 5s-5.6 0-7.2.4A2.5 2.5 0 0 0 3 7.2 26 26 0 0 0 2.6 12 26 26 0 0 0 3 16.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.2.4 7.2.4s5.6 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 26 26 0 0 0 .4-4.8 26 26 0 0 0-.4-4.8Z"/><path className="social-icon-cutout" d="m10 15.5 5-3.5-5-3.5z"/></svg></a> : <span className="social-link-unconfigured" role="img" aria-label="YouTube (link not configured)" title="YouTube">{<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.2a2.5 2.5 0 0 0-1.8-1.8C17.6 5 12 5 12 5s-5.6 0-7.2.4A2.5 2.5 0 0 0 3 7.2 26 26 0 0 0 2.6 12 26 26 0 0 0 3 16.8a2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.2.4 7.2.4s5.6 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 26 26 0 0 0 .4-4.8 26 26 0 0 0-.4-4.8Z"/><path className="social-icon-cutout" d="m10 15.5 5-3.5-5-3.5z"/></svg>}</span>}
-                  {process.env.NEXT_PUBLIC_SOCIAL_APARAT_URL ? <a href={process.env.NEXT_PUBLIC_SOCIAL_APARAT_URL} target="_blank" rel="noreferrer" aria-label="Aparat" dir="ltr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 8.3 6h2.1l4.3 11.5h-2.5l-.9-2.6H7.4l-.9 2.6H4Zm4.1-4.6h2.5L9.4 9.3l-1.3 3.6ZM15.5 17.5V6h2.2v4.3c.6-.8 1.4-1.2 2.4-1.2 2 0 3.4 1.7 3.4 4.3s-1.4 4.3-3.5 4.3c-1 0-1.8-.4-2.4-1.2v1h-2.1Zm4-1.8c1.1 0 1.8-.9 1.8-2.4s-.7-2.4-1.8-2.4-1.9.9-1.9 2.4.7 2.4 1.9 2.4Z"/></svg></a> : <span className="social-link-unconfigured" role="img" aria-label="Aparat (link not configured)" title="Aparat">{<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5 8.3 6h2.1l4.3 11.5h-2.5l-.9-2.6H7.4l-.9 2.6H4Zm4.1-4.6h2.5L9.4 9.3l-1.3 3.6ZM15.5 17.5V6h2.2v4.3c.6-.8 1.4-1.2 2.4-1.2 2 0 3.4 1.7 3.4 4.3s-1.4 4.3-3.5 4.3c-1 0-1.8-.4-2.4-1.2v1h-2.1Zm4-1.8c1.1 0 1.8-.9 1.8-2.4s-.7-2.4-1.8-2.4-1.9.9-1.9 2.4.7 2.4 1.9 2.4Z"/></svg>}</span>}
-                </div>
-              </div>
-            </div>
-
-            <nav className="radman-footer-nav" aria-label={english ? "Company links" : "پیوندهای شرکت"}>
-              <h3>{english ? "Company" : "رادمان"}</h3>
-              <a href="/about">{english ? "About us" : "درباره رادمان"}</a>
-              <Link href="/services">{english ? "Our services" : "خدمات ما"}</Link>
-              <Link href="/solutions">{english ? "Solutions" : "راهکارهای سازمانی"}</Link>
-              <a href="#contact">{english ? "Contact us" : "ارتباط با ما"}</a>
-            </nav>
-
-            <nav className="radman-footer-nav" aria-label={english ? "Learning and resources" : "آموزش و منابع"}>
-              <h3>{english ? "Explore" : "یادگیری و محتوا"}</h3>
-              <Link href="/academy">{english ? "Radman Academy" : "آکادمی رادمان"}</Link>
-              <a href="/blog">{english ? "Technology journal" : "مجله فناوری"}</a>
-              <Link href="/academy/courses">{english ? "Training courses" : "دوره‌های آموزشی"}</Link>
-              <Link href="/academy/instructors">{english ? "Join as an instructor" : "همکاری با ما به‌عنوان مدرس"}</Link>
-            </nav>
-
-            <div className="radman-footer-contact">
-              <h3>{english ? "Let’s talk" : "با ما در ارتباط باشید"}</h3>
-              <p>{english ? "Have a project or a technology challenge? Tell us what you are building." : "برای بررسی یک پروژه، دریافت مشاوره یا تعریف یک همکاری، با ما گفت‌وگو کنید."}</p>
-              <a className="radman-footer-contact-link" href="mailto:info@radmanict.ir"><span>{english ? "Start a conversation" : "شروع گفت‌وگو با رادمان"}</span><span aria-hidden="true">↗</span></a>
-              <a className="radman-footer-backtop" href="#">
-                {english ? "Back to top" : "بازگشت به بالای صفحه"} <span aria-hidden="true">↑</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="radman-footer-bottom flex flex-col gap-4 border-t py-5 sm:flex-row sm:items-center sm:justify-between">
-            <p dir={english ? "ltr" : "rtl"}>{english ? <>© <CurrentYear /> Radman ICT. All rights reserved.</> : <>© <CurrentYear /> تمامی حقوق این وب‌سایت برای شرکت توسعه فناوری رادمان ایرانیان محفوظ است.</>}</p>
-            <div className="flex items-center gap-3" dir="ltr"><span className="radman-footer-status-dot" /><span>{english ? "Technology with purpose." : "فناوری، با هدفی روشن."}</span><span className="radman-footer-bottom-mark">RADMAN / ICT</span></div>
-          </div>
-        </div>
-      </footer>
+      <PublicFooter site="main" />
     </main>
   );
 }
