@@ -3726,16 +3726,16 @@ html[data-theme="light"] body main .radman-process-card:hover .radman-card-orbit
   }
 }
 
-/* HOW WE WORK: place the paired downward semicircles directly beneath each card icon. */
+/* HOW WE WORK: keep the paired semicircles in the top-left card corner, matching the Academy motif. */
 html[data-theme="dark"] body main .radman-process-card .radman-card-orbits,
 html[data-theme="light"] body main .radman-process-card .radman-card-orbits {
-  top:44px !important;
-  right:15px !important;
-  left:auto !important;
-  width:70px !important;
-  height:70px !important;
+  top:-72px !important;
+  left:-72px !important;
+  right:auto !important;
+  width:150px !important;
+  height:150px !important;
   transform:none !important;
-  opacity:.9;
+  opacity:.92;
   z-index:0;
 }
 html[data-theme="dark"] body main .radman-process-card .radman-card-orbits i,
@@ -3756,15 +3756,16 @@ html[data-theme="light"] body main .radman-process-card .radman-card-orbits i:nt
 }
 html[data-theme="dark"] body main .radman-process-card:hover .radman-card-orbits,
 html[data-theme="light"] body main .radman-process-card:hover .radman-card-orbits {
-  transform:translateY(4px) scale(1.06) !important;
+  transform:translate(5px,5px) scale(1.05) !important;
   opacity:1;
 }
 @media(max-width:767px) {
   html[data-theme="dark"] body main .radman-process-card .radman-card-orbits,
   html[data-theme="light"] body main .radman-process-card .radman-card-orbits {
-    top:44px !important;
-    right:15px !important;
-    width:64px !important;
-    height:64px !important;
+    top:-58px !important;
+    left:-58px !important;
+    right:auto !important;
+    width:120px !important;
+    height:120px !important;
   }
 }
