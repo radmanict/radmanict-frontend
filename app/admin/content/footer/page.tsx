@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import { getSiteContent, updateSiteContent, type FooterSettings, type FooterSiteContent, type SiteContent } from "@/lib/admin-api";
 
 const fallback: FooterSettings = {
@@ -10,6 +11,7 @@ const fallback: FooterSettings = {
 };
 const sites = [{key:"main",title:"وب‌سایت اصلی",subtitle:"فوتر سازمانی رادمان",accent:"from-[#087f91] to-[#4055df]"},{key:"blog",title:"مجله رادمان",subtitle:"فوتر وبلاگ و مقالات",accent:"from-[#267d72] to-[#a5a66a]"},{key:"academy",title:"آکادمی رادمان",subtitle:"فوتر فضای آموزشی",accent:"from-[#286b56] to-[#91b77c]"}] as const;
 type SiteKey = keyof FooterSettings;
+function ActionIcon({name}:{name:"plus"|"trash"|"save"}) { return name==="plus" ? <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M12 5v14M5 12h14"/></svg> : name==="trash" ? <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg> : <svg viewBox="0 0 24 24" aria-hidden="true" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4h12l3 3v13H4V4h1Zm3 0v6h8V4M8 20v-7h8v7"/></svg>; }
 function TextField({label,value,onChange,placeholder="",multiline=false,dir}:{label:string;value:string;onChange:(v:string)=>void;placeholder?:string;multiline?:boolean;dir?:"rtl"|"ltr"}) {
  const cls="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-[13px] leading-6 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-[#087f91] focus:ring-4 focus:ring-[#087f91]/10";
  return <label className="block text-[12px] font-semibold text-slate-600">{label}{multiline?<textarea dir={dir} rows={3} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={cls+" resize-y"}/>:<input dir={dir} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={cls}/>}</label>;
@@ -17,19 +19,21 @@ function TextField({label,value,onChange,placeholder="",multiline=false,dir}:{la
 function LinkEditor({items,onChange,title}:{items:{label:string;href:string}[];onChange:(items:{label:string;href:string}[])=>void;title:string}) {
  const patch=(index:number,key:"label"|"href",value:string)=>onChange(items.map((item,i)=>i===index?{...item,[key]:value}:item));
  return <div className="space-y-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
-  <div className="flex items-center justify-between gap-3"><h4 className="text-sm font-bold text-slate-800">{title}</h4><button type="button" onClick={()=>onChange([...items,{label:"لینک جدید",href:"/"}])} className="rounded-lg border border-[#087f91]/20 bg-white px-3 py-2 text-xs font-bold text-[#087f91]">+ افزودن لینک</button></div>
+  <div className="flex items-center justify-between gap-3"><h4 className="text-sm font-bold text-slate-800">{title}</h4><button type="button" title="افزودن لینک" aria-label="افزودن لینک" onClick={()=>onChange([...items,{label:"لینک جدید",href:"/"}])} className="grid h-9 w-9 place-items-center rounded-lg border border-[#087f91]/20 bg-white text-[#087f91] transition hover:bg-[#087f91]/10"><ActionIcon name="plus"/></button></div>
   {items.length===0&&<p className="text-xs text-slate-400">هنوز لینکی اضافه نشده است.</p>}
   {items.map((item,index)=><div key={index} className="grid gap-2 sm:grid-cols-[1fr_1.2fr_auto]">
    <input aria-label="عنوان لینک" value={item.label} onChange={e=>patch(index,"label",e.target.value)} className="min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-800"/>
    <input aria-label="آدرس لینک" dir="ltr" value={item.href} onChange={e=>patch(index,"href",e.target.value)} className="min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-left text-xs text-slate-800"/>
-   <button type="button" aria-label="حذف لینک" onClick={()=>onChange(items.filter((_,i)=>i!==index))} className="rounded-lg px-3 py-2 text-xs text-rose-600 hover:bg-rose-50">حذف</button>
+   <button type="button" title="حذف لینک" aria-label="حذف لینک" onClick={()=>onChange(items.filter((_,i)=>i!==index))} className="grid h-10 w-10 place-items-center rounded-lg text-rose-600 transition hover:bg-rose-50"><ActionIcon name="trash"/></button>
   </div>)}
  </div>;
 }
 export default function FooterAdminPage(){
+ const pathname = usePathname();
  const [content,setContent]=useState<SiteContent|null>(null);
  const [draft,setDraft]=useState<FooterSettings>(fallback);
  const [active,setActive]=useState<SiteKey>("main");
+ useEffect(()=>{ setActive(pathname.startsWith("/admin/blog/footer") ? "blog" : pathname.startsWith("/admin/academy/footer") ? "academy" : "main"); },[pathname]);
  const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  useEffect(()=>{let alive=true;getSiteContent().then(r=>{if(!alive)return;setContent(r.data);setDraft(r.data.footer??fallback);}).catch(e=>{if(alive)setError(e instanceof Error?e.message:"دریافت تنظیمات فوتر انجام نشد.");}).finally(()=>{if(alive)setLoading(false);});return()=>{alive=false};},[]);
  const current=draft[active];
@@ -45,17 +49,17 @@ export default function FooterAdminPage(){
   </header>
   {error&&<div role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">{error}</div>}
   {notice&&<div role="status" className="rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">{notice}</div>}
-  <div className="grid gap-3 md:grid-cols-3">{sites.map(site=><button key={site.key} type="button" onClick={()=>setActive(site.key)} className={`rounded-2xl border p-4 text-right transition ${active===site.key?"border-[#087f91] bg-[#087f91]/[.06] shadow-sm":"border-slate-200 bg-white hover:border-slate-300"}`}><span className={`mb-3 block h-1.5 w-16 rounded-full bg-gradient-to-l ${site.accent}`}/><strong className="block text-sm text-slate-800">{site.title}</strong><span className="mt-1 block text-xs text-slate-500">{site.subtitle}</span><span className="mt-3 inline-flex rounded-full bg-slate-100 px-2.5 py-1 text-[10px] text-slate-500">{draft[site.key].enabled?"فعال":"غیرفعال"}</span></button>)}</div>
+  <div className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white px-5 py-4"><div><p className="text-xs text-slate-500">محل تنظیم</p><h2 className="mt-1 text-base font-extrabold text-slate-900">{activeSite.title}</h2></div><span className={`h-1.5 w-16 rounded-full bg-gradient-to-l ${activeSite.accent}`}/></div>
   <section className="space-y-5 rounded-[22px] border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4"><div><h2 className="text-lg font-extrabold text-slate-900">{activeSite.title}</h2><p className="mt-1 text-xs text-slate-500">تنظیمات این بخش مستقل از دو فوتر دیگر ذخیره می‌شود.</p></div><label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-600"><input type="checkbox" checked={current.enabled} onChange={e=>setCurrent({enabled:e.target.checked})} className="h-4 w-4 accent-[#087f91]"/> نمایش فوتر</label></div>
    <div className="grid gap-4 md:grid-cols-2"><TextField label="عنوان برند / فوتر" value={current.brand_title} onChange={v=>setCurrent({brand_title:v})}/><TextField label="ایمیل تماس" value={current.contact.email} dir="ltr" onChange={v=>setCurrent({contact:{...current.contact,email:v}})}/><div className="md:col-span-2"><TextField label="معرفی کوتاه" multiline value={current.description} onChange={v=>setCurrent({description:v})}/></div><TextField label="شماره تماس" value={current.contact.phone} dir="ltr" onChange={v=>setCurrent({contact:{...current.contact,phone:v}})}/><TextField label="نشانی" value={current.contact.address} onChange={v=>setCurrent({contact:{...current.contact,address:v}})}/></div>
-   <div className="space-y-4"><div className="flex items-center justify-between"><h3 className="text-sm font-extrabold text-slate-800">ستون‌های دسترسی</h3><button type="button" onClick={()=>setCurrent({columns:[...current.columns,{title:"ستون جدید",links:[]}]})} className="rounded-lg bg-[#087f91]/10 px-3 py-2 text-xs font-bold text-[#087f91]">+ افزودن ستون</button></div>
-    {current.columns.map((column,index)=><div key={index} className="space-y-3 rounded-2xl border border-slate-200 p-4"><div className="flex items-center gap-3"><input value={column.title} onChange={e=>updateColumn(index,{title:e.target.value})} aria-label="عنوان ستون" className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-bold text-slate-800"/><button type="button" onClick={()=>setCurrent({columns:current.columns.filter((_,i)=>i!==index)})} className="text-xs text-rose-600">حذف ستون</button></div><LinkEditor title="لینک‌های ستون" items={column.links} onChange={links=>updateColumn(index,{links})}/></div>)}
+   <div className="space-y-4"><div className="flex items-center justify-between"><h3 className="text-sm font-extrabold text-slate-800">ستون‌های دسترسی</h3><button type="button" title="افزودن ستون" aria-label="افزودن ستون" onClick={()=>setCurrent({columns:[...current.columns,{title:"ستون جدید",links:[]}]})} className="grid h-9 w-9 place-items-center rounded-lg bg-[#087f91]/10 text-[#087f91] transition hover:bg-[#087f91]/20"><ActionIcon name="plus"/></button></div>
+    {current.columns.map((column,index)=><div key={index} className="space-y-3 rounded-2xl border border-slate-200 p-4"><div className="flex items-center gap-3"><input value={column.title} onChange={e=>updateColumn(index,{title:e.target.value})} aria-label="عنوان ستون" className="min-w-0 flex-1 rounded-lg border border-slate-200 px-3 py-2.5 text-sm font-bold text-slate-800"/><button type="button" title="حذف ستون" aria-label="حذف ستون" onClick={()=>setCurrent({columns:current.columns.filter((_,i)=>i!==index)})} className="grid h-9 w-9 place-items-center rounded-lg text-rose-600 transition hover:bg-rose-50"><ActionIcon name="trash"/></button></div><LinkEditor title="لینک‌های ستون" items={column.links} onChange={links=>updateColumn(index,{links})}/></div>)}
    </div>
    <div className="space-y-3"><h3 className="text-sm font-extrabold text-slate-800">شبکه‌های اجتماعی</h3><LinkEditor title="لینک شبکه‌ها (عنوان و URL)" items={current.socials} onChange={socials=>setCurrent({socials})}/></div>
    <div className="space-y-3"><h3 className="text-sm font-extrabold text-slate-800">لینک‌های حقوقی</h3><LinkEditor title="حریم خصوصی، قوانین و..." items={current.legal_links} onChange={legal_links=>setCurrent({legal_links})}/></div>
    <TextField label="متن کپی‌رایت" multiline value={current.copyright} onChange={v=>setCurrent({copyright:v})}/>
-   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5"><p className="text-xs leading-6 text-slate-500">تغییرات هر سه فوتر در یک عملیات امن در پایگاه داده ذخیره می‌شوند.</p><button type="button" disabled={saving} onClick={save} className="rounded-xl bg-gradient-to-l from-[#087f91] to-[#4055df] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-sky-900/10 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60">{saving?"در حال ذخیره...":"ذخیره تنظیمات فوترها"}</button></div>
+   <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-5"><p className="text-xs leading-6 text-slate-500">تغییرات هر سه فوتر در یک عملیات امن در پایگاه داده ذخیره می‌شوند.</p><button type="button" disabled={saving} onClick={save} className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-l from-[#087f91] to-[#4055df] px-5 py-3 text-sm font-bold text-white shadow-lg shadow-sky-900/10 transition hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"><ActionIcon name="save"/>{saving?"در حال ذخیره...":"ذخیره تنظیمات"}</button></div>
   </section>
  </div>;
 }
