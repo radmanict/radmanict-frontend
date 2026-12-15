@@ -4,6 +4,8 @@ import { getPublicLocale } from "@/lib/server-locale";
 type Props = { type?: "online" | "video"; category?: string; title?: string; description?: string };
 const API = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");
 
+function faText(value: unknown, fallback: string) { return typeof value === "string" && [...value].some((char) => { const code = char.charCodeAt(0); return code >= 0x0600 && code <= 0x06ff; }) ? value : fallback; }
+
 async function getCourses(locale: "fa" | "en") {
   try {
     const response = await fetch(`${API}/api/v1/academy?locale=${locale}`, { cache: "no-store" });
