@@ -50,7 +50,8 @@ function ProgramIcon({ type }: { type: string }) {
 
 export default async function AcademySection() {
   const english = (await getPublicLocale()) === "en";
-  const persianEyebrows = ["کشف دوره‌ها","یادگیری آنلاین","همکاری با مدرس‌ها","آموزش سازمانی"];\n  const englishPrograms = [
+  const persianEyebrows = ["کشف دوره‌ها","یادگیری آنلاین","همکاری با مدرس‌ها","آموزش سازمانی"];
+  const englishPrograms = [
     {title:"Professional Courses",description:"From programming and AI to networking and management — practical skills you can apply to real projects.",action:"Explore courses"},
     {title:"Live Online Classes",description:"Learn with instructors in real time, ask questions and make progress step by step.",action:"View class schedule"},
     {title:"Teach with Radman",description:"Turn your expertise into valuable learning experiences and join the Radman instructor community.",action:"Apply to teach"},
