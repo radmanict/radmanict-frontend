@@ -13,7 +13,8 @@ const contentSections = [
   { href: "/admin/content/menu", label: "منوی اصلی", number: "02" },
   { href: "/admin/content/hero", label: "بخش اصلی سایت", number: "03" },
   { href: "/admin/homepage-sections", label: "بخش‌های شاخص صفحه اصلی", number: "04" },
-  { href: "/admin/content/trash", label: "سطل زباله", number: "05" },
+  { href: "/admin/content/footer", label: "مدیریت فوترها", number: "05" },
+  { href: "/admin/content/trash", label: "سطل زباله", number: "06" },
 ];
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
