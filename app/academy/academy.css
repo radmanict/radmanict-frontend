@@ -2693,3 +2693,21 @@
 @media(max-width:600px){.academy-footer-promise{align-items:flex-start;flex-direction:column;padding:30px 0}.academy-footer-promise>a{width:100%;justify-content:space-between}.academy-footer-grid{grid-template-columns:1fr 1fr;gap:30px 18px;padding:35px 0}.academy-footer-identity,.academy-footer-help{grid-column:1/-1}.academy-footer-bottom{flex-wrap:wrap;line-height:1.9}.academy-footer-bottom span:last-child{width:100%}}
 
 .academy-footer-socials svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.academy-footer-socials .social-icon-fill{fill:currentColor;stroke:none}.academy-footer-socials .social-icon-cutout{fill:#17221f;stroke:none}
+
+/* Academy footer: enforce a clean editorial grid and consistent icon buttons. */
+.academy-footer-premium{width:100%;min-width:0}
+.academy-footer-shell{position:relative;z-index:1;width:100%;box-sizing:border-box}
+.academy-footer-promise{min-width:0}
+.academy-footer-promise>div{min-width:0}
+.academy-footer-grid{grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(130px,.85fr)) minmax(0,1fr);align-items:start}
+.academy-footer-grid>div{min-width:0}
+.academy-footer-identity>p,.academy-footer-help p{overflow-wrap:anywhere}
+.academy-footer-socials{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.academy-footer-socials a,.academy-footer-socials .social-link-unconfigured{display:grid;flex:0 0 38px;width:38px;height:38px;place-items:center;box-sizing:border-box;border:1px solid rgba(255,255,255,.2);border-radius:12px;background:rgba(255,255,255,.025);color:#e4e6dc}
+.academy-footer-socials .social-link-unconfigured{opacity:.72;cursor:default}
+.academy-footer-socials svg{display:block;width:17px;height:17px}
+.academy-footer-socials a:hover{transform:translateY(-3px);border-color:#69c9b9;background:rgba(105,201,185,.12);color:#80dfce}
+.academy-footer-column{min-width:0}
+.academy-footer-bottom{flex-wrap:wrap}
+@media(max-width:950px){.academy-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px}.academy-footer-identity,.academy-footer-help{grid-column:1/-1}.academy-footer-identity>p{max-width:560px}}
+@media(max-width:600px){.academy-footer-promise{align-items:flex-start;flex-direction:column}.academy-footer-promise>a{width:100%;justify-content:space-between}.academy-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}.academy-footer-identity,.academy-footer-help{grid-column:1/-1}.academy-footer-bottom{align-items:flex-start;flex-direction:column;line-height:1.9}}
