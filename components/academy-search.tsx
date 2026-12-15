@@ -14,6 +14,8 @@ function SearchIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2"/></svg>;
 }
 
+function hasPersian(value: string) { return [...value].some((char) => { const code = char.charCodeAt(0); return code >= 0x0600 && code <= 0x06ff; }); }
+
 function ArrowIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>;
 }
@@ -111,10 +113,10 @@ export default function AcademySearch({ locale = "fa" }: { locale?: "fa" | "en" 
               <a key={item.url + item.title + index} href={item.url.startsWith("/academy/") ? item.url : "/academy/courses"} className="academy-search-result" role="option">
                 <span className="academy-search-result-icon"><SearchIcon /></span>
                 <span className="min-w-0 flex-1">
-                  <strong>{item.title}</strong>
-                  {item.excerpt && <small>{item.excerpt}</small>}
+                  <strong>{en ? (hasPersian(item.title) ? "Course title" : item.title) : (hasPersian(item.title) ? item.title : "عنوان دوره")}</strong>
+                  {(en ? item.excerpt && !hasPersian(item.excerpt) : item.excerpt && hasPersian(item.excerpt)) && <small>{item.excerpt}</small>}
                 </span>
-                <span className="academy-search-result-category">{item.category}</span>
+                <span className="academy-search-result-category">{en ? (hasPersian(item.category) ? "Academy course" : item.category) : (hasPersian(item.category) ? item.category : "دوره آموزشی")}</span>
                 <span className="academy-search-result-arrow"><ArrowIcon /></span>
               </a>
             ))}
