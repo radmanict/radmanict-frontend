@@ -63,7 +63,7 @@ export default async function AcademySection() {
       <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
         <div className="academy-home-heading mb-10 flex flex-col justify-between gap-6 border-b pb-8 sm:mb-12 sm:pb-10 lg:flex-row lg:items-end">
           <div className="max-w-4xl">
-            <div className="mb-5 flex items-center gap-3 text-[10px] font-bold tracking-[.22em] text-[#D4AF37]" dir="ltr">
+            <div className="mb-5 flex items-center gap-3 text-[10px] font-bold tracking-[.22em] text-[#D4AF37]" dir={english ? "ltr" : "rtl"}>
               <span className="h-px w-8 bg-current" /> RADMAN ACADEMY <span className="text-white/30">—</span> {english ? "LEARN & GROW" : "یادگیری و رشد"}
             </div>
             <h2 className="academy-home-title whitespace-nowrap text-[clamp(1.15rem,3.15vw,2.65rem)] font-bold leading-[1.45] tracking-tight text-white">
@@ -89,7 +89,7 @@ export default async function AcademySection() {
                 </span>
               </div>
               <div className="mt-auto pt-12">
-                <p className="academy-home-eyebrow text-[9px] font-semibold tracking-[.17em]" dir="ltr">{english ? item.eyebrow : persianEyebrows[index]}</p>
+                <p className="academy-home-eyebrow text-[9px] font-semibold tracking-[.17em]" dir={english ? "ltr" : "rtl"}>{english ? item.eyebrow : persianEyebrows[index]}</p>
                 <h3 className="academy-home-card-title mt-2 text-base font-bold leading-7 text-white">{english ? englishPrograms[index].title : item.title}</h3>
                 <p className="academy-home-description mt-3 min-h-[5.25rem] text-xs leading-7">{english ? englishPrograms[index].description : item.description}</p>
                 <div className="academy-home-tile-footer mt-5 flex items-center justify-between border-t pt-4 text-[10px] font-semibold">
