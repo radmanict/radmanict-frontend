@@ -20,7 +20,9 @@ const contentSections = [
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const isLogin = pathname === "/admin/login";
+  // The app may prefix routes with a locale (for example /fa/admin/login).
+  // Treat localized login routes as public so the shell does not request an authenticated session.
+  const isLogin = pathname === "/admin/login" || /^\/[a-z]{2}(?:-[A-Z]{2})?\/admin\/login\/?$/.test(pathname);
   const [user, setUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(!isLogin);
   const [authError, setAuthError] = useState("");
