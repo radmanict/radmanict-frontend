@@ -32,11 +32,11 @@ export default async function AcademyLayout({ children }: Readonly<{ children: R
         <div className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[#D4AF37]/[.08] blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-7 lg:px-9">
         <div className="flex min-h-[68px] flex-wrap items-center justify-between gap-3 py-2">
-          <Link href={localHref("/academy")} className="flex shrink-0 items-center gap-3" aria-label="آکادمی رادمان">
+          <Link href={localHref("/academy")} className="flex shrink-0 items-center gap-3" aria-label={english ? "Radman Academy" : "آکادمی رادمان"}>
             <span className="academy-brand-mark grid h-11 w-11 place-items-center rounded-2xl bg-[#171918] text-xl font-black text-[#E8D9C6]">R</span>
             <span className="flex flex-col leading-none"><span className="text-[17px] font-black tracking-[.12em] text-[#171918]" dir="ltr">RADMAN<span className="text-[#9B6A2D]">.</span></span><span className="mt-1.5 text-[9px] font-bold tracking-[.28em] text-[#738996]" dir="ltr">ACADEMY</span></span>
           </Link>
-          <nav aria-label="منوی آکادمی" className="hidden items-center gap-8 lg:flex">
+          <nav aria-label={english ? "Academy navigation" : "منوی آکادمی"} className="hidden items-center gap-8 lg:flex">
             {localizedNav.map((item, i) => <Link key={item.href} href={localHref(item.href)} className={`academy-nav-link ${i === 0 ? "academy-nav-active" : ""}`}>{item.label}</Link>)}
           </nav>
           <div className="flex shrink-0 items-center gap-2">
@@ -52,7 +52,7 @@ export default async function AcademyLayout({ children }: Readonly<{ children: R
             </Link>
           </div>
         </div>
-        <nav aria-label="منوی موبایل آکادمی" className="flex gap-2 overflow-x-auto border-t border-[#171918]/[.06] px-5 py-2.5 lg:hidden">
+        <nav aria-label={english ? "Mobile Academy navigation" : "منوی موبایل آکادمی"} className="flex gap-2 overflow-x-auto border-t border-[#171918]/[.06] px-5 py-2.5 lg:hidden">
           {localizedNav.map(item => <Link key={item.href} href={localHref(item.href)} className="shrink-0 rounded-full bg-white/70 px-4 py-1.5 text-[10px] font-bold text-[#58615F]">{item.label}</Link>)}
         </nav>
         </div>
