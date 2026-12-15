@@ -12,10 +12,10 @@ const defaultInstructors = [
 
 type Instructor = {slug:string;name:string;role:string;field:string;tags:string[];image:string;alt:string};
 
-function InstructorCard({ teacher, duplicate = false }: { teacher: Instructor; duplicate?: boolean }) {
+function InstructorCard({ teacher, duplicate = false, en = false }: { teacher: Instructor; duplicate?: boolean; en?: boolean }) {
   return (
     <article className="academy-instructor-card" aria-hidden={duplicate || undefined}>
-      <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-photo" tabIndex={duplicate ? -1 : undefined} aria-label={`رزومه ${teacher.name}`}>
+      <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-photo" tabIndex={duplicate ? -1 : undefined} aria-label={en ? `Profile of ${teacher.name}` : `رزومه ${teacher.name}`}>
         <img src={teacher.image} alt={teacher.alt} loading="lazy" draggable={false}/>
       </Link>
       <div className="academy-instructor-info">
@@ -23,13 +23,13 @@ function InstructorCard({ teacher, duplicate = false }: { teacher: Instructor; d
         <h3>{teacher.name}</h3>
         <p>{teacher.field}</p>
         <div className="academy-instructor-tags">{teacher.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-        <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-profile" tabIndex={duplicate ? -1 : undefined}>مشاهده رزومه <span>←</span></Link>
+        <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-profile" tabIndex={duplicate ? -1 : undefined}>{en ? "View profile" : "مشاهده رزومه"} <span>←</span></Link>
       </div>
     </article>
   );
 }
 
-export default function AcademyInstructorsCarousel({ teachers = defaultInstructors }: { teachers?: Instructor[] }) {
+export default function AcademyInstructorsCarousel({ teachers = defaultInstructors, locale = "fa" }: { teachers?: Instructor[]; locale?: "fa" | "en" }) {\n  const en = locale === "en";\n  const englishFields: Record<string, string> = { "sara-ahmadi": "Artificial Intelligence & Data Science", "mehrdad-karimi": "Software Development", "nima-rahimi": "Enterprise Networking & Infrastructure", "ali-khakpour": "Machine Learning & Software Development" };\n  const localizedTeachers = en ? teachers.map((teacher) => ({ ...teacher, name: /[\\u0600-\\u06FF]/.test(teacher.name) ? "Radman Instructor" : teacher.name, role: /[\\u0600-\\u06FF]/.test(teacher.role) ? "RADMAN ACADEMY INSTRUCTOR" : teacher.role, field: /[\\u0600-\\u06FF]/.test(teacher.field) ? (englishFields[teacher.slug] || "Professional Instructor") : teacher.field, tags: teacher.tags.filter((tag) => !/[\\u0600-\\u06FF]/.test(tag)) })) : teachers;
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({ active:false, moved:false, pointerId:-1, x:0, scrollLeft:0 });
   const [dragging,setDragging] = useState(false);
@@ -60,10 +60,10 @@ export default function AcademyInstructorsCarousel({ teachers = defaultInstructo
     <div ref={viewportRef} className={`academy-instructors-viewport${dragging ? " is-dragging" : ""}`}
       onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={stopDragging}
       onPointerCancel={stopDragging} onClickCapture={event=>{if(dragRef.current.moved){event.preventDefault();event.stopPropagation();dragRef.current.moved=false;}}} onLostPointerCapture={()=>{dragRef.current.active=false;setDragging(false);}}
-      role="region" aria-label="اسلایدر اساتید رادمان" tabIndex={0}>
+      role="region" aria-label={en ? "Radman Academy instructors carousel" : "اسلایدر اساتید رادمان"} tabIndex={0}>
       <div className="academy-instructors-track">
-        {teachers.map(teacher=><InstructorCard key={teacher.slug} teacher={teacher}/>)}
-        {teachers.map(teacher=><InstructorCard key={`duplicate-${teacher.slug}`} teacher={teacher} duplicate/>)}
+        {localizedTeachers.map(teacher=><InstructorCard key={teacher.slug} teacher={teacher} en={en}/>)}
+        {localizedTeachers.map(teacher=><InstructorCard key={`duplicate-${teacher.slug}`} teacher={teacher} duplicate en={en}/>)}
       </div>
     </div>
   );
