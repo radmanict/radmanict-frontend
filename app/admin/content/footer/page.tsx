@@ -33,8 +33,8 @@ export default function FooterAdminPage(){
  const pathname = usePathname();
  const [content,setContent]=useState<SiteContent|null>(null);
  const [draft,setDraft]=useState<FooterSettings>(fallback);
- const [active,setActive]=useState<SiteKey>("main");
- useEffect(()=>{ setActive(pathname.startsWith("/admin/blog/footer") ? "blog" : pathname.startsWith("/admin/academy/footer") ? "academy" : "main"); },[pathname]);
+ const normalizedPath = pathname.replace(/^\/[a-z]{2}(?:-[A-Z]{2})?(?=\/)/, "");
+ const active: SiteKey = normalizedPath.startsWith("/admin/blog/footer") ? "blog" : normalizedPath.startsWith("/admin/academy/footer") ? "academy" : "main";
  const [loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState("");
  useEffect(()=>{let alive=true;getSiteContent().then(r=>{if(!alive)return;setContent(r.data);setDraft(r.data.footer??fallback);}).catch(e=>{if(alive)setError(e instanceof Error?e.message:"دریافت تنظیمات فوتر انجام نشد.");}).finally(()=>{if(alive)setLoading(false);});return()=>{alive=false};},[]);
  const current=draft[active];
