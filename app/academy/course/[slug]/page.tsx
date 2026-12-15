@@ -92,10 +92,10 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                 <div className="course-hero-orbit course-hero-orbit-one"/>
                 <div className="course-hero-orbit course-hero-orbit-two"/>
                 <div className="course-hero-emblem"><span>L</span><i/><b/></div>
-                <div className="course-hero-art-label" dir="ltr"><span>RADMAN</span><strong>01</strong><small>BACKEND / ENGINEERING</small></div>
+                <div className="course-hero-art-label" dir="ltr"><span>RADMAN</span><strong>01</strong><small>{en ? "BACKEND / ENGINEERING" : "مهندسی زیرساخت و شبکه"}</small></div>
               </div>
               <div className="course-hero-copy relative z-10 max-w-3xl text-white">
-                <div className="course-hero-kicker"><span className="course-hero-kicker-dot"/><span>RADMAN ACADEMY</span><i/> PROFESSIONAL LEARNING PATH</div>
+                <div className="course-hero-kicker"><span className="course-hero-kicker-dot"/><span>RADMAN ACADEMY</span><i/> {en ? "PROFESSIONAL LEARNING PATH" : "مسیر یادگیری تخصصی"}</div>
                 <div className="mt-5 flex flex-wrap gap-2"><span className="academy-detail-pill">{course.production}</span><span className="academy-detail-pill">{course.access}</span><span className="academy-detail-pill">{course.category}</span></div>
                 <h1 className="mt-5 text-2xl font-black leading-[1.8] sm:text-4xl">{course.title}</h1>
                 <p className="mt-3 max-w-2xl text-xs leading-8 text-white/75 sm:text-sm">{course.intro}</p>
@@ -114,23 +114,23 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
             </div>
 
             <nav className="academy-detail-tabs mt-7" aria-label={en ? "Course sections" : "بخش‌های دوره"}><a href="#course-description">{en ? "Overview" : "توضیحات دوره"}</a><a href="#course-guarantee">{en ? "Support" : "ضمانت و پشتیبانی"}</a><a href="#course-curriculum">{en ? "Curriculum" : "جلسات دوره"}</a><a href="#course-reviews">{en ? "Reviews & Q&A" : "دیدگاه و پرسش"}</a></nav>
-            {course.type==="online"&&<section className="academy-detail-panel mt-5"><p className="academy-overline">LIVE CLASS DETAILS</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "Live class schedule" : "برنامه برگزاری کلاس آنلاین"}</h2><p className="mt-3 text-sm leading-8 text-[#68716F]">{course.scheduleDetails || (en ? "Class schedule details will be announced soon." : "جزئیات زمان‌بندی کلاس به‌زودی اعلام می‌شود.")}</p><div className="mt-4 grid gap-3 sm:grid-cols-2 text-xs text-[#68716F]">{course.startsAt&&<p>{en?"Starts: ":"شروع: "}{new Date(course.startsAt).toLocaleString(en?"en-US":"fa-IR")}</p>}{course.endsAt&&<p>{en?"Ends: ":"پایان: "}{new Date(course.endsAt).toLocaleString(en?"en-US":"fa-IR")}</p>}{course.capacity&&<p>{en?"Capacity: ":"ظرفیت: "}{course.capacity} {en?"seats":"نفر"}</p>}</div></section>}
+            {course.type==="online"&&<section className="academy-detail-panel mt-5"><p className="academy-overline">{en ? "LIVE CLASS DETAILS" : "جزئیات کلاس آنلاین"}</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "Live class schedule" : "برنامه برگزاری کلاس آنلاین"}</h2><p className="mt-3 text-sm leading-8 text-[#68716F]">{course.scheduleDetails || (en ? "Class schedule details will be announced soon." : "جزئیات زمان‌بندی کلاس به‌زودی اعلام می‌شود.")}</p><div className="mt-4 grid gap-3 sm:grid-cols-2 text-xs text-[#68716F]">{course.startsAt&&<p>{en?"Starts: ":"شروع: "}{new Date(course.startsAt).toLocaleString(en?"en-US":"fa-IR")}</p>}{course.endsAt&&<p>{en?"Ends: ":"پایان: "}{new Date(course.endsAt).toLocaleString(en?"en-US":"fa-IR")}</p>}{course.capacity&&<p>{en?"Capacity: ":"ظرفیت: "}{course.capacity} {en?"seats":"نفر"}</p>}</div></section>}
             <section id="course-description" className="academy-detail-panel mt-6">
-              <p className="academy-overline">ABOUT THIS COURSE</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "What you will learn" : "در این دوره چه چیزی یاد می‌گیرید؟"}</h2>
+              <p className="academy-overline">{en ? "ABOUT THIS COURSE" : "درباره این دوره"}</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "What you will learn" : "در این دوره چه چیزی یاد می‌گیرید؟"}</h2>
               <p className="mt-4 text-sm leading-9 text-[#68716F]">{course.intro}</p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">{course.outcomes.map((item: string) => <div key={item} className="course-outcome flex items-center gap-3 rounded-xl bg-[#F7F7F4] p-3 text-xs font-semibold text-[#414A46]"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#E9E0D3] text-[10px] font-black text-[#9B6A2D]">✓</span>{item}</div>)}</div>
             </section>
 
             <section id="course-curriculum" className="academy-detail-panel mt-6">
-              <p className="academy-overline">COURSE CURRICULUM</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "Course curriculum" : "سرفصل‌ها و محتوای دوره"}</h2>
+              <p className="academy-overline">{en ? "COURSE CURRICULUM" : "سرفصل‌های دوره"}</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "Course curriculum" : "سرفصل‌ها و محتوای دوره"}</h2>
               <p className="mt-2 text-xs leading-7 text-[#8A928E]">{en ? "The course is organized into clear chapters so you can follow your learning progress." : "ساختار دوره به‌صورت فصل‌بندی‌شده طراحی شده تا مسیر یادگیری روشن و قابل پیگیری باشد."}</p>
               <div className="mt-6"><AcademyProtectedCurriculum courseSlug={slug} accessType={course.accessKey} initialChapters={course.chapters} locale={locale} /></div>
             </section>
 
-            <section id="course-guarantee" className="academy-detail-panel mt-5"><p className="academy-overline">LEARNING SUPPORT</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "Learning support" : "پشتیبانی و ضمانت یادگیری"}</h2><p className="mt-4 text-sm leading-8 text-[#68716F]">{en?"A clear learning path, structured chapters and educational support are designed to guide you throughout the course. Course-specific guarantees will be published here once Radman finalizes its learning policies.":"مسیر یادگیری شفاف، فصل‌بندی منظم و پشتیبانی آموزشی برای همراهی شما در طول دوره پیش‌بینی شده است. شرایط دقیق ضمانت هر دوره پس از تعیین سیاست‌های آموزشی رادمان در همین بخش درج می‌شود."}</p></section>
-            <section id="course-reviews" className="academy-detail-panel mt-5"><p className="academy-overline">STUDENT FEEDBACK</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "Learner reviews and questions" : "دیدگاه و پرسش فراگیران"}</h2><p className="course-review-note mt-4 rounded-xl bg-[#F7F7F4] p-5 text-xs leading-8 text-[#77817B]">{en ? "Reviews and ratings will be enabled when Academy accounts are available." : "ثبت دیدگاه و امتیازدهی پس از راه‌اندازی حساب کاربری آکادمی فعال می‌شود."}</p></section>
+            <section id="course-guarantee" className="academy-detail-panel mt-5"><p className="academy-overline">{en ? "LEARNING SUPPORT" : "پشتیبانی آموزشی"}</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "Learning support" : "پشتیبانی و ضمانت یادگیری"}</h2><p className="mt-4 text-sm leading-8 text-[#68716F]">{en?"A clear learning path, structured chapters and educational support are designed to guide you throughout the course. Course-specific guarantees will be published here once Radman finalizes its learning policies.":"مسیر یادگیری شفاف، فصل‌بندی منظم و پشتیبانی آموزشی برای همراهی شما در طول دوره پیش‌بینی شده است. شرایط دقیق ضمانت هر دوره پس از تعیین سیاست‌های آموزشی رادمان در همین بخش درج می‌شود."}</p></section>
+            <section id="course-reviews" className="academy-detail-panel mt-5"><p className="academy-overline">{en ? "STUDENT FEEDBACK" : "دیدگاه فراگیران"}</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "Learner reviews and questions" : "دیدگاه و پرسش فراگیران"}</h2><p className="course-review-note mt-4 rounded-xl bg-[#F7F7F4] p-5 text-xs leading-8 text-[#77817B]">{en ? "Reviews and ratings will be enabled when Academy accounts are available." : "ثبت دیدگاه و امتیازدهی پس از راه‌اندازی حساب کاربری آکادمی فعال می‌شود."}</p></section>
             <section className="course-action-panel mt-6 rounded-2xl border border-[#171918]/[.07] bg-white p-6 sm:p-8">
-              <p className="academy-overline">YOUR LEARNING LIST</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "Save this course to your learning list" : "این دوره را به علاقه‌مندی‌هایت اضافه کن"}</h2><p className="mt-2 text-xs leading-7 text-[#818B85]">{en ? "Bookmark this course for quick access or like it if you find it useful." : "برای دسترسی سریع‌تر، دوره را نشان‌گذاری کن یا اگر برایت مفید است آن را لایک کن."}</p>
+              <p className="academy-overline">{en ? "YOUR LEARNING LIST" : "فهرست یادگیری شما"}</p><h2 className="mt-3 text-xl font-black text-[#202624]">{en ? "Save this course to your learning list" : "این دوره را به علاقه‌مندی‌هایت اضافه کن"}</h2><p className="mt-2 text-xs leading-7 text-[#818B85]">{en ? "Bookmark this course for quick access or like it if you find it useful." : "برای دسترسی سریع‌تر، دوره را نشان‌گذاری کن یا اگر برایت مفید است آن را لایک کن."}</p>
               <div className="mt-5"><AcademyCourseActions courseId={slug} initialLikes={toNumber(course.students) + 38} locale={locale}/></div>
             </section>
           </div>
@@ -140,10 +140,10 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
               <section className="academy-enroll-card course-enroll-card course-sidebar-card rounded-[22px] border border-[#171918]/[.07] bg-white p-6 shadow-[0_18px_55px_rgba(23,25,24,.06)]">
                 <div className="flex items-center justify-between gap-3">
                   <span className={`academy-aside-state ${course.productionKey}`}>{course.production}</span>
-                  <span className="course-sidebar-rating"><b>★ {course.rating}</b><small>از ۵ · امتیاز فراگیران</small></span>
+                  <span className="course-sidebar-rating"><b>★ {course.rating}</b><small>{en ? "out of 5 · learner rating" : "از ۵ · امتیاز فراگیران"}</small></span>
                 </div>
                 <div className="course-sidebar-price mt-6">
-                  <span className="course-sidebar-eyebrow">Course access fee</span>
+                  <span className="course-sidebar-eyebrow">{en ? "Course access fee" : "هزینه دسترسی به دوره"}</span>
                   <div className="course-sidebar-price-values">
                     {course.oldPrice && <del><span className="course-sidebar-price-old-label">{en?"List price":"قیمت اصلی"}</span>{course.oldPrice}<span>{en?"Toman":"تومان"}</span></del>}
                     <p>{course.accessKey === "free" ? (en?"Free":"رایگان") : course.accessKey === "premium" ? (en?"Premium access":"با اشتراک ویژه") : <>{course.price}<span>{en?"Toman":"تومان"}</span></>}</p>
@@ -151,35 +151,35 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                 </div>
                 <div className="mt-5"><AcademyCourseEnrollment slug={slug} accessType={course.accessKey} price={apiCourse?.price ?? toNumber(course.price)} locale={locale}/></div>
                 <div className="course-sidebar-divider"/>
-                <h2 className="course-sidebar-heading">Course information</h2>
+                <h2 className="course-sidebar-heading">{en ? "Course information" : "اطلاعات دوره"}</h2>
                 <dl className="course-sidebar-facts mt-4">
-                  <div><dt><span>▤</span> Lessons</dt><dd>{course.lessons}</dd></div>
-                  <div><dt><span>◷</span> Duration</dt><dd>{course.duration}</dd></div>
-                  <div><dt><span>⌁</span> Level</dt><dd>{course.level}</dd></div>
+                  <div><dt><span>▤</span> {en ? "Lessons" : "جلسات"}</dt><dd>{course.lessons}</dd></div>
+                  <div><dt><span>◷</span> {en ? "Duration" : "مدت زمان"}</dt><dd>{course.duration}</dd></div>
+                  <div><dt><span>⌁</span> {en ? "Level" : "سطح دوره"}</dt><dd>{course.level}</dd></div>
                   <div><dt><span>♙</span> فراگیران</dt><dd>{course.students} {en?"learners":"نفر"}</dd></div>
-                  <div><dt><span>◈</span> Access type</dt><dd>{course.accessKey === "free" ? (en ? "Free" : "رایگان") : course.accessKey === "premium" ? (en ? "Premium" : "اشتراک ویژه") : course.accessKey === "purchase" ? (en ? "One-time purchase" : "خرید مستقیم") : (en ? "Premium or purchase" : "ویژه یا خرید مستقیم")}</dd></div>
+                  <div><dt><span>◈</span> {en ? "Access type" : "نوع دسترسی"}</dt><dd>{course.accessKey === "free" ? (en ? "Free" : "رایگان") : course.accessKey === "premium" ? (en ? "Premium" : "اشتراک ویژه") : course.accessKey === "purchase" ? (en ? "One-time purchase" : "خرید مستقیم") : (en ? "Premium or purchase" : "ویژه یا خرید مستقیم")}</dd></div>
                 </dl>
-                <div className="course-sidebar-access-note">Once enrollment is enabled, your chapters and videos will be available from your account dashboard.</div>
+                <div className="course-sidebar-access-note">{en ? "Once enrollment is enabled, your chapters and videos will be available from your account dashboard." : "پس از فعال‌سازی ثبت‌نام، فصل‌ها و ویدئوهای دوره از طریق پنل کاربری در دسترس خواهند بود."}</div>
               </section>
 
               <section className="course-sidebar-card course-sidebar-mentoring">
-                <span className="course-sidebar-card-kicker">RADMAN · PRIVATE LEARNING</span>
+                <span className="course-sidebar-card-kicker">{en ? "RADMAN · PRIVATE LEARNING" : "رادمان · یادگیری اختصاصی"}</span>
                 <div className="course-sidebar-icon" aria-hidden="true">✳</div>
-                <h3>A dedicated learning path with Radman</h3>
-                <p>Follow a tailored learning path and project-based exercises designed around your professional goals.</p>
-                <ul><li>A focused learning path</li><li>Practical exercises and projects</li><li>Expert guidance for your needs</li></ul>
-                <Link href="/academy" className="course-sidebar-text-link">Explore learning paths <span>←</span></Link>
+                <h3>{en ? "A dedicated learning path with Radman" : "مسیر یادگیری اختصاصی با رادمان"}</h3>
+                <p>{en ? "Follow a tailored learning path and project-based exercises designed around your professional goals." : "مسیر یادگیری و تمرین‌های پروژه‌محور متناسب با اهداف حرفه‌ای خود را دنبال کنید."}</p>
+                <ul>{(en ? ["A focused learning path","Practical exercises and projects","Expert guidance for your needs"] : ["مسیر یادگیری هدفمند","تمرین‌ها و پروژه‌های کاربردی","راهنمایی تخصصی متناسب با نیاز شما"]).map(item=><li key={item}>{item}</li>)}</ul>
+                <Link href="/academy" className="course-sidebar-text-link">{en ? "Explore learning paths" : "مشاهده مسیرهای یادگیری"} <span>←</span></Link>
               </section>
 
               <section className="course-sidebar-card course-sidebar-certificate">
                 <div className="course-sidebar-minihead"><span>✧</span><span>Course completion certificate</span></div>
-                <h3>Turn your learning into a demonstrable achievement</h3>
-                <p>Certificate requirements and validity will be announced once the Academy assessment process and policies are finalized.</p>
-                <span className="course-sidebar-status">Certificate infrastructure in progress</span>
+                <h3>{en ? "Turn your learning into a demonstrable achievement" : "یادگیری خود را به یک دستاورد قابل ارائه تبدیل کنید"}</h3>
+                <p>{en ? "Certificate requirements and validity will be announced once the Academy assessment process and policies are finalized." : "شرایط دریافت و اعتبار گواهی پس از نهایی‌شدن فرایند ارزیابی و سیاست‌های آکادمی اعلام می‌شود."}</p>
+                <span className="course-sidebar-status">{en ? "Certificate infrastructure in progress" : "زیرساخت صدور گواهی در دست تکمیل است"}</span>
               </section>
 
               <section className="course-sidebar-card course-sidebar-teacher">
-                <span className="course-sidebar-card-kicker">YOUR COURSE INSTRUCTOR</span>
+                <span className="course-sidebar-card-kicker">{en ? "YOUR COURSE INSTRUCTOR" : "مدرس دوره شما"}</span>
                 <div className="course-sidebar-teacher-row">
                   {course.teacherAvatar?<img src={course.teacherAvatar} alt={course.teacher} className="course-sidebar-teacher-avatar rounded-full object-cover"/>:<span className="course-sidebar-teacher-avatar" aria-hidden="true">{course.teacher.slice(0,1)}</span>}
                   <div className="course-teacher-details">
@@ -192,20 +192,20 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
               </section>
 
               <section className="course-sidebar-card course-sidebar-community">
-                <span className="course-sidebar-card-kicker">RADMAN LEARNING COMMUNITY</span>
-                <h3>Learn with a professional community</h3>
-                <p>Learner discussions and instructor interaction will become available when Academy accounts launch.</p>
-                <span className="course-sidebar-status">Coming soon to Radman Academy</span>
+                <span className="course-sidebar-card-kicker">{en ? "RADMAN LEARNING COMMUNITY" : "جامعه یادگیری رادمان"}</span>
+                <h3>{en ? "Learn with a professional community" : "در کنار یک جامعه حرفه‌ای یاد بگیرید"}</h3>
+                <p>{en ? "Learner discussions and instructor interaction will become available when Academy accounts launch." : "امکان گفت‌وگوی فراگیران و تعامل با مدرس پس از راه‌اندازی حساب‌های آکادمی فعال می‌شود."}</p>
+                <span className="course-sidebar-status">{en ? "Coming soon to Radman Academy" : "به‌زودی در آکادمی رادمان"}</span>
               </section>
 
               <section className="course-sidebar-card course-sidebar-related">
-                <div className="course-related-heading"><span>CONTINUE YOUR PATH</span><h3>More courses at the Academy</h3><p>Choose the next step in your professional journey</p></div>
+                <div className="course-related-heading"><span>{en ? "CONTINUE YOUR PATH" : "ادامه مسیر یادگیری"}</span><h3>{en ? "More courses at the Academy" : "دوره‌های بیشتر آکادمی"}</h3><p>{en ? "Choose the next step in your professional journey" : "گام بعدی مسیر حرفه‌ای خود را انتخاب کنید"}</p></div>
                 <div className="course-related-list">
-                  <Link href="/academy/course/enterprise-network-engineering" className="course-related-item"><span className="course-related-index">01</span><span className="course-related-copy"><small>NETWORK & INFRASTRUCTURE</small><b>{en?"Enterprise Network Engineering":"مهندسی شبکه و زیرساخت سازمانی"}</b><em>{en?"32 lessons · Advanced":"۳۲ جلسه · پیشرفته"}</em></span><i aria-hidden="true">↗</i></Link>
-                  <Link href="/academy/course/ai-data-for-managers" className="course-related-item"><span className="course-related-index">02</span><span className="course-related-copy"><small>ARTIFICIAL INTELLIGENCE</small><b>{en?"AI and Data Analytics for Managers":"هوش مصنوعی و تحلیل داده برای مدیران"}</b><em>{en?"24 lessons · Beginner":"۲۴ جلسه · مقدماتی"}</em></span><i aria-hidden="true">↗</i></Link>
-                  <Link href="/academy/course/laravel-from-zero-to-product" className="course-related-item"><span className="course-related-index">03</span><span className="course-related-copy"><small>SOFTWARE ENGINEERING</small><b>{en?"Laravel: From Fundamentals to Product":"آموزش جامع Laravel"}</b><em>{en?"48 lessons · Intermediate":"۴۸ جلسه · متوسط"}</em></span><i aria-hidden="true">↗</i></Link>
+                  <Link href="/academy/course/enterprise-network-engineering" className="course-related-item"><span className="course-related-index">01</span><span className="course-related-copy"><small>{en ? "NETWORK & INFRASTRUCTURE" : "شبکه و زیرساخت"}</small><b>{en?"Enterprise Network Engineering":"مهندسی شبکه و زیرساخت سازمانی"}</b><em>{en?"32 lessons · Advanced":"۳۲ جلسه · پیشرفته"}</em></span><i aria-hidden="true">↗</i></Link>
+                  <Link href="/academy/course/ai-data-for-managers" className="course-related-item"><span className="course-related-index">02</span><span className="course-related-copy"><small>{en ? "ARTIFICIAL INTELLIGENCE" : "هوش مصنوعی"}</small><b>{en?"AI and Data Analytics for Managers":"هوش مصنوعی و تحلیل داده برای مدیران"}</b><em>{en?"24 lessons · Beginner":"۲۴ جلسه · مقدماتی"}</em></span><i aria-hidden="true">↗</i></Link>
+                  <Link href="/academy/course/laravel-from-zero-to-product" className="course-related-item"><span className="course-related-index">03</span><span className="course-related-copy"><small>{en ? "SOFTWARE ENGINEERING" : "مهندسی نرم‌افزار"}</small><b>{en?"Laravel: From Fundamentals to Product":"آموزش جامع Laravel"}</b><em>{en?"48 lessons · Intermediate":"۴۸ جلسه · متوسط"}</em></span><i aria-hidden="true">↗</i></Link>
                 </div>
-                <Link href="/academy/courses" className="course-related-all">View all courses <span aria-hidden="true">←</span></Link>
+                <Link href="/academy/courses" className="course-related-all">{en ? "View all courses" : "مشاهده همه دوره‌ها"} <span aria-hidden="true">←</span></Link>
               </section>
             </div>
           </aside>
