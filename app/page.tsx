@@ -301,7 +301,78 @@ export default async function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-white/10 bg-[#080e18]"><div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 py-12 sm:px-8 md:flex-row md:items-end md:justify-between lg:px-10"><div><a href="#" className="text-xl font-black tracking-[.2em]" dir="ltr">RADMAN<span className="text-[#00d4ff]"> ICT.</span></a><p className="mt-4 text-sm leading-8 text-white/40">شرکت توسعه فناوری رادمان ایرانیان<br />راهکارهای هوشمند فناوری اطلاعات</p></div><div className="text-sm text-white/50"><p className="mb-3 text-[10px] tracking-[.2em] text-[#D4AF37]" dir="ltr">CONTACT</p><a href="mailto:info@radmanict.ir" className="text-lg text-white transition hover:text-[#D4AF37]" dir="ltr">info@radmanict.ir</a><p className="mt-5 text-xs text-white/30" dir="ltr">© <CurrentYear /> Radman ICT. All rights reserved.</p></div></div></footer>
+      <footer className="radman-footer relative isolate overflow-hidden border-t">
+        <div aria-hidden="true" className="radman-footer-glow radman-footer-glow-one" />
+        <div aria-hidden="true" className="radman-footer-glow radman-footer-glow-two" />
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="radman-footer-valuebar grid grid-cols-2 gap-4 border-b py-7 sm:grid-cols-4 sm:gap-6 sm:py-8">
+            {(english ? [
+              ["01","Organization-first","Solutions shaped around real operational needs."],
+              ["02","Purposeful design","Clear architecture, built for your goals."],
+              ["03","Engineering-led","Thoughtful implementation and integration."],
+              ["04","Long-term partnership","Support and evolution beyond delivery."]
+            ] : [
+              ["۰۱","نگاه سازمان‌محور","راهکار بر پایه نیاز واقعی و شرایط عملیاتی."],
+              ["۰۲","طراحی هدفمند","معماری روشن و متناسب با اهداف شما."],
+              ["۰۳","اجرای مهندسی","پیاده‌سازی دقیق، یکپارچه و مستند."],
+              ["۰۴","همراهی بلندمدت","پشتیبانی و توسعه فراتر از زمان تحویل."]
+            ]).map(([number,title,description]) => (
+              <div key={number} className="radman-footer-value">
+                <span className="radman-footer-value-number" dir="ltr">{number}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid gap-12 py-12 sm:py-14 lg:grid-cols-[1.35fr_.8fr_.8fr_.95fr] lg:gap-10 lg:py-16">
+            <div className="radman-footer-brand">
+              <a href="#" aria-label={english ? "Radman ICT home" : "صفحه اصلی رادمان"} className="radman-footer-wordmark" dir="ltr">
+                <span className="radman-footer-monogram">R</span>
+                <span>RADMAN<span className="radman-footer-wordmark-accent"> ICT.</span></span>
+              </a>
+              <p className="radman-footer-company">{english ? "Radman Iranian Technology Development Company" : "شرکت توسعه فناوری رادمان ایرانیان"}</p>
+              <p className="radman-footer-description">{english ? "We connect strategy, engineering and technology to build dependable digital capabilities for organizations." : "پیوند راهبرد، مهندسی و فناوری برای ساخت توانمندی‌های دیجیتال قابل اتکا؛ همراه سازمان‌ها از شناخت مسئله تا اجرا و توسعه."}</p>
+              <a className="radman-footer-email" href="mailto:info@radmanict.ir" dir="ltr"><span aria-hidden="true">✉</span> info@radmanict.ir</a>
+              <div className="radman-footer-socials">
+                <a href="https://instagram.com/radmanict.ir" target="_blank" rel="noreferrer" aria-label="Instagram" dir="ltr">ig</a>
+                <a href="https://radmanict.ir" target="_blank" rel="noreferrer" aria-label="Radman website" dir="ltr">↗</a>
+                <span className="radman-footer-social-note">{english ? "Connect with Radman" : "راه‌های ارتباط با رادمان"}</span>
+              </div>
+            </div>
+
+            <nav className="radman-footer-nav" aria-label={english ? "Company links" : "پیوندهای شرکت"}>
+              <h3>{english ? "Company" : "رادمان"}</h3>
+              <a href="/about">{english ? "About us" : "درباره رادمان"}</a>
+              <a href="/services">{english ? "Our services" : "خدمات ما"}</a>
+              <a href="/solutions">{english ? "Solutions" : "راهکارهای سازمانی"}</a>
+              <a href="#contact">{english ? "Contact us" : "ارتباط با ما"}</a>
+            </nav>
+
+            <nav className="radman-footer-nav" aria-label={english ? "Learning and resources" : "آموزش و منابع"}>
+              <h3>{english ? "Explore" : "یادگیری و محتوا"}</h3>
+              <a href="/academy">{english ? "Radman Academy" : "آکادمی رادمان"}</a>
+              <a href="/blog">{english ? "Technology journal" : "مجله فناوری"}</a>
+              <a href="/academy/courses">{english ? "Training courses" : "دوره‌های آموزشی"}</a>
+              <a href="/academy/instructors">{english ? "Join as an instructor" : "همکاری با ما به‌عنوان مدرس"}</a>
+            </nav>
+
+            <div className="radman-footer-contact">
+              <h3>{english ? "Let’s talk" : "با ما در ارتباط باشید"}</h3>
+              <p>{english ? "Have a project or a technology challenge? Tell us what you are building." : "برای بررسی یک پروژه، دریافت مشاوره یا تعریف یک همکاری، با ما گفت‌وگو کنید."}</p>
+              <a className="radman-footer-contact-link" href="mailto:info@radmanict.ir"><span>{english ? "Start a conversation" : "شروع گفت‌وگو با رادمان"}</span><span aria-hidden="true">↗</span></a>
+              <a className="radman-footer-backtop" href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+                {english ? "Back to top" : "بازگشت به بالای صفحه"} <span aria-hidden="true">↑</span>
+              </a>
+            </div>
+          </div>
+
+          <div className="radman-footer-bottom flex flex-col gap-4 border-t py-5 sm:flex-row sm:items-center sm:justify-between">
+            <p dir={english ? "ltr" : "rtl"}>{english ? <>© <CurrentYear /> Radman ICT. All rights reserved.</> : <>© <CurrentYear /> تمامی حقوق این وب‌سایت برای شرکت توسعه فناوری رادمان ایرانیان محفوظ است.</>}</p>
+            <div className="flex items-center gap-3" dir="ltr"><span className="radman-footer-status-dot" /><span>{english ? "Technology with purpose." : "فناوری، با هدفی روشن."}</span><span className="radman-footer-bottom-mark">RADMAN / ICT</span></div>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
