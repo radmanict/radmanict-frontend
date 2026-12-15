@@ -26,7 +26,7 @@ function getLevelLabel(level: unknown, en: boolean) {
   if (["beginner", "basic"].includes(value)) return "مبتدی";
   if (["intermediate", "mid"].includes(value)) return "متوسط";
   if (["advanced", "professional"].includes(value)) return "پیشرفته";
-  return value || "تخصصی";
+  return /[\\u0600-\\u06FF]/.test(value) ? value : "تخصصی";
 }
 
 export default async function AcademyPublicCourseList({ type, category, title, description }: Props) {
@@ -57,16 +57,16 @@ export default async function AcademyPublicCourseList({ type, category, title, d
             {courses.map((course: any) => {
               const courseTitle = en
                 ? (course.title_en || "Course title coming soon")
-                : (course.title || "عنوان دوره");
+                : faText(course.title, "عنوان دوره");
               const courseExcerpt = en
                 ? (course.excerpt_en || "A practical, career-focused course from Radman Academy.")
-                : (course.excerpt || "دوره‌ای تخصصی با رویکرد کاربردی از آکادمی رادمان.");
+                : faText(course.excerpt, "دوره‌ای تخصصی با رویکرد کاربردی از آکادمی رادمان.");
               const categoryName = en
                 ? (course.category?.name_en || "Radman Academy")
-                : (course.category?.name || "آکادمی رادمان");
+                : faText(course.category?.name, "آکادمی رادمان");
               const instructor = en
                 ? (course.instructor?.name_en || "Radman Academy Team")
-                : (course.instructor?.name || "تیم آموزشی رادمان");
+                : faText(course.instructor?.name, "تیم آموزشی رادمان");
               const status = course.production_status === "recording"
                 ? (en ? "Recording" : "در حال ضبط")
                 : course.production_status === "preregistration"
