@@ -12,14 +12,15 @@ import AcademyBlogActions from "@/components/academy-blog-actions";
 import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
+type HomepageCardItem = { id:string; icon:string; title_fa:string; description_fa:string; title_en:string; description_en:string; tag_fa?:string; tag_en?:string; enabled:boolean; sort_order:number };
 type HomepageSectionContent = {
-  about: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string };
-  process: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string };
+  about: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string; items:HomepageCardItem[] };
+  process: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string; items:HomepageCardItem[] };
   contact: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string; button_fa:string; button_en:string; email:string };
 };
 const defaultHomepageSections: HomepageSectionContent = {
   about: { title_fa:"فناوری با هدف،", highlight_fa:"اثری ماندگار.", description_fa:"شرکت توسعه فناوری رادمان ایرانیان، نگاه راهبردی را با مهندسی دقیق و اجرای مسئولانه پیوند می‌دهد. ما به سازمان‌ها کمک می‌کنیم نیازهای پیچیده فناوری را به توانمندی‌های دیجیتال قابل اتکا تبدیل کنند؛ از زیرساخت و شبکه‌های امن تا سامانه‌های هوشمند و نرم‌افزارهای اختصاصی.", title_en:"Technology with", highlight_en:"purpose. Impact that lasts.", description_en:"Radman Iranian Technology Development brings strategy, engineering and execution together. We help organizations turn complex technology needs into dependable digital capabilities — from infrastructure and secure networks to intelligent systems and custom software." },
-  process: { title_fa:"از ایده تا نتیجه؛", highlight_fa:"با مسیری روشن و مهندسی‌شده.", description_fa:"فرآیندی مشارکتی که نیازهای پیچیده را به پیشرفتی قابل اتکا و قابل سنجش تبدیل می‌کند؛ با شفافیت در تمام مراحل.", title_en:"A clear path.", highlight_en:"A meaningful outcome.", description_en:"A collaborative process that turns complex needs into reliable, measurable progress — with clarity at every step." },
+  process: { title_fa:"از ایده تا نتیجه؛", highlight_fa:"با مسیری روشن و مهندسی‌شده.", description_fa:"فرآیندی مشارکتی که نیازهای پیچیده را به پیشرفتی قابل اتکا و قابل سنجش تبدیل می‌کند؛ با شفافیت در تمام مراحل.", title_en:"A clear path.", highlight_en:"A meaningful outcome.", description_en:"A collaborative process that turns complex needs into reliable, measurable progress — with clarity at every step.", items:[{"id":"discover","icon":"⌕","tag_fa":"شناخت","tag_en":"DISCOVERY","title_fa":"شناخت و تحلیل","description_fa":"شنیدن، بررسی و تعریف دقیق مسئله پیش از انتخاب مسیر و راهکار.","title_en":"Discover","description_en":"Listen, investigate and define the real challenge before choosing a direction.","enabled":true,"sort_order":1},{"id":"design","icon":"⌘","tag_fa":"راهبرد","tag_en":"STRATEGY","title_fa":"طراحی راهکار","description_fa":"معماری راهکاری متناسب با اهداف، شرایط و نیازهای آینده سازمان.","title_en":"Design","description_en":"Shape the right architecture around your goals, context and future needs.","enabled":true,"sort_order":2},{"id":"deliver","icon":"↗","tag_fa":"اجرا","tag_en":"EXECUTION","title_fa":"اجرا و استقرار","description_fa":"پیاده‌سازی، یکپارچه‌سازی و تحویل با انضباط مهندسی و مستندات روشن.","title_en":"Deliver","description_en":"Build, integrate and deploy with engineering discipline and clear documentation.","enabled":true,"sort_order":3},{"id":"evolve","icon":"∞","tag_fa":"تداوم","tag_en":"CONTINUITY","title_fa":"پشتیبانی و توسعه","description_fa":"ارزیابی، پشتیبانی و بهبود مستمر هم‌زمان با رشد سازمان شما.","title_en":"Evolve","description_en":"Measure, support and continuously improve as your organization moves forward.","enabled":true,"sort_order":4}] },
   contact: { title_fa:"برای ساختن گام بعدی", highlight_fa:"آماده‌اید؟", description_fa:"از هدف‌ها و چالش‌های سازمانتان برای ما بگویید؛ با هم مسیری روشن و عملی برای تبدیل نیازهای امروز به توانمندی‌های فردا طراحی می‌کنیم.", title_en:"Ready to turn your next", highlight_en:"big idea into real impact?", description_en:"Tell us what you are aiming to achieve. We will help you find a clear, practical path from today's challenge to tomorrow's capability.", button_fa:"ارتباط با رادمان", button_en:"Start a conversation", email:"info@radmanict.ir" }
 };
 async function getHomepageSections(): Promise<HomepageSectionContent> {
@@ -30,8 +31,8 @@ async function getHomepageSections(): Promise<HomepageSectionContent> {
     const payload = await response.json();
     const stored = payload?.data?.homepage_sections || {};
     return {
-      about: { ...defaultHomepageSections.about, ...(stored.about || {}) },
-      process: { ...defaultHomepageSections.process, ...(stored.process || {}) },
+      about: { ...defaultHomepageSections.about, ...(stored.about || {}), items: Array.isArray(stored.about?.items) ? stored.about.items : defaultHomepageSections.about.items },
+      process: { ...defaultHomepageSections.process, ...(stored.process || {}), items: Array.isArray(stored.process?.items) ? stored.process.items : defaultHomepageSections.process.items },
       contact: { ...defaultHomepageSections.contact, ...(stored.contact || {}) },
     };
   } catch { return defaultHomepageSections; }
@@ -209,19 +210,10 @@ export default async function Home() {
               {english ? homepageSections.about.description_en : homepageSections.about.description_fa}
             </p>
             <div className="mt-9 grid gap-3 sm:grid-cols-2">
-              {(english ? [
-                ["01","Understand","We begin with your goals, constraints and real operating context."],
-                ["02","Architect","We shape a secure, scalable solution around the actual problem."],
-                ["03","Deliver","We turn the design into a documented, dependable outcome."],
-                ["04","Evolve","We stay alongside you as needs grow and technology changes."]
-              ] : [
-                ["01","شناخت دقیق","با اهداف، محدودیت‌ها و واقعیت‌های عملیاتی سازمان آغاز می‌کنیم."],
-                ["02","طراحی هوشمندانه","راهکاری امن و توسعه‌پذیر متناسب با مسئله طراحی می‌کنیم."],
-                ["03","اجرای مهندسی","طرح را به نتیجه‌ای مستند، پایدار و قابل اتکا تبدیل می‌کنیم."],
-                ["04","همراهی مستمر","هم‌زمان با رشد نیازها و تغییر فناوری، کنار شما می‌مانیم."]
-              ]).map(([number,title,description]) => <article key={number} className="radman-about-step group relative overflow-hidden rounded-2xl border border-white/[.09] bg-gradient-to-br from-[#14263a]/65 via-white/[.025] to-[#0b1220]/35 p-5 transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-2 hover:border-cyan-200/35 hover:bg-[#14263a]/65">
-                <div className="mb-5 flex items-center justify-between"><span className="text-[10px] font-bold tracking-[.2em] text-[#D4AF37]" dir="ltr">{number} / 04</span><span className="h-px w-9 bg-white/15 transition-all duration-500 group-hover:w-16 group-hover:bg-cyan-300/70"/></div>
-                <h3 className="text-sm font-bold text-white">{title}</h3><p className="mt-2 text-xs leading-7 text-slate-400">{description}</p>
+              {homepageSections.about.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index) => <article key={item.id} className="radman-about-step group relative overflow-hidden rounded-2xl border border-white/[.09] bg-gradient-to-br from-[#14263a]/65 via-white/[.025] to-[#0b1220]/35 p-5 transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-2 hover:border-cyan-200/35 hover:bg-[#14263a]/65">
+                <span aria-hidden="true" className="radman-card-orbits"><i/><i/></span>
+                <div className="mb-5 flex items-center justify-between"><span className="text-[10px] font-bold tracking-[.2em] text-[#D4AF37]" dir="ltr">{String(index+1).padStart(2,"0")} / {String(homepageSections.about.items.filter(item=>item.enabled).length).padStart(2,"0")}</span><span className="text-lg text-cyan-700/70">{item.icon}</span></div>
+                <h3 className="text-sm font-bold text-white">{english?item.title_en:item.title_fa}</h3><p className="mt-2 text-xs leading-7 text-slate-400">{english?item.description_en:item.description_fa}</p>
               </article>)}
             </div>
             <div className="mt-9 flex flex-wrap items-center gap-6">
@@ -246,25 +238,16 @@ export default async function Home() {
           </div>
           <div className="relative grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             <div aria-hidden="true" className="pointer-events-none absolute left-[8%] right-[8%] top-[2.15rem] hidden h-px bg-gradient-to-r from-[#00D4FF]/0 via-[#00D4FF]/35 to-[#D4AF37]/0 xl:block"/>
-            {(english ? [
-              ["01","Discover","Listen, investigate and define the real challenge before choosing a direction.","DISCOVERY"],
-              ["02","Design","Shape the right architecture around your goals, context and future needs.","STRATEGY"],
-              ["03","Deliver","Build, integrate and deploy with engineering discipline and clear documentation.","EXECUTION"],
-              ["04","Evolve","Measure, support and continuously improve as your organization moves forward.","CONTINUITY"]
-            ] : [
-              ["01","شناخت و تحلیل","شنیدن، بررسی و تعریف دقیق مسئله پیش از انتخاب مسیر و راهکار.","DISCOVERY"],
-              ["02","طراحی راهکار","معماری راهکاری متناسب با اهداف، شرایط و نیازهای آینده سازمان.","STRATEGY"],
-              ["03","اجرا و استقرار","پیاده‌سازی، یکپارچه‌سازی و تحویل با انضباط مهندسی و مستندات روشن.","EXECUTION"],
-              ["04","پشتیبانی و توسعه","ارزیابی، پشتیبانی و بهبود مستمر هم‌زمان با رشد سازمان شما.","CONTINUITY"]
-            ]).map(([number,title,description,tag], index) => <article key={number} className="radman-process-card group relative min-h-[285px] overflow-hidden rounded-[1.6rem] border border-white/[.09] bg-gradient-to-br from-[#14263a]/70 via-white/[.025] to-[#0b1220]/35 p-6 shadow-[0_20px_65px_rgba(0,0,0,.14)] transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-3 hover:border-cyan-200/40 hover:shadow-[0_30px_85px_rgba(0,0,0,.4)] sm:p-7">
+            {homepageSections.process.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index) => <article key={item.id} className="radman-process-card group relative min-h-[285px] overflow-hidden rounded-[1.6rem] border border-white/[.09] bg-gradient-to-br from-[#14263a]/70 via-white/[.025] to-[#0b1220]/35 p-6 shadow-[0_20px_65px_rgba(0,0,0,.14)] transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-3 hover:border-cyan-200/40 hover:shadow-[0_30px_85px_rgba(0,0,0,.4)] sm:p-7">
+              <span aria-hidden="true" className="radman-card-orbits"><i/><i/></span>
               
               <div className="radman-process-card-top relative z-10 flex items-center justify-between">
-                <span className="text-[10px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">STEP / {number}</span>
-                <span className="radman-process-icon grid h-11 w-11 place-items-center rounded-full border border-cyan-300/20 bg-cyan-300/[.06] text-cyan-200 transition duration-700 group-hover:rotate-[135deg] group-hover:scale-110 group-hover:border-cyan-200/60 group-hover:bg-cyan-300/15">{index === 0 ? "⌕" : index === 1 ? "⌘" : index === 2 ? "↗" : "∞"}</span>
+                <span className="text-[10px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">STEP / {String(index+1).padStart(2,"0")}</span>
+                <span className="radman-process-icon grid h-11 w-11 place-items-center rounded-full border border-cyan-300/20 bg-cyan-300/[.06] text-cyan-200 transition duration-700 group-hover:rotate-[135deg] group-hover:scale-110 group-hover:border-cyan-200/60 group-hover:bg-cyan-300/15">{item.icon}</span>
               </div>
-              <div className="relative z-10 mt-10 flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-[#00D4FF] to-[#D4AF37] transition-all duration-500 group-hover:w-14"/><span className="text-[9px] font-semibold tracking-[.22em] text-white/30" dir="ltr">{tag}</span></div>
-              <h3 className="relative z-10 mt-5 text-xl font-extrabold text-white transition-colors duration-300 group-hover:text-cyan-100">{title}</h3>
-              <p className="relative z-10 mt-3 max-w-[19rem] text-xs leading-[2.2] text-slate-300/55 transition-colors duration-300 group-hover:text-slate-200/75 sm:text-sm">{description}</p>
+              <div className="relative z-10 mt-10 flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-[#00D4FF] to-[#D4AF37] transition-all duration-500 group-hover:w-14"/><span className="text-[9px] font-semibold tracking-[.22em] text-white/30" dir="ltr">{english?item.tag_en:item.tag_fa}</span></div>
+              <h3 className="relative z-10 mt-5 text-xl font-extrabold text-white transition-colors duration-300 group-hover:text-cyan-100">{english?item.title_en:item.title_fa}</h3>
+              <p className="relative z-10 mt-3 max-w-[19rem] text-xs leading-[2.2] text-slate-300/55 transition-colors duration-300 group-hover:text-slate-200/75 sm:text-sm">{english?item.description_en:item.description_fa}</p>
               <div className="absolute bottom-0 left-0 right-0 h-[2px] origin-right scale-x-0 bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F80C1A] transition-transform duration-700 group-hover:scale-x-100"/>
             </article>)}
           </div>
