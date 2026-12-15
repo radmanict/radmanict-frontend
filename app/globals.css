@@ -4009,3 +4009,28 @@ html[data-theme="light"] .radman-footer-contact-link{border-color:rgba(167,123,3
  .radman-footer-socials a,.radman-footer-socials .social-link-unconfigured{width:38px;height:38px;flex-basis:38px}
  .radman-footer-bottom{gap:10px}
 }
+
+
+/* Corporate footer Persian readability — preserve its own light/night palettes. */
+.radman-footer{
+  font-family:'IRANSans','IRANYekan','Vazirmatn',Tahoma,sans-serif;
+}
+.radman-footer-value-number{font-size:11px;line-height:1.9}
+.radman-footer-value h3{font-size:14px;line-height:2}
+.radman-footer-value p{font-size:12px;line-height:2.3}
+.radman-footer-company{font-size:15px;line-height:2.1}
+.radman-footer-description{font-size:13px;line-height:2.4}
+.radman-footer-email{font-size:13px;line-height:2}
+.radman-footer-social-heading{font-size:10px;line-height:2}
+.radman-footer-nav h3,.radman-footer-contact h3{font-size:15px;line-height:2}
+.radman-footer-nav a{font-size:13px;line-height:2.1}
+.radman-footer-contact p{font-size:12px;line-height:2.35}
+.radman-footer-contact-link{font-size:12px;line-height:2}
+.radman-footer-backtop{font-size:11px;line-height:2}
+.radman-footer-bottom{font-size:10px;line-height:2.2}
+@media(max-width:639px){
+  .radman-footer-value h3{font-size:13px}
+  .radman-footer-value p{font-size:11px}
+  .radman-footer-description,.radman-footer-nav a{font-size:12px}
+  .radman-footer-contact p{font-size:11px}
+}
