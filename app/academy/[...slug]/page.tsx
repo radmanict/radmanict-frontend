@@ -34,7 +34,7 @@ export default async function AcademySectionPlaceholder({ params }: { params: Pr
   };
   const content = locale === "en" ? englishPages[slug[0]] : page;
   return (
-    <section dir={locale === "en" ? "ltr" : "rtl"} className="relative min-h-[68vh] overflow-hidden bg-[#F7F7F4] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+    <section lang={locale} dir={locale === "en" ? "ltr" : "rtl"} className="relative min-h-[68vh] overflow-hidden bg-[#F7F7F4] px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
       <div className="mx-auto grid max-w-[1180px] gap-12 lg:grid-cols-[1.2fr_.8fr] lg:items-center">
         <div>
           <p className="academy-overline">{content.eyebrow}</p>
