@@ -3941,3 +3941,8 @@ html[data-theme="light"] .radman-footer-backtop span{color:#008eaa}
  .radman-footer-bottom{align-items:flex-start}
  .radman-footer-bottom>div{flex-wrap:wrap}
 }
+
+@media(min-width:640px) and (max-width:1023px){
+ .radman-footer .grid.gap-12{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+ .radman-footer-brand{grid-column:1/-1}
+}
