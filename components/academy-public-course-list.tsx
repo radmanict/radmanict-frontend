@@ -23,7 +23,7 @@ function getLevelLabel(level: unknown, en: boolean) {
     if (["مبتدی", "beginner", "basic", "ابتدایی"].includes(value)) return "Beginner";
     if (["متوسط", "intermediate", "mid"].includes(value)) return "Intermediate";
     if (["پیشرفته", "advanced", "professional", "تخصصی"].includes(value)) return "Advanced";
-    return value && /^[\\x00-\\x7F]*$/.test(value) ? value : "All levels";
+    return value && [...value].every((char) => char.charCodeAt(0) <= 0x7f) ? value : "All levels";
   }
   if (["beginner", "basic"].includes(value)) return "مبتدی";
   if (["intermediate", "mid"].includes(value)) return "متوسط";
