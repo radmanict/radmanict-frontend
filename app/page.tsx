@@ -350,17 +350,17 @@ export default async function Home() {
             <nav className="radman-footer-nav" aria-label={english ? "Company links" : "پیوندهای شرکت"}>
               <h3>{english ? "Company" : "رادمان"}</h3>
               <a href="/about">{english ? "About us" : "درباره رادمان"}</a>
-              <a href="/services">{english ? "Our services" : "خدمات ما"}</a>
-              <a href="/solutions">{english ? "Solutions" : "راهکارهای سازمانی"}</a>
+              <Link href="/services">{english ? "Our services" : "خدمات ما"}</Link>
+              <Link href="/solutions">{english ? "Solutions" : "راهکارهای سازمانی"}</Link>
               <a href="#contact">{english ? "Contact us" : "ارتباط با ما"}</a>
             </nav>
 
             <nav className="radman-footer-nav" aria-label={english ? "Learning and resources" : "آموزش و منابع"}>
               <h3>{english ? "Explore" : "یادگیری و محتوا"}</h3>
-              <a href="/academy">{english ? "Radman Academy" : "آکادمی رادمان"}</a>
+              <Link href="/academy">{english ? "Radman Academy" : "آکادمی رادمان"}</Link>
               <a href="/blog">{english ? "Technology journal" : "مجله فناوری"}</a>
-              <a href="/academy/courses">{english ? "Training courses" : "دوره‌های آموزشی"}</a>
-              <a href="/academy/instructors">{english ? "Join as an instructor" : "همکاری با ما به‌عنوان مدرس"}</a>
+              <Link href="/academy/courses">{english ? "Training courses" : "دوره‌های آموزشی"}</Link>
+              <Link href="/academy/instructors">{english ? "Join as an instructor" : "همکاری با ما به‌عنوان مدرس"}</Link>
             </nav>
 
             <div className="radman-footer-contact">
