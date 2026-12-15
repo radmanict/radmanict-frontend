@@ -69,7 +69,7 @@ export default async function PublicFooter({site}:{site:"main"|"blog"|"academy"}
     {isBlog && <div className="journal-container journal-footer-topline"><span className="journal-footer-kicker">RADMAN JOURNAL / IDEAS INTO INSIGHT</span><span>Technology · Engineering · Perspective</span></div>}
     <div className={isMain?"relative mx-auto max-w-7xl px-5 sm:px-8 lg:px-10":isBlog?"journal-container":"academy-footer-shell mx-auto max-w-[1320px] px-5 sm:px-8"}>
       {isMain && <div className="radman-footer-valuebar grid grid-cols-2 gap-4 border-b py-7 sm:grid-cols-4 sm:gap-6 sm:py-8">{[["۰۱","نگاه سازمان‌محور","راهکار بر پایه نیاز واقعی و شرایط عملیاتی."],["۰۲","طراحی هدفمند","معماری روشن و متناسب با اهداف شما."],["۰۳","اجرای مهندسی","پیاده‌سازی دقیق، یکپارچه و مستند."],["۰۴","همراهی بلندمدت","پشتیبانی و توسعه فراتر از زمان تحویل."]].map(([n,t,d])=><div key={n} className="radman-footer-value"><span className="radman-footer-value-number">{n}</span><h3>{t}</h3><p>{d}</p></div>)}</div>}
-      {!isMain && !isBlog && <div className="academy-footer-promise"><div><span>RADMAN ACADEMY / LEARN WITH PURPOSE</span><h2>{data.brand_title}</h2></div><Link href="/academy/courses">{english ? "Explore courses" : "مشاهده دوره‌ها"} <b>↗</b></Link></div>}
+      {!isMain && !isBlog && <div className="academy-footer-promise"><div><span>{english ? "RADMAN ACADEMY / LEARN WITH PURPOSE" : "آکادمی رادمان / یادگیری هدفمند"}</span><h2>{data.brand_title}</h2></div><Link href="/academy/courses">{english ? "Explore courses" : "مشاهده دوره‌ها"} <b>↗</b></Link></div>}
       <div className={isMain?"grid gap-12 py-12 sm:py-14 lg:grid-cols-[1.35fr_.8fr_.8fr_.95fr] lg:gap-10 lg:py-16":isBlog?"journal-footer-main":"academy-footer-grid"}>
         <div className={identityClass}>
           <Link href={isMain?"/":isBlog?"/blog":"/academy"} className={logoClass} dir="ltr">{isMain?<><span className="radman-footer-monogram">R</span><span>RADMAN<span className="radman-footer-wordmark-accent"> ICT.</span></span></>:isBlog?<>RADMAN<span>.</span> JOURNAL</>:<>RADMAN<span>.</span> ACADEMY</>}</Link>
@@ -92,11 +92,11 @@ export default async function PublicFooter({site}:{site:"main"|"blog"|"academy"}
         </div>
         <div className="footer-trust-slots">
           <div className="footer-trust-slot" aria-label={english?"Electronic trust seal placeholder":"محل درج نماد اعتماد الکترونیکی"}>
-            <span className="footer-trust-slot-mark" aria-hidden="true">EN</span>
+            <span className="footer-trust-slot-mark" aria-hidden="true">{english?"EN":"ا"}</span>
             <span>{english?"Electronic trust seal":"نماد اعتماد الکترونیکی"}</span>
           </div>
           <div className="footer-trust-slot" aria-label={english?"Digital media seal placeholder":"محل درج نشان رسانه‌های دیجیتال"}>
-            <span className="footer-trust-slot-mark" aria-hidden="true">DM</span>
+            <span className="footer-trust-slot-mark" aria-hidden="true">{english?"DM":"ر"}</span>
             <span>{english?"Digital media seal":"رسانه‌های دیجیتال"}</span>
           </div>
           <div className="footer-trust-slot" aria-label={english?"Official license or certificate placeholder":"محل درج مجوز یا گواهی رسمی"}>
