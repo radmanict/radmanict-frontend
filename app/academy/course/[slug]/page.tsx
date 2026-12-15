@@ -30,7 +30,7 @@ function toNumber(value: string) {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-function faText(value: unknown, fallback: string) { return typeof value === "string" && /[\\u0600-\\u06FF]/.test(value) ? value : fallback; }\n\ntype CourseSlug = keyof typeof courses;
+function faText(value: unknown, fallback: string) { return typeof value === "string" && /[\u0600-\u06FF]/.test(value) ? value : fallback; }\n\ntype CourseSlug = keyof typeof courses;
 
 export default async function AcademyCoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -62,8 +62,8 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
     accessKey: apiCourse.access_type,
     cover: "cover-custom",
     coverImage: apiCourse.cover_image || "",
-    intro: en ? ((apiCourse.excerpt_en || apiCourse.description_en || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "A practical, career-focused course from Radman Academy.") : (apiCourse.excerpt || (apiCourse.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "اطلاعات این دوره به‌زودی تکمیل می‌شود."),
-    outcomes: en ? (apiCourse.learning_outcomes_en || []) : (apiCourse.learning_outcomes || []).filter((item: any) => typeof item === "string" && /[\\u0600-\\u06FF]/.test(item)),
+    intro: en ? ((apiCourse.excerpt_en || apiCourse.description_en || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "A practical, career-focused course from Radman Academy.") : faText(apiCourse.excerpt, faText((apiCourse.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(), "اطلاعات این دوره به‌زودی تکمیل می‌شود.")),
+    outcomes: en ? (apiCourse.learning_outcomes_en || []) : (apiCourse.learning_outcomes || []).filter((item: any) => typeof item === "string" && /[\u0600-\u06FF]/.test(item)),
     chapters: (apiCourse.chapters || []).map((chapter: any) => ({...chapter, lessons: chapter.lessons || []})),
     type: apiCourse.type,
     scheduleDetails: en ? (apiCourse.schedule_details_en || "Class schedule details will be announced soon.") : (apiCourse.schedule_details || "جزئیات زمان‌بندی کلاس به‌زودی اعلام می‌شود."),
