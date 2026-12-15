@@ -26,7 +26,7 @@ function getLevelLabel(level: unknown, en: boolean) {
   if (["beginner", "basic"].includes(value)) return "مبتدی";
   if (["intermediate", "mid"].includes(value)) return "متوسط";
   if (["advanced", "professional"].includes(value)) return "پیشرفته";
-  return /[\\u0600-\\u06FF]/.test(value) ? value : "تخصصی";
+  return /[\u0600-\u06FF]/.test(value) ? value : "تخصصی";
 }
 
 export default async function AcademyPublicCourseList({ type, category, title, description }: Props) {
