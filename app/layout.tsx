@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./hero-callouts.css";
 import ThemeBootstrap from "@/components/theme-bootstrap";
+import BackToTop from "@/components/back-to-top";
 import { cookies } from "next/headers";
 
 export const instant = false;
@@ -47,7 +48,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <link rel="preload" href="/fonts/IranSans.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/IRANYekan.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
       </head>
-      <body className="min-h-screen antialiased"><ThemeBootstrap />{children}</body>
+      <body className="min-h-screen antialiased"><ThemeBootstrap />{children}<BackToTop /></body>
     </html>
   );
 }
