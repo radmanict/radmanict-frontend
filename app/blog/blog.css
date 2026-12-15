@@ -3223,12 +3223,12 @@ html[data-theme="light"] .radman-journal .journal-news-meta{border-color:rgba(30
 .radman-journal.academy-root:not([data-academy-theme="dark"]) .journal-footer-premium .journal-footer-contact{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(226,236,230,.58))!important}
 
 
-/* Keep the journal footer inside its layout canvas; avoid 100vw overflow. */
+/* Constrain the editorial footer to the requested maximum width. */
 .radman-journal > .journal-footer-premium{
   display:block;
   width:100%;
-  max-width:100%;
+  max-width:1380px;
   min-width:0;
-  margin-inline:0;
+  margin-inline:auto;
   box-sizing:border-box;
 }
