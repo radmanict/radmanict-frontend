@@ -44,9 +44,10 @@ type CmsBlogCategory = { slug: string; name: string; description?: string | null
 type CmsAcademyBlogCourse = {
   slug: string;
   title: string;
+  title_en?: string | null;
   cover_image?: string | null;
   production_status?: string;
-  category?: { name?: string } | null;
+  category?: { name?: string; name_en?: string | null } | null;
 };
 type CmsAcademyPage = { blog?: { enabled?: boolean; title?: string; description?: string } };
 
