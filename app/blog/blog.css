@@ -3397,3 +3397,28 @@ html[data-theme="light"] .radman-journal .journal-news-meta{border-color:rgba(30
   .radman-journal > .journal-footer-premium .journal-footer-editorial>p{font-size:12px}
   .radman-journal > .journal-footer-premium .journal-footer-column a{font-size:11px}
 }
+
+
+/* Match the main-site footer navigation's circular link markers. */
+.radman-journal .journal-footer-premium .journal-footer-column a{
+  display:inline-flex;
+  align-items:center;
+  gap:0;
+}
+.radman-journal .journal-footer-premium .journal-footer-column a:before{
+  content:"";
+  display:inline-block;
+  flex:0 0 6px;
+  width:6px;
+  height:6px;
+  margin-inline-end:10px;
+  border-radius:50%;
+  background:color-mix(in srgb,var(--jf-accent) 58%,transparent);
+  vertical-align:middle;
+  transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease;
+}
+.radman-journal .journal-footer-premium .journal-footer-column a:hover:before{
+  transform:scale(1.35);
+  background:var(--jf-gold);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--jf-gold) 13%,transparent);
+}
