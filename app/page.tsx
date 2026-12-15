@@ -185,7 +185,7 @@ export default async function Home() {
                 <circle cx="260" cy="260" r="83" fill="#00D4FF" fillOpacity=".12" filter="url(#aboutGlow)"/>
                 <circle cx="260" cy="260" r="72" fill="url(#aboutCore)" stroke="#00D4FF" strokeOpacity=".45"/>
                 <circle cx="260" cy="260" r="59" stroke="white" strokeOpacity=".13"/>
-                <path d="M229 299V220L260 275L291 220V299" stroke="#F8FAFC" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/>
+                <text x="260" y="294" fill="#F8FAFC" fontFamily="Arial, sans-serif" fontSize="96" fontWeight="800" textAnchor="middle" letterSpacing="-5">R</text>
                 <path d="M215 320H305" stroke="#D4AF37" strokeWidth="2" strokeLinecap="round"/>
                 <g fill="#E2E8F0" fillOpacity=".65"><circle cx="160" cy="160" r="2"/><circle cx="360" cy="160" r="2"/><circle cx="160" cy="360" r="2"/><circle cx="360" cy="360" r="2"/></g>
                 <path d="M92 174L142 174L158 158M362 362L378 346L428 346" stroke="#00D4FF" strokeOpacity=".6" strokeWidth="1.5"/>
@@ -241,9 +241,9 @@ export default async function Home() {
             {homepageSections.process.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index) => <article key={item.id} className="radman-process-card group relative min-h-[285px] overflow-hidden rounded-[1.6rem] border border-white/[.09] bg-gradient-to-br from-[#14263a]/70 via-white/[.025] to-[#0b1220]/35 p-6 shadow-[0_20px_65px_rgba(0,0,0,.14)] transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-3 hover:border-cyan-200/40 hover:shadow-[0_30px_85px_rgba(0,0,0,.4)] sm:p-7">
               <span aria-hidden="true" className="radman-card-orbits"><i/><i/></span>
               
-              <div className="radman-process-card-top relative z-10 flex items-center justify-between">
+              <div className="radman-process-card-top relative z-20 flex items-center justify-between">
                 <span className="text-[10px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">STEP / {String(index+1).padStart(2,"0")}</span>
-                <span className="radman-process-icon grid h-11 w-11 place-items-center rounded-full border border-cyan-300/20 bg-cyan-300/[.06] text-cyan-200 transition duration-700 group-hover:rotate-[135deg] group-hover:scale-110 group-hover:border-cyan-200/60 group-hover:bg-cyan-300/15">{item.icon}</span>
+                <span className="radman-process-icon relative z-30 grid h-11 w-11 place-items-center rounded-full border border-cyan-300/20 bg-[#102338] text-cyan-200 shadow-[0_0_0_5px_rgba(11,18,32,.55)] transition duration-700 group-hover:rotate-[135deg] group-hover:scale-110 group-hover:border-cyan-200/60 group-hover:bg-cyan-300/15">{item.icon}</span>
               </div>
               <div className="relative z-10 mt-10 flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-[#00D4FF] to-[#D4AF37] transition-all duration-500 group-hover:w-14"/><span className="text-[9px] font-semibold tracking-[.22em] text-white/30" dir="ltr">{english?item.tag_en:item.tag_fa}</span></div>
               <h3 className="relative z-10 mt-5 text-xl font-extrabold text-white transition-colors duration-300 group-hover:text-cyan-100">{english?item.title_en:item.title_fa}</h3>
