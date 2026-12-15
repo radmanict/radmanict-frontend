@@ -3946,3 +3946,66 @@ html[data-theme="light"] .radman-footer-backtop span{color:#008eaa}
  .radman-footer .grid.gap-12{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
  .radman-footer-brand{grid-column:1/-1}
 }
+
+
+/* ─────────────────────────────────────────────────────────────
+   RADMAN CORPORATE FOOTER — dual theme art direction / 2026
+   ───────────────────────────────────────────────────────────── */
+.radman-footer{
+ --rf-bg:#071522;--rf-panel:#0d2233;--rf-text:#f3f7fa;--rf-muted:#b2c2ce;--rf-dim:#8297a8;
+ --rf-line:rgba(196,218,232,.16);--rf-accent:#45d7e8;--rf-gold:#e0bd68;
+ position:relative;isolation:isolate;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 8% 12%,rgba(0,193,211,.16),transparent 30%),
+  radial-gradient(ellipse at 94% 76%,rgba(219,174,79,.13),transparent 28%),
+  linear-gradient(132deg,#071522 0%,#0b1c2b 48%,#102b3a 100%);
+ color:var(--rf-text);
+}
+.radman-footer:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.34;background:linear-gradient(115deg,transparent 0 62%,rgba(255,255,255,.035) 62.1%,transparent 62.35%),repeating-linear-gradient(0deg,transparent 0 47px,rgba(174,209,221,.035) 48px)}
+.radman-footer:after{content:"RADMAN";position:absolute;z-index:-1;right:4%;bottom:3%;font:900 clamp(90px,18vw,260px)/.8 Arial,sans-serif;letter-spacing:-.08em;color:rgba(255,255,255,.022);pointer-events:none}
+.radman-footer-glow-one{width:470px;height:470px;top:80px;left:-340px;border-color:rgba(69,215,232,.2);box-shadow:0 0 0 32px rgba(69,215,232,.025),0 0 0 70px rgba(69,215,232,.018)}
+.radman-footer-glow-two{width:360px;height:360px;right:-250px;bottom:15px;border-color:rgba(224,189,104,.2);box-shadow:0 0 0 32px rgba(224,189,104,.025)}
+.radman-footer>.relative{max-width:1380px}
+.radman-footer-valuebar{position:relative;padding-block:31px;border-color:var(--rf-line)}
+.radman-footer-value{padding-inline-start:18px}
+.radman-footer-value:before{width:3px;border-radius:4px;background:linear-gradient(180deg,var(--rf-accent),var(--rf-gold));opacity:1}
+.radman-footer-value-number{font-size:10px;letter-spacing:.2em;color:var(--rf-gold)}
+.radman-footer-value h3{font-size:13px;letter-spacing:-.01em}
+.radman-footer-value p{max-width:230px;font-size:11px;line-height:2.1}
+.radman-footer-wordmark{gap:14px;font-size:19px;letter-spacing:.17em}
+.radman-footer-monogram{width:48px;height:48px;border-radius:15px;border-color:rgba(69,215,232,.55);background:linear-gradient(145deg,rgba(69,215,232,.2),rgba(224,189,104,.12));box-shadow:0 10px 30px rgba(0,0,0,.18),inset 0 0 22px rgba(69,215,232,.1)}
+.radman-footer-company{max-width:360px;font-size:14px;line-height:2.1}
+.radman-footer-description{max-width:390px;font-size:12px;line-height:2.35}
+.radman-footer-social-heading{display:block;margin-bottom:12px;color:var(--rf-dim);font-size:9px;letter-spacing:.17em}
+.radman-footer-socials{gap:9px}
+.radman-footer-socials a,.radman-footer-socials .social-link-unconfigured{width:40px;height:40px;flex-basis:40px;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.015));box-shadow:0 5px 16px rgba(0,0,0,.12)}
+.radman-footer-socials a:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 9px 22px rgba(0,212,255,.12)}
+.radman-footer-nav h3,.radman-footer-contact h3{font-size:14px;margin-bottom:23px}
+.radman-footer-nav h3:after,.radman-footer-contact h3:after{width:38px;height:3px;margin-top:13px}
+.radman-footer-nav{gap:15px}
+.radman-footer-nav a{font-size:12px}
+.radman-footer-contact p{font-size:12px;line-height:2.3}
+.radman-footer-contact-link{min-height:50px;max-width:280px;border-radius:14px}
+.radman-footer-bottom{position:relative;border-color:var(--rf-line);font-size:10px;padding-block:22px}
+.radman-footer-bottom-mark{color:var(--rf-dim)}
+html[data-theme="light"] .radman-footer{
+ --rf-bg:#f5f8f8;--rf-panel:#fff;--rf-text:#142b3b;--rf-muted:#526b7b;--rf-dim:#718797;
+ --rf-line:rgba(26,62,82,.15);--rf-accent:#008da4;--rf-gold:#a77b27;
+ background:
+  radial-gradient(ellipse at 8% 12%,rgba(0,169,190,.12),transparent 31%),
+  radial-gradient(ellipse at 94% 76%,rgba(190,145,54,.13),transparent 29%),
+  linear-gradient(132deg,#f8fbfb 0%,#edf4f4 52%,#f7f3e9 100%);
+}
+html[data-theme="light"] .radman-footer:before{opacity:.55;background:linear-gradient(115deg,transparent 0 62%,rgba(18,65,84,.035) 62.1%,transparent 62.35%),repeating-linear-gradient(0deg,transparent 0 47px,rgba(18,65,84,.035) 48px)}
+html[data-theme="light"] .radman-footer:after{color:rgba(20,43,59,.035)}
+html[data-theme="light"] .radman-footer-monogram{background:linear-gradient(145deg,rgba(0,141,164,.13),rgba(167,123,39,.12));box-shadow:0 8px 24px rgba(21,62,77,.08),inset 0 0 20px rgba(0,141,164,.06)}
+html[data-theme="light"] .radman-footer-socials a,html[data-theme="light"] .radman-footer-socials .social-link-unconfigured{background:linear-gradient(145deg,#fff,#edf4f5);box-shadow:0 5px 16px rgba(24,62,78,.07)}
+html[data-theme="light"] .radman-footer-socials a:hover{background:#e4f7f8}
+html[data-theme="light"] .radman-footer-contact-link{border-color:rgba(167,123,39,.38);background:linear-gradient(110deg,rgba(167,123,39,.11),rgba(0,141,164,.07))}
+@media(max-width:639px){
+ .radman-footer-valuebar{padding-block:24px}
+ .radman-footer-value{padding-inline-start:12px}
+ .radman-footer .grid.gap-12{padding-block:38px}
+ .radman-footer-socials a,.radman-footer-socials .social-link-unconfigured{width:38px;height:38px;flex-basis:38px}
+ .radman-footer-bottom{gap:10px}
+}
