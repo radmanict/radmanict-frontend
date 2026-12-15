@@ -3911,3 +3911,9 @@ html[data-theme="light"] .radman-footer-backtop span{color:#008eaa}
   .radman-footer-brand{padding-bottom:6px}
   .radman-footer-bottom{font-size:8px}
 }
+
+
+.radman-footer-social-block{margin-top:22px}
+.radman-footer-social-heading{color:var(--rf-dim);font-size:8px;font-weight:900;letter-spacing:.16em}
+.radman-footer-social-block .radman-footer-socials{margin-top:10px;flex-wrap:wrap}
+.radman-footer-socials a{font-size:9px;letter-spacing:-.03em}
