@@ -2797,3 +2797,11 @@
 .academy-root[data-academy-theme="dark"] .academy-footer-premium .academy-footer-socials a:hover{color:#10251f!important}
 .academy-root[data-academy-theme="dark"] .academy-footer-premium .academy-footer-bottom{color:var(--af-dim)!important}
 .academy-root[data-academy-theme="dark"] .academy-footer-premium .academy-footer-bottom a{color:var(--af-mint)!important}
+
+
+.academy-root[data-academy-theme="dark"] .academy-footer-premium{
+ background:
+  radial-gradient(ellipse at 88% 12%,rgba(54,174,142,.17),transparent 31%),
+  radial-gradient(ellipse at 4% 90%,rgba(184,143,82,.12),transparent 28%),
+  linear-gradient(135deg,#0d1919 0%,#142b28 56%,#1d3028 100%)!important;
+}
