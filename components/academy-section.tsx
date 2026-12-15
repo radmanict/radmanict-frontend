@@ -50,7 +50,7 @@ function ProgramIcon({ type }: { type: string }) {
 
 export default async function AcademySection() {
   const english = (await getPublicLocale()) === "en";
-  const englishPrograms = [
+  const persianEyebrows = ["کشف دوره‌ها","یادگیری آنلاین","همکاری با مدرس‌ها","آموزش سازمانی"];\n  const englishPrograms = [
     {title:"Professional Courses",description:"From programming and AI to networking and management — practical skills you can apply to real projects.",action:"Explore courses"},
     {title:"Live Online Classes",description:"Learn with instructors in real time, ask questions and make progress step by step.",action:"View class schedule"},
     {title:"Teach with Radman",description:"Turn your expertise into valuable learning experiences and join the Radman instructor community.",action:"Apply to teach"},
@@ -63,7 +63,7 @@ export default async function AcademySection() {
         <div className="academy-home-heading mb-10 flex flex-col justify-between gap-6 border-b pb-8 sm:mb-12 sm:pb-10 lg:flex-row lg:items-end">
           <div className="max-w-4xl">
             <div className="mb-5 flex items-center gap-3 text-[10px] font-bold tracking-[.22em] text-[#D4AF37]" dir="ltr">
-              <span className="h-px w-8 bg-current" /> RADMAN ACADEMY <span className="text-white/30">—</span> LEARN & GROW
+              <span className="h-px w-8 bg-current" /> RADMAN ACADEMY <span className="text-white/30">—</span> {english ? "LEARN & GROW" : "یادگیری و رشد"}
             </div>
             <h2 className="academy-home-title whitespace-nowrap text-[clamp(1.15rem,3.15vw,2.65rem)] font-bold leading-[1.45] tracking-tight text-white">
               {english ? "Purposeful learning," : "یادگیری هدفمند،"} <span className="text-[#00D4FF]">{english ? "real progress." : "پیشرفت واقعی."}</span>
@@ -88,7 +88,7 @@ export default async function AcademySection() {
                 </span>
               </div>
               <div className="mt-auto pt-12">
-                <p className="academy-home-eyebrow text-[9px] font-semibold tracking-[.17em]" dir="ltr">{item.eyebrow}</p>
+                <p className="academy-home-eyebrow text-[9px] font-semibold tracking-[.17em]" dir="ltr">{english ? item.eyebrow : persianEyebrows[index]}</p>
                 <h3 className="academy-home-card-title mt-2 text-base font-bold leading-7 text-white">{english ? englishPrograms[index].title : item.title}</h3>
                 <p className="academy-home-description mt-3 min-h-[5.25rem] text-xs leading-7">{english ? englishPrograms[index].description : item.description}</p>
                 <div className="academy-home-tile-footer mt-5 flex items-center justify-between border-t pt-4 text-[10px] font-semibold">
@@ -102,7 +102,7 @@ export default async function AcademySection() {
 
         <div className="academy-home-bottom mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
           <p className="text-[10px] leading-6">{english ? "On-demand video" : "ویدیویی و آفلاین"} <span>/</span> {english ? "Live classes" : "کلاس زنده"} <span>/</span> {english ? "Specialist learning paths" : "مسیرهای تخصصی"} <span>/</span> {english ? "Corporate development" : "توسعه سازمانی"}</p>
-          <Link href={english ? "/en/academy/courses" : "/academy/courses"} className="text-[10px] font-bold tracking-[.12em] transition hover:text-white" dir="ltr">START LEARNING <span className="mr-2">↗</span></Link>
+          <Link href={english ? "/en/academy/courses" : "/academy/courses"} className="text-[10px] font-bold tracking-[.12em] transition hover:text-white" dir="ltr">{english ? "START LEARNING" : "شروع یادگیری"} <span className="mr-2">↗</span></Link>
         </div>
       </div>
       <style>{`
