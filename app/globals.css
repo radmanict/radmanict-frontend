@@ -3610,3 +3610,66 @@ html[data-theme="dark"] body main .radman-process-card:hover .radman-card-orbits
     top:-42px;
   }
 }
+
+
+/* Place two distinct, visible semicircular arcs inside every About / How-we-work item,
+   borrowing the layered orbital treatment used by Radman Academy. */
+html[data-theme="dark"] body main .radman-about-step .radman-card-orbits,
+html[data-theme="dark"] body main .radman-process-card .radman-card-orbits,
+html[data-theme="light"] body main .radman-about-step .radman-card-orbits,
+html[data-theme="light"] body main .radman-process-card .radman-card-orbits {
+  top:50%;
+  right:8px;
+  width:116px;
+  height:116px;
+  transform:translateY(-50%);
+  opacity:.88;
+  z-index:0;
+}
+html[data-theme="dark"] body main .radman-about-step .radman-card-orbits i,
+html[data-theme="dark"] body main .radman-process-card .radman-card-orbits i {
+  width:100%;
+  height:100%;
+  top:0;
+  right:0;
+  border:1.5px solid rgba(103,225,235,.58) !important;
+  border-radius:50%;
+  clip-path:inset(0 0 0 50%);
+  filter:drop-shadow(0 0 7px rgba(0,212,255,.18));
+}
+html[data-theme="dark"] body main .radman-about-step .radman-card-orbits i:nth-child(2),
+html[data-theme="dark"] body main .radman-process-card .radman-card-orbits i:nth-child(2) {
+  width:78%;
+  height:78%;
+  top:11%;
+  right:11%;
+  border:1.5px solid rgba(232,194,85,.72) !important;
+  clip-path:inset(0 0 0 50%);
+  filter:drop-shadow(0 0 7px rgba(212,175,55,.18));
+}
+html[data-theme="light"] body main .radman-about-step .radman-card-orbits i,
+html[data-theme="light"] body main .radman-process-card .radman-card-orbits i {
+  border:1.5px solid rgba(8,139,148,.42);
+  clip-path:inset(0 0 0 50%);
+}
+html[data-theme="light"] body main .radman-about-step .radman-card-orbits i:nth-child(2),
+html[data-theme="light"] body main .radman-process-card .radman-card-orbits i:nth-child(2) {
+  border-color:rgba(152,115,33,.48);
+}
+html[data-theme="dark"] body main .radman-about-step:hover .radman-card-orbits,
+html[data-theme="dark"] body main .radman-process-card:hover .radman-card-orbits,
+html[data-theme="light"] body main .radman-about-step:hover .radman-card-orbits,
+html[data-theme="light"] body main .radman-process-card:hover .radman-card-orbits {
+  transform:translate(-5px,-50%) scale(1.06);
+  opacity:1;
+}
+@media(max-width:767px) {
+  html[data-theme="dark"] body main .radman-about-step .radman-card-orbits,
+  html[data-theme="dark"] body main .radman-process-card .radman-card-orbits,
+  html[data-theme="light"] body main .radman-about-step .radman-card-orbits,
+  html[data-theme="light"] body main .radman-process-card .radman-card-orbits {
+    width:92px;
+    height:92px;
+    right:4px;
+  }
+}
