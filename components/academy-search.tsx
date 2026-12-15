@@ -68,7 +68,7 @@ export default function AcademySearch({ locale = "fa" }: { locale?: "fa" | "en" 
         <div className="academy-search-heading">
           <span className="academy-search-heading-icon"><SearchIcon /></span>
           <div>
-            <span className="academy-search-eyebrow">FIND YOUR NEXT SKILL</span>
+            <span className="academy-search-eyebrow">{en ? "FIND YOUR NEXT SKILL" : "مهارت بعدی خود را پیدا کنید"}</span>
             <label htmlFor="academy-search">{en ? "What skill are you looking for?" : "دنبال چه مهارتی هستید؟"}</label>
           </div>
           <span className="academy-search-scope"><i /> {en ? "Search Academy courses" : "جستجو در دوره‌های آکادمی"}</span>
