@@ -3769,3 +3769,66 @@ html[data-theme="light"] body main .radman-process-card:hover .radman-card-orbit
     height:120px !important;
   }
 }
+
+
+/* Final stacking + contrast correction for HOW WE WORK.
+   Keep the corner arcs behind the icon; give the icon an opaque theme-aware face. */
+html[data-theme="dark"] body main .radman-process-card {
+  position:relative !important;
+  isolation:isolate !important;
+}
+html[data-theme="light"] body main .radman-process-card {
+  position:relative !important;
+  isolation:isolate !important;
+}
+html[data-theme="dark"] body main .radman-process-card .radman-card-orbits,
+html[data-theme="light"] body main .radman-process-card .radman-card-orbits {
+  z-index:1 !important;
+  pointer-events:none !important;
+}
+html[data-theme="dark"] body main .radman-process-card .radman-process-card-top {
+  position:relative !important;
+  z-index:40 !important;
+}
+html[data-theme="light"] body main .radman-process-card .radman-process-card-top {
+  position:relative !important;
+  z-index:40 !important;
+}
+html[data-theme="dark"] body main .radman-process-card .radman-process-icon {
+  position:relative !important;
+  z-index:50 !important;
+  isolation:isolate !important;
+  background:#102338 !important;
+  color:#b9f4ff !important;
+  border-color:rgba(0,212,255,.48) !important;
+  box-shadow:0 0 0 5px #102338,0 8px 24px rgba(0,0,0,.32) !important;
+}
+html[data-theme="light"] body main .radman-process-card .radman-process-icon {
+  position:relative !important;
+  z-index:50 !important;
+  isolation:isolate !important;
+  background:#f4fafb !important;
+  color:#087f91 !important;
+  border-color:rgba(8,127,145,.42) !important;
+  box-shadow:0 0 0 5px #f4fafb,0 8px 24px rgba(30,55,78,.16) !important;
+}
+html[data-theme="dark"] body main .radman-process-card:hover .radman-process-icon {
+  background:#16334b !important;
+}
+html[data-theme="light"] body main .radman-process-card:hover .radman-process-icon {
+  background:#e5f5f7 !important;
+}
+
+/* Keep the ABOUT RADMAN floating label legible and prevent Persian/English text collision. */
+html[data-theme="dark"] body main .radman-about-section .radman-mindset-badge {
+  border-color:rgba(212,175,55,.42) !important;
+  background:linear-gradient(145deg,#172b40,#101d30) !important;
+  color:#f8fafc !important;
+  box-shadow:0 16px 45px rgba(0,0,0,.42) !important;
+}
+html[data-theme="light"] body main .radman-about-section .radman-mindset-badge {
+  border-color:rgba(8,127,145,.24) !important;
+  background:linear-gradient(145deg,#ffffff,#edf5f7) !important;
+  color:#20384b !important;
+  box-shadow:0 16px 40px rgba(30,55,78,.16) !important;
+}
