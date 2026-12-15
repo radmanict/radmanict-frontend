@@ -3548,3 +3548,65 @@ html[data-theme="dark"] body main .radman-contact-section a[href^="mailto:"]:not
 html[data-theme="dark"] body main .radman-about-section > div[aria-hidden="true"],
 html[data-theme="dark"] body main .radman-process-section > div[aria-hidden="true"],
 html[data-theme="dark"] body main .radman-contact-section > div[aria-hidden="true"] { opacity:.62 !important; }
+
+
+/* Night-mode refinement: soften technical grid, increase text contrast, and make the paired semicircle signature unmistakable. */
+html[data-theme="dark"] body main .radman-about-section > div[aria-hidden="true"]:first-child,
+html[data-theme="dark"] body main .radman-process-section > div[aria-hidden="true"]:first-child,
+html[data-theme="dark"] body main .radman-contact-section > div[aria-hidden="true"]:first-child {
+  opacity:.018 !important;
+}
+html[data-theme="dark"] body main .radman-about-section,
+html[data-theme="dark"] body main .radman-process-section,
+html[data-theme="dark"] body main .radman-contact-section {
+  color:#f1f5f9 !important;
+}
+html[data-theme="dark"] body main .radman-about-section p:not([dir="ltr"]),
+html[data-theme="dark"] body main .radman-process-section p:not([dir="ltr"]),
+html[data-theme="dark"] body main .radman-contact-section p:not([dir="ltr"]),
+html[data-theme="dark"] body main .radman-about-step p,
+html[data-theme="dark"] body main .radman-process-card p {
+  color:#d5dfeb !important;
+}
+html[data-theme="dark"] body main .radman-about-section .text-white\/25,
+html[data-theme="dark"] body main .radman-process-section .text-white\/25,
+html[data-theme="dark"] body main .radman-process-card .text-white\/30,
+html[data-theme="dark"] body main .radman-contact-section .text-white\/20,
+html[data-theme="dark"] body main .radman-contact-section .text-white\/25,
+html[data-theme="dark"] body main .radman-contact-section .text-white\/35,
+html[data-theme="dark"] body main .radman-contact-section .text-white\/45 {
+  color:#c3d0df !important;
+}
+html[data-theme="dark"] body main .radman-about-step h3,
+html[data-theme="dark"] body main .radman-process-card h3,
+html[data-theme="dark"] body main .radman-contact-section h2 {
+  color:#ffffff !important;
+}
+html[data-theme="dark"] body main .radman-card-orbits {
+  width:174px;
+  height:174px;
+  top:-48px;
+  right:-56px;
+  opacity:.95;
+}
+html[data-theme="dark"] body main .radman-card-orbits i {
+  border-width:1.6px;
+  border-color:rgba(0,212,255,.62) !important;
+  filter:drop-shadow(0 0 5px rgba(0,212,255,.2));
+}
+html[data-theme="dark"] body main .radman-card-orbits i:nth-child(2) {
+  border-color:rgba(232,194,85,.72) !important;
+  filter:drop-shadow(0 0 5px rgba(212,175,55,.2));
+}
+html[data-theme="dark"] body main .radman-about-step:hover .radman-card-orbits,
+html[data-theme="dark"] body main .radman-process-card:hover .radman-card-orbits {
+  opacity:1;
+}
+@media (max-width:767px) {
+  html[data-theme="dark"] body main .radman-card-orbits {
+    width:148px;
+    height:148px;
+    right:-52px;
+    top:-42px;
+  }
+}
