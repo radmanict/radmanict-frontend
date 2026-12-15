@@ -2857,3 +2857,17 @@
 .academy-root .academy-footer-premium .academy-footer-socials a:hover{
   border-color:var(--af-mint);background:rgba(0,212,255,.12);color:var(--af-mint);
 }
+
+/* Dark theme follows the same Radman navy/cyan/gold footer identity. */
+.academy-root[data-academy-theme="dark"] .academy-footer-premium{
+  --af-bg:#081321;--af-panel:#0d1b2b;--af-ink:#f2f6fa;--af-muted:#a8b8c8;--af-dim:#8294a8;
+  --af-line:rgba(193,211,228,.14);--af-mint:#00d4ff;--af-gold:#d4af37;
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(0,212,255,.12),transparent 34%),
+    radial-gradient(ellipse at 88% 78%,rgba(212,175,55,.10),transparent 32%),
+    linear-gradient(145deg,#091625 0%,#07111e 58%,#0b1725 100%)!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-footer-premium .academy-footer-help{
+  border-color:var(--af-line)!important;
+  background:linear-gradient(145deg,rgba(13,27,43,.92),rgba(8,19,33,.8))!important;
+}
