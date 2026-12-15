@@ -78,7 +78,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
   } as Record<string, any>)[slug] || fallbackCourse}) : fallbackCourse);
 
   return (
-    <div dir={en ? "ltr" : "rtl"} className="academy-course-detail-page bg-[#F7F7F4]">
+    <div lang={locale} dir={en ? "ltr" : "rtl"} className="academy-course-detail-page bg-[#F7F7F4]">
       <div className="mx-auto max-w-[1320px] px-5 pb-16 pt-8 sm:px-8 lg:pb-24">
         <nav aria-label={en ? "Breadcrumb" : "مسیر صفحه"} className="mb-8 flex flex-wrap items-center gap-2 text-[10px] font-semibold text-[#8A928E]">
           <Link href="/academy" className="hover:text-[#9B6A2D]">{en ? "Academy" : "آکادمی"}</Link><span>/</span><Link href="/academy/courses" className="hover:text-[#9B6A2D]">{en ? "Courses" : "دوره‌ها"}</Link><span>/</span><span className="text-[#9B6A2D]">{course.category}</span>
@@ -135,7 +135,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
             </section>
           </div>
 
-          <aside className="course-sidebar lg:sticky lg:top-28" aria-label="Course information & enrollment">
+          <aside className="course-sidebar lg:sticky lg:top-28" aria-label={en ? "Course information and enrollment" : "اطلاعات و ثبت‌نام دوره"}>
             <div className="course-sidebar-stack">
               <section className="academy-enroll-card course-enroll-card course-sidebar-card rounded-[22px] border border-[#171918]/[.07] bg-white p-6 shadow-[0_18px_55px_rgba(23,25,24,.06)]">
                 <div className="flex items-center justify-between gap-3">
@@ -156,10 +156,10 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                   <div><dt><span>▤</span> {en ? "Lessons" : "جلسات"}</dt><dd>{course.lessons}</dd></div>
                   <div><dt><span>◷</span> {en ? "Duration" : "مدت زمان"}</dt><dd>{course.duration}</dd></div>
                   <div><dt><span>⌁</span> {en ? "Level" : "سطح دوره"}</dt><dd>{course.level}</dd></div>
-                  <div><dt><span>♙</span> فراگیران</dt><dd>{course.students} {en?"learners":"نفر"}</dd></div>
+                  <div><dt><span>♙</span> {en ? "Learners" : "فراگیران"}</dt><dd>{course.students} {en?"learners":"نفر"}</dd></div>
                   <div><dt><span>◈</span> {en ? "Access type" : "نوع دسترسی"}</dt><dd>{course.accessKey === "free" ? (en ? "Free" : "رایگان") : course.accessKey === "premium" ? (en ? "Premium" : "اشتراک ویژه") : course.accessKey === "purchase" ? (en ? "One-time purchase" : "خرید مستقیم") : (en ? "Premium or purchase" : "ویژه یا خرید مستقیم")}</dd></div>
                 </dl>
-                <div className="course-sidebar-access-note">{en ? "{en ? "Once enrollment is enabled, your chapters and videos will be available from your account dashboard." : "پس از فعال‌سازی ثبت‌نام، فصل‌ها و ویدئوهای دوره از طریق پنل کاربری در دسترس خواهند بود."}" : "پس از فعال‌سازی ثبت‌نام، فصل‌ها و ویدئوهای دوره از طریق پنل کاربری در دسترس خواهند بود."}</div>
+                <div className="course-sidebar-access-note">{en ? "Once enrollment is enabled, your chapters and videos will be available from your account dashboard." : "پس از فعال‌سازی ثبت‌نام، فصل‌ها و ویدئوهای دوره از طریق پنل کاربری در دسترس خواهند بود."}</div>
               </section>
 
               <section className="course-sidebar-card course-sidebar-mentoring">
@@ -172,7 +172,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
               </section>
 
               <section className="course-sidebar-card course-sidebar-certificate">
-                <div className="course-sidebar-minihead"><span>✧</span><span>Course completion certificate</span></div>
+                <div className="course-sidebar-minihead"><span>✧</span><span>{en ? "Course completion certificate" : "گواهی پایان دوره"}</span></div>
                 <h3>{en ? "Turn your learning into a demonstrable achievement" : "یادگیری خود را به یک دستاورد قابل ارائه تبدیل کنید"}</h3>
                 <p>{en ? "Certificate requirements and validity will be announced once the Academy assessment process and policies are finalized." : "شرایط دریافت و اعتبار گواهی پس از نهایی‌شدن فرایند ارزیابی و سیاست‌های آکادمی اعلام می‌شود."}</p>
                 <span className="course-sidebar-status">{en ? "Certificate infrastructure in progress" : "زیرساخت صدور گواهی در دست تکمیل است"}</span>
