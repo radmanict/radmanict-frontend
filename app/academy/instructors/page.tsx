@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
-const API=(process.env.NEXT_PUBLIC_API_URL||"http://localhost:8000").replace(/\\/$/,"");
+const API=(process.env.NEXT_PUBLIC_API_URL||"http://localhost:8000").replace(/\/$/, "");
 function faText(value:unknown,fallback:string){return typeof value==="string"&&[...value].some(char=>{const code=char.charCodeAt(0);return code>=0x0600&&code<=0x06ff;})?value:fallback;}
 async function getInstructors(locale:"fa"|"en"){try{const r=await fetch(API+"/api/v1/academy/instructors?locale="+locale,{cache:"no-store"});if(!r.ok)return [];const p=await r.json();return p.data||[];}catch{return [];}}
 export default async function InstructorsPage(){
