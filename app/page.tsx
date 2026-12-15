@@ -361,7 +361,7 @@ export default async function Home() {
               <h3>{english ? "Let’s talk" : "با ما در ارتباط باشید"}</h3>
               <p>{english ? "Have a project or a technology challenge? Tell us what you are building." : "برای بررسی یک پروژه، دریافت مشاوره یا تعریف یک همکاری، با ما گفت‌وگو کنید."}</p>
               <a className="radman-footer-contact-link" href="mailto:info@radmanict.ir"><span>{english ? "Start a conversation" : "شروع گفت‌وگو با رادمان"}</span><span aria-hidden="true">↗</span></a>
-              <a className="radman-footer-backtop" href="#top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>
+              <a className="radman-footer-backtop" href="#">
                 {english ? "Back to top" : "بازگشت به بالای صفحه"} <span aria-hidden="true">↑</span>
               </a>
             </div>
