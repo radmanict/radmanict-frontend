@@ -14,8 +14,23 @@ function readCookie(name: string) {
   return value ? decodeURIComponent(value.slice(name.length + 1)) : "";
 }
 
+async function fetchWithTimeout(input: RequestInfo | URL, init: RequestInit = {}) {
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 12000);
+  try {
+    return await fetch(input, { ...init, signal: controller.signal });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw new Error("پاسخی از سرور دریافت نشد. اتصال بک‌اند و آدرس API را بررسی کنید.");
+    }
+    throw new Error("ارتباط با سرور برقرار نشد. مطمئن شوید بک‌اند در حال اجراست.");
+  } finally {
+    window.clearTimeout(timeout);
+  }
+}
+
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const response = await fetch(API_URL + path, {
+  const response = await fetchWithTimeout(API_URL + path, {
     ...init,
     credentials: "include",
     headers: {
@@ -36,7 +51,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 }
 
 async function csrfCookie() {
-  const response = await fetch(API_URL + "/sanctum/csrf-cookie", {
+  const response = await fetchWithTimeout(API_URL + "/sanctum/csrf-cookie", {
     method: "GET",
     credentials: "include",
     headers: { Accept: "application/json" },
