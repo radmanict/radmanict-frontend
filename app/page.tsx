@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import ParticleNetwork from "@/components/particle-network";
-import CurrentYear from "@/components/current-year";
 import HomeHeroText from "@/components/home-hero-text";
 import HomeHeroCards from "@/components/home-hero-cards";
 import BusinessDomains from "@/components/business-domains";
