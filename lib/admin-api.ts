@@ -79,6 +79,8 @@ export type MenuTrashItem = {
   children?: MenuLink[];
 };
 
+export type HomepageSectionCard = { id:string; icon:string; title_fa:string; description_fa:string; title_en:string; description_en:string; tag_fa?:string; tag_en?:string; enabled:boolean; sort_order:number };
+
 export type SiteContent = {
   header: {
     brand_name: string;
@@ -88,8 +90,8 @@ export type SiteContent = {
   };
   menu_trash: MenuTrashItem[];
   homepage_sections?: {
-    about: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string };
-    process: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string };
+    about: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string; items: HomepageSectionCard[] };
+    process: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string; items: HomepageSectionCard[] };
     contact: { title_fa:string; highlight_fa:string; description_fa:string; title_en:string; highlight_en:string; description_en:string; button_fa:string; button_en:string; email:string };
   };
   hero: {
