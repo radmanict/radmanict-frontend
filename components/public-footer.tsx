@@ -80,6 +80,26 @@ export default async function PublicFooter({site}:{site:"main"|"blog"|"academy"}
           {data.contact.email&&<a href={"mailto:"+data.contact.email} dir="ltr">{data.contact.email} <b>↗</b></a>}
         </div>
       </div>
+      <section className={`footer-trust-placeholders footer-trust-${site}`} aria-label="محل درج نمادها و مجوزهای رسمی">
+        <div className="footer-trust-heading">
+          <span>اعتماد و اعتبار</span>
+          <p>نمادها و مجوزهای رسمی</p>
+        </div>
+        <div className="footer-trust-slots">
+          <div className="footer-trust-slot" aria-label="محل درج نماد اعتماد الکترونیکی">
+            <span className="footer-trust-slot-mark" aria-hidden="true">EN</span>
+            <span>نماد اعتماد الکترونیکی</span>
+          </div>
+          <div className="footer-trust-slot" aria-label="محل درج نشان رسانه‌های دیجیتال">
+            <span className="footer-trust-slot-mark" aria-hidden="true">DM</span>
+            <span>رسانه‌های دیجیتال</span>
+          </div>
+          <div className="footer-trust-slot" aria-label="محل درج مجوز یا گواهی رسمی">
+            <span className="footer-trust-slot-mark" aria-hidden="true">+</span>
+            <span>مجوز / گواهی رسمی</span>
+          </div>
+        </div>
+      </section>
       <div className={isMain?"radman-footer-bottom flex flex-col gap-4 border-t py-5 sm:flex-row sm:items-center sm:justify-between":isBlog?"journal-footer-bottom":"academy-footer-bottom"}>
         <p>{data.copyright}</p>
         <div className="flex flex-wrap items-center gap-3">{data.legal_links.map((item,i)=><FooterLinkItem key={i} item={item}/>)}</div>
