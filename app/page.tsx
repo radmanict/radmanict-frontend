@@ -197,7 +197,7 @@ export default async function Home() {
                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cyan-300/25 text-lg text-cyan-200">↗</span>
               </div>
             </div>
-            <div className="absolute -bottom-7 right-0 z-20 hidden w-[min(260px,calc(100%-1rem))] rounded-2xl border border-[#D4AF37]/35 bg-[#111f30] px-5 py-4 text-left shadow-[0_16px_45px_rgba(0,0,0,.38)] sm:block">
+            <div className="radman-mindset-badge absolute -bottom-7 right-0 z-20 hidden w-[min(260px,calc(100%-1rem))] rounded-2xl border border-[#D4AF37]/35 bg-[#111f30] px-5 py-4 text-left shadow-[0_16px_45px_rgba(0,0,0,.38)] sm:block">
               <span className="block text-[9px] leading-4 tracking-[.2em] text-[#D4AF37]" dir="ltr">OUR MINDSET</span><span className="mt-1 block break-words text-xs font-semibold leading-6 text-white/85">{english ? "Built around your mission" : "طراحی‌شده پیرامون مأموریت شما"}</span>
             </div>
           </div>
