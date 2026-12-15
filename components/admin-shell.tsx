@@ -23,6 +23,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const isLogin = pathname === "/admin/login";
   const [user, setUser] = useState<AdminUser | null>(null);
   const [loading, setLoading] = useState(!isLogin);
+  const [authError, setAuthError] = useState("");
+  const [authAttempt, setAuthAttempt] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [contentOpen, setContentOpen] = useState(pathname.startsWith("/admin/content") || pathname.startsWith("/admin/homepage-sections"));
   const [pagesOpen, setPagesOpen] = useState(pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions"));
@@ -38,12 +40,16 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   useEffect(() => {
     if (isLogin) return;
     let active = true;
+    setLoading(true);
+    setAuthError("");
     getAdminUser()
       .then((result) => { if (active) setUser(result.data.user); })
-      .catch(() => { if (active) router.replace("/admin/login"); })
+      .catch((error: unknown) => {
+        if (active) setAuthError(error instanceof Error ? error.message : "بررسی نشست مدیریتی انجام نشد.");
+      })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [isLogin, router]);
+  }, [isLogin, router, authAttempt]);
 
   async function logout() {
     setSigningOut(true);
@@ -53,8 +59,24 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   }
 
   if (isLogin) return <>{children}</>;
-  if (loading || !user) {
+  if (loading) {
     return <div dir="rtl" data-admin-ui className="radman-admin-loading"><div className="radman-admin-spinner" /><p>در حال بررسی دسترسی شما...</p></div>;
+  }
+  if (!user) {
+    return (
+      <div dir="rtl" data-admin-ui className="radman-admin-loading">
+        <div className="max-w-md rounded-2xl border border-white/10 bg-slate-900 p-7 text-center shadow-2xl">
+          <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full bg-amber-400/10 text-2xl text-amber-300">!</div>
+          <h1 className="text-base font-bold text-white">اتصال به پنل مدیریت برقرار نشد</h1>
+          <p className="mt-3 text-sm leading-7 text-slate-300">{authError || "نشست مدیریتی معتبر نیست یا سرور پاسخ نمی‌دهد."}</p>
+          <p className="mt-2 text-xs leading-6 text-slate-500">وضعیت سرویس بک‌اند و مقدار NEXT_PUBLIC_API_URL را بررسی کنید.</p>
+          <div className="mt-6 flex justify-center gap-3">
+            <button type="button" onClick={() => setAuthAttempt((value) => value + 1)} className="rounded-lg bg-[#D4AF37] px-5 py-2.5 text-sm font-bold text-slate-950">تلاش مجدد</button>
+            <button type="button" onClick={() => router.replace("/admin/login")} className="rounded-lg border border-white/15 px-5 py-2.5 text-sm text-slate-200">رفتن به ورود</button>
+          </div>
+        </div>
+      </div>
+    );
   }
 
   const pageTitle = pathname === "/admin" ? "نمای کلی" :
