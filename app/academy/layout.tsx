@@ -5,10 +5,12 @@ import PublicFooter from "@/components/public-footer";
 import { getPublicLocale } from "@/lib/server-locale";
 import "./academy.css";
 
-export const metadata: Metadata = {
-  title: "آکادمی رادمان | یادگیری مهارت‌های آینده",
-  description: "دوره‌های تخصصی آنلاین و ویدیویی در فناوری، برنامه‌نویسی، شبکه، داده و مدیریت.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const english = (await getPublicLocale()) === "en";
+  return english
+    ? { title: "Radman Academy | Learn Skills for the Future", description: "Specialist online and video courses in technology, software development, networking, data and management." }
+    : { title: "آکادمی رادمان | یادگیری مهارت‌های آینده", description: "دوره‌های تخصصی آنلاین و ویدیویی در فناوری، برنامه‌نویسی، شبکه، داده و مدیریت." };
+}
 
 const nav = [
   { href: "/academy", label: "صفحه اصلی" },
