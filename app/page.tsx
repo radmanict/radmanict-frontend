@@ -334,10 +334,16 @@ export default async function Home() {
               <p className="radman-footer-company">{english ? "Radman Iranian Technology Development Company" : "شرکت توسعه فناوری رادمان ایرانیان"}</p>
               <p className="radman-footer-description">{english ? "We connect strategy, engineering and technology to build dependable digital capabilities for organizations." : "پیوند راهبرد، مهندسی و فناوری برای ساخت توانمندی‌های دیجیتال قابل اتکا؛ همراه سازمان‌ها از شناخت مسئله تا اجرا و توسعه."}</p>
               <a className="radman-footer-email" href="mailto:info@radmanict.ir" dir="ltr"><span aria-hidden="true">✉</span> info@radmanict.ir</a>
-              <div className="radman-footer-socials">
-                <a href="https://instagram.com/radmanict.ir" target="_blank" rel="noreferrer" aria-label="Instagram" dir="ltr">ig</a>
-                <a href="https://radmanict.ir" target="_blank" rel="noreferrer" aria-label="Radman website" dir="ltr">↗</a>
-                <span className="radman-footer-social-note">{english ? "Connect with Radman" : "راه‌های ارتباط با رادمان"}</span>
+              <div className="radman-footer-social-block">
+                <span className="radman-footer-social-heading">{english ? "FOLLOW RADMAN" : "رادمان را دنبال کنید"}</span>
+                <div className="radman-footer-socials">
+                  <a href="https://instagram.com/radmanict.ir" target="_blank" rel="noreferrer" aria-label="Instagram" dir="ltr">ig</a>
+                  {process.env.NEXT_PUBLIC_SOCIAL_TELEGRAM_URL && <a href={process.env.NEXT_PUBLIC_SOCIAL_TELEGRAM_URL} target="_blank" rel="noreferrer" aria-label="Telegram" dir="ltr">tg</a>}
+                  {process.env.NEXT_PUBLIC_SOCIAL_WHATSAPP_URL && <a href={process.env.NEXT_PUBLIC_SOCIAL_WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp" dir="ltr">wa</a>}
+                  {process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL && <a href={process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn" dir="ltr">in</a>}
+                  {process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE_URL && <a href={process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE_URL} target="_blank" rel="noreferrer" aria-label="YouTube" dir="ltr">yt</a>}
+                  {process.env.NEXT_PUBLIC_SOCIAL_APARAT_URL && <a href={process.env.NEXT_PUBLIC_SOCIAL_APARAT_URL} target="_blank" rel="noreferrer" aria-label="Aparat" dir="ltr">ap</a>}
+                </div>
               </div>
             </div>
 
