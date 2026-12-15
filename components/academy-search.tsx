@@ -46,7 +46,7 @@ export default function AcademySearch({ locale = "fa" }: { locale?: "fa" | "en" 
           signal: controller.signal,
         });
         const payload = await response.json();
-        if (!response.ok) throw new Error(payload?.message || (en ? "Search service is unavailable." : "ارتباط با سرویس جستجو برقرار نشد."));
+        if (!response.ok) throw new Error(en ? "Search service is unavailable." : "ارتباط با سرویس جستجو برقرار نشد.");
         setResults(Array.isArray(payload?.data) ? payload.data : []);
         setMessage(Array.isArray(payload?.data) && payload.data.length === 0 ? en ? "No courses found. Try another search." : "برای این عبارت دوره‌ای پیدا نشد. عبارت دیگری را امتحان کنید." : "");
       } catch (error) {
