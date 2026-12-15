@@ -57,13 +57,25 @@ export default async function AcademyLayout({ children }: Readonly<{ children: R
         </div>
       </header>
       <main>{children}</main>
-      <footer className="academy-footer">
-        <div className="mx-auto grid max-w-[1320px] gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_1fr_1fr]">
-          <div><div className="text-lg font-black tracking-[.14em] text-white" dir="ltr">RADMAN<span className="text-[#D2A66B]">.</span> ACADEMY</div><p className="mt-4 max-w-sm text-xs leading-8 text-white/55">{english ? "Purposeful learning that builds real-world skills — from education to experience and from experience to a stronger professional future." : "یادگیری هدفمند برای ساختن مهارت‌های واقعی؛ از آموزش تا تجربه و از تجربه تا آینده حرفه‌ای."}</p></div>
-          <div><h2 className="text-xs font-extrabold text-white">{english ? "Quick links" : "دسترسی سریع"}</h2><div className="mt-4 flex flex-col gap-3 text-xs text-white/55"><Link href="/academy/courses">{english ? "All courses" : "همه دوره‌ها"}</Link><Link href="/academy/online">{english ? "Live classes" : "کلاس‌های آنلاین"}</Link><Link href="/academy/membership">{english ? "Premium membership" : "عضویت ویژه و اشتراک‌ها"}</Link><Link href="/academy/teach">{english ? "Become an instructor" : "همکاری با ما به‌عنوان مدرس"}</Link></div></div>
-          <div><h2 className="text-xs font-extrabold text-white">{english ? "Contact the Academy" : "ارتباط با آکادمی"}</h2><a href="mailto:academy@radmanict.ir" className="mt-4 inline-block text-xs text-[#D2A66B]" dir="ltr">academy@radmanict.ir</a><p className="mt-3 text-[10px] text-white/40">{english ? "Part of the Radman ICT family" : "بخشی از خانواده Radman ICT"}</p></div>
+      <footer className="academy-footer academy-footer-premium">
+        <div className="academy-footer-orbit academy-footer-orbit-one" aria-hidden="true"/><div className="academy-footer-orbit academy-footer-orbit-two" aria-hidden="true"/>
+        <div className="academy-footer-shell mx-auto max-w-[1320px] px-5 sm:px-8">
+          <div className="academy-footer-promise"><div><span>RADMAN ACADEMY / LEARN WITH PURPOSE</span><h2>{english ? "Your next skill can change your next chapter." : "مهارت بعدی تو، می‌تواند فصل بعدی مسیرت را بسازد."}</h2></div><Link href="/academy/courses">{english ? "Explore learning paths" : "کشف مسیرهای یادگیری"} <b>↗</b></Link></div>
+          <div className="academy-footer-grid">
+            <div className="academy-footer-identity"><Link href="/academy" className="academy-footer-logo" dir="ltr">RADMAN<span>.</span> ACADEMY</Link><p>{english ? "A learning environment built around practical skills, expert instructors and meaningful progress." : "محیطی برای یادگیری مهارت‌های کاربردی، همراهی مدرس‌های متخصص و پیشرفت واقعی؛ از اولین قدم تا تجربه حرفه‌ای."}</p><div className="academy-footer-socials" aria-label={english ? "Academy social media" : "شبکه‌های اجتماعی آکادمی"}>
+              <a href="https://instagram.com/radmanict.ir" target="_blank" rel="noreferrer" aria-label="Instagram">ig</a>
+              {process.env.NEXT_PUBLIC_SOCIAL_TELEGRAM_URL && <a href={process.env.NEXT_PUBLIC_SOCIAL_TELEGRAM_URL} target="_blank" rel="noreferrer" aria-label="Telegram">tg</a>}
+              {process.env.NEXT_PUBLIC_SOCIAL_WHATSAPP_URL && <a href={process.env.NEXT_PUBLIC_SOCIAL_WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="WhatsApp">wa</a>}
+              {process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL && <a href={process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN_URL} target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>}
+              {process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE_URL && <a href={process.env.NEXT_PUBLIC_SOCIAL_YOUTUBE_URL} target="_blank" rel="noreferrer" aria-label="YouTube">yt</a>}
+              {process.env.NEXT_PUBLIC_SOCIAL_APARAT_URL && <a href={process.env.NEXT_PUBLIC_SOCIAL_APARAT_URL} target="_blank" rel="noreferrer" aria-label="Aparat">ap</a>}
+            </div></div>
+            <div className="academy-footer-column"><h3>{english ? "Learning" : "یادگیری"}</h3><Link href="/academy/courses">{english ? "All courses" : "همه دوره‌ها"}</Link><Link href="/academy/online">{english ? "Live classes" : "کلاس‌های آنلاین"}</Link><Link href="/academy/membership">{english ? "Membership plans" : "اشتراک و عضویت ویژه"}</Link><Link href="/academy">{english ? "Learning paths" : "مسیرهای یادگیری"}</Link></div>
+            <div className="academy-footer-column"><h3>{english ? "Community" : "همراهی و همکاری"}</h3><Link href="/academy/instructors">{english ? "Our instructors" : "مدرس‌های آکادمی"}</Link><Link href="/academy/teach">{english ? "Become an instructor" : "همکاری به‌عنوان مدرس"}</Link><Link href="/academy/membership">{english ? "Student account" : "حساب کاربری دانشجو"}</Link><Link href="/blog">{english ? "Radman Journal" : "مجله رادمان"}</Link></div>
+            <div className="academy-footer-help"><h3>{english ? "Need a hand?" : "به راهنمایی نیاز دارید؟"}</h3><p>{english ? "For course guidance, learning support or instructor inquiries, contact our team." : "برای انتخاب دوره، راهنمایی آموزشی یا پیگیری درخواست تدریس با تیم آکادمی در ارتباط باشید."}</p><a href="mailto:academy@radmanict.ir" dir="ltr">academy@radmanict.ir <b>↗</b></a><span>{english ? "A part of Radman ICT" : "عضوی از خانواده توسعه فناوری رادمان"}</span></div>
+          </div>
+          <div className="academy-footer-bottom"><span>© {new Date().getFullYear()} RADMAN ACADEMY. {english ? "ALL RIGHTS RESERVED." : "تمامی حقوق محفوظ است."}</span><Link href="/">{english ? "RADMAN ICT MAIN SITE ↗" : "وب‌سایت اصلی رادمان ↗"}</Link><span>{english ? "LEARN. BUILD. EVOLVE." : "یاد بگیر. بساز. رشد کن."}</span></div>
         </div>
-        <div className="border-t border-white/10 px-5 py-5 text-center text-[10px] text-white/35">© 2026 Radman Academy. All rights reserved.</div>
       </footer>
     </div>
   );
