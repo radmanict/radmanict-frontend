@@ -24,7 +24,9 @@ const fallbackCourses = [
   { slug: "cybersecurity-foundations", title: "مبانی امنیت سایبری و حفاظت از اطلاعات", category: "امنیت اطلاعات", teacher: "دپارتمان امنیت رادمان", level: "متوسط", lessons: "۲۸ جلسه", duration: "۱۱ ساعت", price: "۱٬۲۹۰٬۰۰۰", oldPrice: "۱٬۶۵۰٬۰۰۰", rating: "۴.۸", students: "۱۸۶", badge: "پیشنهاد ویژه", production: "تکمیل ضبط", productionKey: "completed", access: "ویژه", accessKey: "premium", image: "security", initials: "CYBER", avatar: "س" },
 ];
 
-function faText(value: unknown, fallback: string) { return typeof value === "string" && /[\\u0600-\\u06FF]/.test(value) ? value : fallback; }\n\nfunction Arrow() { return <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>; }
+function faText(value: unknown, fallback: string) { return typeof value === "string" && /[\u0600-\u06FF]/.test(value) ? value : fallback; }
+
+function Arrow() { return <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>; }
 
 const ACADEMY_API = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
 async function academyFetch<T>(path:string):Promise<T|null>{
