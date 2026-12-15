@@ -96,7 +96,7 @@ export type MenuTrashItem = {
 
 export type HomepageSectionCard = { id:string; icon:string; title_fa:string; description_fa:string; title_en:string; description_en:string; tag_fa?:string; tag_en?:string; enabled:boolean; sort_order:number };
 
-export type FooterLink = { label: string; href: string };\nexport type FooterSocial = FooterLink & { icon?: "instagram" | "telegram" | "whatsapp" | "linkedin" | "youtube" | "aparat" | "facebook" | "x" | "github" | "globe" };
+export type FooterLink = { label: string; href: string };\nexport type FooterSocial = FooterLink & { icon?: string };
 export type FooterColumn = { title: string; links: FooterLink[] };
 export type FooterSiteContent = {
   enabled: boolean;
