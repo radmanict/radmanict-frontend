@@ -30,7 +30,7 @@ function toNumber(value: string) {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-type CourseSlug = keyof typeof courses;
+function faText(value: unknown, fallback: string) { return typeof value === "string" && /[\\u0600-\\u06FF]/.test(value) ? value : fallback; }\n\ntype CourseSlug = keyof typeof courses;
 
 export default async function AcademyCoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -45,17 +45,17 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
   } catch { /* Keep the local demo course as a safe fallback. */ }
   if (!apiCourse && !fallbackCourse) notFound();
   const course: any = apiCourse ? {
-    title: en ? (apiCourse.title_en || "Course title coming soon") : (apiCourse.title || "عنوان دوره"),
-    category: en ? (apiCourse.category?.name_en || "Radman Academy") : (apiCourse.category?.name || "آکادمی رادمان"),
-    teacher: en ? (apiCourse.instructor?.name_en || "Radman Academy Team") : (apiCourse.instructor?.name || "تیم آموزشی رادمان"),
+    title: en ? (apiCourse.title_en || "Course title coming soon") : faText(apiCourse.title, "عنوان دوره"),
+    category: en ? (apiCourse.category?.name_en || "Radman Academy") : faText(apiCourse.category?.name, "آکادمی رادمان"),
+    teacher: en ? (apiCourse.instructor?.name_en || "Radman Academy Team") : faText(apiCourse.instructor?.name, "تیم آموزشی رادمان"),
     teacherAvatar: apiCourse.instructor?.avatar || null,
-    teacherTitle: apiCourse.instructor?.title || "",
-    level: en ? (apiCourse.level_en || "Professional") : (apiCourse.level || "تخصصی"),
-    lessons: `${apiCourse.lesson_count || 0} ${en ? "lessons" : "جلسه"}`,
-    duration: `${Math.floor((apiCourse.duration_minutes || 0) / 60)} ${en ? "hours" : "ساعت"}`,
+    teacherTitle: en ? (apiCourse.instructor?.title_en || "Instructor / Education team") : faText(apiCourse.instructor?.title, "مدرس / تیم آموزشی"),
+    level: en ? (apiCourse.level_en || "Professional") : faText(apiCourse.level, "تخصصی"),
+    lessons: `${Number(apiCourse.lesson_count || 0).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "lessons" : "جلسه"}`,
+    duration: `${Math.floor((apiCourse.duration_minutes || 0) / 60).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "hours" : "ساعت"}`,
     price: apiCourse.access_type === "free" ? (en ? "Free" : "رایگان") : apiCourse.access_type === "premium" ? (en ? "Premium access" : "با اشتراک ویژه") : Number(apiCourse.price || 0).toLocaleString(en ? "en-US" : "fa-IR"),
     oldPrice: apiCourse.old_price ? Number(apiCourse.old_price).toLocaleString(en ? "en-US" : "fa-IR") : "",
-    rating: "—", students: "0", badge: apiCourse.is_featured ? (en ? "Featured" : "منتخب") : (en ? "Course" : "آموزشی"),
+    rating: "—", students: Number(apiCourse.students_count || 0).toLocaleString(en ? "en-US" : "fa-IR"), badge: apiCourse.is_featured ? (en ? "Featured" : "منتخب") : (en ? "Course" : "آموزشی"),
     production: apiCourse.production_status === "recording" ? (en ? "Recording" : "در حال ضبط") : apiCourse.production_status === "preregistration" ? (en ? "Pre-registration" : "پیش‌ثبت‌نام") : (en ? "Completed" : "تکمیل ضبط"),
     productionKey: apiCourse.production_status,
     access: apiCourse.access_type === "free" ? (en ? "Free" : "رایگان") : apiCourse.access_type === "premium" ? (en ? "Premium" : "ویژه") : apiCourse.access_type === "purchase" ? (en ? "Purchase" : "خرید مستقیم") : (en ? "Premium or purchase" : "ویژه یا خرید مستقیم"),
@@ -63,7 +63,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
     cover: "cover-custom",
     coverImage: apiCourse.cover_image || "",
     intro: en ? ((apiCourse.excerpt_en || apiCourse.description_en || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "A practical, career-focused course from Radman Academy.") : (apiCourse.excerpt || (apiCourse.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "اطلاعات این دوره به‌زودی تکمیل می‌شود."),
-    outcomes: en ? (apiCourse.learning_outcomes_en || []) : (apiCourse.learning_outcomes || []),
+    outcomes: en ? (apiCourse.learning_outcomes_en || []) : (apiCourse.learning_outcomes || []).filter((item: any) => typeof item === "string" && /[\\u0600-\\u06FF]/.test(item)),
     chapters: (apiCourse.chapters || []).map((chapter: any) => ({...chapter, lessons: chapter.lessons || []})),
     type: apiCourse.type,
     scheduleDetails: en ? (apiCourse.schedule_details_en || "Class schedule details will be announced soon.") : (apiCourse.schedule_details || "جزئیات زمان‌بندی کلاس به‌زودی اعلام می‌شود."),
