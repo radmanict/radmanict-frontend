@@ -45,12 +45,12 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
   } catch { /* Keep the local demo course as a safe fallback. */ }
   if (!apiCourse && !fallbackCourse) notFound();
   const course: any = apiCourse ? {
-    title: (en && apiCourse.title_en) || apiCourse.title,
-    category: (en && apiCourse.category?.name_en) || apiCourse.category?.name || (en ? "Radman Academy" : "آکادمی رادمان"),
-    teacher: (en && apiCourse.instructor?.name_en) || apiCourse.instructor?.name || (en ? "Radman Academy Team" : "تیم آموزشی رادمان"),
+    title: en ? (apiCourse.title_en || "Course title coming soon") : (apiCourse.title || "عنوان دوره"),
+    category: en ? (apiCourse.category?.name_en || "Radman Academy") : (apiCourse.category?.name || "آکادمی رادمان"),
+    teacher: en ? (apiCourse.instructor?.name_en || "Radman Academy Team") : (apiCourse.instructor?.name || "تیم آموزشی رادمان"),
     teacherAvatar: apiCourse.instructor?.avatar || null,
     teacherTitle: apiCourse.instructor?.title || "",
-    level: (en && apiCourse.level_en) || apiCourse.level || (en ? "Professional" : "تخصصی"),
+    level: en ? (apiCourse.level_en || "Professional") : (apiCourse.level || "تخصصی"),
     lessons: `${apiCourse.lesson_count || 0} ${en ? "lessons" : "جلسه"}`,
     duration: `${Math.floor((apiCourse.duration_minutes || 0) / 60)} ${en ? "hours" : "ساعت"}`,
     price: apiCourse.access_type === "free" ? (en ? "Free" : "رایگان") : apiCourse.access_type === "premium" ? (en ? "Premium access" : "با اشتراک ویژه") : Number(apiCourse.price || 0).toLocaleString(en ? "en-US" : "fa-IR"),
@@ -62,11 +62,11 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
     accessKey: apiCourse.access_type,
     cover: "cover-custom",
     coverImage: apiCourse.cover_image || "",
-    intro: (en && apiCourse.excerpt_en) || apiCourse.excerpt || (apiCourse.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(),
-    outcomes: (en && apiCourse.learning_outcomes_en) || apiCourse.learning_outcomes || [],
+    intro: en ? ((apiCourse.excerpt_en || apiCourse.description_en || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "A practical, career-focused course from Radman Academy.") : (apiCourse.excerpt || (apiCourse.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "اطلاعات این دوره به‌زودی تکمیل می‌شود."),
+    outcomes: en ? (apiCourse.learning_outcomes_en || []) : (apiCourse.learning_outcomes || []),
     chapters: (apiCourse.chapters || []).map((chapter: any) => ({...chapter, lessons: chapter.lessons || []})),
     type: apiCourse.type,
-    scheduleDetails: apiCourse.schedule_details,
+    scheduleDetails: en ? (apiCourse.schedule_details_en || "Class schedule details will be announced soon.") : (apiCourse.schedule_details || "جزئیات زمان‌بندی کلاس به‌زودی اعلام می‌شود."),
     startsAt: apiCourse.starts_at,
     endsAt: apiCourse.ends_at,
     capacity: apiCourse.capacity,
@@ -159,7 +159,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                   <div><dt><span>♙</span> فراگیران</dt><dd>{course.students} {en?"learners":"نفر"}</dd></div>
                   <div><dt><span>◈</span> {en ? "Access type" : "نوع دسترسی"}</dt><dd>{course.accessKey === "free" ? (en ? "Free" : "رایگان") : course.accessKey === "premium" ? (en ? "Premium" : "اشتراک ویژه") : course.accessKey === "purchase" ? (en ? "One-time purchase" : "خرید مستقیم") : (en ? "Premium or purchase" : "ویژه یا خرید مستقیم")}</dd></div>
                 </dl>
-                <div className="course-sidebar-access-note">{en ? "Once enrollment is enabled, your chapters and videos will be available from your account dashboard." : "پس از فعال‌سازی ثبت‌نام، فصل‌ها و ویدئوهای دوره از طریق پنل کاربری در دسترس خواهند بود."}</div>
+                <div className="course-sidebar-access-note">{en ? "{en ? "Once enrollment is enabled, your chapters and videos will be available from your account dashboard." : "پس از فعال‌سازی ثبت‌نام، فصل‌ها و ویدئوهای دوره از طریق پنل کاربری در دسترس خواهند بود."}" : "پس از فعال‌سازی ثبت‌نام، فصل‌ها و ویدئوهای دوره از طریق پنل کاربری در دسترس خواهند بود."}</div>
               </section>
 
               <section className="course-sidebar-card course-sidebar-mentoring">
