@@ -30,7 +30,9 @@ function toNumber(value: string) {
   return Number.isFinite(parsed) ? parsed : 0;
 }
 
-function faText(value: unknown, fallback: string) { return typeof value === "string" && /[\u0600-\u06FF]/.test(value) ? value : fallback; }\n\ntype CourseSlug = keyof typeof courses;
+function faText(value: unknown, fallback: string) { return typeof value === "string" && /[\u0600-\u06FF]/.test(value) ? value : fallback; }
+
+type CourseSlug = keyof typeof courses;
 
 export default async function AcademyCoursePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
