@@ -30,7 +30,8 @@ function AdminMenuIcon({ name }: { name: AdminIconName }) {
 }
 
 function normalizeAdminPath(path: string) {
-  return path.replace(/\/+$/, "") || "/";
+  const withoutLocale = path.replace(/^\/[a-z]{2}(?:-[A-Z]{2})?(?=\/)/, "");
+  return withoutLocale.replace(/\/+$/, "") || "/";
 }
 
 function isAdminPathActive(pathname: string, href: string) {
@@ -52,6 +53,7 @@ const contentSections = [
 
 export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const adminPath = normalizeAdminPath(pathname);
   const router = useRouter();
   // The app may prefix routes with a locale (for example /fa/admin/login).
   // Treat localized login routes as public so the shell does not request an authenticated session.
@@ -61,17 +63,17 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [authError, setAuthError] = useState("");
   const [authAttempt, setAuthAttempt] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [contentOpen, setContentOpen] = useState(pathname.startsWith("/admin/content") || pathname.startsWith("/admin/homepage-sections"));
-  const [pagesOpen, setPagesOpen] = useState(pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions"));
-  const [academyOpen, setAcademyOpen] = useState(pathname.startsWith("/admin/academy"));
-  const [blogOpen, setBlogOpen] = useState(pathname.startsWith("/admin/blog"));
+  const [contentOpen, setContentOpen] = useState(adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections"));
+  const [pagesOpen, setPagesOpen] = useState(adminPath.startsWith("/admin/services") || adminPath.startsWith("/admin/solutions"));
+  const [academyOpen, setAcademyOpen] = useState(adminPath.startsWith("/admin/academy"));
+  const [blogOpen, setBlogOpen] = useState(adminPath.startsWith("/admin/blog"));
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
-    if (pathname.startsWith("/admin/content") || pathname.startsWith("/admin/homepage-sections")) setContentOpen(true);
-    if (pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions")) setPagesOpen(true);
-    if (pathname.startsWith("/admin/academy")) setAcademyOpen(true);
-    if (pathname.startsWith("/admin/blog")) setBlogOpen(true);
+    if (adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections")) setContentOpen(true);
+    if (adminPath.startsWith("/admin/services") || adminPath.startsWith("/admin/solutions")) setPagesOpen(true);
+    if (adminPath.startsWith("/admin/academy")) setAcademyOpen(true);
+    if (adminPath.startsWith("/admin/blog")) setBlogOpen(true);
   }, [pathname]);
 
   useEffect(() => {
@@ -116,12 +118,12 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
     );
   }
 
-  const pageTitle = pathname === "/admin" ? "نمای کلی" :
-    pathname.startsWith("/admin/academy") ? "مدیریت آکادمی" :
-    pathname.startsWith("/admin/blog") ? "مدیریت وبلاگ" :
-    pathname.startsWith("/admin/content") || pathname.startsWith("/admin/homepage-sections") ? "محتوای وب‌سایت" :
-    pathname.startsWith("/admin/services") ? "حوزه‌های تخصصی" :
-    pathname.startsWith("/admin/solutions") ? "راهکارهای سازمانی" :
+  const pageTitle = adminPath === "/admin" ? "نمای کلی" :
+    adminPath.startsWith("/admin/academy") ? "مدیریت آکادمی" :
+    adminPath.startsWith("/admin/blog") ? "مدیریت وبلاگ" :
+    adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections") ? "محتوای وب‌سایت" :
+    adminPath.startsWith("/admin/services") ? "حوزه‌های تخصصی" :
+    adminPath.startsWith("/admin/solutions") ? "راهکارهای سازمانی" :
     pathname.startsWith("/admin/media") ? "کتابخانه رسانه" :
     pathname.startsWith("/admin/users") ? "کاربران و دسترسی" : "تنظیمات سامانه";
 
@@ -144,44 +146,44 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
           <nav aria-label="منوی مدیریت" className="radman-admin-nav">
             <p className="radman-admin-nav-label">فضای کاری</p>
-            <Link href="/admin" onClick={() => setMobileOpen(false)} className={`radman-admin-nav-link ${pathname === "/admin" ? "is-active" : ""}`}>
+            <Link href="/admin" onClick={() => setMobileOpen(false)} className={`radman-admin-nav-link ${adminPath === "/admin" ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="home" /></span><span>داشبورد</span>
             </Link>
 
             <p className="radman-admin-nav-label">مدیریت وب‌سایت</p>
-            <button type="button" aria-expanded={contentOpen} onClick={() => setContentOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/content") || pathname.startsWith("/admin/homepage-sections") ? "is-active" : ""}`}>
+            <button type="button" aria-expanded={contentOpen} onClick={() => setContentOpen(v => !v)} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="grid" /></span><span>محتوای وب‌سایت</span><span className={`radman-admin-chevron ${contentOpen ? "is-open" : ""}`}>⌄</span>
             </button>
             {contentOpen && <div className="radman-admin-subnav">{contentSections.map(item => {
-              const active = isAdminPathActive(pathname, item.href);
+              const active = isAdminPathActive(adminPath, item.href);
               return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} aria-current={active ? "page" : undefined} className={`radman-admin-subnav-link ${active ? "is-active" : ""}`} style={active ? { color:"#ffffff", background:"linear-gradient(100deg,rgba(17,169,177,.72) 0%,rgba(12,126,151,.62) 100%)", border:"1px solid rgba(145,245,238,.62)", boxShadow:"inset 0 1px 0 rgba(255,255,255,.18), inset -4px 0 0 #8af3ec, 0 6px 18px rgba(0,12,25,.28)", fontWeight:850 } : undefined}><span className="radman-admin-subnav-icon"><AdminMenuIcon name={item.href.includes("trash") ? "trash" : item.href.includes("homepage") ? "layers" : item.href.includes("menu") ? "grid" : item.href.includes("footer") ? "layout" : "file"} /></span><span>{item.label}</span></Link>;
             })}</div>}
-            <button type="button" aria-expanded={pagesOpen} onClick={() => setPagesOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions") ? "is-active" : ""}`}>
+            <button type="button" aria-expanded={pagesOpen} onClick={() => setPagesOpen(v => !v)} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/services") || adminPath.startsWith("/admin/solutions") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="layout" /></span><span>صفحات و خدمات</span><span className={`radman-admin-chevron ${pagesOpen ? "is-open" : ""}`}>⌄</span>
             </button>
             {pagesOpen && <div className="radman-admin-subnav">
-              <Link href="/admin/services" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/services") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="briefcase" /></span><span>حوزه‌های تخصصی</span></Link>
-              <Link href="/admin/solutions" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/solutions") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="layers" /></span><span>راهکارهای سازمانی</span></Link>
+              <Link href="/admin/services" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.startsWith("/admin/services") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="briefcase" /></span><span>حوزه‌های تخصصی</span></Link>
+              <Link href="/admin/solutions" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.startsWith("/admin/solutions") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="layers" /></span><span>راهکارهای سازمانی</span></Link>
             </div>}
 
-            <button type="button" aria-expanded={academyOpen} onClick={() => setAcademyOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/academy") ? "is-active" : ""}`}>
+            <button type="button" aria-expanded={academyOpen} onClick={() => setAcademyOpen(v => !v)} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/academy") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="graduation" /></span><span>آکادمی رادمان</span><span className={`radman-admin-chevron ${academyOpen ? "is-open" : ""}`}>⌄</span>
             </button>
             {academyOpen && <div className="radman-admin-subnav">
-              <Link href="/admin/academy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname === "/admin/academy" ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="grid" /></span><span>نمای کلی آکادمی</span></Link>
-              <Link href="/admin/academy/page" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/page") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="file" /></span><span>محتوای صفحه آکادمی</span></Link>
-              <Link href="/admin/academy/courses" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/academy/courses") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="book" /></span><span>مدیریت دوره‌ها</span></Link>
-              <Link href="/admin/academy/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="users" /></span><span>دسته‌بندی و اساتید</span></Link>
-              <Link href="/admin/academy/footer" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/academy/footer") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="layout" /></span><span>فوتر آکادمی</span></Link>
+              <Link href="/admin/academy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath === "/admin/academy" ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="grid" /></span><span>نمای کلی آکادمی</span></Link>
+              <Link href="/admin/academy/page" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.endsWith("/page") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="file" /></span><span>محتوای صفحه آکادمی</span></Link>
+              <Link href="/admin/academy/courses" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.startsWith("/admin/academy/courses") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="book" /></span><span>مدیریت دوره‌ها</span></Link>
+              <Link href="/admin/academy/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="users" /></span><span>دسته‌بندی و اساتید</span></Link>
+              <Link href="/admin/academy/footer" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.startsWith("/admin/academy/footer") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="layout" /></span><span>فوتر آکادمی</span></Link>
             </div>}
-            <button type="button" aria-expanded={blogOpen} onClick={() => setBlogOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/blog") ? "is-active" : ""}`}>
+            <button type="button" aria-expanded={blogOpen} onClick={() => setBlogOpen(v => !v)} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/blog") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="book" /></span><span>وبلاگ و مقالات</span><span className={`radman-admin-chevron ${blogOpen ? "is-open" : ""}`}>⌄</span>
             </button>
             {blogOpen && <div className="radman-admin-subnav">
               <Link href="/admin/blog" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname === "/admin/blog" ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="book" /></span><span>فهرست مقاله‌ها</span></Link>
-              <Link href="/admin/blog/new" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/new") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="plus" /></span><span>ایجاد مقاله</span></Link>
-              <Link href="/admin/blog/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="tag" /></span><span>دسته‌بندی و تگ‌ها</span></Link>
-              <Link href="/admin/blog/trash" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.endsWith("/trash") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="trash" /></span><span>زباله‌دان</span></Link>
+              <Link href="/admin/blog/new" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.endsWith("/new") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="plus" /></span><span>ایجاد مقاله</span></Link>
+              <Link href="/admin/blog/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="tag" /></span><span>دسته‌بندی و تگ‌ها</span></Link>
+              <Link href="/admin/blog/trash" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.endsWith("/trash") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="trash" /></span><span>زباله‌دان</span></Link>
               <Link href="/admin/blog/footer" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.startsWith("/admin/blog/footer") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="layout" /></span><span>فوتر مجله</span></Link>
             </div>}
 
