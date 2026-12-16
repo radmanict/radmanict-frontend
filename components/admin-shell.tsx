@@ -142,7 +142,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="grid" /></span><span>محتوای وب‌سایت</span><span className={`radman-admin-chevron ${contentOpen ? "is-open" : ""}`}>⌄</span>
             </button>
             {contentOpen && <div className="radman-admin-subnav">{contentSections.map(item =>
-              <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname === item.href ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name={item.href.includes("trash") ? "trash" : item.href.includes("homepage") ? "layers" : item.href.includes("menu") ? "grid" : item.href.includes("footer") ? "layout" : "file"} /></span><span>{item.label}</span></Link>
+              <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.replace(/\\/+$/, "") === item.href || pathname.replace(/\\/+$/, "").startsWith(`${item.href}/`) ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name={item.href.includes("trash") ? "trash" : item.href.includes("homepage") ? "layers" : item.href.includes("menu") ? "grid" : item.href.includes("footer") ? "layout" : "file"} /></span><span>{item.label}</span></Link>
             )}</div>}
 
             <button type="button" aria-expanded={pagesOpen} onClick={() => setPagesOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions") ? "is-active" : ""}`}>
