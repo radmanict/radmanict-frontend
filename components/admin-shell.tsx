@@ -30,7 +30,7 @@ function AdminMenuIcon({ name }: { name: AdminIconName }) {
 }
 
 function normalizeAdminPath(path: string) {
-  return path.replace(/\\/+$/, "") || "/";
+  return path.replace(/\/+$/, "") || "/";
 }
 
 function isAdminPathActive(pathname: string, href: string) {
