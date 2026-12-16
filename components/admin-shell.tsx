@@ -29,6 +29,15 @@ function AdminMenuIcon({ name }: { name: AdminIconName }) {
   return <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={paths[name]} /></svg>;
 }
 
+function normalizeAdminPath(path: string) {
+  return path.replace(/\\/+$/, "") || "/";
+}
+
+function isAdminPathActive(pathname: string, href: string) {
+  const current = normalizeAdminPath(pathname);
+  const target = normalizeAdminPath(href);
+  return current === target || current.startsWith(`${target}/`);
+}
 const AdminUserContext = createContext<AdminUser | null>(null);
 export const useAdminUser = () => useContext(AdminUserContext);
 
@@ -59,6 +68,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
+    if (pathname.startsWith("/admin/content") || pathname.startsWith("/admin/homepage-sections")) setContentOpen(true);
+    if (pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions")) setPagesOpen(true);
     if (pathname.startsWith("/admin/academy")) setAcademyOpen(true);
     if (pathname.startsWith("/admin/blog")) setBlogOpen(true);
   }, [pathname]);
@@ -141,10 +152,10 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
             <button type="button" aria-expanded={contentOpen} onClick={() => setContentOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/content") || pathname.startsWith("/admin/homepage-sections") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="grid" /></span><span>محتوای وب‌سایت</span><span className={`radman-admin-chevron ${contentOpen ? "is-open" : ""}`}>⌄</span>
             </button>
-            {contentOpen && <div className="radman-admin-subnav">{contentSections.map(item =>
-              <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname.replace(/\/+$/, "") === item.href || pathname.replace(/\/+$/, "").startsWith(`${item.href}/`) ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name={item.href.includes("trash") ? "trash" : item.href.includes("homepage") ? "layers" : item.href.includes("menu") ? "grid" : item.href.includes("footer") ? "layout" : "file"} /></span><span>{item.label}</span></Link>
-            )}</div>}
-
+            {contentOpen && <div className="radman-admin-subnav">{contentSections.map(item => {
+              const active = isAdminPathActive(pathname, item.href);
+              return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} aria-current={active ? "page" : undefined} className={`radman-admin-subnav-link ${active ? "is-active" : ""}`} style={active ? { color:"#ffffff", background:"linear-gradient(100deg,rgba(17,169,177,.72) 0%,rgba(12,126,151,.62) 100%)", border:"1px solid rgba(145,245,238,.62)", boxShadow:"inset 0 1px 0 rgba(255,255,255,.18), inset -4px 0 0 #8af3ec, 0 6px 18px rgba(0,12,25,.28)", fontWeight:850 } : undefined}><span className="radman-admin-subnav-icon"><AdminMenuIcon name={item.href.includes("trash") ? "trash" : item.href.includes("homepage") ? "layers" : item.href.includes("menu") ? "grid" : item.href.includes("footer") ? "layout" : "file"} /></span><span>{item.label}</span></Link>;
+            })}</div>}
             <button type="button" aria-expanded={pagesOpen} onClick={() => setPagesOpen(v => !v)} className={`radman-admin-nav-link ${pathname.startsWith("/admin/services") || pathname.startsWith("/admin/solutions") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="layout" /></span><span>صفحات و خدمات</span><span className={`radman-admin-chevron ${pagesOpen ? "is-open" : ""}`}>⌄</span>
             </button>
