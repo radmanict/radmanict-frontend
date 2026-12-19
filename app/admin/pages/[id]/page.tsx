@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { createAdminPage, getAdminPage, updateAdminPage, uploadCmsMedia, type CmsPage, type CmsPageBlock, type CmsPageBlockType, type CmsPageItem } from "@/lib/admin-api";
+import { cmsPreviewPath, createCmsBlock, moveCmsBlock, normalizeCmsSlug, validateCmsPageForPreview } from "@/lib/cms-page-studio";
 
 const modules: {type:CmsPageBlockType;title:string;description:string;icon:string}[] = [
  {type:"hero",title:"هدر / هیرو",description:"عنوان شاخص، تصویر زمینه و دکمه اصلی",icon:"✧"},
@@ -93,27 +94,30 @@ function ItemListEditor({type,items,onChange}:{type:CmsPageBlockType;items:CmsPa
 
 export default function CmsPageEditor(){
  const {id}=useParams<{id:string}>(),router=useRouter(),isNew=id==="new";
- const [page,setPage]=useState<Partial<CmsPage>>(emptyPage),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[moduleSearch,setModuleSearch]=useState(""),[dragIndex,setDragIndex]=useState<number|null>(null),[draggingModule,setDraggingModule]=useState<CmsPageBlockType|null>(null),[selectedBlockId,setSelectedBlockId]=useState<string>(""),[settingsOpen,setSettingsOpen]=useState(false);
+ const [page,setPage]=useState<Partial<CmsPage>>(emptyPage),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[moduleSearch,setModuleSearch]=useState(""),[dragIndex,setDragIndex]=useState<number|null>(null),[draggingModule,setDraggingModule]=useState<CmsPageBlockType|null>(null),[selectedBlockId,setSelectedBlockId]=useState<string>(""),[settingsOpen,setSettingsOpen]=useState(true);
  useEffect(()=>{if(isNew)return;getAdminPage(id).then(r=>{const loaded={...r.data,blocks:r.data.blocks||[]};setPage(loaded);setSelectedBlockId(loaded.blocks[0]?.id||"");}).catch(e=>setError(e instanceof Error?e.message:"دریافت صفحه انجام نشد.")).finally(()=>setLoading(false));},[id,isNew]);
  const blocks=page.blocks||[];
  const foundSelectedIndex=blocks.findIndex(block=>block.id===selectedBlockId);
  const selectedBlockIndex=foundSelectedIndex>=0?foundSelectedIndex:0;
  const selectedBlock=blocks[selectedBlockIndex]||null;
  const patchPage=(patch:Partial<CmsPage>)=>setPage(v=>({...v,...patch}));
- function addBlock(type:CmsPageBlockType,index?:number){const module=modules.find(x=>x.type===type)!;const data:CmsPageBlock["data"]={title:module.title,body:"",items:[]};if(type==="spacer")data.height="64";const block:CmsPageBlock={id:uid(),type,enabled:true,data};setSelectedBlockId(block.id);setPage(v=>{const next=[...(v.blocks||[])];next.splice(index===undefined?next.length:index,0,block);return {...v,blocks:next};});}
+ function addBlock(type:CmsPageBlockType,index?:number){const module=modules.find(x=>x.type===type)!;const block=createCmsBlock(type,module.title);setSelectedBlockId(block.id);setPage(v=>{const next=[...(v.blocks||[])];next.splice(index===undefined?next.length:index,0,block);return {...v,blocks:next};});}
  function patchBlock(index:number,patch:Partial<CmsPageBlock>){setPage(v=>({...v,blocks:(v.blocks||[]).map((b,i)=>i===index?{...b,...patch,data:{...b.data,...(patch.data||{})}}:b)}));}
- function reorder(from:number,to:number){if(from===to)return;setPage(v=>{const next=[...(v.blocks||[])];const [moved]=next.splice(from,1);next.splice(to,0,moved);return {...v,blocks:next};});}
+ function reorder(from:number,to:number){setPage(v=>({...v,blocks:moveCmsBlock(v.blocks||[],from,to)}));}
  async function openPreview(){
-  if(!page.slug){setError("ابتدا شناسه URL صفحه را تعیین کنید.");return;}
+  const validation=validateCmsPageForPreview(page);
+  if(validation){setError(validation);setSettingsOpen(true);return;}
   const tab=window.open("about:blank","_blank");
   if(!tab){setError("مرورگر اجازه بازشدن تب جدید را نداد؛ پنجره‌های بازشو را فعال کنید.");return;}
   setSaving(true);setError("");setNotice("");
+  tab.document.title="در حال آماده‌سازی پیش‌نمایش رادمان";
+  tab.document.body.innerHTML="<main style=\"font-family:Tahoma,sans-serif;direction:rtl;padding:48px;color:#203247\">در حال ذخیره و آماده‌سازی پیش‌نمایش صفحه…</main>";
   try{
    const payload={...page,site:(page.site||"main") as CmsPage["site"],blocks};
    const result=isNew?await createAdminPage(payload as CmsPage):await updateAdminPage(id,payload);
    setPage(result.data);
-   const path=(result.data.site==="blog"?"/blog/preview/":result.data.site==="academy"?"/academy/preview/":"/preview/")+result.data.slug;
-   tab.location.href=path;
+   const path=cmsPreviewPath(result.data.site,result.data.slug);
+   tab.location.replace(new URL(path,window.location.origin).toString());
    if(isNew)router.replace("/admin/pages/"+result.data.slug);
   }catch(e){tab.close();setError(e instanceof Error?e.message:"ذخیره پیش‌نمایش انجام نشد.");}
   finally{setSaving(false);}
@@ -124,26 +128,26 @@ export default function CmsPageEditor(){
  return <form dir="rtl" onSubmit={save} className="cms-page-studio mx-auto w-full max-w-none space-y-4 pb-10">
   <header className="cms-studio-toolbar sticky top-0 z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-5 py-4 shadow-sm backdrop-blur-xl">
    <div className="flex items-center gap-3"><Link href="/admin/pages" className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[.04] text-slate-300 transition hover:border-cyan-300/30 hover:text-white" title="بازگشت">←</Link><div><p dir="ltr" className="text-[9px] font-bold tracking-[.24em] text-cyan-300">RADMAN PAGE STUDIO</p><h1 className="mt-1 text-sm font-black text-white">{isNew?"طراحی صفحه جدید":"ویرایشگر بصری صفحه"}</h1></div><span className="hidden rounded-full border border-white/10 bg-white/[.04] px-3 py-1 text-[10px] text-slate-400 sm:inline">{blocks.length} سکشن</span></div>
-   <div className="flex items-center gap-2"><button type="button" onClick={()=>setSettingsOpen(v=>!v)} className={"rounded-xl border px-3 py-2.5 text-[11px] font-bold transition "+(settingsOpen?"border-cyan-300/40 bg-cyan-300/10 text-cyan-100":"border-white/10 text-slate-300 hover:bg-white/[.06]")}>تنظیمات صفحه</button><button type="button" onClick={()=>void openPreview()} disabled={saving} className="rounded-xl border border-white/15 bg-white/[.05] px-3 py-2.5 text-[11px] font-bold text-slate-200 transition hover:bg-white/10">↗ پیش‌نمایش</button><button type="submit" disabled={saving} className="rounded-xl bg-gradient-to-l from-[#00a99d] to-[#4055df] px-5 py-2.5 text-[11px] font-extrabold text-white shadow-lg shadow-cyan-950/30 disabled:opacity-50">{saving?"در حال ذخیره…":"ذخیره تغییرات"}</button></div>
+   <div className="flex items-center gap-2"><button type="button" onClick={()=>setSettingsOpen(v=>!v)} className={"rounded-xl border px-3 py-2.5 text-[11px] font-bold transition "+(settingsOpen?"border-cyan-300/40 bg-cyan-300/10 text-cyan-100":"border-white/10 text-slate-300 hover:bg-white/[.06]")}>تنظیمات صفحه</button><button type="button" onClick={()=>void openPreview()} disabled={saving} className="cms-action-secondary rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-[11px] font-extrabold text-slate-700 transition hover:border-cyan-300 hover:bg-cyan-50">↗ ذخیره و نمایش زنده</button><button type="submit" disabled={saving} className="cms-action-primary rounded-xl bg-gradient-to-l from-[#00a99d] to-[#4055df] px-5 py-2.5 text-[11px] font-extrabold text-white shadow-lg shadow-cyan-950/30 disabled:opacity-50">{saving?"در حال ذخیره…":"ذخیره تغییرات"}</button></div>
   </header>
   {error&&<div role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/[.08] p-4 text-xs text-rose-200">{error}</div>}{notice&&<div role="status" className="rounded-xl border border-emerald-400/20 bg-emerald-400/[.08] p-4 text-xs text-emerald-200">{notice}</div>}
   {settingsOpen&&<section className="grid gap-3 rounded-2xl border border-white/10 bg-[#101d2d] p-5 shadow-xl sm:grid-cols-2 lg:grid-cols-4">
    <Field label="عنوان فارسی صفحه" value={String(page.title||"")} onChange={v=>patchPage({title:v})}/><Field label="عنوان انگلیسی" dir="ltr" value={String(page.title_en||"")} onChange={v=>patchPage({title_en:v})}/>
    <label className="block text-[11px] font-semibold text-slate-400">محل انتشار<select value={page.site||"main"} onChange={e=>patchPage({site:e.target.value as CmsPage["site"]})} className={field}><option value="main">وب‌سایت اصلی</option><option value="blog">مجله رادمان</option><option value="academy">آکادمی رادمان</option></select></label>
-   <Field label="شناسه URL" dir="ltr" value={String(page.slug||"")} onChange={v=>patchPage({slug:v.toLowerCase().replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-")})} placeholder="about-us"/>
+   <Field label="شناسه URL" dir="ltr" value={String(page.slug||"")} onChange={v=>patchPage({slug:normalizeCmsSlug(v)})} placeholder="about-us"/>
    <label className="block text-[11px] font-semibold text-slate-400">وضعیت انتشار<select value={page.status||"draft"} onChange={e=>patchPage({status:e.target.value as CmsPage["status"]})} className={field}><option value="draft">پیش‌نویس</option><option value="published">منتشرشده</option></select></label>
    <div className="sm:col-span-2"><Field label="خلاصه فارسی" value={String(page.excerpt||"")} onChange={v=>patchPage({excerpt:v})} multiline/></div><div className="sm:col-span-2"><Field label="خلاصه انگلیسی" dir="ltr" value={String(page.excerpt_en||"")} onChange={v=>patchPage({excerpt_en:v})} multiline/></div>
    <Field label="SEO Title" dir="ltr" value={String(page.seo_title||"")} onChange={v=>patchPage({seo_title:v})}/><Field label="SEO Description" dir="ltr" value={String(page.seo_description||"")} onChange={v=>patchPage({seo_description:v})}/>
   </section>}
-  <div className="cms-studio-layout grid items-start gap-5 xl:grid-cols-[minmax(270px,310px)_minmax(0,1fr)_minmax(310px,360px)]">
-   <section className="cms-studio-canvas min-w-0 space-y-4 xl:col-start-2">
+  <div className="cms-studio-layout grid items-start gap-5">
+   <section className="cms-studio-canvas min-w-0 space-y-4">
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#101d2d] shadow-xl">
      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-[#132338] px-5 py-4">
       <div><p dir="ltr" className="text-[9px] font-bold tracking-[.2em] text-cyan-300">PAGE STRUCTURE</p><h2 className="mt-1 text-sm font-extrabold text-white">ساختار و چیدمان صفحه</h2><p className="mt-1 text-[10px] text-slate-400">هر سکشن را انتخاب کنید تا تنظیمات آن در پنل کناری باز شود.</p></div>
       <span className="rounded-xl border border-cyan-300/20 bg-cyan-300/10 px-3 py-2 text-[10px] font-bold text-cyan-100">{blocks.length} سکشن</span>
      </div>
-     <div className="space-y-2 p-4">
-      {blocks.length===0?<div className="rounded-xl border border-dashed border-cyan-200/20 bg-cyan-200/[.025] px-5 py-14 text-center"><div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-cyan-300/10 text-2xl text-cyan-200">＋</div><h3 className="mt-4 text-sm font-extrabold text-white">صفحه هنوز خالی است</h3><p className="mt-2 text-xs text-slate-400">از کتابخانه المان‌ها یک سکشن انتخاب کنید تا طراحی را شروع کنید.</p></div>:blocks.map((block,index)=><div key={block.id} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(draggingModule)addBlock(draggingModule,index);else if(dragIndex!==null)reorder(dragIndex,index);setDragIndex(null);setDraggingModule(null);}} className={"group flex items-center gap-3 rounded-xl border p-3 transition "+(selectedBlockId===block.id?"border-cyan-300/50 bg-cyan-300/[.08] shadow-lg shadow-cyan-950/10":"border-white/[.07] bg-[#0b1928] hover:border-white/20")}>
+     <div role="list" aria-label="ترتیب سکشن‌های صفحه" className="space-y-2 p-4">
+      {blocks.length===0?<div className="rounded-xl border border-dashed border-cyan-200/20 bg-cyan-200/[.025] px-5 py-14 text-center"><div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-cyan-300/10 text-2xl text-cyan-200">＋</div><h3 className="mt-4 text-sm font-extrabold text-white">صفحه هنوز خالی است</h3><p className="mt-2 text-xs text-slate-400">از کتابخانه المان‌ها یک سکشن انتخاب کنید تا طراحی را شروع کنید.</p></div>:blocks.map((block,index)=><div role="listitem" key={block.id} onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(draggingModule)addBlock(draggingModule,index);else if(dragIndex!==null)reorder(dragIndex,index);setDragIndex(null);setDraggingModule(null);}} className={"group flex items-center gap-3 rounded-xl border p-3 transition "+(selectedBlockId===block.id?"border-cyan-300/50 bg-cyan-300/[.08] shadow-lg shadow-cyan-950/10":"border-white/[.07] bg-[#0b1928] hover:border-white/20")}>
        <button type="button" draggable onDragStart={()=>{setDragIndex(index);setDraggingModule(null);}} onDragEnd={()=>setDragIndex(null)} onClick={()=>setSelectedBlockId(block.id)} className="flex min-w-0 flex-1 items-center gap-3 text-right">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-cyan-300/15 to-blue-400/10 text-base text-cyan-200">{modules.find(m=>m.type===block.type)?.icon||"▧"}</span>
         <span className="min-w-0"><strong className="block truncate text-xs text-white">{labels[block.type]}</strong><small className="mt-1 block truncate text-[10px] text-slate-400">{String(block.data.title||"بدون عنوان")}</small></span>
@@ -156,9 +160,9 @@ export default function CmsPageEditor(){
       </div>)}
      </div>
     </div>
-    <div className="rounded-2xl border border-white/10 bg-[#101d2d] p-4"><h3 className="text-xs font-extrabold text-white">راهنمای کار با صفحه‌ساز</h3><div className="mt-3 grid gap-3 text-[10px] leading-6 text-slate-400 sm:grid-cols-3"><p><b className="text-cyan-200">۱. افزودن:</b> از ستون کتابخانه، المان موردنظر را انتخاب کنید.</p><p><b className="text-cyan-200">۲. ویرایش:</b> سکشن را در این فهرست انتخاب کنید و فیلدهای آن را در پنل تنظیمات تغییر دهید.</p><p><b className="text-cyan-200">۳. مشاهده:</b> دکمه پیش‌نمایش، صفحه را در یک تب مستقل باز می‌کند.</p></div></div>
+    
    </section>
-   <aside className="cms-studio-properties sticky top-[112px] h-fit max-h-[calc(100vh-128px)] xl:col-start-3 space-y-4 overflow-y-auto rounded-2xl border p-5 shadow-sm">
+   <aside className="cms-studio-properties sticky top-[112px] h-fit max-h-[calc(100vh-128px)] space-y-4 overflow-y-auto rounded-2xl border p-5 shadow-sm">
     <div><p dir="ltr" className="text-[9px] font-bold tracking-[.2em] text-cyan-300">PROPERTIES</p><h2 className="mt-1 text-sm font-extrabold text-white">تنظیمات المان</h2><p className="mt-1 text-[10px] leading-5 text-slate-500">{selectedBlock?labels[selectedBlock.type]+" · ویرایش محتوای انتخاب‌شده":"برای شروع یک سکشن انتخاب کنید."}</p></div>
     {!selectedBlock?<div className="rounded-xl border border-dashed border-white/10 p-5 text-center text-xs text-slate-500">از کتابخانه، یک المان اضافه کنید.</div>:<>
      <div className="flex items-center justify-between rounded-xl bg-cyan-300/[.07] p-3"><span className="text-[10px] font-bold text-cyan-100">{labels[selectedBlock.type]}</span><span className="text-[9px] text-slate-500">#{selectedBlockIndex+1}</span></div>
@@ -177,10 +181,10 @@ export default function CmsPageEditor(){
      <label className="flex items-center justify-between rounded-xl border border-white/10 px-3 py-3 text-[11px] text-slate-300"><span>نمایش سکشن در سایت</span><input type="checkbox" checked={selectedBlock.enabled} onChange={e=>patchBlock(selectedBlockIndex,{enabled:e.target.checked})} className="h-4 w-4 accent-cyan-400"/></label>
     </>}
    </aside>
-   <aside className="cms-studio-library sticky top-[112px] h-fit max-h-[calc(100vh-128px)] space-y-4 overflow-y-auto xl:col-start-1 rounded-2xl border p-5 shadow-sm">
+   <aside className="cms-studio-library sticky top-[112px] h-fit max-h-[calc(100vh-128px)] space-y-4 overflow-y-auto rounded-2xl border p-5 shadow-sm">
     <div><p dir="ltr" className="text-[9px] font-bold tracking-[.2em] text-cyan-300">ELEMENTS</p><h2 className="mt-1 text-sm font-extrabold text-white">کتابخانه المان‌ها</h2><p className="mt-1 text-[10px] leading-5 text-slate-500">برای افزودن به صفحه کلیک کنید یا روی بوم بکشید.</p></div>
     <input value={moduleSearch} onChange={e=>setModuleSearch(e.target.value)} placeholder="جست‌وجوی المان…" className="w-full rounded-xl border border-white/10 bg-[#091625] px-3 py-2.5 text-xs text-white outline-none placeholder:text-slate-600 focus:border-cyan-300/50"/>
-    <div className="grid grid-cols-2 gap-2">{moduleGroups.map(m=><button type="button" key={m.type} draggable onDragStart={e=>{setDraggingModule(m.type);setDragIndex(null);e.dataTransfer.effectAllowed="copy";}} onDragEnd={()=>setDraggingModule(null)} onClick={()=>addBlock(m.type)} className="group rounded-xl border border-white/[.07] bg-white/[.025] p-3 text-center transition hover:-translate-y-0.5 hover:border-cyan-300/35 hover:bg-cyan-300/[.07]"><span className="mx-auto grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-300/15 to-blue-400/10 text-lg text-cyan-200">{m.icon}</span><strong className="mt-2 block text-[10px] text-slate-200 group-hover:text-white">{m.title}</strong></button>)}</div>
+    <div className="grid grid-cols-2 gap-2">{moduleGroups.map(m=><button type="button" key={m.type} draggable onDragStart={e=>{setDraggingModule(m.type);setDragIndex(null);e.dataTransfer.effectAllowed="copy";}} onDragEnd={()=>setDraggingModule(null)} onClick={()=>addBlock(m.type)} aria-label={"افزودن المان "+m.title} className="group rounded-xl border border-white/[.07] bg-white/[.025] p-3 text-center transition hover:-translate-y-0.5 hover:border-cyan-300/35 hover:bg-cyan-300/[.07]"><span className="mx-auto grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-300/15 to-blue-400/10 text-lg text-cyan-200">{m.icon}</span><strong className="mt-2 block text-[10px] text-slate-200 group-hover:text-white">{m.title}</strong></button>)}</div>
     <div className="rounded-xl border border-dashed border-cyan-300/20 p-3 text-center text-[9px] leading-5 text-slate-500">می‌توانید المان‌ها را با Drag & Drop به ترتیب دلخواه اضافه کنید.</div>
    </aside>
   </div>
