@@ -6,7 +6,20 @@ export type AdminUser = {
   last_login_at: string | null;
 };
 
-const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+const API_URL = (() => {
+  const configured = new URL(process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000");
+  if (typeof window !== "undefined") {
+    const loopbackHosts = new Set(["localhost", "127.0.0.1"]);
+    const browserHost = window.location.hostname;
+    // Cookies used by Sanctum are host-scoped. Keep the frontend and local API
+    // on the same loopback hostname even when one side uses localhost and the
+    // other uses 127.0.0.1.
+    if (loopbackHosts.has(browserHost) && loopbackHosts.has(configured.hostname)) {
+      configured.hostname = browserHost;
+    }
+  }
+  return configured.origin.replace(/\/$/, "");
+})();
 
 function readCookie(name: string) {
   if (typeof document === "undefined") return "";
