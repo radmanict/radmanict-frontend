@@ -4378,3 +4378,147 @@ html[data-theme="light"] .radman-footer-contact-link{border-color:rgba(167,123,3
   .radman-service-visual::before { animation:none; }
   .radman-service-visual-panel { transition:none;transform:none; }
 }
+
+
+/* Service detail pages — two deliberately distinct visual identities */
+.radman-service-page {
+  --service-ink: #eaf3fb;
+  --service-muted: #9eafc2;
+  --service-surface: rgba(17, 39, 59, .82);
+  --service-surface-soft: rgba(255,255,255,.035);
+  --service-line: rgba(190,220,245,.13);
+  --service-accent: #50d9d0;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(35,91,157,.20), transparent 34%),
+    radial-gradient(ellipse at 88% 30%, rgba(0,169,157,.11), transparent 30%),
+    linear-gradient(145deg,#071522 0%,#0a1c2d 48%,#101c35 100%);
+  color: var(--service-ink);
+  transition: background .55s ease,color .35s ease;
+}
+.radman-service-page .radman-service-hero {
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(0,212,255,.13),transparent 38%),
+    radial-gradient(ellipse at 12% 85%,rgba(64,85,223,.18),transparent 40%),
+    linear-gradient(125deg,#0b2032 0%,#102b42 52%,#171e3c 100%);
+}
+.radman-service-page .radman-service-card,
+.radman-service-page .radman-service-row,
+.radman-service-page .radman-service-output {
+  color:var(--service-ink);
+  border-color:var(--service-line);
+  background:linear-gradient(145deg,rgba(26,53,76,.88),rgba(12,31,49,.92));
+  box-shadow:0 12px 34px rgba(0,0,0,.13),inset 0 1px 0 rgba(255,255,255,.035);
+}
+.radman-service-page .radman-service-card:hover,
+.radman-service-page .radman-service-row:hover,
+.radman-service-page .radman-service-output:hover {
+  border-color:rgba(80,217,208,.42);
+  box-shadow:0 22px 48px rgba(0,0,0,.24),0 0 28px rgba(0,169,157,.08);
+}
+.radman-service-page .radman-service-visual-panel {
+  background:linear-gradient(145deg,rgba(24,54,78,.96),rgba(8,25,42,.96));
+  border-color:rgba(104,218,230,.22);
+  box-shadow:0 30px 90px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08);
+}
+.radman-service-page .radman-service-row,
+.radman-service-page .radman-service-output { transition:transform .35s ease,border-color .35s ease,background .35s ease,box-shadow .35s ease; }
+.radman-service-page > section:nth-of-type(2),
+.radman-service-page > section:nth-of-type(5),
+.radman-service-page > section:nth-of-type(7) { background:rgba(5,19,32,.48); }
+.radman-service-page > section:nth-of-type(3),
+.radman-service-page > section:nth-of-type(6) { background:linear-gradient(115deg,rgba(13,31,48,.82),rgba(7,22,36,.88)); }
+
+html[data-theme="light"] .radman-service-page {
+  --service-ink:#172b43;
+  --service-muted:#60748a;
+  --service-surface:rgba(255,255,255,.88);
+  --service-surface-soft:rgba(255,255,255,.72);
+  --service-line:rgba(40,78,112,.14);
+  --service-accent:#087f91;
+  background:
+    radial-gradient(ellipse at 8% 7%,rgba(64,85,223,.075),transparent 34%),
+    radial-gradient(ellipse at 92% 23%,rgba(0,169,157,.09),transparent 32%),
+    linear-gradient(145deg,#f7f9fc 0%,#edf4f8 48%,#f8f6f0 100%);
+  color:var(--service-ink);
+}
+html[data-theme="light"] .radman-service-page .radman-service-hero {
+  background:
+    radial-gradient(ellipse at 82% 15%,rgba(0,169,157,.13),transparent 38%),
+    radial-gradient(ellipse at 10% 88%,rgba(64,85,223,.10),transparent 42%),
+    linear-gradient(125deg,#f9fcff 0%,#eaf4f8 52%,#f1f0fa 100%);
+  border-color:rgba(35,73,108,.12);
+}
+html[data-theme="light"] .radman-service-page .radman-service-hero .text-white,
+html[data-theme="light"] .radman-service-page .radman-service-hero h1 { color:#142b45 !important; }
+html[data-theme="light"] .radman-service-page .radman-service-hero .text-slate-300,
+html[data-theme="light"] .radman-service-page .radman-service-hero .text-white\/60 { color:#536b82 !important; }
+html[data-theme="light"] .radman-service-page .radman-service-hero .text-white\/40,
+html[data-theme="light"] .radman-service-page .radman-service-hero .text-white\/30 { color:#71869a !important; }
+html[data-theme="light"] .radman-service-page .radman-service-card,
+html[data-theme="light"] .radman-service-page .radman-service-row,
+html[data-theme="light"] .radman-service-page .radman-service-output {
+  color:#20364e;
+  border-color:rgba(42,79,111,.14);
+  background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(241,247,250,.94));
+  box-shadow:0 12px 34px rgba(31,65,91,.065),inset 0 1px 0 rgba(255,255,255,.95);
+}
+html[data-theme="light"] .radman-service-page .radman-service-card:hover,
+html[data-theme="light"] .radman-service-page .radman-service-row:hover,
+html[data-theme="light"] .radman-service-page .radman-service-output:hover {
+  border-color:rgba(0,153,158,.38);
+  background:linear-gradient(145deg,#fff,#eaf7f6);
+  box-shadow:0 22px 46px rgba(31,65,91,.12),0 0 24px rgba(0,169,157,.07);
+}
+html[data-theme="light"] .radman-service-page .radman-service-visual-panel {
+  background:linear-gradient(145deg,#ffffff,#e9f3f8 62%,#edf0fa);
+  border-color:rgba(0,133,155,.22);
+  box-shadow:0 30px 80px rgba(31,65,91,.14),inset 0 1px 0 #fff;
+}
+html[data-theme="light"] .radman-service-page > section:nth-of-type(2),
+html[data-theme="light"] .radman-service-page > section:nth-of-type(5),
+html[data-theme="light"] .radman-service-page > section:nth-of-type(7) {
+  background:rgba(224,237,244,.58);
+  border-color:rgba(42,79,111,.11);
+}
+html[data-theme="light"] .radman-service-page > section:nth-of-type(3),
+html[data-theme="light"] .radman-service-page > section:nth-of-type(6) {
+  background:linear-gradient(115deg,rgba(237,245,249,.92),rgba(247,249,252,.96));
+  border-color:rgba(42,79,111,.11);
+}
+html[data-theme="light"] .radman-service-page h2,
+html[data-theme="light"] .radman-service-page h3,
+html[data-theme="light"] .radman-service-page h4 { color:#18324d; }
+html[data-theme="light"] .radman-service-page p.text-slate-300,
+html[data-theme="light"] .radman-service-page p.text-slate-400,
+html[data-theme="light"] .radman-service-page p.text-white\/70,
+html[data-theme="light"] .radman-service-page p.text-white\/65,
+html[data-theme="light"] .radman-service-page p.text-white\/55,
+html[data-theme="light"] .radman-service-page p.text-white\/50,
+html[data-theme="light"] .radman-service-page p.text-white\/45 { color:#5c7186 !important; }
+html[data-theme="light"] .radman-service-page .text-white\/15,
+html[data-theme="light"] .radman-service-page .text-cyan-100\/20 { color:rgba(22,76,103,.22) !important; }
+html[data-theme="light"] .radman-service-page .border-white\/\[\.08\],
+html[data-theme="light"] .radman-service-page .border-white\/\[\.07\],
+html[data-theme="light"] .radman-service-page .border-white\/10 { border-color:rgba(42,79,111,.14) !important; }
+html[data-theme="light"] .radman-service-page .bg-white\/\[\.025\],
+html[data-theme="light"] .radman-service-page .bg-white\/\[\.035\],
+html[data-theme="light"] .radman-service-page .bg-white\/\[\.04\] { background-color:rgba(255,255,255,.62) !important; }
+html[data-theme="light"] .radman-service-page .bg-\[\#0c1928\],
+html[data-theme="light"] .radman-service-page .bg-\[\#0c1a29\],
+html[data-theme="light"] .radman-service-page .bg-\[\#071a2a\]\/55 { background:#e9f1f6 !important; }
+html[data-theme="light"] .radman-service-page .text-white { color:#20364e !important; }
+html[data-theme="light"] .radman-service-page .text-slate-400 { color:#657b90 !important; }
+html[data-theme="light"] .radman-service-page .text-slate-300 { color:#536b82 !important; }
+html[data-theme="light"] .radman-service-page .text-white\/85,
+html[data-theme="light"] .radman-service-page .text-white\/75 { color:#29435c !important; }
+html[data-theme="light"] .radman-service-page .radman-service-hero .bg-\[\#0b1a2a\] { background:#e4eef4 !important; }
+html[data-theme="light"] .radman-service-page .radman-service-hero .border-white\/15 { border-color:rgba(42,79,111,.2) !important; }
+html[data-theme="light"] .radman-service-page details { background:rgba(255,255,255,.78); border-color:rgba(42,79,111,.14); }
+html[data-theme="light"] .radman-service-page details summary { color:#20364e; }
+html[data-theme="light"] .radman-service-page details > div { color:#60748a; }
+html[data-theme="light"] .radman-service-page .radman-service-visual-node { background:rgba(255,255,255,.8); border-color:rgba(0,130,155,.2); color:#29435c; }
+html[data-theme="light"] .radman-service-page .radman-service-visual-node span { color:#087f91; }
+html[data-theme="light"] .radman-service-page .radman-service-visual-panel p,
+html[data-theme="light"] .radman-service-page .radman-service-visual-panel span { color:#29435c; }
+html[data-theme="light"] .radman-service-page .radman-service-visual-panel .text-cyan-200,
+html[data-theme="light"] .radman-service-page .radman-service-visual-panel .text-cyan-300 { color:#087f91 !important; }
