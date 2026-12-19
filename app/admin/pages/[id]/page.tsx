@@ -121,7 +121,11 @@ export default function CmsPageEditor(){
    const locale=window.location.pathname.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\/admin\//)?.[1];
    try{localStorage.setItem("radman-cms-preview:"+result.data.slug,JSON.stringify({savedAt:Date.now(),site:result.data.site,page:result.data}));}catch{/* Preview can still load from the authenticated API if browser storage is unavailable. */}
    const path=cmsPreviewPath(result.data.site,result.data.slug,locale);
-   tab.location.replace(new URL(path,window.location.origin).toString());
+   const previewUrl=new URL(path,window.location.origin);
+   previewUrl.searchParams.set("preview",String(Date.now()));
+   tab.opener=null;
+   tab.location.href=previewUrl.toString();
+   tab.focus();
    if(isNew){const locale=window.location.pathname.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\/admin\//)?.[1];router.replace((locale?"/"+locale:"")+"/admin/pages/"+result.data.slug);}
   }catch(e){tab.close();setError(e instanceof Error?e.message:"ذخیره پیش‌نمایش انجام نشد.");}
   finally{setSaving(false);}
