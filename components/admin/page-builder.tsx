@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import RichTextEditor from "@/components/admin/rich-text-editor";
+import ItemChipEditor from "@/components/admin/item-chip-editor";
 
 export type PageSection = {
   id: string;
-  type: "text" | "list" | "stats" | "image" | "gallery" | "quote" | "cta";
+  type: "text" | "list" | "features" | "process" | "faq" | "stats" | "image" | "gallery" | "quote" | "cta";
   eyebrow?: string;
   title: string;
   body?: string;
@@ -19,7 +20,10 @@ export type PageSection = {
 
 const types: {value: PageSection["type"]; label: string; hint: string}[] = [
   {value:"text",label:"متن و توضیحات",hint:"بخش متنی با تیتر و پاراگراف"},
-  {value:"list",label:"فهرست ویژگی‌ها",hint:"موارد کلیدی و خدمات"},
+  {value:"list",label:"فهرست ساده",hint:"موارد کوتاه و نکات کلیدی"},
+  {value:"features",label:"شبکه ویژگی‌ها",hint:"مزیت‌ها و قابلیت‌های یک خدمت"},
+  {value:"process",label:"مراحل اجرا",hint:"گام‌های انجام و تحویل کار"},
+  {value:"faq",label:"پرسش‌های متداول",hint:"فهرست پرسش‌های پرتکرار"},
   {value:"stats",label:"آمار شاخص",hint:"یک عدد برجسته و عنوان"},
   {value:"image",label:"تصویر شاخص",hint:"تصویر با توضیح و متن جایگزین"},
   {value:"gallery",label:"گالری تصاویر",hint:"چند تصویر در یک بخش"},
@@ -61,10 +65,10 @@ export default function PageBuilder({ value, onChange }: { value: PageSection[];
             <label className="text-[10px] text-slate-400">عنوان بخش<input value={section.title||""} onChange={e=>patch(index,{title:e.target.value})} className={input}/></label>
           </div>
           {section.type==="stats" && <div className="grid grid-cols-2 gap-3"><label className="text-[10px] text-slate-400">عدد یا مقدار<input value={section.value||""} onChange={e=>patch(index,{value:e.target.value})} className={input}/></label><label className="text-[10px] text-slate-400">عنوان شاخص<input value={section.label||""} onChange={e=>patch(index,{label:e.target.value})} className={input}/></label></div>}
-          {section.type==="gallery" && <label className="block text-[10px] text-slate-400">آدرس تصاویر (هر URL در یک خط)<textarea rows={3} dir="ltr" value={(section.items||[]).join("\n")} onChange={e=>patch(index,{items:e.target.value.split("\n").map(x=>x.trim()).filter(Boolean)})} className={input}/></label>}
+          {section.type==="gallery" && <ItemChipEditor label="آدرس تصاویر گالری" dir="ltr" placeholder="آدرس کامل تصویر را وارد کنید" value={section.items||[]} onChange={items=>patch(index,{items})}/>}
           {section.type==="image" && <label className="block text-[10px] text-slate-400">آدرس تصویر (URL)<input dir="ltr" value={section.image||""} onChange={e=>patch(index,{image:e.target.value})} className={input} placeholder="https://..."/></label>}
           {["text","quote","image","cta"].includes(section.type) && <div className="block text-[10px] text-slate-300"><span className="mb-2 block font-semibold">متن و توضیحات</span><RichTextEditor value={section.body||""} onChange={body=>patch(index,{body})} minHeight={190} placeholder="متن این بخش را بنویسید…"/></div>}
-          {section.type==="list" && <label className="block text-[10px] text-slate-400">موارد فهرست (هر مورد یک خط)<textarea rows={4} value={(section.items||[]).join("\n")} onChange={e=>patch(index,{items:e.target.value.split("\n").filter(x=>x.trim())})} className={input}/></label>}
+          {["list","features","process","faq"].includes(section.type) && <ItemChipEditor label={section.type==="features"?"ویژگی‌ها و مزیت‌ها":section.type==="process"?"مراحل اجرا":section.type==="faq"?"پرسش‌ها":"موارد فهرست"} value={section.items||[]} onChange={items=>patch(index,{items})}/>}
           {section.type==="cta" && <div className="grid grid-cols-2 gap-3"><label className="text-[10px] text-slate-400">متن دکمه<input value={section.button_label||""} onChange={e=>patch(index,{button_label:e.target.value})} className={input}/></label><label className="text-[10px] text-slate-400">لینک دکمه<input dir="ltr" value={section.button_href||""} onChange={e=>patch(index,{button_href:e.target.value})} className={input}/></label></div>}
         </article>)}
       </div>
