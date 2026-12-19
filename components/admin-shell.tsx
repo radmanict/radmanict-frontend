@@ -73,6 +73,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
+    setCollapsedMenu(null);
     if (adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections")) setContentOpen(true);
     if (adminPath.startsWith("/admin/services") || adminPath.startsWith("/admin/solutions")) setPagesOpen(true);
     if (adminPath.startsWith("/admin/academy")) setAcademyOpen(true);
