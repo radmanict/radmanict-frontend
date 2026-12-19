@@ -77,7 +77,7 @@ test("all module buttons add their corresponding block and editor action buttons
   await expect(page.getByText("2 سکشن")).toBeVisible();
 
   await page.getByRole("button", { name: "تبلت" }).click();
-  await expect(page.getByRole("button", { name: "نمای تبلت" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "تبلت" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "موبایل" }).click();
   await expect(page.getByRole("button", { name: "موبایل" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "نمای دسکتاپ" }).click();
@@ -116,6 +116,6 @@ test("save persists edited page and preview opens the saved page in a new tab", 
   await page.getByRole("button", { name: "پیش‌نمایش در تب جدید" }).click();
   const preview = await popupPromise;
   await expect(preview).toHaveURL(/\/preview\/about-us\?preview=/);
-  await expect(preview.getByText("عنوان ذخیره‌شده برای آزمون")).toBeVisible();
+  await expect(preview.getByText("عنوان زنده برای پیش‌نمایش")).toBeVisible();
   expect(api.writes.length).toBeGreaterThanOrEqual(4);
 });
