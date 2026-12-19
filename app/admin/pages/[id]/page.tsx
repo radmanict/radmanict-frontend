@@ -46,6 +46,11 @@ function resolveAdminMediaUrl(value:string) {
   return parsed.toString();
  } catch { return value; }
 }
+function slugFromTitle(value:string):string {
+ const map:Record<string,string>={ "ا":"a","آ":"a","أ":"a","إ":"e","ب":"b","پ":"p","ت":"t","ث":"s","ج":"j","چ":"ch","ح":"h","خ":"kh","د":"d","ذ":"z","ر":"r","ز":"z","ژ":"zh","س":"s","ش":"sh","ص":"s","ض":"z","ط":"t","ظ":"z","ع":"a","غ":"gh","ف":"f","ق":"q","ک":"k","ك":"k","گ":"g","ل":"l","م":"m","ن":"n","و":"v","ه":"h","ۀ":"h","ة":"h","ی":"y","ي":"y","ئ":"y","ؤ":"v","ء":"" };
+ const latin=Array.from(value.trim().toLowerCase()).map(char=>map[char]??char).join("");
+ return normalizeCmsSlug(latin);
+}
 const emptyPage:Partial<CmsPage>={slug:"",site:"main",title:"",title_en:"",excerpt:"",excerpt_en:"",status:"draft",blocks:[],seo_title:"",seo_description:""};
 function Field({label,value,onChange,dir="rtl",multiline=false,placeholder=""}:{label:string;value:string;onChange:(v:string)=>void;dir?:"rtl"|"ltr";multiline?:boolean;placeholder?:string}){
  return <label className="block text-[11px] font-semibold text-slate-400">{label}{multiline?<textarea rows={5} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field+" resize-y"} />:<input dir={dir} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field}/>}</label>;
@@ -107,7 +112,7 @@ function ItemListEditor({type,items,onChange}:{type:CmsPageBlockType;items:CmsPa
 
 export default function CmsPageEditor(){
  const {id}=useParams<{id:string}>(),router=useRouter(),isNew=id==="new";
- const [page,setPage]=useState<Partial<CmsPage>>(emptyPage),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[moduleSearch,setModuleSearch]=useState(""),[selectedBlockId,setSelectedBlockId]=useState<string>(""),[settingsOpen,setSettingsOpen]=useState(false),[panelTab,setPanelTab]=useState<"elements"|"content"|"style">("elements"),[viewport,setViewport]=useState<"desktop"|"tablet"|"mobile">("desktop");
+ const [page,setPage]=useState<Partial<CmsPage>>(emptyPage),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[moduleSearch,setModuleSearch]=useState(""),[selectedBlockId,setSelectedBlockId]=useState<string>(""),[settingsOpen,setSettingsOpen]=useState(isNew),[panelTab,setPanelTab]=useState<"elements"|"content"|"style">("elements"),[viewport,setViewport]=useState<"desktop"|"tablet"|"mobile">("desktop");
  useEffect(()=>{if(isNew)return;getAdminPage(id).then(r=>{const loaded={...r.data,blocks:r.data.blocks||[]};setPage(loaded);setSelectedBlockId(loaded.blocks[0]?.id||"");if(loaded.blocks[0])setPanelTab("content");}).catch(e=>setError(e instanceof Error?e.message:"دریافت صفحه انجام نشد.")).finally(()=>setLoading(false));},[id,isNew]);
  const blocks=page.blocks||[];
  const foundSelectedIndex=blocks.findIndex(block=>block.id===selectedBlockId);
@@ -143,7 +148,7 @@ export default function CmsPageEditor(){
   }catch(e){tab.close();setError(e instanceof Error?e.message:"ذخیره پیش‌نمایش انجام نشد.");}
   finally{setSaving(false);}
  }
- async function saveChanges(){if(saving)return;setSaving(true);setError("");setNotice("");try{const payload={...page,site:(page.site||"main") as CmsPage["site"],blocks};const result=isNew?await createAdminPage(payload as CmsPage):await updateAdminPage(id,payload);setPage(result.data);setNotice("تغییرات با موفقیت در سرور ذخیره شد.");if(isNew){const locale=window.location.pathname.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\/admin\//)?.[1];router.replace((locale?"/"+locale:"")+"/admin/pages/"+result.data.slug);}}catch(e){setError(e instanceof Error?e.message:"ذخیره صفحه انجام نشد.");}finally{setSaving(false);}}
+ async function saveChanges(){if(saving)return;const validation=validateCmsPageForPreview(page);if(validation){setError(validation);setSettingsOpen(true);return;}setSaving(true);setError("");setNotice("");try{const payload={...page,site:(page.site||"main") as CmsPage["site"],blocks};const result=isNew?await createAdminPage(payload as CmsPage):await updateAdminPage(id,payload);setPage(result.data);setNotice("تغییرات با موفقیت در سرور ذخیره شد.");if(isNew){const locale=window.location.pathname.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\/admin\//)?.[1];router.replace((locale?"/"+locale:"")+"/admin/pages/"+result.data.slug);}}catch(e){setError(e instanceof Error?e.message:"ذخیره صفحه انجام نشد.");}finally{setSaving(false);}}
  const moduleGroups=useMemo(()=>modules.filter(m=>(m.title+" "+m.description).toLowerCase().includes(moduleSearch.trim().toLowerCase())),[moduleSearch]);
  if(loading)return <div className="p-16 text-center text-sm text-slate-400">در حال بارگذاری صفحه‌ساز…</div>;
  return <form dir="rtl" onSubmit={e=>{e.preventDefault();void saveChanges();}} className="cms-page-studio mx-auto w-full max-w-none space-y-4 pb-10">
@@ -153,7 +158,7 @@ export default function CmsPageEditor(){
   </header>
   {error&&<div role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/[.08] p-4 text-xs text-rose-200">{error}</div>}{notice&&<div role="status" className="rounded-xl border border-emerald-400/20 bg-emerald-400/[.08] p-4 text-xs text-emerald-200">{notice}</div>}
   {settingsOpen&&<section className="cms-page-settings grid gap-3 rounded-2xl border p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-4">
-   <Field label="عنوان فارسی صفحه" value={String(page.title||"")} onChange={v=>patchPage({title:v})}/><Field label="عنوان انگلیسی" dir="ltr" value={String(page.title_en||"")} onChange={v=>patchPage({title_en:v})}/>
+   <Field label="عنوان فارسی صفحه" value={String(page.title||"")} onChange={v=>setPage(current=>({...current,title:v,slug:(!current.slug||current.slug===slugFromTitle(String(current.title||"")))?slugFromTitle(v):current.slug}))}/><Field label="عنوان انگلیسی" dir="ltr" value={String(page.title_en||"")} onChange={v=>patchPage({title_en:v})}/>
    <label className="block text-[11px] font-semibold text-slate-400">محل انتشار<select value={page.site||"main"} onChange={e=>patchPage({site:e.target.value as CmsPage["site"]})} className={field}><option value="main">وب‌سایت اصلی</option><option value="blog">مجله رادمان</option><option value="academy">آکادمی رادمان</option></select></label>
    <Field label="شناسه URL" dir="ltr" value={String(page.slug||"")} onChange={v=>patchPage({slug:normalizeCmsSlug(v)})} placeholder="about-us"/>
    <label className="block text-[11px] font-semibold text-slate-400">وضعیت انتشار<select value={page.status||"draft"} onChange={e=>patchPage({status:e.target.value as CmsPage["status"]})} className={field}><option value="draft">پیش‌نویس</option><option value="published">منتشرشده</option></select></label>
