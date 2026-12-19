@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:cms": "node --experimental-strip-types --test tests/cms-page-studio.test.ts"
   },
   "dependencies": {
     "@ckeditor/ckeditor5-react": "^9.5.0",
