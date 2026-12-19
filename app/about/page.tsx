@@ -1,5 +1,5 @@
 import SiteHeader from "@/components/site-header";
-import CurrentYear from "@/components/current-year";
+import PublicFooter from "@/components/public-footer";
 import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
@@ -73,7 +73,7 @@ export default async function AboutPage() {
           </a>
         </div>
       </section>
-      <footer className="border-t border-white/10 px-5 py-8 text-center text-xs text-white/35">© <CurrentYear /> Radman ICT</footer>
+      <PublicFooter site="main" />
     </main>
   );
 }
