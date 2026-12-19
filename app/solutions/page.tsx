@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import SiteHeader from "@/components/site-header";
 import Link from "next/link";
-import CurrentYear from "@/components/current-year";
+import PublicFooter from "@/components/public-footer";
 import { getPublicLocale } from "@/lib/server-locale";
 
 const sectors = [
@@ -122,7 +122,7 @@ async function SolutionsContent() {
           </div>
         </div>
       </section>
-      <footer className="solutions-footer border-t px-5 py-8 text-center text-[10px] sm:text-xs">© <CurrentYear /> Radman ICT <span className="mx-2 opacity-40">·</span> {english ? "Technology engineering for the real world" : "مهندسی فناوری برای دنیای واقعی"}</footer>
+      <PublicFooter site="main" />
     </main>
   );
 }
