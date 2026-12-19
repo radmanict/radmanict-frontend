@@ -64,7 +64,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [authAttempt, setAuthAttempt] = useState(0);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [editorSidebarOpen, setEditorSidebarOpen] = useState(false);
-  const isFocusedEditor = /^\\/admin\\/(?:pages|services|solutions)\\/.+/.test(adminPath);
+  const isFocusedEditor = /^\/admin\/(?:pages|services|solutions)\/.+/.test(adminPath);
   const [contentOpen, setContentOpen] = useState(adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections"));
   const [pagesOpen, setPagesOpen] = useState(adminPath.startsWith("/admin/services") || adminPath.startsWith("/admin/solutions"));
   const [academyOpen, setAcademyOpen] = useState(adminPath.startsWith("/admin/academy"));
