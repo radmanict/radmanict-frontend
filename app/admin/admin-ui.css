@@ -311,3 +311,9 @@
 @media(max-width:1180px){.cms-studio-layout{grid-template-columns:minmax(0,1fr) 310px;gap:12px}.cms-studio-panel{top:90px}}
 @media(max-width:900px){.cms-studio-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"panel" "canvas"}.cms-studio-panel{position:relative;top:auto;max-height:none;min-height:0}.cms-studio-library,.cms-studio-properties{max-height:65vh}.cms-live-canvas-outer{min-height:520px}}
 @media(max-width:640px){.cms-studio-toolbar{padding:12px!important}.cms-studio-toolbar>div{width:100%;flex-wrap:wrap}.cms-studio-toolbar button{min-height:42px}.cms-live-canvas-outer{padding:8px!important}.cms-live-canvas{width:100%!important}.cms-canvas-toolbar{position:relative;top:auto}}
+
+.cms-page-settings{border-color:#dfe8ef!important;background:#fff!important}
+.cms-page-settings label{color:#5d7184!important}
+.cms-page-settings input:not([type="checkbox"]),.cms-page-settings textarea,.cms-page-settings select{color:#20384e!important;background:#f7fafc!important;border-color:#dce6ee!important}
+.cms-page-settings input::placeholder,.cms-page-settings textarea::placeholder{color:#8b9aaa!important}
+.cms-page-settings [class*="text-slate-400"],.cms-page-settings [class*="text-slate-500"]{color:#718397!important}
