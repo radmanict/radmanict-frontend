@@ -24,11 +24,17 @@ function labelsForEditor(type:CmsPageBlock["type"]) { return ({hero:"هدر / ه
 function resolveCmsMediaUrl(value?:string) {
   const raw=String(value||"").trim();
   if(!raw)return "";
-  if(/^(https?:|data:|blob:)/i.test(raw))return raw;
-  if(raw.startsWith("//"))return (typeof window!=="undefined"?window.location.protocol:"https:")+raw;
+  if(/^(data:|blob:)/i.test(raw))return raw;
   const rawApi=process.env.NEXT_PUBLIC_API_URL||"http://localhost:8000";
   const api=rawApi.endsWith("/")?rawApi.slice(0,-1):rawApi;
-  return api+(raw.startsWith("/")?raw:"/"+raw);
+  try {
+    const parsed=new URL(raw,api);
+    const legacy=parsed.pathname.match(/^\\/storage\\/pages\\/(image|video|audio)\\/([A-Za-z0-9._-]+)$/);
+    if(legacy)return api+"/api/v1/media/pages/"+legacy[1]+"/"+legacy[2];
+    if(/^https?:\\/\\//i.test(raw))return raw;
+    if(raw.startsWith("//"))return (typeof window!=="undefined"?window.location.protocol:"https:")+raw;
+    return api+parsed.pathname+parsed.search+parsed.hash;
+  } catch { return raw; }
 }
 
 function safeVideoEmbed(value?: string) {
