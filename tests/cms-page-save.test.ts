@@ -69,3 +69,14 @@ test("updateAdminPage sends PUT to the original page slug and preserves edited b
   assert.equal(saved?.init?.method, "PUT");
   assert.deepEqual(JSON.parse(String(saved?.init?.body)).blocks, blocks);
 });
+
+test("createAdminPage gives a clear error when the CSRF cookie cannot be read", async () => {
+  Object.defineProperty(globalThis, "document", { configurable: true, value: { cookie: "" } });
+  Object.defineProperty(globalThis, "window", { configurable: true, value: { setTimeout, clearTimeout } });
+  globalThis.fetch = (async () => new Response(null, { status: 204 })) as typeof fetch;
+
+  await assert.rejects(
+    () => createAdminPage({ slug: "about-us", title: "درباره ما" }),
+    /توکن امنیتی مرورگر دریافت نشد/,
+  );
+});
