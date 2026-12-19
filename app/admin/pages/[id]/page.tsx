@@ -32,7 +32,6 @@ const modules: {type:CmsPageBlockType;title:string;description:string;icon:strin
 ];
 const labels = Object.fromEntries(modules.map(x=>[x.type,x.title])) as Record<CmsPageBlockType,string>;
 const field="mt-2 w-full rounded-xl border border-white/10 bg-[#091625] px-3.5 py-3 text-sm leading-6 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-4 focus:ring-cyan-300/[.06]";
-const uid=()=> "block-"+Math.random().toString(36).slice(2,10);
 const emptyPage:Partial<CmsPage>={slug:"",site:"main",title:"",title_en:"",excerpt:"",excerpt_en:"",status:"draft",blocks:[],seo_title:"",seo_description:""};
 function Field({label,value,onChange,dir="rtl",multiline=false,placeholder=""}:{label:string;value:string;onChange:(v:string)=>void;dir?:"rtl"|"ltr";multiline?:boolean;placeholder?:string}){
  return <label className="block text-[11px] font-semibold text-slate-400">{label}{multiline?<textarea rows={5} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field+" resize-y"} />:<input dir={dir} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field}/>}</label>;
