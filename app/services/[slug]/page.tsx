@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import PublicPageSections from "@/components/public-page-sections";
+import ServiceDetailShowcase from "@/components/service-detail-showcase";
 import CurrentYear from "@/components/current-year";
 import { getPublicLocale } from "@/lib/server-locale";
 
@@ -79,6 +80,8 @@ async function ServiceDetailContent({ params }: { params: Promise<{ slug: string
   const baseService: { number: string; code: string; title: string; lead: string; description: string; items: readonly string[]; outcome: string; page_sections?: import("@/lib/admin-api").PageSection[] } | undefined = live ? { number: String(live.sort_order || "01").padStart(2,"0"), code: live.english_title || "RADMAN SERVICE", title: live.title, lead: live.lead || fallback?.lead || live.description, description: live.content || live.description, items: live.features?.length ? live.features : fallback?.items || [], outcome: live.outcomes?.join(english ? ", " : "، ") || fallback?.outcome || "", page_sections: live.page_sections || [] } : fallback;
   const service = english && baseService ? { ...baseService, ...(englishServiceCopy[slug] || {}) } : baseService;
   if (!service) return <main dir={english ? "ltr" : "rtl"} className="min-h-screen bg-[#0b1220] text-white"><SiteHeader/><div className="mx-auto max-w-4xl px-6 py-32"><h1 className="text-3xl font-bold">{english ? "Page not found" : "صفحه موردنظر پیدا نشد"}</h1><Link className="mt-8 inline-block text-[#D4AF37]" href={localeHref("/services")}>{english ? "Back to services" : "بازگشت به خدمات"}</Link></div></main>;
+
+  if (!english) return <ServiceDetailShowcase service={{ slug, number: service.number, code: service.code, title: service.title, lead: service.lead, description: service.description, items: service.items, outcome: service.outcome, page_sections: service.page_sections }} />;
 
   return <main dir="rtl" className="min-h-screen overflow-hidden bg-[#0b1220] text-[#edf2f7]">
     <SiteHeader />
