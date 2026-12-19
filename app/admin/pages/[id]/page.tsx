@@ -124,8 +124,9 @@ export default function CmsPageEditor(){
    const path=cmsPreviewPath(result.data.site,result.data.slug,locale);
    const previewUrl=new URL(path,window.location.origin);
    previewUrl.searchParams.set("preview",String(Date.now()));
-   tab.opener=null;
-   tab.location.href=previewUrl.toString();
+   // Keep the synchronously opened tab alive and navigate it only after the
+   // server confirms the save and the exact saved page snapshot is available.
+   tab.location.replace(previewUrl.toString());
    tab.focus();
    if(isNew){const locale=window.location.pathname.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\/admin\//)?.[1];router.replace((locale?"/"+locale:"")+"/admin/pages/"+result.data.slug);}
   }catch(e){tab.close();setError(e instanceof Error?e.message:"ذخیره پیش‌نمایش انجام نشد.");}
