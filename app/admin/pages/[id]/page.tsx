@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useState, type FormEvent } from "react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { createAdminPage, getAdminPage, updateAdminPage, uploadCmsMedia, type CmsPage, type CmsPageBlock, type CmsPageBlockType, type CmsPageItem } from "@/lib/admin-api";
 import { cmsPreviewPath, createCmsBlock, moveCmsBlock, normalizeCmsSlug, validateCmsPageForPreview } from "@/lib/cms-page-studio";
 import PublicCmsPageContent from "@/components/public-cms-page-content";
+const RichTextEditor = dynamic(() => import("@/components/radman-rich-text-editor"), { ssr: false, loading: () => <div className="radman-editor-loading">در حال بارگذاری ویرایشگر حرفه‌ای…</div> });
 
 const modules: {type:CmsPageBlockType;title:string;description:string;icon:string}[] = [
  {type:"hero",title:"هدر / هیرو",description:"عنوان شاخص، تصویر زمینه و دکمه اصلی",icon:"✧"},
@@ -174,7 +176,7 @@ export default function CmsPageEditor(){
      <Field label="برچسب کوچک" value={String(selectedBlock.data.eyebrow||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{eyebrow:v}})}/>
      <Field label="عنوان فارسی" value={String(selectedBlock.data.title||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{title:v}})}/>
      <Field label="عنوان انگلیسی" dir="ltr" value={String(selectedBlock.data.title_en||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{title_en:v}})}/>
-     {["hero","rich_text","text_image","quote","cta","contact"].includes(selectedBlock.type)&&<><Field label="متن فارسی" value={String(selectedBlock.data.body||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{body:v}})} multiline/><Field label="متن انگلیسی" dir="ltr" value={String(selectedBlock.data.body_en||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{body_en:v}})} multiline/></>}
+     {["hero","rich_text","text_image","quote","cta","contact"].includes(selectedBlock.type)&&<><RichTextEditor label="متن فارسی" value={String(selectedBlock.data.body||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{body:v}})} minHeight={300}/><RichTextEditor label="متن انگلیسی" value={String(selectedBlock.data.body_en||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{body_en:v}})} minHeight={240}/></>}
      {selectedBlock.type==="hero"&&<><Field label="متن دکمه اصلی" value={String(selectedBlock.data.button_label||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{button_label:v}})}/><Field label="متن دکمه انگلیسی" dir="ltr" value={String(selectedBlock.data.button_label_en||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{button_label_en:v}})}/><Field label="لینک دکمه" dir="ltr" value={String(selectedBlock.data.button_href||"/#contact")} onChange={v=>patchBlock(selectedBlockIndex,{data:{button_href:v}})}/></>}
      {["hero","text_image","image"].includes(selectedBlock.type)&&<><MediaField label="تصویر بخش" kind="image" value={String(selectedBlock.data.image||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{image:v}})}/><Field label="متن جایگزین تصویر (Alt)" value={String(selectedBlock.data.image_alt||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{image_alt:v}})}/>{selectedBlock.type==="image"&&<Field label="کپشن تصویر" value={String(selectedBlock.data.caption||"")} onChange={v=>patchBlock(selectedBlockIndex,{data:{caption:v}})}/>}</>}
      {selectedBlock.type==="text_image"&&<label className="block text-[11px] font-semibold text-slate-600">جایگاه تصویر<select value={String(selectedBlock.data.layout||"image-left")} onChange={e=>patchBlock(selectedBlockIndex,{data:{layout:e.target.value}})} className={field}><option value="image-left">سمت چپ</option><option value="image-right">سمت راست</option></select></label>}
