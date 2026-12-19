@@ -132,7 +132,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   return (
     <AdminUserContext.Provider value={user}>
-      <div dir="rtl" data-admin-ui className="radman-admin-app">
+      <div dir="rtl" data-admin-ui className={`radman-admin-app ${isFocusedEditor ? "is-focused-editor" : ""}`}>
         {mobileOpen && <button aria-label="بستن منو" onClick={() => setMobileOpen(false)} className="radman-admin-overlay" />}
         <aside style={isFocusedEditor && !editorSidebarOpen ? { display: "none" } : undefined} className={`radman-admin-sidebar ${mobileOpen ? "is-open" : ""}`}>
           <Link href="/admin" className="radman-admin-brand">
