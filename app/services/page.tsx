@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import SiteHeader from "@/components/site-header";
-import CurrentYear from "@/components/current-year";
+import PublicFooter from "@/components/public-footer";
 
 type Service = { id: string; slug: string; title: string; english_title: string; title_en?: string; description: string; description_en?: string; icon: string; enabled: boolean; sort_order: number };
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -43,6 +43,6 @@ export default function ServicesPage() {
         <a href="/#contact" className="mt-8 inline-flex items-center gap-2 text-sm text-[#D4AF37]">{english ? "Request a consultation" : "درخواست مشاوره"} <span>←</span></a>
       </article>)}
     </section>
-    <footer className="border-t border-white/10 px-5 py-8 text-center text-xs text-white/35">© <CurrentYear /> Radman ICT — شرکت توسعه فناوری رادمان ایرانیان</footer>
+    <PublicFooter site="main" />
   </main>;
 }
