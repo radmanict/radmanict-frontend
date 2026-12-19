@@ -372,3 +372,28 @@ export async function saveAcademyMembershipPlan(data:Partial<AcademyMembershipPl
  return request<{message:string;data:AcademyMembershipPlan}>(id?"/api/v1/admin/academy/membership-plans/"+id:"/api/v1/admin/academy/membership-plans",{method:id?"PUT":"POST",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(data)});
 }
 export async function deleteAcademyMembershipPlan(id:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string}>("/api/v1/admin/academy/membership-plans/"+id,{method:"DELETE",headers:token?{"X-XSRF-TOKEN":token}:{}});}
+
+
+export type CmsPageBlockType = "hero" | "rich_text" | "text_image" | "image" | "gallery" | "slider" | "feature_grid" | "stats" | "testimonials" | "faq" | "quote" | "cta" | "video" | "spacer" | "logo_cloud";
+export type CmsPageItem = { title?: string; body?: string; image?: string; href?: string; label?: string; value?: string; name?: string; role?: string; question?: string; answer?: string; quote?: string };
+export type CmsPageBlock = { id: string; type: CmsPageBlockType; enabled: boolean; data: { eyebrow?: string; title?: string; body?: string; image?: string; image_alt?: string; caption?: string; button_label?: string; button_href?: string; layout?: string; height?: string; video_url?: string; items?: CmsPageItem[] } };
+export type CmsPage = { id: number; slug: string; site: "main" | "blog" | "academy"; title: string; title_en?: string | null; excerpt?: string | null; excerpt_en?: string | null; status: "draft" | "published"; blocks: CmsPageBlock[]; seo_title?: string | null; seo_description?: string | null; published_at?: string | null; updated_at?: string };
+
+export async function getAdminPages() {
+  return request<{ data: CmsPage[] }>("/api/v1/admin/pages");
+}
+export async function getAdminPage(slug: string) {
+  return request<{ data: CmsPage }>("/api/v1/admin/pages/" + encodeURIComponent(slug));
+}
+export async function createAdminPage(page: Partial<CmsPage> & Pick<CmsPage, "slug" | "title">) {
+  await csrfCookie(); const token = readCookie("XSRF-TOKEN");
+  return request<{ message: string; data: CmsPage }>("/api/v1/admin/pages", { method: "POST", headers: token ? { "X-XSRF-TOKEN": token } : {}, body: JSON.stringify(page) });
+}
+export async function updateAdminPage(slug: string, page: Partial<CmsPage>) {
+  await csrfCookie(); const token = readCookie("XSRF-TOKEN");
+  return request<{ message: string; data: CmsPage }>("/api/v1/admin/pages/" + encodeURIComponent(slug), { method: "PUT", headers: token ? { "X-XSRF-TOKEN": token } : {}, body: JSON.stringify(page) });
+}
+export async function deleteAdminPage(slug: string) {
+  await csrfCookie(); const token = readCookie("XSRF-TOKEN");
+  return request<{ message: string }>("/api/v1/admin/pages/" + encodeURIComponent(slug), { method: "DELETE", headers: token ? { "X-XSRF-TOKEN": token } : {} });
+}
