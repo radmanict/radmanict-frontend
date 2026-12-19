@@ -55,14 +55,21 @@ test("all module buttons add their corresponding block and editor action buttons
 
   await page.getByRole("button", { name: "المان‌ها" }).click();
   const addButtons = page.locator(".cms-studio-library button[aria-label^='افزودن المان']");
-  const moduleCount = await addButtons.count();
+  const moduleLabels = await addButtons.evaluateAll((buttons) => buttons.map((button) => button.getAttribute("aria-label") || ""));
+  const moduleCount = moduleLabels.length;
   expect(moduleCount).toBeGreaterThanOrEqual(20);
 
-  for (let index = 0; index < moduleCount; index += 1) {
+  for (const label of moduleLabels) {
     await page.getByRole("button", { name: "المان‌ها" }).click();
-    const currentButtons = page.locator(".cms-studio-library button[aria-label^='افزودن المان']");
-    await currentButtons.first().click();
+    await page.getByRole("button", { name: label }).click();
   }
+
+  await page.getByRole("button", { name: "المان‌ها" }).click();
+  await page.getByRole("button", { name: "افزودن المان کارت‌های ویژگی" }).click();
+  await page.getByRole("button", { name: "افزودن آیتم جدید" }).click();
+  await expect(page.getByText("1 آیتم")).toBeVisible();
+  await page.getByRole("button", { name: "حذف آیتم" }).click();
+  await expect(page.getByText("0 آیتم")).toBeVisible();
 
   await expect(page.getByText(`${moduleCount + 1} سکشن`)).toBeVisible();
 
