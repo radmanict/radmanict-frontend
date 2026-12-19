@@ -47,7 +47,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
   } catch { /* Keep the local demo course as a safe fallback. */ }
   if (!apiCourse && !fallbackCourse) notFound();
   const course: any = apiCourse ? {
-    title: en ? (apiCourse.title_en || "Course title coming soon") : faText(apiCourse.title, "عنوان دوره"),
+    title: en ? (apiCourse.title_en || "Professional learning course") : faText(apiCourse.title, fallbackCourse?.title || "دوره تخصصی آکادمی رادمان"),
     category: en ? (apiCourse.category?.name_en || "Radman Academy") : faText(apiCourse.category?.name, "آکادمی رادمان"),
     teacher: en ? (apiCourse.instructor?.name_en || "Radman Academy Team") : faText(apiCourse.instructor?.name, "تیم آموزشی رادمان"),
     teacherAvatar: apiCourse.instructor?.avatar || null,
@@ -64,11 +64,11 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
     accessKey: apiCourse.access_type,
     cover: "cover-custom",
     coverImage: apiCourse.cover_image || "",
-    intro: en ? ((apiCourse.excerpt_en || apiCourse.description_en || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "A practical, career-focused course from Radman Academy.") : faText(apiCourse.excerpt, faText((apiCourse.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(), "اطلاعات این دوره به‌زودی تکمیل می‌شود.")),
-    outcomes: en ? (apiCourse.learning_outcomes_en || []) : (apiCourse.learning_outcomes || []).filter((item: any) => typeof item === "string" && /[\u0600-\u06FF]/.test(item)),
-    chapters: (apiCourse.chapters || []).map((chapter: any) => ({...chapter, lessons: chapter.lessons || []})),
+    intro: en ? ((apiCourse.excerpt_en || apiCourse.description_en || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "A structured, practice-oriented learning path designed to build applicable skills and connect core concepts with real project work.") : faText(apiCourse.excerpt, faText((apiCourse.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(), "این دوره با رویکردی مرحله‌به‌مرحله، مفاهیم اصلی را به تمرین‌های کاربردی و نمونه‌های نزدیک به محیط واقعی کار پیوند می‌دهد.")),
+    outcomes: (en ? (apiCourse.learning_outcomes_en || []) : (apiCourse.learning_outcomes || []).filter((item: any) => typeof item === "string" && /[\u0600-\u06FF]/.test(item))).filter((item: any) => typeof item === "string" && item.trim()).length ? (en ? (apiCourse.learning_outcomes_en || []).filter((item: any) => typeof item === "string" && item.trim()) : (apiCourse.learning_outcomes || []).filter((item: any) => typeof item === "string" && /[\u0600-\u06FF]/.test(item) && item.trim())) : (en ? ["Understand the core concepts and terminology", "Apply the learning through guided practical exercises", "Recognize common implementation challenges", "Build a foundation for a practical project"] : ["شناخت مفاهیم و اصطلاحات اصلی موضوع دوره", "به‌کارگیری آموخته‌ها در تمرین‌های مرحله‌ای", "آشنایی با چالش‌های رایج و روش حل آن‌ها", "ایجاد آمادگی برای اجرای یک پروژه کاربردی"]),
+    chapters: (apiCourse.chapters?.length ? apiCourse.chapters : (en ? ["Foundations and key concepts", "Tools, workflow and practical methods", "Guided exercises and applied scenarios", "Practical project and review"] : ["مبانی و مفاهیم کلیدی", "ابزارها، گردش کار و روش‌های عملی", "تمرین‌های هدایت‌شده و سناریوهای کاربردی", "پروژه عملی و جمع‌بندی"])).map((chapter: any) => typeof chapter === "string" ? chapter : ({...chapter, lessons: chapter.lessons || []})),
     type: apiCourse.type,
-    scheduleDetails: en ? (apiCourse.schedule_details_en || "Class schedule details will be announced soon.") : (apiCourse.schedule_details || "جزئیات زمان‌بندی کلاس به‌زودی اعلام می‌شود."),
+    scheduleDetails: en ? (apiCourse.schedule_details_en || "The delivery schedule and session details are confirmed for each course format and shared with learners before the course begins.") : (apiCourse.schedule_details || "زمان‌بندی و جزئیات برگزاری، متناسب با شیوه ارائه هر دوره نهایی و پیش از شروع در اختیار فراگیران قرار می‌گیرد."),
     startsAt: apiCourse.starts_at,
     endsAt: apiCourse.ends_at,
     capacity: apiCourse.capacity,
@@ -196,7 +196,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
               <section className="course-sidebar-card course-sidebar-community">
                 <span className="course-sidebar-card-kicker">{en ? "RADMAN LEARNING COMMUNITY" : "جامعه یادگیری رادمان"}</span>
                 <h3>{en ? "Learn with a professional community" : "در کنار یک جامعه حرفه‌ای یاد بگیرید"}</h3>
-                <p>{en ? "Learner discussions and instructor interaction will become available when Academy accounts launch." : "امکان گفت‌وگوی فراگیران و تعامل با مدرس پس از راه‌اندازی حساب‌های آکادمی فعال می‌شود."}</p>
+                <p>{en ? "The Academy is designed to support learner discussions, questions and instructor interaction as part of the learning experience." : "فضای تعامل آموزشی برای طرح پرسش، تبادل تجربه و پیگیری مسیر یادگیری در چارچوب توسعه خدمات آکادمی پیش‌بینی شده است."}</p>
                 <span className="course-sidebar-status">{en ? "Coming soon to Radman Academy" : "به‌زودی در آکادمی رادمان"}</span>
               </section>
 
