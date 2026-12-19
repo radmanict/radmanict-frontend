@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!page) return { title: "صفحه پیدا نشد", robots: { index: false, follow: false } };
   const english = (await getPublicLocale()) === "en";
   return {
-    title: page.seo_title || ((english && page.title_en) || page.title) + (SITE === "blog" ? " | مجله رادمان" : " | آکادمی رادمان"),
+    title: page.seo_title || ((english && page.title_en) || page.title) + " | آکادمی رادمان",
     description: page.seo_description || (english ? page.excerpt_en || page.excerpt : page.excerpt) || undefined,
   };
 }
