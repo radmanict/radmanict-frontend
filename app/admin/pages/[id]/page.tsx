@@ -116,7 +116,8 @@ export default function CmsPageEditor(){
    const payload={...page,site:(page.site||"main") as CmsPage["site"],blocks};
    const result=isNew?await createAdminPage(payload as CmsPage):await updateAdminPage(id,payload);
    setPage(result.data);
-   const path=cmsPreviewPath(result.data.site,result.data.slug);
+   const locale=window.location.pathname.match(/^\\/([a-z]{2}(?:-[A-Z]{2})?)\\/admin\\//)?.[1];
+   const path=cmsPreviewPath(result.data.site,result.data.slug,locale);
    tab.location.replace(new URL(path,window.location.origin).toString());
    if(isNew)router.replace("/admin/pages/"+result.data.slug);
   }catch(e){tab.close();setError(e instanceof Error?e.message:"ذخیره پیش‌نمایش انجام نشد.");}
