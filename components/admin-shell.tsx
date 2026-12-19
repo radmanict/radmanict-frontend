@@ -151,7 +151,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="home" /></span><span>داشبورد</span>
             </Link>
 
-            <p className="radman-admin-nav-label">مدیریت وب‌سایت</p>\n            <Link href="/admin/pages" onClick={() => setMobileOpen(false)} aria-current={adminPath.startsWith("/admin/pages") ? "page" : undefined} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/pages") ? "is-active" : ""}`}><span className="radman-admin-nav-icon"><AdminMenuIcon name="file" /></span><span>صفحات اختصاصی و صفحه‌ساز</span></Link>
+            <p className="radman-admin-nav-label">مدیریت وب‌سایت</p>
+            <Link href="/admin/pages" onClick={() => setMobileOpen(false)} aria-current={adminPath.startsWith("/admin/pages") ? "page" : undefined} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/pages") ? "is-active" : ""}`}><span className="radman-admin-nav-icon"><AdminMenuIcon name="file" /></span><span>صفحات اختصاصی و صفحه‌ساز</span></Link>
             <button type="button" aria-expanded={contentOpen} onClick={() => setContentOpen(v => !v)} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="grid" /></span><span>محتوای وب‌سایت</span><span className={`radman-admin-chevron ${contentOpen ? "is-open" : ""}`}>⌄</span>
             </button>
