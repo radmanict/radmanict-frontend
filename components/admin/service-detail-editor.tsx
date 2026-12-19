@@ -30,7 +30,7 @@ const records=(v:unknown)=>Array.isArray(v)?v.filter((x):x is CardItem=>!!x&&typ
 
 export default function ServiceDetailEditor({value,onChange}:Props) {
   const patch=(key:keyof ServiceDetail,v:unknown)=>onChange({...value,[key]:v} as Partial<ServiceDetail>);
-  const web=(key:string,v:unknown)=>onChange({...value,webDesign:{...(value.webDesign||{intro:"",types:[],stages:[],outputs:[]}),[key]:v}});
+  const web=(key:string,v:unknown)=>onChange({...value,webDesign:{...(value.webDesign||{intro:"",types:[],stages:[],outputs:[]}),[key]:v} as NonNullable<ServiceDetail["webDesign"]>});
   const webDesign=value.webDesign||{intro:"",types:[],stages:[],outputs:[]};
   return <div dir="rtl" className="space-y-6">
     <div className="rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-xs leading-7 text-cyan-950">
