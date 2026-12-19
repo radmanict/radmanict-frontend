@@ -105,7 +105,8 @@ export default function CmsPageEditor(){
  const patchPage=(patch:Partial<CmsPage>)=>setPage(v=>({...v,...patch}));
  function addBlock(type:CmsPageBlockType,index?:number){const moduleConfig=modules.find(x=>x.type===type)!;const block=createCmsBlock(type,moduleConfig.title);setSelectedBlockId(block.id);setPanelTab("content");setPage(v=>{const next=[...(v.blocks||[])];next.splice(index===undefined?next.length:index,0,block);return {...v,blocks:next};});}
  function patchBlock(index:number,patch:Partial<CmsPageBlock>){setPage(v=>({...v,blocks:(v.blocks||[]).map((b,i)=>i===index?{...b,...patch,data:{...b.data,...(patch.data||{})}}:b)}));}
- function reorder(from:number,to:number){setPage(v=>({...v,blocks:moveCmsBlock(v.blocks||[],from,to)}));}\n function patchInlineText(blockId:string,key:string,value:string){setPage(v=>({...v,blocks:(v.blocks||[]).map(b=>b.id===blockId?{...b,data:{...b.data,[key]:value}}:b)}));}
+ function reorder(from:number,to:number){setPage(v=>({...v,blocks:moveCmsBlock(v.blocks||[],from,to)}));}
+ function patchInlineText(blockId:string,key:string,value:string){setPage(v=>({...v,blocks:(v.blocks||[]).map(b=>b.id===blockId?{...b,data:{...b.data,[key]:value}}:b)}));}
  async function openPreview(){
   const validation=validateCmsPageForPreview(page);
   if(validation){setError(validation);setSettingsOpen(true);return;}
