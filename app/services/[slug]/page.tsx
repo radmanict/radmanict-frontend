@@ -4,7 +4,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import PublicPageSections from "@/components/public-page-sections";
 import ServiceDetailShowcase from "@/components/service-detail-showcase";
-import CurrentYear from "@/components/current-year";
+import PublicFooter from "@/components/public-footer";
 import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
@@ -112,7 +112,7 @@ async function ServiceDetailContent({ params }: { params: Promise<{ slug: string
     </section>
     <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8"><div className="rounded-[2rem] border border-[#D4AF37]/20 bg-gradient-to-l from-[#172637] to-[#101a29] p-8 sm:p-12"><p dir="ltr" className="text-[10px] font-bold tracking-[.3em] text-[#D4AF37]">THE RADMAN APPROACH</p><h2 className="mt-5 text-2xl font-bold">{english ? "The outcome we pursue" : "نتیجه‌ای که دنبال می‌کنیم"}</h2><p className="mt-4 text-sm leading-8 text-white/65">{service.outcome}</p><Link href="/#contact" className="mt-8 inline-flex rounded-full bg-[#D4AF37] px-6 py-3 text-sm font-bold text-[#101820] transition hover:bg-[#efd477]">{english ? "Talk to Radman" : "شروع گفتگو با رادمان"}</Link></div></section>
     <PublicPageSections sections={service.page_sections} />
-    <footer className="border-t border-white/10 px-5 py-8 text-center text-xs text-white/35">© <CurrentYear /> Radman ICT — شرکت توسعه فناوری رادمان ایرانیان</footer>
+    <PublicFooter site="main" />
   </main>;
 }
 
