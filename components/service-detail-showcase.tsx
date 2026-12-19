@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import CurrentYear from "@/components/current-year";
