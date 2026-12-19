@@ -34,7 +34,7 @@ export default async function CmsPublicPage({ params }: { params: Promise<{ slug
   const english = locale === "en";
   return <>
     <SiteHeader />
-    <PublicCmsPageContent title={(english && page.title_en) || page.title} excerpt={(english && page.excerpt_en) || page.excerpt} blocks={page.blocks || []} english={english}/>
+    <PublicCmsPageContent title={(english && page.title_en) || page.title} excerpt={(english && page.excerpt_en) || page.excerpt} blocks={page.blocks || []} english={english} site="main"/>
     <PublicFooter site="main"/>
   </>;
 }
