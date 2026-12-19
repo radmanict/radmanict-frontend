@@ -54,7 +54,6 @@ function parseItems(text:string,type:CmsPageBlockType):CmsPageItem[]{
   if(type==="team")return {title:p[0]||"",body:p[1]||"",image:p[2]||"",href:p[3]||""};
   if(type==="downloads")return {title:p[0]||"",body:p[1]||"",href:p[2]||"",value:p[3]||""};
   if(type==="pricing"||type==="comparison"||type==="process")return {title:p[0]||"",body:p[1]||"",value:p[2]||""};
-  if(type==="downloads")return {title:p[0]||"",body:p[1]||"",href:p[2]||"",value:p[3]||""};
   return {title:p[0]||"",body:p[1]||"",href:p[2]||""};
  });
 }
