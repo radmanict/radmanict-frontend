@@ -18,6 +18,8 @@ type ServiceProps = {
 };
 
 
+function ServiceVisual({ detail, number }
+
 export default function ServiceDetailShowcase({ service }: { service: ServiceProps }) {
   const detail = details[service.slug] ? { ...details[service.slug], ...(service.detail_content || {}) } as ServiceDetail : null;
   if (!detail) return null;
