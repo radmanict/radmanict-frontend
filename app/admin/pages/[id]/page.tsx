@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { createAdminPage, getAdminPage, updateAdminPage, type CmsPage, type CmsPageBlock, type CmsPageBlockType, type CmsPageItem } from "@/lib/admin-api";
+import { createAdminPage, getAdminPage, updateAdminPage, uploadCmsMedia, type CmsPage, type CmsPageBlock, type CmsPageBlockType, type CmsPageItem } from "@/lib/admin-api";
 
 const modules: {type:CmsPageBlockType;title:string;description:string;icon:string}[] = [
  {type:"hero",title:"هدر / هیرو",description:"عنوان شاخص، تصویر زمینه و دکمه اصلی",icon:"✧"},
@@ -18,7 +18,7 @@ const modules: {type:CmsPageBlockType;title:string;description:string;icon:strin
  {type:"faq",title:"سؤالات متداول",description:"پرسش و پاسخ‌های بازشونده",icon:"?"},
  {type:"quote",title:"نقل‌قول برجسته",description:"پیام یا گزاره کلیدی",icon:"❞"},
  {type:"cta",title:"دعوت به اقدام",description:"بخش تماس یا درخواست مشاوره",icon:"→"},
- {type:"video",title:"ویدئو",description:"نمایش ویدئوی YouTube یا Vimeo",icon:"▷"},
+ {type:"video",title:"ویدئو",description:"بارگذاری و نمایش ویدئوی اختصاصی",icon:"▷"},\n {type:"audio",title:"فایل صوتی",description:"بارگذاری پادکست، پیام صوتی و فایل شنیداری",icon:"♫"},
  {type:"spacer",title:"فاصله‌گذار",description:"تنظیم فاصله بین سکشن‌ها",icon:"↕"},
  {type:"logo_cloud",title:"مجموعه لوگوها",description:"لوگوی مشتریان یا شرکای تجاری",icon:"◉"},
  {type:"process",title:"فرآیند مرحله‌ای",description:"نمایش مراحل انجام کار یا مسیر اجرا",icon:"⌁"},
@@ -28,7 +28,7 @@ const modules: {type:CmsPageBlockType;title:string;description:string;icon:strin
  {type:"downloads",title:"فایل‌های دانلودی",description:"کاتالوگ، راهنما و اسناد قابل دریافت",icon:"⇩"},
  {type:"contact",title:"راه ارتباطی",description:"دعوت به تماس، درخواست مشاوره یا ثبت پیام",icon:"✆"},
 ];
-const labels:Record<CmsPageBlockType,string> = Object.fromEntries(modules.map(x=>[x.type,x.title]));
+const labels = Object.fromEntries(modules.map(x=>[x.type,x.title])) as Record<CmsPageBlockType,string>;
 const field="mt-2 w-full rounded-xl border border-white/10 bg-[#091625] px-3.5 py-3 text-sm leading-6 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-4 focus:ring-cyan-300/[.06]";
 const uid=()=> "block-"+Math.random().toString(36).slice(2,10);
 const emptyPage:Partial<CmsPage>={slug:"",site:"main",title:"",title_en:"",excerpt:"",excerpt_en:"",status:"draft",blocks:[],seo_title:"",seo_description:""};
@@ -60,25 +60,36 @@ function parseItems(text:string,type:CmsPageBlockType):CmsPageItem[]{
 function Field({label,value,onChange,dir="rtl",multiline=false,placeholder=""}:{label:string;value:string;onChange:(v:string)=>void;dir?:"rtl"|"ltr";multiline?:boolean;placeholder?:string}){
  return <label className="block text-[11px] font-semibold text-slate-400">{label}{multiline?<textarea rows={5} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field+" resize-y"} />:<input dir={dir} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field}/>}</label>;
 }
-function BlockPreview({block,index}:{block:CmsPageBlock;index:number}){
- const d=block.data;
- return <section className="overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#152b3e] to-[#0b1928] p-5 sm:p-7">
-  {d.eyebrow&&<p className="text-[9px] font-bold tracking-[.2em] text-cyan-300">{String(d.eyebrow)}</p>}
-  {d.title&&<h3 className="mt-2 text-xl font-black leading-9 text-white">{String(d.title)}</h3>}
-  {block.type==="hero"&&<div className="mt-4 rounded-xl border border-white/10 bg-black/20 p-5"><p className="text-xs leading-7 text-slate-300">{String(d.body||"متن معرفی یا توضیح اصلی")}</p>{d.button_label&&<span className="mt-4 inline-flex rounded-full bg-[#D4AF37] px-4 py-2 text-xs font-bold text-slate-950">{String(d.button_label)}</span>}</div>}
-  {["rich_text","text_image","quote","cta"].includes(block.type)&&<p className="mt-3 whitespace-pre-line text-xs leading-8 text-slate-300">{String(d.body||"محتوای این بخش پس از تکمیل نمایش داده می‌شود.")}</p>}
-  {["image","text_image","hero"].includes(block.type)&&d.image&&<div className="mt-4 rounded-xl border border-dashed border-cyan-200/20 bg-white/[.04] p-4 text-center text-[10px] text-slate-400">تصویر: {String(d.image)}</div>}
-  {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud","process","team","pricing","comparison","downloads"].includes(block.type)&&<div className="mt-4 grid gap-2 sm:grid-cols-2">{(d.items||[]).slice(0,4).map((item,i)=><div key={i} className="rounded-xl border border-white/[.07] bg-white/[.035] p-3"><strong className="block text-xs text-cyan-100">{item.title||item.value||item.question||item.name||item.label||item.quote||"آیتم "+(i+1)}</strong><p className="mt-1 text-[10px] leading-6 text-slate-400">{item.body||item.answer||item.role||item.label||""}</p></div>)}</div>}
-  {block.type==="video"&&<div className="mt-4 grid aspect-video place-items-center rounded-xl bg-black/30 text-3xl text-cyan-200">▷</div>}
-  {block.type==="spacer"&&<div className="mt-3 rounded-lg border border-dashed border-white/15 py-4 text-center text-[10px] text-slate-500">فاصله {String(d.height||"64")} پیکسل</div>}
-  {(block.type==="cta"||block.type==="contact")&&<span className="mt-4 inline-flex rounded-full bg-cyan-300 px-4 py-2 text-xs font-bold text-slate-950">{String(d.button_label||"دکمه اقدام")}</span>}
-  <p className="mt-4 text-[9px] text-slate-600">بخش {String(index+1).padStart(2,"0")} · پیش‌نمایش تقریبی</p>
- </section>;
+function MediaField({label,value,kind,onChange}:{label:string;value:string;kind:"image"|"video"|"audio";onChange:(url:string)=>void}) {
+ const [busy,setBusy]=useState(false),[error,setError]=useState("");
+ const accept=kind==="image"?"image/jpeg,image/png,image/webp,image/gif,image/avif":kind==="video"?"video/mp4,video/webm,video/quicktime":"audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/aac";
+ async function upload(file?:File) {
+  if(!file)return;
+  setBusy(true);setError("");
+  try { const result=await uploadCmsMedia(file,kind);onChange(result.url); }
+  catch(e){setError(e instanceof Error?e.message:"بارگذاری فایل انجام نشد.");}
+  finally{setBusy(false);}
+ }
+ return <div className="space-y-2">
+  <label className="block text-[11px] font-bold text-slate-300">{label}</label>
+  <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-dashed border-cyan-200/25 bg-[#091625] p-3">
+   <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-l from-[#087f91] to-[#4055df] px-4 py-2.5 text-xs font-extrabold text-white shadow-lg shadow-cyan-950/20 transition hover:-translate-y-0.5">
+    {busy?"در حال بارگذاری…":"↑ انتخاب و بارگذاری فایل"}
+    <input type="file" accept={accept} disabled={busy} className="hidden" onChange={e=>{void upload(e.target.files?.[0]);e.currentTarget.value="";}}/>
+   </label>
+   {value&&<button type="button" onClick={()=>onChange("")} className="rounded-xl border border-rose-300/20 px-3 py-2.5 text-xs font-bold text-rose-300 hover:bg-rose-300/10">حذف فایل</button>}
+   <span className="text-[10px] text-slate-500">{kind==="image"?"حداکثر ۱۰ مگابایت":kind==="video"?"حداکثر ۲۰۰ مگابایت":"حداکثر ۵۰ مگابایت"}</span>
+  </div>
+  {value&&<div className="overflow-hidden rounded-xl border border-white/10 bg-black/20 p-2">
+   {kind==="image"?<img src={value} alt="" className="max-h-44 w-full rounded-lg object-contain"/>:kind==="video"?<video src={value} controls className="max-h-52 w-full rounded-lg"/>:<audio src={value} controls className="w-full"/>}
+   <p dir="ltr" className="mt-2 truncate text-[9px] text-slate-500">{value}</p>
+  </div>}
+  {error&&<p role="alert" className="text-[10px] text-rose-300">{error}</p>}
+ </div>;
 }
-
 export default function CmsPageEditor(){
  const {id}=useParams<{id:string}>(),router=useRouter(),isNew=id==="new";
- const [page,setPage]=useState<Partial<CmsPage>>(emptyPage),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[preview,setPreview]=useState(true),[dragIndex,setDragIndex]=useState<number|null>(null),[draggingModule,setDraggingModule]=useState<CmsPageBlockType|null>(null);
+ const [page,setPage]=useState<Partial<CmsPage>>(emptyPage),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[dragIndex,setDragIndex]=useState<number|null>(null),[draggingModule,setDraggingModule]=useState<CmsPageBlockType|null>(null);
  useEffect(()=>{if(isNew)return;getAdminPage(id).then(r=>setPage({...r.data,blocks:r.data.blocks||[]})).catch(e=>setError(e instanceof Error?e.message:"دریافت صفحه انجام نشد.")).finally(()=>setLoading(false));},[id,isNew]);
  const blocks=page.blocks||[];
  const patchPage=(patch:Partial<CmsPage>)=>setPage(v=>({...v,...patch}));
@@ -90,7 +101,7 @@ export default function CmsPageEditor(){
  const moduleGroups=useMemo(()=>modules,[ ]);
  if(loading)return <div className="p-16 text-center text-sm text-slate-400">در حال بارگذاری صفحه…</div>;
  return <form dir="rtl" onSubmit={save} className="mx-auto max-w-[1500px] space-y-5">
-  <header className="relative overflow-hidden rounded-[26px] border border-white/10 bg-gradient-to-l from-[#10243a] via-[#15374b] to-[#087f91] p-6 shadow-2xl sm:p-8"><div className="pointer-events-none absolute -left-16 -top-20 h-60 w-60 rounded-full bg-cyan-300/10 blur-3xl"/><div className="relative flex flex-wrap items-end justify-between gap-4"><div><Link href="/admin/pages" className="text-xs font-semibold text-cyan-100 hover:text-white">← بازگشت به فهرست صفحات</Link><p dir="ltr" className="mt-4 text-[9px] font-bold tracking-[.28em] text-cyan-100">RADMAN VISUAL PAGE STUDIO</p><h1 className="mt-2 text-2xl font-black text-white">{isNew?"ساخت صفحه اختصاصی":"ویرایش صفحه اختصاصی"}</h1><p className="mt-2 text-xs leading-6 text-slate-200">ساختار صفحه را با افزودن، ویرایش و جابه‌جایی ماژول‌ها طراحی کنید.</p></div><div className="flex items-center gap-2"><button type="button" onClick={()=>setPreview(v=>!v)} className="rounded-xl border border-white/20 bg-white/[.08] px-4 py-3 text-xs font-bold text-white">{preview?"بستن پیش‌نمایش":"نمایش پیش‌نمایش"}</button><button type="submit" disabled={saving} className="rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-[#102b3c] shadow-lg transition hover:-translate-y-0.5 disabled:opacity-50">{saving?"در حال ذخیره…":"ذخیره صفحه"}</button></div></div></header>
+  <header className="relative overflow-hidden rounded-[26px] border border-white/10 bg-gradient-to-l from-[#10243a] via-[#15374b] to-[#087f91] p-6 shadow-2xl sm:p-8"><div className="pointer-events-none absolute -left-16 -top-20 h-60 w-60 rounded-full bg-cyan-300/10 blur-3xl"/><div className="relative flex flex-wrap items-end justify-between gap-4"><div><Link href="/admin/pages" className="text-xs font-semibold text-cyan-100 hover:text-white">← بازگشت به فهرست صفحات</Link><p dir="ltr" className="mt-4 text-[9px] font-bold tracking-[.28em] text-cyan-100">RADMAN VISUAL PAGE STUDIO</p><h1 className="mt-2 text-2xl font-black text-white">{isNew?"ساخت صفحه اختصاصی":"ویرایش صفحه اختصاصی"}</h1><p className="mt-2 text-xs leading-6 text-slate-200">ساختار صفحه را با افزودن، ویرایش و جابه‌جایی ماژول‌ها طراحی کنید.</p></div><div className="flex items-center gap-2"><button type="button" onClick={()=>{const path=(page.site==="blog"?"/blog/pages/":page.site==="academy"?"/academy/pages/":"/pages/")+(page.slug||"");if(!page.slug){setError("ابتدا شناسه URL صفحه را تعیین کنید.");return;}if(page.status!=="published"){setError("برای مشاهده در سایت، ابتدا صفحه را ذخیره و منتشر کنید.");return;}window.open(path,"_blank","noopener,noreferrer");}} className="rounded-xl border border-white/20 bg-white/[.08] px-4 py-3 text-xs font-bold text-white transition hover:bg-white/15">↗ مشاهده در سایت</button><button type="submit" disabled={saving} className="rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-[#102b3c] shadow-lg transition hover:-translate-y-0.5 disabled:opacity-50">{saving?"در حال ذخیره…":"ذخیره صفحه"}</button></div></div></header>
   {error&&<div role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/[.08] p-4 text-sm text-rose-200">{error}</div>}{notice&&<div role="status" className="rounded-xl border border-emerald-400/20 bg-emerald-400/[.08] p-4 text-sm text-emerald-200">{notice}</div>}
   <section className="grid gap-4 rounded-2xl border border-white/[.08] bg-[#101d2d] p-5 shadow-xl sm:grid-cols-2 lg:grid-cols-4">
    <Field label="عنوان صفحه" value={String(page.title||"")} onChange={v=>patchPage({title:v})}/>
@@ -101,7 +112,7 @@ export default function CmsPageEditor(){
    <div className="sm:col-span-2"><Field label="خلاصه فارسی صفحه" value={String(page.excerpt||"")} onChange={v=>patchPage({excerpt:v})} multiline/></div>
    <div className="sm:col-span-2"><Field label="خلاصه انگلیسی صفحه" dir="ltr" value={String(page.excerpt_en||"")} onChange={v=>patchPage({excerpt_en:v})} multiline/></div>
   </section>
-  <div className={preview?"grid gap-5 2xl:grid-cols-[250px_minmax(0,1fr)_minmax(320px,.85fr)]":"grid gap-5 xl:grid-cols-[250px_minmax(0,1fr)]"}>
+  <div className="grid gap-5 xl:grid-cols-[260px_minmax(0,1fr)]">
    <aside className="h-fit rounded-2xl border border-white/[.08] bg-[#101d2d] p-4"><div className="mb-4"><p dir="ltr" className="text-[9px] font-bold tracking-[.2em] text-cyan-300">MODULE LIBRARY</p><h2 className="mt-1 font-bold text-white">کتابخانه ماژول‌ها</h2><p className="mt-1 text-[10px] leading-6 text-slate-500">برای افزودن هر ماژول روی آن کلیک کنید.</p></div><div className="grid grid-cols-2 gap-2 2xl:grid-cols-1">{moduleGroups.map(m=><button type="button" key={m.type} draggable onDragStart={e=>{setDraggingModule(m.type);setDragIndex(null);e.dataTransfer.effectAllowed="copy";}} onDragEnd={()=>setDraggingModule(null)} onClick={()=>addBlock(m.type)} className="group flex items-center gap-2 rounded-xl border border-white/[.07] bg-white/[.025] p-3 text-right transition hover:border-cyan-300/30 hover:bg-cyan-300/[.06]"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-cyan-300/[.08] text-lg text-cyan-200">{m.icon}</span><span className="min-w-0"><strong className="block text-[10px] text-slate-200 group-hover:text-white">{m.title}</strong><small className="mt-1 block text-[9px] leading-4 text-slate-500">{m.description}</small></span></button>)}</div></aside>
    <section className="min-w-0 space-y-3"><div className="flex items-center justify-between rounded-xl border border-white/[.08] bg-[#101d2d] px-4 py-3"><div><h2 className="text-sm font-bold text-white">ساختار صفحه</h2><p className="mt-1 text-[10px] text-slate-500">برای تغییر ترتیب، کارت ماژول را بکشید و در جای جدید رها کنید.</p></div><span className="rounded-lg bg-cyan-300/[.08] px-3 py-2 text-[10px] font-bold text-cyan-200">{blocks.length} ماژول</span></div>
     {<div onDragOver={e=>{if(draggingModule)e.preventDefault();}} onDrop={e=>{e.preventDefault();if(draggingModule)addBlock(draggingModule);setDraggingModule(null);}} className="rounded-xl border border-dashed border-cyan-300/20 px-4 py-3 text-center text-[10px] text-slate-500 transition hover:border-cyan-300/50 hover:text-cyan-200">ماژول را از کتابخانه به اینجا بکشید و رها کنید</div>}
@@ -113,7 +124,7 @@ export default function CmsPageEditor(){
       {block.type==="text_image"&&<label className="mt-3 block text-[11px] text-slate-400">چیدمان تصویر<select value={String(block.data.layout||"image-left")} onChange={e=>patchBlock(index,{data:{layout:e.target.value}})} className={field}><option value="image-left">تصویر سمت چپ</option><option value="image-right">تصویر سمت راست</option></select></label>}
       {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud"].includes(block.type)&&<div className="mt-3"><Field label={block.type==="gallery"?"آدرس هر تصویر در یک خط":block.type==="stats"?"هر خط: مقدار | عنوان":block.type==="faq"?"هر خط: پرسش | پاسخ":block.type==="testimonials"?"هر خط: متن نظر | نام | سمت":block.type==="logo_cloud"?"هر خط: نام | آدرس تصویر":block.type==="team"?"هر خط: نام | سمت و معرفی | آدرس تصویر | لینک":block.type==="pricing"?"هر خط: نام پلن | توضیح | قیمت":block.type==="comparison"?"هر خط: عنوان ویژگی | توضیح | وضعیت یا مقدار":block.type==="process"?"هر خط: عنوان مرحله | توضیح | شماره":block.type==="downloads"?"هر خط: نام فایل | توضیح | لینک دانلود | نوع یا حجم":"هر خط: عنوان | توضیح | لینک"} value={(block.data.items||[]).map(item=>itemLine(item,block.type)).join("\n")} onChange={v=>updateItems(index,v)} multiline placeholder="عنوان | توضیحات | https://..."/></div>}
       {(block.type==="cta"||block.type==="contact")&&<div className="mt-3 grid gap-3 sm:grid-cols-2"><Field label="متن دکمه" value={String(block.data.button_label||"درخواست مشاوره")} onChange={v=>patchBlock(index,{data:{button_label:v}})}/><Field label="لینک دکمه" dir="ltr" value={String(block.data.button_href||"/#contact")} onChange={v=>patchBlock(index,{data:{button_href:v}})}/></div>}
-      {block.type==="video"&&<div className="mt-3"><Field label="لینک ویدئو (YouTube / Vimeo)" dir="ltr" value={String(block.data.video_url||"")} onChange={v=>patchBlock(index,{data:{video_url:v}})}/></div>}
+      {block.type==="video"&&<div className="mt-4"><MediaField label="فایل ویدئویی" kind="video" value={String(block.data.video_url||"")} onChange={v=>patchBlock(index,{data:{video_url:v}})}/></div>}\n      {block.type==="audio"&&<div className="mt-4"><MediaField label="فایل صوتی" kind="audio" value={String(block.data.audio_url||"")} onChange={v=>patchBlock(index,{data:{audio_url:v}})}/></div>}
       {block.type==="spacer"&&<div className="mt-3"><Field label="ارتفاع فاصله (px)" dir="ltr" value={String(block.data.height||"64")} onChange={v=>patchBlock(index,{data:{height:v}})}/></div>}
       {!block.enabled&&<p className="mt-3 rounded-lg bg-amber-300/[.07] px-3 py-2 text-[10px] text-amber-200">این ماژول در صفحه عمومی نمایش داده نمی‌شود.</p>}
     </article>)}
