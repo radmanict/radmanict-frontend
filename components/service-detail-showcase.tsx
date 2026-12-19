@@ -2,7 +2,7 @@ import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import CurrentYear from "@/components/current-year";
 import PublicPageSections from "@/components/public-page-sections";
-import { servicePageDefaults as details, type ServiceDetail } from "@/lib/service-page-content";
+import { servicePageDefaults as details, servicePagePrinciples as servicePrinciples, type ServiceDetail } from "@/lib/service-page-content";
 
 type ServiceProps = {
   slug: string;
@@ -21,7 +21,7 @@ type ServiceProps = {
 
 
 
-const servicePrinciples: Record<string, { title: string; body: string }[]> = {
+]> = {
   "network-infrastructure": [
     { title: "ظرفیت و رشد آتی", body: "ظرفیت سوئیچینگ، مسیرهای ارتباطی، پهنای باند و فضای توسعه باید بر اساس تعداد کاربران، سرویس‌های حیاتی و برنامه رشد سازمان ارزیابی شود." },
     { title: "تفکیک و کنترل دسترسی", body: "تقسیم‌بندی منطقی شبکه، سیاست‌های دسترسی بین بخش‌ها و جداسازی تجهیزات حساس، دامنه اثر رخدادها و خطاهای عملیاتی را محدود می‌کند." },
