@@ -1,0 +1,101 @@
+import { test, expect, type Page } from "@playwright/test";
+
+const initialPage = {
+  id: 41,
+  slug: "about-us",
+  site: "main",
+  title: "درباره رادمان",
+  title_en: "",
+  excerpt: "",
+  excerpt_en: "",
+  status: "draft",
+  seo_title: "",
+  seo_description: "",
+  blocks: [
+    { id: "hero-1", type: "hero", enabled: true, data: { title: "عنوان اولیه", body: "", items: [], button_label: "بیشتر بدانید" } },
+  ],
+};
+
+async function mockAdminApi(page: Page) {
+  let stored = structuredClone(initialPage);
+  const writes: Array<{ method: string; body: Record<string, unknown> }> = [];
+  await page.route("http://127.0.0.1:8000/**", async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.pathname === "/sanctum/csrf-cookie") {
+      await route.fulfill({ status: 204, headers: { "Set-Cookie": "XSRF-TOKEN=e2e-token; Path=/; SameSite=Lax" } });
+      return;
+    }
+    if (url.pathname === "/api/v1/auth/user") {
+      await route.fulfill({ json: { data: { user: { id: 1, name: "Radman Admin", email: "admin@example.test", role: "admin", last_login_at: null } } } });
+      return;
+    }
+    if (url.pathname === "/api/v1/admin/pages/about-us") {
+      if (request.method() === "GET") {
+        await route.fulfill({ json: { data: stored } });
+        return;
+      }
+      if (request.method() === "PUT") {
+        const body = request.postDataJSON() as Record<string, unknown>;
+        writes.push({ method: "PUT", body });
+        stored = { ...stored, ...body };
+        await route.fulfill({ json: { message: "saved", data: stored } });
+        return;
+      }
+    }
+    await route.fulfill({ status: 404, json: { message: "Unexpected API request: " + request.method() + " " + url.pathname } });
+  });
+  return { writes };
+}
+
+test("all module buttons add their corresponding block and editor action buttons respond", async ({ page }) => {
+  await mockAdminApi(page);
+  await page.goto("/admin/pages/about-us");
+  await expect(page.getByRole("heading", { name: "ویرایشگر بصری صفحه" })).toBeVisible();
+
+  await page.getByRole("button", { name: "المان‌ها" }).click();
+  const addButtons = page.locator(".cms-studio-library button[aria-label^='افزودن المان']");
+  const moduleCount = await addButtons.count();
+  expect(moduleCount).toBeGreaterThanOrEqual(20);
+
+  for (let index = 0; index < moduleCount; index += 1) {
+    await page.getByRole("button", { name: "المان‌ها" }).click();
+    const currentButtons = page.locator(".cms-studio-library button[aria-label^='افزودن المان']");
+    await currentButtons.first().click();
+  }
+
+  await expect(page.getByText(`${moduleCount + 1} سکشن`)).toBeVisible();
+
+  await page.getByRole("button", { name: "نمای تبلت" }).click();
+  await expect(page.getByRole("button", { name: "نمای تبلت" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "موبایل" }).click();
+  await expect(page.getByRole("button", { name: "موبایل" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "نمای دسکتاپ" }).click();
+  await expect(page.getByRole("button", { name: "نمای دسکتاپ" })).toHaveAttribute("aria-pressed", "true");
+
+  await page.getByRole("button", { name: "تکثیر" }).click();
+  await expect(page.getByText(`${moduleCount + 2} سکشن`)).toBeVisible();
+  await page.getByRole("button", { name: "↑ انتقال" }).click();
+  await page.getByRole("button", { name: "حذف" }).click();
+  await expect(page.getByText(`${moduleCount + 1} سکشن`)).toBeVisible();
+});
+
+test("save persists edited page and preview opens the saved page in a new tab", async ({ page }) => {
+  const api = await mockAdminApi(page);
+  await page.goto("/admin/pages/about-us");
+  await expect(page.getByRole("heading", { name: "ویرایشگر بصری صفحه" })).toBeVisible();
+
+  await page.getByRole("button", { name: "تنظیمات صفحه" }).click();
+  await page.getByLabel("عنوان فارسی صفحه").fill("عنوان ذخیره‌شده برای آزمون");
+  await page.getByRole("button", { name: "ذخیره تغییرات" }).click();
+
+  await expect(page.getByRole("status")).toContainText("تغییرات با موفقیت در سرور ذخیره شد");
+  expect(api.writes.some((write) => write.body.title === "عنوان ذخیره‌شده برای آزمون")).toBeTruthy();
+
+  const popupPromise = page.waitForEvent("popup");
+  await page.getByRole("button", { name: "پیش‌نمایش در تب جدید" }).click();
+  const preview = await popupPromise;
+  await expect(preview).toHaveURL(/\/preview\/about-us\?preview=/);
+  await expect(preview.getByText("عنوان ذخیره‌شده برای آزمون")).toBeVisible();
+  expect(api.writes.length).toBeGreaterThanOrEqual(2);
+});
