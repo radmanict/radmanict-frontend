@@ -4522,3 +4522,40 @@ html[data-theme="light"] .radman-service-page .radman-service-visual-panel p,
 html[data-theme="light"] .radman-service-page .radman-service-visual-panel span { color:#29435c; }
 html[data-theme="light"] .radman-service-page .radman-service-visual-panel .text-cyan-200,
 html[data-theme="light"] .radman-service-page .radman-service-visual-panel .text-cyan-300 { color:#087f91 !important; }
+
+
+/* Engineering principles section — explicit light theme */
+html[data-theme="light"] .radman-service-page .radman-service-principles {
+  background:
+    radial-gradient(ellipse at 92% 10%,rgba(0,169,157,.075),transparent 34%),
+    linear-gradient(115deg,#f1f6fa 0%,#eaf2f7 52%,#f7f9fc 100%);
+  border-color:rgba(42,79,111,.12);
+}
+html[data-theme="light"] .radman-service-page .radman-service-principles h2 {
+  color:#18324d;
+}
+html[data-theme="light"] .radman-service-page .radman-service-principles .text-slate-400 {
+  color:#61768a !important;
+}
+html[data-theme="light"] .radman-service-page .radman-service-principles .radman-service-card {
+  background:linear-gradient(145deg,#fff 0%,#f5f9fb 100%);
+  border-color:rgba(42,79,111,.13);
+  box-shadow:0 12px 32px rgba(31,65,91,.07),inset 0 1px 0 #fff;
+}
+html[data-theme="light"] .radman-service-page .radman-service-principles .radman-service-card > span {
+  color:rgba(8,127,145,.24);
+}
+html[data-theme="light"] .radman-service-page .radman-service-principles .radman-service-card h3 {
+  color:#18324d;
+}
+html[data-theme="light"] .radman-service-page .radman-service-principles .radman-service-card p {
+  color:#60748a;
+}
+html[data-theme="light"] .radman-service-page .radman-service-principles .radman-service-card:hover {
+  background:linear-gradient(145deg,#fff 0%,#eaf7f6 100%);
+  border-color:rgba(0,153,158,.34);
+  box-shadow:0 20px 42px rgba(31,65,91,.11),0 0 24px rgba(0,169,157,.06);
+}
+html[data-theme="light"] .radman-service-page .radman-service-principles .radman-service-card:hover > span {
+  color:rgba(8,127,145,.58);
+}
