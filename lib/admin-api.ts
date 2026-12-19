@@ -10,7 +10,7 @@ const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").rep
 
 function readCookie(name: string) {
   if (typeof document === "undefined") return "";
-  const value = document.cookie.split("; ").find((cookie) => cookie.startsWith(name + "="));
+  const value = document.cookie.split(/;\s*/).find((cookie) => cookie.startsWith(name + "="));
   return value ? decodeURIComponent(value.slice(name.length + 1)) : "";
 }
 
@@ -21,9 +21,10 @@ async function fetchWithTimeout(input: RequestInfo | URL, init: RequestInit = {}
     return await fetch(input, { ...init, signal: controller.signal });
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") {
-      throw new Error("پاسخی از سرور دریافت نشد. اتصال بک‌اند و آدرس API را بررسی کنید.");
+      throw new Error("مهلت پاسخ‌گویی سرور تمام شد. اتصال بک‌اند و مقدار NEXT_PUBLIC_API_URL را بررسی کنید.");
     }
-    throw new Error("ارتباط با سرور برقرار نشد. مطمئن شوید بک‌اند در حال اجراست.");
+    const detail = error instanceof Error ? error.message : "خطای ناشناخته شبکه";
+    throw new Error(`ارتباط با API برقرار نشد (${API_URL}). ${detail}`);
   } finally {
     window.clearTimeout(timeout);
   }
@@ -45,7 +46,8 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     const validationMessage = payload?.errors
       ? Object.values(payload.errors as Record<string, string[]>).flat()[0]
       : null;
-    throw new Error(validationMessage || payload?.message || "ارتباط با سرور با خطا مواجه شد.");
+    const detail = validationMessage || payload?.message || response.statusText || "پاسخ نامعتبر از سرور";
+    throw new Error(`ذخیره‌سازی ناموفق بود (HTTP ${response.status}): ${detail}`);
   }
   return payload as T;
 }
@@ -55,8 +57,9 @@ async function csrfCookie() {
     method: "GET",
     credentials: "include",
     headers: { Accept: "application/json" },
+    cache: "no-store",
   });
-  if (!response.ok) throw new Error("دریافت توکن امنیتی از سرور انجام نشد.");
+  if (!response.ok) throw new Error(`دریافت توکن امنیتی از سرور انجام نشد (HTTP ${response.status}).`);
 }
 
 export async function adminLogin(email: string, password: string) {
