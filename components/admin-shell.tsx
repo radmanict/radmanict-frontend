@@ -69,6 +69,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const [pagesOpen, setPagesOpen] = useState(adminPath.startsWith("/admin/services") || adminPath.startsWith("/admin/solutions"));
   const [academyOpen, setAcademyOpen] = useState(adminPath.startsWith("/admin/academy"));
   const [blogOpen, setBlogOpen] = useState(adminPath.startsWith("/admin/blog"));
+  const [collapsedMenu, setCollapsedMenu] = useState<"content" | "pages" | "academy" | "blog" | null>(null);
   const [signingOut, setSigningOut] = useState(false);
 
   useEffect(() => {
@@ -155,35 +156,35 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
             <p className="radman-admin-nav-label">مدیریت وب‌سایت</p>
             <Link href="/admin/pages" onClick={() => setMobileOpen(false)} aria-current={adminPath.startsWith("/admin/pages") ? "page" : undefined} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/pages") ? "is-active" : ""}`}><span className="radman-admin-nav-icon"><AdminMenuIcon name="file" /></span><span>صفحات اختصاصی و صفحه‌ساز</span></Link>
-            <button type="button" aria-expanded={contentOpen} onClick={() => setContentOpen(v => !v)} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections") ? "is-active" : ""}`}>
+            <button type="button" aria-expanded={contentOpen} onClick={() => { if (!editorSidebarOpen && isFocusedEditor) setCollapsedMenu(v => v === "content" ? null : "content"); else { setContentOpen(v => !v); setCollapsedMenu(null); } }} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="grid" /></span><span>محتوای وب‌سایت</span><span className={`radman-admin-chevron ${contentOpen ? "is-open" : ""}`}>⌄</span>
             </button>
-            {contentOpen && <div className="radman-admin-subnav">{contentSections.map(item => {
+            {(contentOpen || collapsedMenu === "content") && <div className={`radman-admin-subnav ${collapsedMenu === "content" ? "is-collapsed-popover" : ""}`}>{contentSections.map(item => {
               const active = isAdminPathActive(adminPath, item.href);
               return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} aria-current={active ? "page" : undefined} className={`radman-admin-subnav-link ${active ? "is-active" : ""}`} style={active ? { color:"#ffffff", background:"linear-gradient(100deg,rgba(17,169,177,.72) 0%,rgba(12,126,151,.62) 100%)", border:"1px solid rgba(145,245,238,.62)", boxShadow:"inset 0 1px 0 rgba(255,255,255,.18), inset -4px 0 0 #8af3ec, 0 6px 18px rgba(0,12,25,.28)", fontWeight:850 } : undefined}><span className="radman-admin-subnav-icon"><AdminMenuIcon name={item.href.includes("trash") ? "trash" : item.href.includes("homepage") ? "layers" : item.href.includes("menu") ? "grid" : item.href.includes("footer") ? "layout" : "file"} /></span><span>{item.label}</span></Link>;
             })}</div>}
-            <button type="button" aria-expanded={pagesOpen} onClick={() => setPagesOpen(v => !v)} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/services") || adminPath.startsWith("/admin/solutions") ? "is-active" : ""}`}>
+            <button type="button" aria-expanded={pagesOpen} onClick={() => { if (!editorSidebarOpen && isFocusedEditor) setCollapsedMenu(v => v === "pages" ? null : "pages"); else { setPagesOpen(v => !v); setCollapsedMenu(null); } }} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/services") || adminPath.startsWith("/admin/solutions") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="layout" /></span><span>صفحات و خدمات</span><span className={`radman-admin-chevron ${pagesOpen ? "is-open" : ""}`}>⌄</span>
             </button>
-            {pagesOpen && <div className="radman-admin-subnav">
+            {(pagesOpen || collapsedMenu === "pages") && <div className={`radman-admin-subnav ${collapsedMenu === "pages" ? "is-collapsed-popover" : ""}`}>
               <Link href="/admin/services" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.startsWith("/admin/services") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="briefcase" /></span><span>حوزه‌های تخصصی</span></Link>
               <Link href="/admin/solutions" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.startsWith("/admin/solutions") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="layers" /></span><span>راهکارهای سازمانی</span></Link>
             </div>}
 
-            <button type="button" aria-expanded={academyOpen} onClick={() => setAcademyOpen(v => !v)} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/academy") ? "is-active" : ""}`}>
+            <button type="button" aria-expanded={academyOpen} onClick={() => { if (!editorSidebarOpen && isFocusedEditor) setCollapsedMenu(v => v === "academy" ? null : "academy"); else { setAcademyOpen(v => !v); setCollapsedMenu(null); } }} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/academy") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="graduation" /></span><span>آکادمی رادمان</span><span className={`radman-admin-chevron ${academyOpen ? "is-open" : ""}`}>⌄</span>
             </button>
-            {academyOpen && <div className="radman-admin-subnav">
+            {(academyOpen || collapsedMenu === "academy") && <div className={`radman-admin-subnav ${collapsedMenu === "academy" ? "is-collapsed-popover" : ""}`}>
               <Link href="/admin/academy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath === "/admin/academy" ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="grid" /></span><span>نمای کلی آکادمی</span></Link>
               <Link href="/admin/academy/page" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.endsWith("/page") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="file" /></span><span>محتوای صفحه آکادمی</span></Link>
               <Link href="/admin/academy/courses" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.startsWith("/admin/academy/courses") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="book" /></span><span>مدیریت دوره‌ها</span></Link>
               <Link href="/admin/academy/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="users" /></span><span>دسته‌بندی و اساتید</span></Link>
               <Link href="/admin/academy/footer" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.startsWith("/admin/academy/footer") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="layout" /></span><span>فوتر آکادمی</span></Link>
             </div>}
-            <button type="button" aria-expanded={blogOpen} onClick={() => setBlogOpen(v => !v)} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/blog") ? "is-active" : ""}`}>
+            <button type="button" aria-expanded={blogOpen} onClick={() => { if (!editorSidebarOpen && isFocusedEditor) setCollapsedMenu(v => v === "blog" ? null : "blog"); else { setBlogOpen(v => !v); setCollapsedMenu(null); } }} className={`radman-admin-nav-link ${adminPath.startsWith("/admin/blog") ? "is-active" : ""}`}>
               <span className="radman-admin-nav-icon"><AdminMenuIcon name="book" /></span><span>وبلاگ و مقالات</span><span className={`radman-admin-chevron ${blogOpen ? "is-open" : ""}`}>⌄</span>
             </button>
-            {blogOpen && <div className="radman-admin-subnav">
+            {(blogOpen || collapsedMenu === "blog") && <div className={`radman-admin-subnav ${collapsedMenu === "blog" ? "is-collapsed-popover" : ""}`}>
               <Link href="/admin/blog" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${pathname === "/admin/blog" ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="book" /></span><span>فهرست مقاله‌ها</span></Link>
               <Link href="/admin/blog/new" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.endsWith("/new") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="plus" /></span><span>ایجاد مقاله</span></Link>
               <Link href="/admin/blog/taxonomy" onClick={() => setMobileOpen(false)} className={`radman-admin-subnav-link ${adminPath.endsWith("/taxonomy") ? "is-active" : ""}`}><span className="radman-admin-subnav-icon"><AdminMenuIcon name="tag" /></span><span>دسته‌بندی و تگ‌ها</span></Link>
@@ -207,7 +208,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         <div className="radman-admin-main">
           <header className="radman-admin-topbar">
             <div className="radman-admin-topbar-start">
-              <button type="button" onClick={() => { if (isFocusedEditor) setEditorSidebarOpen(v => !v); else setMobileOpen(true); }} className="radman-admin-menu-toggle" aria-label={isFocusedEditor ? (editorSidebarOpen ? "بستن منوی کناری" : "باز کردن منوی کناری") : "باز کردن منو"} aria-expanded={isFocusedEditor ? editorSidebarOpen : mobileOpen}>{isFocusedEditor ? (editorSidebarOpen ? "× بستن سایدبار" : "☰ بازکردن سایدبار") : "☰"}</button>
+              <button type="button" onClick={() => { if (isFocusedEditor) { setEditorSidebarOpen(v => !v); setCollapsedMenu(null); } else setMobileOpen(true); }} className="radman-admin-menu-toggle" aria-label={isFocusedEditor ? (editorSidebarOpen ? "بستن منوی کناری" : "باز کردن منوی کناری") : "باز کردن منو"} aria-expanded={isFocusedEditor ? editorSidebarOpen : mobileOpen}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg></button>
               <div><span className="radman-admin-breadcrumb">رادمان <b>/</b> مدیریت</span><h1>{pageTitle}</h1></div>
             </div>
             <div className="radman-admin-topbar-end">
