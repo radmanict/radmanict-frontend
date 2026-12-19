@@ -399,26 +399,54 @@ export async function deleteAdminPage(slug: string) {
 }
 
 
-export async function uploadCmsMedia(file: File, kind: "image" | "video" | "audio") {
+export async function uploadCmsMedia(
+  file: File,
+  kind: "image" | "video" | "audio",
+  onProgress?: (percent: number) => void,
+) {
+  const limits = { image: 10 * 1024 * 1024, video: 200 * 1024 * 1024, audio: 50 * 1024 * 1024 };
+  if (file.size > limits[kind]) {
+    const max = kind === "image" ? "۱۰ مگابایت" : kind === "video" ? "۲۰۰ مگابایت" : "۵۰ مگابایت";
+    throw new Error(`حجم فایل بیشتر از حد مجاز است؛ حداکثر حجم ${max} است.`);
+  }
+  if (!file.size) throw new Error("فایل انتخاب‌شده خالی است.");
   await csrfCookie();
   const token = readCookie("XSRF-TOKEN");
   const form = new FormData();
   form.append("kind", kind);
-  form.append("file", file);
-  const response = await fetch(API_URL + "/api/v1/admin/pages/upload-media", {
-    method: "POST",
-    credentials: "include",
-    headers: { Accept: "application/json", ...(token ? { "X-XSRF-TOKEN": token } : {}) },
-    body: form,
+  form.append("file", file, file.name);
+
+  const payload = await new Promise<Record<string, any>>((resolve, reject) => {
+    const xhr = new XMLHttpRequest();
+    xhr.open("POST", API_URL + "/api/v1/admin/pages/upload-media");
+    xhr.withCredentials = true;
+    xhr.timeout = 5 * 60 * 1000;
+    xhr.setRequestHeader("Accept", "application/json");
+    if (token) xhr.setRequestHeader("X-XSRF-TOKEN", token);
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress?.(Math.round((event.loaded / event.total) * 100));
+    };
+    xhr.onload = () => {
+      let body: Record<string, any> = {};
+      try { body = JSON.parse(xhr.responseText || "{}"); } catch { /* The server may return an HTML/PHP error page. */ }
+      if (xhr.status >= 200 && xhr.status < 300) return resolve(body);
+      const validationMessage = body?.errors ? Object.values(body.errors as Record<string, string[]>).flat()[0] : null;
+      if (xhr.status === 401 || xhr.status === 403) return reject(new Error("نشست مدیریت معتبر نیست یا اجازه بارگذاری فایل را ندارید. یک‌بار خارج و دوباره وارد پنل شوید."));
+      if (xhr.status === 419) return reject(new Error("نشست امنیتی منقضی شده است. صفحه را تازه‌سازی و دوباره تلاش کنید."));
+      if (xhr.status === 413) return reject(new Error("حجم فایل از محدودیت سرور بیشتر است؛ تنظیمات upload_max_filesize و post_max_size در PHP را بررسی کنید."));
+      if (xhr.status === 422) return reject(new Error(validationMessage || body?.message || "نوع یا مشخصات فایل پذیرفته نشد."));
+      if (xhr.status >= 500) return reject(new Error(body?.message || "سرور هنگام ذخیره فایل با خطا روبه‌رو شد. گزارش Laravel را بررسی کنید."));
+      reject(new Error(body?.message || `بارگذاری فایل ناموفق بود (HTTP ${xhr.status}).`));
+    };
+    xhr.onerror = () => reject(new Error("ارتباط با سرور برقرار نشد؛ تنظیمات CORS و آدرس NEXT_PUBLIC_API_URL را بررسی کنید."));
+    xhr.ontimeout = () => reject(new Error("زمان بارگذاری به پایان رسید. فایل کوچک‌تری انتخاب کنید یا اتصال سرور را بررسی کنید."));
+    xhr.onabort = () => reject(new Error("بارگذاری فایل لغو شد."));
+    xhr.send(form);
   });
-  const payload = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const validationMessage = payload?.errors ? Object.values(payload.errors as Record<string, string[]>).flat()[0] : null;
-    throw new Error(validationMessage || payload?.message || "بارگذاری فایل انجام نشد.");
-  }
+
   const result = payload as { data?: { url?: string; path: string; mime: string; size: number; name: string } };
   const uploadedUrl = result.data?.url;
-  if (!uploadedUrl) throw new Error("سرور فایل را ذخیره کرد اما آدرس آن را برنگرداند.");
+  if (!uploadedUrl) throw new Error("سرور پاسخ موفق داد اما آدرس فایل را برنگرداند.");
   if (uploadedUrl.startsWith("/")) result.data!.url = API_URL + uploadedUrl;
   else {
     try {
