@@ -76,7 +76,7 @@ test("all module buttons add their corresponding block and editor action buttons
 
   await expect(page.getByText("2 سکشن")).toBeVisible();
 
-  await page.getByRole("button", { name: "نمای تبلت" }).click();
+  await page.getByRole("button", { name: "تبلت" }).click();
   await expect(page.getByRole("button", { name: "نمای تبلت" })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "موبایل" }).click();
   await expect(page.getByRole("button", { name: "موبایل" })).toHaveAttribute("aria-pressed", "true");
@@ -96,11 +96,12 @@ test("save persists edited page and preview opens the saved page in a new tab", 
   await expect(page.getByRole("heading", { name: "ویرایشگر بصری صفحه" })).toBeVisible();
 
   await page.getByRole("button", { name: "تنظیمات صفحه" }).click();
-  await page.getByLabel("عنوان فارسی صفحه").fill("عنوان ذخیره‌شده برای آزمون");
+  await page.getByLabel("عنوان فارسی صفحه").fill("عنوان صفحه ذخیره‌شده");
+  await page.getByLabel("عنوان فارسی", { exact: true }).fill("عنوان زنده برای پیش‌نمایش");
   await page.getByRole("button", { name: "ذخیره تغییرات" }).click();
 
   await expect(page.getByRole("status")).toContainText("تغییرات با موفقیت در سرور ذخیره شد");
-  expect(api.writes.some((write) => write.body.title === "عنوان ذخیره‌شده برای آزمون")).toBeTruthy();
+  expect(api.writes.some((write) => write.body.title === "عنوان صفحه ذخیره‌شده")).toBeTruthy();
 
   await page.getByRole("button", { name: "ذخیره و انتشار تغییرات" }).click();
   await expect(page.getByRole("status")).toContainText("تغییرات با موفقیت در سرور ذخیره شد");
@@ -109,7 +110,7 @@ test("save persists edited page and preview opens the saved page in a new tab", 
   await page.getByRole("button", { name: "ذخیره و نمایش زنده" }).click();
   const livePreview = await livePopupPromise;
   await expect(livePreview).toHaveURL(/\/preview\/about-us\?preview=/);
-  await expect(livePreview.getByText("عنوان ذخیره‌شده برای آزمون")).toBeVisible();
+  await expect(livePreview.getByText("عنوان زنده برای پیش‌نمایش")).toBeVisible();
 
   const popupPromise = page.waitForEvent("popup");
   await page.getByRole("button", { name: "پیش‌نمایش در تب جدید" }).click();
