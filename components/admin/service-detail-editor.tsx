@@ -10,7 +10,14 @@ function TextField({label,value,onChange,multiline=false,dir="rtl"}:{label:strin
   return <label className="block text-[11px] font-bold text-slate-600">{label}{multiline?<textarea dir={dir} rows={4} value={value} onChange={e=>onChange(e.target.value)} className={cls}/>:<input dir={dir} value={value} onChange={e=>onChange(e.target.value)} className={cls}/>}</label>;
 }
 function TextList({label,value,onChange}:{label:string;value:string[];onChange:(value:string[])=>void}) {
-  return <TextField label={label} multiline value={value.join("\n")} onChange={v=>onChange(v.split("\n").map(x=>x.trim()).filter(Boolean))}/>;
+  const [draft,setDraft]=useState("");
+  const add=()=>{const item=draft.trim();if(!item)return;if(!value.includes(item))onChange([...value,item]);setDraft("");};
+  return <section className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+    <div className="mb-3 flex items-center justify-between gap-3"><h4 className="text-xs font-black text-slate-800">{label}</h4><span className="rounded-full bg-cyan-50 px-3 py-1 text-[10px] font-bold text-cyan-800">{value.length} مورد</span></div>
+    <div className="flex flex-wrap gap-2">{value.map((item,index)=><span key={index} className="inline-flex max-w-full items-center gap-2 rounded-full border border-cyan-200 bg-white py-1.5 pr-3 pl-1.5 text-[11px] leading-6 text-slate-700 shadow-sm"><span className="break-words">{item}</span><button type="button" aria-label={`حذف ${item}`} title="حذف مورد" onClick={()=>onChange(value.filter((_,i)=>i!==index))} className="!grid !h-6 !min-h-6 !w-6 !shrink-0 !place-items-center !rounded-full !border-0 !bg-rose-50 !p-0 !text-sm !font-black !text-rose-600 hover:!bg-rose-100">×</button></span>)}</div>
+    <div className="mt-3 flex gap-2"><input value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"){e.preventDefault();add();}}} placeholder="مورد جدید را بنویسید و Enter بزنید" className="min-w-0 flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-xs text-slate-800 outline-none focus:border-cyan-600 focus:ring-4 focus:ring-cyan-600/10"/><button type="button" onClick={add} disabled={!draft.trim()} className="rounded-xl border border-cyan-200 bg-cyan-50 px-4 py-2 text-xs font-extrabold text-cyan-800 disabled:opacity-40">افزودن</button></div>
+    <p className="mt-2 text-[10px] text-slate-500">هر مورد پس از تأیید به شکل یک برچسب مستقل نمایش داده می‌شود؛ برای حذف، ضربدر کنار همان مورد را بزنید.</p>
+  </section>;
 }
 function ObjectList({label,value,fields,onChange}:{label:string;value:CardItem[];fields:{key:string;label:string;multiline?:boolean}[];onChange:(value:CardItem[])=>void}) {
   const patch=(i:number,key:string,v:string)=>onChange(value.map((item,index)=>index===i?{...item,[key]:v}:item));
