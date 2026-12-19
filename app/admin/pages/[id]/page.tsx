@@ -97,7 +97,7 @@ function ItemListEditor({type,items,onChange}:{type:CmsPageBlockType;items:CmsPa
 export default function CmsPageEditor(){
  const {id}=useParams<{id:string}>(),router=useRouter(),isNew=id==="new";
  const [page,setPage]=useState<Partial<CmsPage>>(emptyPage),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[moduleSearch,setModuleSearch]=useState(""),[selectedBlockId,setSelectedBlockId]=useState<string>(""),[settingsOpen,setSettingsOpen]=useState(false),[panelTab,setPanelTab]=useState<"elements"|"content"|"style">("elements"),[viewport,setViewport]=useState<"desktop"|"tablet"|"mobile">("desktop");
- useEffect(()=>{if(isNew)return;getAdminPage(id).then(r=>{const loaded={...r.data,blocks:r.data.blocks||[]};setPage(loaded);setSelectedBlockId(loaded.blocks[0]?.id||"");}).catch(e=>setError(e instanceof Error?e.message:"دریافت صفحه انجام نشد.")).finally(()=>setLoading(false));},[id,isNew]);
+ useEffect(()=>{if(isNew)return;getAdminPage(id).then(r=>{const loaded={...r.data,blocks:r.data.blocks||[]};setPage(loaded);setSelectedBlockId(loaded.blocks[0]?.id||"");if(loaded.blocks[0])setPanelTab("content");}).catch(e=>setError(e instanceof Error?e.message:"دریافت صفحه انجام نشد.")).finally(()=>setLoading(false));},[id,isNew]);
  const blocks=page.blocks||[];
  const foundSelectedIndex=blocks.findIndex(block=>block.id===selectedBlockId);
  const selectedBlockIndex=foundSelectedIndex>=0?foundSelectedIndex:0;
