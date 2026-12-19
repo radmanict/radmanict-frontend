@@ -40,6 +40,10 @@ jobs:
           app/blog/page.tsx
           'app/blog/category/[slug]/page.tsx'
           app/page.tsx
+      - name: CMS page studio unit tests
+        run: npm run test:cms
+      - name: Lint CMS page studio
+        run: npx eslint 'app/admin/pages/[id]/page.tsx' lib/cms-page-studio.ts
       - name: Production build
         run: npm run build
         env:
