@@ -1,6 +1,6 @@
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
-import CurrentYear from "@/components/current-year";
+import PublicFooter from "@/components/public-footer";
 import PublicPageSections from "@/components/public-page-sections";
 import { servicePageDefaults as details, servicePagePrinciples as servicePrinciples, type ServiceDetail } from "@/lib/service-page-content";
 
@@ -75,19 +75,24 @@ function mergeServiceContent<T>(defaults: T, overrides: unknown): T {
 }
 
 export default function ServiceDetailShowcase({ service }: { service: ServiceProps }) {
-  const detail = details[service.slug]
-    ? mergeServiceContent(details[service.slug], service.detail_content || {})
+  const canonicalSlug = service.slug === "web-software" ? "software-web-development" : service.slug;
+  const detail = details[canonicalSlug]
+    ? mergeServiceContent(details[canonicalSlug], service.detail_content || {})
     : null;
   const webDefaults = details["software-web-development"]?.webDesign;
   const webOverride = service.detail_content?.webDesign;
-  const webDesign = service.slug === "software-web-development" && webDefaults
+  const hasText = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+  const usableTypes = Array.isArray(webOverride?.types) ? webOverride.types.filter((item) => hasText(item?.title) && hasText(item?.body)) : [];
+  const usableStages = Array.isArray(webOverride?.stages) ? webOverride.stages.filter((item) => hasText(item?.title) && hasText(item?.body)) : [];
+  const usableOutputs = Array.isArray(webOverride?.outputs) ? webOverride.outputs.filter(hasText) : [];
+  const webDesign = canonicalSlug === "software-web-development" && webDefaults
     ? {
         ...webDefaults,
         ...(webOverride || {}),
-        intro: webOverride?.intro?.trim() ? webOverride.intro : webDefaults.intro,
-        types: webOverride?.types?.length ? webOverride.types : webDefaults.types,
-        stages: webOverride?.stages?.length ? webOverride.stages : webDefaults.stages,
-        outputs: webOverride?.outputs?.length ? webOverride.outputs : webDefaults.outputs,
+        intro: hasText(webOverride?.intro) ? webOverride.intro : webDefaults.intro,
+        types: usableTypes.length ? usableTypes : webDefaults.types,
+        stages: usableStages.length ? usableStages : webDefaults.stages,
+        outputs: usableOutputs.length ? usableOutputs : webDefaults.outputs,
       }
     : detail?.webDesign;
   if (!detail) return null;
@@ -273,6 +278,6 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
 
     {related.length > 0 && <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8"><div className="mb-7 flex items-end justify-between"><div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-[#00c5b5]">RELATED EXPERTISE</p><h2 className="mt-3 text-xl font-black">حوزه‌های مکمل رادمان</h2></div><Link href="/services" className="text-xs text-cyan-200">همه خدمات ←</Link></div><div className="grid gap-3 sm:grid-cols-2">{related.map(slug => <Link key={slug} href={"/services/" + slug} className="group flex items-center justify-between rounded-2xl border border-white/[.08] bg-white/[.025] p-5 transition hover:border-cyan-200/25 hover:bg-cyan-200/[.035]"><span className="text-sm font-bold text-white/75 transition group-hover:text-white">{titleBySlug[slug]}</span><span className="text-cyan-200 transition group-hover:-translate-x-1">←</span></Link>)}</div></section>}
     <PublicPageSections sections={service.page_sections}/>
-    <footer className="border-t border-white/10 px-5 py-8 text-center text-xs text-white/35">© <CurrentYear/> Radman ICT — شرکت توسعه فناوری رادمان ایرانیان</footer>
+    <PublicFooter site="main" />
   </main>;
 }
