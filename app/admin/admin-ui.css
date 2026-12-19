@@ -285,7 +285,7 @@
 .cms-studio-toolbar [class*="text-white"],.cms-studio-toolbar [class*="text-slate-200"],.cms-studio-toolbar [class*="text-slate-300"]{color:#243b52!important}
 .cms-studio-toolbar .cms-action-primary,.cms-studio-toolbar .cms-action-primary *{color:#fff!important}
 .cms-studio-toolbar .cms-action-secondary,.cms-studio-toolbar .cms-action-secondary *{color:#334b61!important}
-.cms-studio-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 350px;grid-template-areas:"canvas panel";gap:18px;align-items:start;direction:rtl;width:100%}
+.cms-studio-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 350px;grid-template-areas:"panel canvas";gap:18px;align-items:start;direction:rtl;width:100%}
 .cms-studio-canvas{grid-area:canvas;min-width:0}
 .cms-studio-panel{grid-area:panel;position:sticky;top:94px;display:flex;max-height:calc(100vh - 110px);min-height:560px;flex-direction:column;gap:12px;overflow:hidden;border:1px solid #dce5ed;border-radius:20px;background:#fff;padding:13px;box-shadow:0 12px 32px rgba(30,57,80,.07)}
 .cms-panel-tabs{flex:none}
