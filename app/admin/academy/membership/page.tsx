@@ -2,6 +2,7 @@
 import {useEffect,useState} from "react";
 import Link from "next/link";
 import {getAcademyMembershipPlans,saveAcademyMembershipPlan,type AcademyMembershipPlan} from "@/lib/admin-api";
+import ItemChipEditor from "@/components/admin/item-chip-editor";
 
 const labels:Record<number,string>={1:"ماهانه",3:"سه‌ماهه",6:"شش‌ماهه",12:"یک‌ساله"};
 const input="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-sm text-slate-800 outline-none focus:border-[#087f91] focus:ring-4 focus:ring-[#087f91]/10";
