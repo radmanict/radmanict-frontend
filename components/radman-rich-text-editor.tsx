@@ -19,7 +19,9 @@ function UploadAdapterPlugin(editor:any){
     upload:async()=>{
       const file=await loader.file;
       const response=await uploadCmsMedia(file,"image");
-      return {default:response.data.url};
+      const url=response.data?.url;
+      if(!url) throw new Error("آدرس تصویر بارگذاری‌شده دریافت نشد.");
+      return {default:url};
     },
     abort:()=>{},
   });
@@ -32,9 +34,8 @@ const editorConfig:any={
     Alignment,Font,BlockQuote,Table,TableToolbar,Image,ImageToolbar,ImageCaption,ImageStyle,
     ImageResize,ImageUpload,MediaEmbed,HorizontalLine,Indent,IndentBlock,Undo,
     FindAndReplace,SelectAll,SpecialCharacters,SpecialCharactersEssentials,SourceEditing,
-    GeneralHtmlSupport,Autoformat,PasteFromOffice,
+    GeneralHtmlSupport,Autoformat,PasteFromOffice,UploadAdapterPlugin,
   ],
-  extraPlugins:[UploadAdapterPlugin],
   toolbar:{
     items:[
       "undo","redo","|","sourceEditing","findAndReplace","|","heading","|",
