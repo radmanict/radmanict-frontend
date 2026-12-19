@@ -40,9 +40,9 @@ function resolveAdminMediaUrl(value:string) {
  const api=apiRaw.endsWith("/")?apiRaw.slice(0,-1):apiRaw;
  try {
   const parsed=new URL(value,api);
-  const legacy=parsed.pathname.match(/^\\/storage\\/pages\\/(image|video|audio)\\/([A-Za-z0-9._-]+)$/);
+  const legacy=parsed.pathname.match(new RegExp("^/storage/pages/(image|video|audio)/([A-Za-z0-9._-]+)$"));
   if(legacy)return api+"/api/v1/media/pages/"+legacy[1]+"/"+legacy[2];
-  if(!/^https?:\\/\\//i.test(value)&&parsed.pathname.startsWith("/"))return api+parsed.pathname+parsed.search+parsed.hash;
+  if(!value.startsWith("http://")&&!value.startsWith("https://")&&parsed.pathname.startsWith("/"))return api+parsed.pathname+parsed.search+parsed.hash;
   return parsed.toString();
  } catch { return value; }
 }
