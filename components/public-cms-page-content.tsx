@@ -26,7 +26,8 @@ function resolveCmsMediaUrl(value?:string) {
   if(!raw)return "";
   if(/^(https?:|data:|blob:)/i.test(raw))return raw;
   if(raw.startsWith("//"))return (typeof window!=="undefined"?window.location.protocol:"https:")+raw;
-  const api=(process.env.NEXT_PUBLIC_API_URL||"http://localhost:8000").replace(/\\/$/,"");
+  const rawApi=process.env.NEXT_PUBLIC_API_URL||"http://localhost:8000";
+  const api=rawApi.endsWith("/")?rawApi.slice(0,-1):rawApi;
   return api+(raw.startsWith("/")?raw:"/"+raw);
 }
 
