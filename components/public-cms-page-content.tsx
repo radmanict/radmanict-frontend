@@ -4,14 +4,14 @@ import type { CmsPageBlock, CmsPageItem } from "@/lib/admin-api";
 
 function sanitizeCmsRichHtml(input:string):string {
  const allowed=new Set(["p","br","strong","b","em","i","u","s","h1","h2","h3","h4","ul","ol","li","blockquote","a","figure","figcaption","img","table","thead","tbody","tr","th","td","hr","span","div"]);
- let html=String(input||"").replace(/<(script|style|iframe|object|embed|form)[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi,"");
- html=html.replace(/\\s+on[a-z]+\\s*=\\s*(?:"[^"]*"|'[^']*'|[^\\s>]+)/gi,"").replace(/javascript\\s*:/gi,"");
- html=html.replace(/<\\/?([a-z0-9-]+)([^>]*)>/gi,(match,tagRaw,attrs)=>{
+ let html=String(input||"").replace(/<(script|style|iframe|object|embed|form)[^>]*>[\s\S]*?<\/\1\s*>/gi,"");
+ html=html.replace(/\s+on[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi,"").replace(/javascript\s*:/gi,"");
+ html=html.replace(/<\/?([a-z0-9-]+)([^>]*)>/gi,(match,tagRaw,attrs)=>{
   const tag=String(tagRaw).toLowerCase(); if(!allowed.has(tag))return "";
-  if(match.startsWith("</"))return ["br","img","hr"].includes(tag)?"":`</${tag}>`;
-  if(tag==="a"){const href=String(attrs).match(/href\\s*=\\s*["']([^"']+)["']/i)?.[1]||"";const safe=/^(https?:|mailto:|tel:|\\/|#)/i.test(href)?href:"";return safe?`<a href="${safe.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" target="_blank" rel="noopener noreferrer">`:"<a>";}
-  if(tag==="img"){const src=String(attrs).match(/src\\s*=\\s*["']([^"']+)["']/i)?.[1]||"";const safe=/^(https?:|\\/)/i.test(src)?src:"";return safe?`<img src="${safe.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}" alt="" loading="lazy">`:"";}
-  return ["br","hr"].includes(tag)?`<${tag}>`:`<${tag}>`;
+  if(match.startsWith("</"))return ["br","img","hr"].includes(tag)?"":"</"+tag+">";
+  if(tag==="a"){const href=String(attrs).match(/href\s*=\s*["']([^"']+)["']/i)?.[1]||"";const safe=/^(https?:|mailto:|tel:|\/|#)/i.test(href)?href:"";return safe?'<a href="'+safe.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" target="_blank" rel="noopener noreferrer">':"<a>";}
+  if(tag==="img"){const src=String(attrs).match(/src\s*=\s*["']([^"']+)["']/i)?.[1]||"";const safe=/^(https?:|\/)/i.test(src)?src:"";return safe?'<img src="'+safe.replace(/&/g,"&amp;").replace(/"/g,"&quot;")+'" alt="" loading="lazy">':"";}
+  return ["br","hr"].includes(tag)?"<"+tag+">":"<"+tag+">";
  });
  return html;
 }
