@@ -119,11 +119,11 @@ export default function CmsPageEditor(){
    const locale=window.location.pathname.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\/admin\//)?.[1];
    const path=cmsPreviewPath(result.data.site,result.data.slug,locale);
    tab.location.replace(new URL(path,window.location.origin).toString());
-   if(isNew)router.replace("/admin/pages/"+result.data.slug);
+   if(isNew){const locale=window.location.pathname.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\/admin\//)?.[1];router.replace((locale?"/"+locale:"")+"/admin/pages/"+result.data.slug);}
   }catch(e){tab.close();setError(e instanceof Error?e.message:"ذخیره پیش‌نمایش انجام نشد.");}
   finally{setSaving(false);}
  }
- async function save(e:FormEvent){e.preventDefault();setSaving(true);setError("");setNotice("");try{const payload={...page,site:(page.site||"main") as CmsPage["site"],blocks};const result=isNew?await createAdminPage(payload as CmsPage):await updateAdminPage(id,payload);setPage(result.data);setNotice("صفحه با موفقیت ذخیره شد.");if(isNew)router.replace("/admin/pages/"+result.data.slug);}catch(e){setError(e instanceof Error?e.message:"ذخیره صفحه انجام نشد.");}finally{setSaving(false);}}
+ async function save(e:FormEvent){e.preventDefault();setSaving(true);setError("");setNotice("");try{const payload={...page,site:(page.site||"main") as CmsPage["site"],blocks};const result=isNew?await createAdminPage(payload as CmsPage):await updateAdminPage(id,payload);setPage(result.data);setNotice("صفحه با موفقیت ذخیره شد.");if(isNew){const locale=window.location.pathname.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\/admin\//)?.[1];router.replace((locale?"/"+locale:"")+"/admin/pages/"+result.data.slug);}}catch(e){setError(e instanceof Error?e.message:"ذخیره صفحه انجام نشد.");}finally{setSaving(false);}}
  const moduleGroups=useMemo(()=>modules.filter(m=>(m.title+" "+m.description).toLowerCase().includes(moduleSearch.trim().toLowerCase())),[moduleSearch]);
  if(loading)return <div className="p-16 text-center text-sm text-slate-400">در حال بارگذاری صفحه‌ساز…</div>;
  return <form dir="rtl" onSubmit={save} className="cms-page-studio mx-auto w-full max-w-none space-y-4 pb-10">
