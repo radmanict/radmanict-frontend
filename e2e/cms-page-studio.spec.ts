@@ -45,7 +45,7 @@ async function mockAdminApi(page: Page) {
       await route.fulfill({ status: 201, json: { message: "created", data: stored } });
       return;
     }
-    if (/^\\/api\\/v1\\/admin\\/pages\\/[^/]+$/.test(url.pathname)) {
+    if (url.pathname.startsWith("/api/v1/admin/pages/") && url.pathname !== "/api/v1/admin/pages/upload-media") {
       if (request.method() === "GET") {
         await route.fulfill({ json: { data: stored } });
         return;
@@ -148,7 +148,7 @@ test("new page opens required settings, generates a valid slug, creates via POST
   await page.getByRole("button", { name: "پیش‌نمایش در تب جدید" }).click();
   const preview = await popupPromise;
   await expect.poll(() => api.writes.some(write => write.method === "POST" && write.body.slug === "darbare-radman")).toBeTruthy();
-  await expect(preview).toHaveURL(/\\/preview\\/darbare-radman\\?preview=/);
+  await expect(preview).toHaveURL(new RegExp("/preview/darbare-radman\\?preview="));
   await expect(preview.getByRole("heading", { name: "درباره رادمان" })).toBeVisible();
 });
 
@@ -164,7 +164,7 @@ test("hero image uploaded in the editor is rendered in canvas and saved preview"
     buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lS8AAAAASUVORK5CYII=", "base64"),
   });
   const canvasImage = page.locator(".cms-live-canvas img[data-cms-hero-image]");
-  await expect(canvasImage).toHaveAttribute("src", /api\\/v1\\/media\\/pages\\/image\\/hero-test\\.png/);
+  await expect(canvasImage).toHaveAttribute("src", new RegExp("api/v1/media/pages/image/hero-test\\.png"));
   await expect(canvasImage).toBeVisible();
   await expect(canvasImage).toHaveJSProperty("complete", true);
   await page.getByRole("button", { name: "ذخیره تغییرات" }).click();
@@ -174,5 +174,5 @@ test("hero image uploaded in the editor is rendered in canvas and saved preview"
   const preview = await popupPromise;
   const previewImage = preview.locator("img[data-cms-hero-image]");
   await expect(previewImage).toBeVisible();
-  await expect(previewImage).toHaveAttribute("src", /api\\/v1\\/media\\/pages\\/image\\/hero-test\\.png/);
+  await expect(previewImage).toHaveAttribute("src", new RegExp("api/v1/media/pages/image/hero-test\\.png"));
 });
