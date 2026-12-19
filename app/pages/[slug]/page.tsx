@@ -6,7 +6,6 @@ import PublicCmsPageContent from "@/components/public-cms-page-content";
 import { getPublicLocale } from "@/lib/server-locale";
 import type { CmsPage } from "@/lib/admin-api";
 
-export const dynamic = "force-dynamic";
 const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
 
 async function getPage(slug: string): Promise<CmsPage | null> {
