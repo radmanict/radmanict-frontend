@@ -197,7 +197,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                 <span className="course-sidebar-card-kicker">{en ? "RADMAN LEARNING COMMUNITY" : "جامعه یادگیری رادمان"}</span>
                 <h3>{en ? "Learn with a professional community" : "در کنار یک جامعه حرفه‌ای یاد بگیرید"}</h3>
                 <p>{en ? "The Academy is designed to support learner discussions, questions and instructor interaction as part of the learning experience." : "فضای تعامل آموزشی برای طرح پرسش، تبادل تجربه و پیگیری مسیر یادگیری در چارچوب توسعه خدمات آکادمی پیش‌بینی شده است."}</p>
-                <span className="course-sidebar-status">{en ? "Coming soon to Radman Academy" : "به‌زودی در آکادمی رادمان"}</span>
+                <span className="course-sidebar-status">{en ? "Radman Academy learning community" : "جامعه یادگیری آکادمی رادمان"}</span>
               </section>
 
               <section className="course-sidebar-card course-sidebar-related">
