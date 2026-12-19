@@ -52,6 +52,7 @@ export default function ServiceDetailEditor({value,onChange}:Props) {
       <TextField label="عنوان راهکار رادمان" value={str(value.solutionTitle)} onChange={v=>patch("solutionTitle",v)}/>
       <TextField label="شرح راهکار" multiline value={str(value.solution)} onChange={v=>patch("solution",v)}/>
     </section>
+    <ObjectList label="ملاحظات کلیدی در طراحی و اجرای راهکار" value={records(value.principles)} fields={[{key:"title",label:"عنوان ملاحظه"},{key:"body",label:"توضیحات",multiline:true}]} onChange={v=>patch("principles",v)}/>
     <ObjectList label="قابلیت‌ها و خدمات تخصصی" value={records(value.capabilities)} fields={[{key:"title",label:"عنوان قابلیت"},{key:"tag",label:"برچسب انگلیسی",},{key:"body",label:"توضیحات",multiline:true}]} onChange={v=>patch("capabilities",v)}/>
     <ObjectList label="مراحل اجرا و تحویل" value={records(value.process)} fields={[{key:"title",label:"عنوان مرحله"},{key:"body",label:"شرح مرحله",multiline:true}]} onChange={v=>patch("process",v)}/>
     <TextList label="خروجی‌ها و اقلام قابل تحویل (هر مورد یک خط)" value={list(value.deliverables)} onChange={v=>patch("deliverables",v)}/>
