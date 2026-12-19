@@ -11,6 +11,7 @@ export type PageSection = {
   title: string;
   body?: string;
   items?: string[];
+  faq_items?: { question: string; answer: string }[];
   image?: string;
   value?: string;
   label?: string;
@@ -40,8 +41,11 @@ export default function PageBuilder({ value, onChange }: { value: PageSection[];
     onChange(value.map((section, i) => i === index ? {...section, ...patch} : section));
   }
   function add(type: PageSection["type"]) {
-    onChange([...value, {id:uid(),type,title:types.find(x=>x.value===type)?.label || "بخش جدید",body:"",items:[]}]);
+    onChange([...value, {id:uid(),type,title:types.find(x=>x.value===type)?.label || "بخش جدید",body:"",items:[],faq_items:type==="faq"?[{question:"",answer:""}]:[]}]);
   }
+  function patchFaq(sectionIndex:number,itemIndex:number,key:"question"|"answer",nextValue:string) { const rows=[...(value[sectionIndex].faq_items||[])]; rows[itemIndex]={...(rows[itemIndex]||{question:"",answer:""}),[key]:nextValue}; patch(sectionIndex,{faq_items:rows}); }
+  function addFaq(sectionIndex:number) { patch(sectionIndex,{faq_items:[...(value[sectionIndex].faq_items||[]),{question:"",answer:""}]}); }
+  function removeFaq(sectionIndex:number,itemIndex:number) { patch(sectionIndex,{faq_items:(value[sectionIndex].faq_items||[]).filter((_,i)=>i!==itemIndex)}); }
   function move(index: number, direction: -1 | 1) {
     const next = [...value]; const target = index + direction;
     if (target < 0 || target >= next.length) return;
@@ -66,6 +70,7 @@ export default function PageBuilder({ value, onChange }: { value: PageSection[];
           </div>
           {section.type==="stats" && <div className="grid grid-cols-2 gap-3"><label className="text-[10px] text-slate-400">عدد یا مقدار<input value={section.value||""} onChange={e=>patch(index,{value:e.target.value})} className={input}/></label><label className="text-[10px] text-slate-400">عنوان شاخص<input value={section.label||""} onChange={e=>patch(index,{label:e.target.value})} className={input}/></label></div>}
           {section.type==="gallery" && <ItemChipEditor label="آدرس تصاویر گالری" dir="ltr" placeholder="آدرس کامل تصویر را وارد کنید" value={section.items||[]} onChange={items=>patch(index,{items})}/>}
+          {section.type==="faq" && <div className="space-y-3 rounded-xl border border-white/10 bg-[#0b1827] p-3"><div className="flex items-center justify-between"><span className="text-xs font-bold text-slate-200">پرسش و پاسخ‌ها</span><button type="button" onClick={()=>addFaq(index)} className="rounded-lg bg-cyan-200/10 px-3 py-2 text-[10px] font-bold text-cyan-200">＋ افزودن پرسش</button></div>{(section.faq_items||[]).map((item,j)=><div key={j} className="grid gap-2 rounded-lg border border-white/10 p-3"><div className="flex items-center justify-between"><span className="text-[10px] text-cyan-200">پرسش {j+1}</span><button type="button" onClick={()=>removeFaq(index,j)} className="text-sm text-rose-300">× حذف</button></div><input value={item.question} onChange={e=>patchFaq(index,j,"question",e.target.value)} placeholder="متن پرسش" className={input}/><textarea rows={3} value={item.answer} onChange={e=>patchFaq(index,j,"answer",e.target.value)} placeholder="پاسخ کامل" className={input}/></div>)}</div>}
           {section.type==="image" && <label className="block text-[10px] text-slate-400">آدرس تصویر (URL)<input dir="ltr" value={section.image||""} onChange={e=>patch(index,{image:e.target.value})} className={input} placeholder="https://..."/></label>}
           {["text","quote","image","cta"].includes(section.type) && <div className="block text-[10px] text-slate-300"><span className="mb-2 block font-semibold">متن و توضیحات</span><RichTextEditor value={section.body||""} onChange={body=>patch(index,{body})} minHeight={190} placeholder="متن این بخش را بنویسید…"/></div>}
           {["list","features","process","faq"].includes(section.type) && <ItemChipEditor label={section.type==="features"?"ویژگی‌ها و مزیت‌ها":section.type==="process"?"مراحل اجرا":section.type==="faq"?"پرسش‌ها":"موارد فهرست"} value={section.items||[]} onChange={items=>patch(index,{items})}/>}
