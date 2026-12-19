@@ -49,7 +49,30 @@ async function SolutionDetailContent({ params }: { params: Promise<{slug:string}
   const payload=await fetch(apiUrl+"/api/v1/solutions?locale="+(english?"en":"fa"),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const live=Array.isArray(payload?.data)?payload.data.find((entry:{slug:string})=>entry.slug===slug):null;
   if(Array.isArray(payload?.data) && !live) notFound();
-  const baseItem=live ? {number:String(live.sort_order||"01").padStart(2,"0"),code:live.english_title||"ENTERPRISE SOLUTION",title:live.title,lead:live.lead,intro:live.description,services:live.services||[],outcomes:live.outcomes||[]} : fallback;
+  const baseItem = fallback
+    ? {
+        ...fallback,
+        ...(live ? {
+          number: String(live.sort_order || fallback.number).padStart(2, "0"),
+          code: live.english_title || fallback.code,
+          title: live.title || fallback.title,
+          lead: live.lead || fallback.lead,
+          intro: live.description || fallback.intro,
+          services: Array.isArray(live.services) && live.services.length ? live.services : fallback.services,
+          outcomes: Array.isArray(live.outcomes) && live.outcomes.length ? live.outcomes : fallback.outcomes,
+        } : {}),
+      }
+    : live
+      ? {
+          number: String(live.sort_order || "01").padStart(2, "0"),
+          code: live.english_title || "ENTERPRISE SOLUTION",
+          title: live.title || "",
+          lead: live.lead || "",
+          intro: live.description || "",
+          services: Array.isArray(live.services) ? live.services : [],
+          outcomes: Array.isArray(live.outcomes) ? live.outcomes : [],
+        }
+      : undefined;
   const item=english&&baseItem?{...baseItem,...(englishSolutionCopy[slug]||{})}:baseItem;
   if(!item) return <main dir={english?"ltr":"rtl"} className="min-h-screen bg-[#0b1220] text-white"><SiteHeader/><div className="mx-auto max-w-4xl px-6 py-28 text-center"><h1 className="text-3xl font-bold">{english?"Page not found":"صفحه موردنظر پیدا نشد"}</h1><Link href={localeHref("/solutions")} className="mt-8 inline-block text-cyan-300">{english?"Back to enterprise solutions":"بازگشت به راهکارهای سازمانی"}</Link></div></main>;
   return <main dir={english?"ltr":"rtl"} className="min-h-screen bg-[#0b1220] text-slate-100"><SiteHeader/>
