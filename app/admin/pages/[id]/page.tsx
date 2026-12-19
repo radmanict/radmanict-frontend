@@ -87,6 +87,33 @@ function MediaField({label,value,kind,onChange}:{label:string;value:string;kind:
   {error&&<p role="alert" className="text-[10px] text-rose-300">{error}</p>}
  </div>;
 }
+function ItemListEditor({type,items,onChange}:{type:CmsPageBlockType;items:CmsPageItem[];onChange:(items:CmsPageItem[])=>void}) {
+ const schemas:Partial<Record<CmsPageBlockType,{key:keyof CmsPageItem;label:string;multiline?:boolean}[]>>={
+  gallery:[{key:"image",label:"تصویر"},{key:"label",label:"عنوان یا کپشن"}],
+  slider:[{key:"image",label:"تصویر"},{key:"title",label:"عنوان"},{key:"body",label:"توضیحات",multiline:true},{key:"href",label:"لینک مقصد"}],
+  feature_grid:[{key:"title",label:"عنوان کارت"},{key:"body",label:"توضیحات",multiline:true},{key:"value",label:"برچسب یا مقدار اختیاری"}],
+  stats:[{key:"value",label:"عدد یا شاخص"},{key:"label",label:"عنوان شاخص"}],
+  testimonials:[{key:"quote",label:"متن دیدگاه",multiline:true},{key:"name",label:"نام"},{key:"role",label:"سمت یا سازمان"}],
+  faq:[{key:"question",label:"پرسش"},{key:"answer",label:"پاسخ",multiline:true}],
+  logo_cloud:[{key:"image",label:"لوگو"},{key:"label",label:"نام مجموعه"}],
+  team:[{key:"image",label:"تصویر شخص"},{key:"title",label:"نام"},{key:"body",label:"سمت و معرفی",multiline:true},{key:"href",label:"لینک پروفایل"}],
+  pricing:[{key:"title",label:"نام پلن"},{key:"value",label:"قیمت یا عنوان قیمت"},{key:"body",label:"امکانات و توضیحات",multiline:true},{key:"href",label:"لینک اقدام"}],
+  comparison:[{key:"title",label:"عنوان ویژگی"},{key:"body",label:"توضیحات"},{key:"value",label:"مقدار یا وضعیت"}],
+  process:[{key:"title",label:"عنوان مرحله"},{key:"body",label:"شرح مرحله",multiline:true},{key:"value",label:"شماره یا نشان مرحله"}],
+  downloads:[{key:"title",label:"نام فایل"},{key:"body",label:"توضیحات"},{key:"href",label:"فایل یا لینک دانلود"},{key:"value",label:"نوع یا حجم فایل"}],
+ };
+ const fields=schemas[type]||[{key:"title",label:"عنوان"},{key:"body",label:"توضیحات",multiline:true},{key:"href",label:"لینک"}];
+ const patch=(index:number,key:keyof CmsPageItem,value:string)=>onChange(items.map((item,i)=>i===index?{...item,[key]:value}:item));
+ return <div className="mt-4 rounded-2xl border border-white/[.07] bg-[#0b1827] p-4">
+  <div className="mb-3 flex items-center justify-between"><div><h4 className="text-xs font-extrabold text-white">محتوای آیتم‌ها</h4><p className="mt-1 text-[10px] text-slate-500">هر کارت را جداگانه تکمیل کنید؛ تصویرها را همین‌جا بارگذاری کنید.</p></div><span className="rounded-full bg-cyan-300/10 px-3 py-1 text-[10px] font-bold text-cyan-200">{items.length} آیتم</span></div>
+  <div className="space-y-3">{items.map((item,index)=><div key={index} className="rounded-xl border border-white/10 bg-white/[.025] p-3">
+   <div className="mb-3 flex items-center justify-between"><span className="text-[10px] font-bold text-cyan-200">آیتم {String(index+1).padStart(2,"0")}</span><button type="button" onClick={()=>onChange(items.filter((_,i)=>i!==index))} className="rounded-lg px-3 py-1.5 text-[10px] font-bold text-rose-300 hover:bg-rose-300/10">حذف آیتم</button></div>
+   <div className="grid gap-3 sm:grid-cols-2">{fields.map(field=>field.key==="image"?<MediaField key={field.key} label={field.label} kind="image" value={String(item.image||"")} onChange={v=>patch(index,field.key,v)}/>:<Field key={field.key} label={field.label} dir={field.key==="href"?"ltr":"rtl"} multiline={!!field.multiline} value={String(item[field.key]||"")} onChange={v=>patch(index,field.key,v)}/>)}</div>
+  </div>)}</div>
+  <button type="button" onClick={()=>onChange([...items,{}])} className="mt-3 w-full rounded-xl border border-dashed border-cyan-200/30 bg-cyan-200/[.035] px-4 py-3 text-xs font-extrabold text-cyan-200 transition hover:border-cyan-200/60 hover:bg-cyan-200/[.08]">＋ افزودن آیتم جدید</button>
+ </div>;
+}
+
 export default function CmsPageEditor(){
  const {id}=useParams<{id:string}>(),router=useRouter(),isNew=id==="new";
  const [page,setPage]=useState<Partial<CmsPage>>(emptyPage),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[notice,setNotice]=useState(""),[dragIndex,setDragIndex]=useState<number|null>(null),[draggingModule,setDraggingModule]=useState<CmsPageBlockType|null>(null);
@@ -122,7 +149,7 @@ export default function CmsPageEditor(){
       {["hero","rich_text","text_image","quote","cta","contact"].includes(block.type)&&<div className="mt-3"><Field label="متن / توضیحات فارسی" value={String(block.data.body||"")} onChange={v=>patchBlock(index,{data:{body:v}})} multiline/><Field label="متن / توضیحات انگلیسی" dir="ltr" value={String(block.data.body_en||"")} onChange={v=>patchBlock(index,{data:{body_en:v}})} multiline/></div>}
       {["hero","text_image","image"].includes(block.type)&&<div className="mt-3 grid gap-3 sm:grid-cols-2"><Field label="آدرس تصویر (URL)" dir="ltr" value={String(block.data.image||"")} onChange={v=>patchBlock(index,{data:{image:v}})} placeholder="https://..."/><Field label="متن جایگزین تصویر / کپشن" value={String(block.data.image_alt||block.data.caption||"")} onChange={v=>patchBlock(index,{data:{image_alt:v,caption:v}})}/></div>}
       {block.type==="text_image"&&<label className="mt-3 block text-[11px] text-slate-400">چیدمان تصویر<select value={String(block.data.layout||"image-left")} onChange={e=>patchBlock(index,{data:{layout:e.target.value}})} className={field}><option value="image-left">تصویر سمت چپ</option><option value="image-right">تصویر سمت راست</option></select></label>}
-      {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud"].includes(block.type)&&<div className="mt-3"><Field label={block.type==="gallery"?"آدرس هر تصویر در یک خط":block.type==="stats"?"هر خط: مقدار | عنوان":block.type==="faq"?"هر خط: پرسش | پاسخ":block.type==="testimonials"?"هر خط: متن نظر | نام | سمت":block.type==="logo_cloud"?"هر خط: نام | آدرس تصویر":block.type==="team"?"هر خط: نام | سمت و معرفی | آدرس تصویر | لینک":block.type==="pricing"?"هر خط: نام پلن | توضیح | قیمت":block.type==="comparison"?"هر خط: عنوان ویژگی | توضیح | وضعیت یا مقدار":block.type==="process"?"هر خط: عنوان مرحله | توضیح | شماره":block.type==="downloads"?"هر خط: نام فایل | توضیح | لینک دانلود | نوع یا حجم":"هر خط: عنوان | توضیح | لینک"} value={(block.data.items||[]).map(item=>itemLine(item,block.type)).join("\n")} onChange={v=>updateItems(index,v)} multiline placeholder="عنوان | توضیحات | https://..."/></div>}
+      {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud","team","pricing","comparison","process","downloads"].includes(block.type)&&<ItemListEditor type={block.type} items={block.data.items||[]} onChange={items=>patchBlock(index,{data:{items}})}/ >}
       {(block.type==="cta"||block.type==="contact")&&<div className="mt-3 grid gap-3 sm:grid-cols-2"><Field label="متن دکمه" value={String(block.data.button_label||"درخواست مشاوره")} onChange={v=>patchBlock(index,{data:{button_label:v}})}/><Field label="لینک دکمه" dir="ltr" value={String(block.data.button_href||"/#contact")} onChange={v=>patchBlock(index,{data:{button_href:v}})}/></div>}
       {block.type==="video"&&<div className="mt-4"><MediaField label="فایل ویدئویی" kind="video" value={String(block.data.video_url||"")} onChange={v=>patchBlock(index,{data:{video_url:v}})}/></div>}\n      {block.type==="audio"&&<div className="mt-4"><MediaField label="فایل صوتی" kind="audio" value={String(block.data.audio_url||"")} onChange={v=>patchBlock(index,{data:{audio_url:v}})}/></div>}
       {block.type==="spacer"&&<div className="mt-3"><Field label="ارتفاع فاصله (px)" dir="ltr" value={String(block.data.height||"64")} onChange={v=>patchBlock(index,{data:{height:v}})}/></div>}
