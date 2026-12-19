@@ -19,7 +19,7 @@ function UploadAdapterPlugin(editor:any){
     upload:async()=>{
       const file=await loader.file;
       const response=await uploadCmsMedia(file,"image");
-      const url=response.data?.url;
+      const url=response.url;
       if(!url) throw new Error("آدرس تصویر بارگذاری‌شده دریافت نشد.");
       return {default:url};
     },
