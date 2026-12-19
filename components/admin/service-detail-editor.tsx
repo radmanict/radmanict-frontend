@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { ServiceDetail } from "@/lib/service-page-content";
 
 type Props = { value: Partial<ServiceDetail>; onChange: (value: Partial<ServiceDetail>) => void };
