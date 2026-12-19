@@ -161,8 +161,7 @@ export type HeroCard = {
 };
 
 export async function uploadBrandLogo(file: File) {
-  await csrfCookie();
-  const token = readCookie("XSRF-TOKEN");
+  const token = await getCsrfToken();
   const form = new FormData();
   form.append("logo", file);
   const response = await fetch(API_URL + "/api/v1/admin/brand-logo", {
