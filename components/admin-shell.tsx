@@ -132,9 +132,9 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
 
   return (
     <AdminUserContext.Provider value={user}>
-      <div dir="rtl" data-admin-ui className={`radman-admin-app ${isFocusedEditor ? "is-focused-editor" : ""}`}>
+      <div dir="rtl" data-admin-ui className={`radman-admin-app ${isFocusedEditor ? "is-focused-editor" : ""} ${isFocusedEditor && !editorSidebarOpen ? "is-sidebar-collapsed" : ""}`}>
         {mobileOpen && <button aria-label="بستن منو" onClick={() => setMobileOpen(false)} className="radman-admin-overlay" />}
-        <aside style={isFocusedEditor && !editorSidebarOpen ? { display: "none" } : undefined} className={`radman-admin-sidebar ${mobileOpen ? "is-open" : ""}`}>
+        <aside className={`radman-admin-sidebar ${mobileOpen ? "is-open" : ""}`}>
           <Link href="/admin" className="radman-admin-brand">
             <span className="radman-admin-brand-mark">R</span>
             <span className="radman-admin-brand-copy"><strong>RADMAN <i>ICT</i></strong><small>CONTENT MANAGEMENT</small></span>
@@ -207,7 +207,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
         <div className="radman-admin-main">
           <header className="radman-admin-topbar">
             <div className="radman-admin-topbar-start">
-              <button type="button" onClick={() => { if (isFocusedEditor) setEditorSidebarOpen(v => !v); else setMobileOpen(true); }} className="radman-admin-menu-toggle" aria-label={isFocusedEditor ? (editorSidebarOpen ? "بستن منوی کناری" : "باز کردن منوی کناری") : "باز کردن منو"} aria-expanded={isFocusedEditor ? editorSidebarOpen : mobileOpen}>{isFocusedEditor ? (editorSidebarOpen ? "× بستن منو" : "☰ منوی پنل") : "☰"}</button>
+              <button type="button" onClick={() => { if (isFocusedEditor) setEditorSidebarOpen(v => !v); else setMobileOpen(true); }} className="radman-admin-menu-toggle" aria-label={isFocusedEditor ? (editorSidebarOpen ? "بستن منوی کناری" : "باز کردن منوی کناری") : "باز کردن منو"} aria-expanded={isFocusedEditor ? editorSidebarOpen : mobileOpen}>{isFocusedEditor ? (editorSidebarOpen ? "× بستن سایدبار" : "☰ بازکردن سایدبار") : "☰"}</button>
               <div><span className="radman-admin-breadcrumb">رادمان <b>/</b> مدیریت</span><h1>{pageTitle}</h1></div>
             </div>
             <div className="radman-admin-topbar-end">
