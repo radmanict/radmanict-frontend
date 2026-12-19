@@ -376,7 +376,7 @@ export async function deleteAcademyMembershipPlan(id:number){await csrfCookie();
 
 export type CmsPageBlockType = "hero" | "rich_text" | "text_image" | "image" | "gallery" | "slider" | "feature_grid" | "stats" | "testimonials" | "faq" | "quote" | "cta" | "video" | "spacer" | "logo_cloud" | "process" | "team" | "pricing" | "comparison" | "downloads" | "contact";
 export type CmsPageItem = { title?: string; body?: string; image?: string; href?: string; label?: string; value?: string; name?: string; role?: string; question?: string; answer?: string; quote?: string };
-export type CmsPageBlock = { id: string; type: CmsPageBlockType; enabled: boolean; data: { eyebrow?: string; eyebrow_en?: string; title?: string; title_en?: string; body?: string; body_en?: string; button_label_en?: string; image?: string; image_alt?: string; caption?: string; button_label?: string; button_href?: string; layout?: string; height?: string; video_url?: string; items?: CmsPageItem[] } };
+export type CmsPageBlock = { id: string; type: CmsPageBlockType; enabled: boolean; data: { eyebrow?: string; eyebrow_en?: string; title?: string; title_en?: string; body?: string; body_en?: string; button_label_en?: string; image?: string; image_alt?: string; caption?: string; button_label?: string; button_href?: string; layout?: string; height?: string; video_url?: string; audio_url?: string; media_type?: string; items?: CmsPageItem[] } };
 export type CmsPage = { id: number; slug: string; site: "main" | "blog" | "academy"; title: string; title_en?: string | null; excerpt?: string | null; excerpt_en?: string | null; status: "draft" | "published"; blocks: CmsPageBlock[]; seo_title?: string | null; seo_description?: string | null; published_at?: string | null; updated_at?: string };
 
 export async function getAdminPages() {
@@ -396,4 +396,37 @@ export async function updateAdminPage(slug: string, page: Partial<CmsPage>) {
 export async function deleteAdminPage(slug: string) {
   await csrfCookie(); const token = readCookie("XSRF-TOKEN");
   return request<{ message: string }>("/api/v1/admin/pages/" + encodeURIComponent(slug), { method: "DELETE", headers: token ? { "X-XSRF-TOKEN": token } : {} });
+}
+
+
+export async function uploadCmsMedia(file: File, kind: "image" | "video" | "audio") {
+  await csrfCookie();
+  const token = readCookie("XSRF-TOKEN");
+  const form = new FormData();
+  form.append("kind", kind);
+  form.append("file", file);
+  const response = await fetch(API_URL + "/api/v1/admin/pages/upload-media", {
+    method: "POST",
+    credentials: "include",
+    headers: { Accept: "application/json", ...(token ? { "X-XSRF-TOKEN": token } : {}) },
+    body: form,
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const validationMessage = payload?.errors ? Object.values(payload.errors as Record<string, string[]>).flat()[0] : null;
+    throw new Error(validationMessage || payload?.message || "بارگذاری فایل انجام نشد.");
+  }
+  const result = payload as { data?: { url?: string; path: string; mime: string; size: number; name: string } };
+  const uploadedUrl = result.data?.url;
+  if (!uploadedUrl) throw new Error("سرور فایل را ذخیره کرد اما آدرس آن را برنگرداند.");
+  if (uploadedUrl.startsWith("/")) result.data!.url = API_URL + uploadedUrl;
+  else {
+    try {
+      const parsed = new URL(uploadedUrl);
+      if (parsed.pathname.startsWith("/storage/") && ["localhost", "127.0.0.1"].includes(parsed.hostname)) {
+        result.data!.url = API_URL + parsed.pathname + parsed.search + parsed.hash;
+      }
+    } catch { throw new Error("آدرس فایل برگشتی از سرور معتبر نیست."); }
+  }
+  return result.data as { url: string; path: string; mime: string; size: number; name: string };
 }
