@@ -3,6 +3,7 @@ export type ServiceDetail = {
   heroTitle: string;
   heroLead: string;
   proof: string[];
+  principles?: { title: string; body: string }[];
   challengeTitle: string;
   challenge: string;
   solutionTitle: string;
@@ -295,3 +296,9 @@ export const servicePageDefaults: Record<string, ServiceDetail> = {
     visualMetric: "IT OPERATIONS"
   }
 };
+
+export const servicePagePrinciples: Record<string, { title: string; body: string }[]> = { title: string; body: string };
+
+for (const [slug, principles] of Object.entries(servicePagePrinciples)) {
+  if (servicePageDefaults[slug]) servicePageDefaults[slug].principles = principles;
+}
