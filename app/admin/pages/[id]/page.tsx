@@ -21,6 +21,12 @@ const modules: {type:CmsPageBlockType;title:string;description:string;icon:strin
  {type:"video",title:"ویدئو",description:"نمایش ویدئوی YouTube یا Vimeo",icon:"▷"},
  {type:"spacer",title:"فاصله‌گذار",description:"تنظیم فاصله بین سکشن‌ها",icon:"↕"},
  {type:"logo_cloud",title:"مجموعه لوگوها",description:"لوگوی مشتریان یا شرکای تجاری",icon:"◉"},
+ {type:"process",title:"فرآیند مرحله‌ای",description:"نمایش مراحل انجام کار یا مسیر اجرا",icon:"⌁"},
+ {type:"team",title:"اعضای تیم",description:"معرفی افراد، تخصص و راه ارتباطی",icon:"♙"},
+ {type:"pricing",title:"پلن‌ها و تعرفه‌ها",description:"ارائه بسته‌ها و مقایسه قیمت خدمات",icon:"＄"},
+ {type:"comparison",title:"مقایسه راهکارها",description:"مقایسه ویژگی‌ها و مزیت‌ها",icon:"⇄"},
+ {type:"downloads",title:"فایل‌های دانلودی",description:"کاتالوگ، راهنما و اسناد قابل دریافت",icon:"⇩"},
+ {type:"contact",title:"راه ارتباطی",description:"دعوت به تماس، درخواست مشاوره یا ثبت پیام",icon:"✆"},
 ];
 const labels:Record<CmsPageBlockType,string> = Object.fromEntries(modules.map(x=>[x.type,x.title]));
 const field="mt-2 w-full rounded-xl border border-white/10 bg-[#091625] px-3.5 py-3 text-sm leading-6 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-4 focus:ring-cyan-300/[.06]";
@@ -32,7 +38,10 @@ function itemLine(item:CmsPageItem,type:CmsPageBlockType){
  if(type==="testimonials")return [item.quote,item.name,item.role].filter(Boolean).join("|");
  if(type==="gallery")return String(item.image||"");
  if(type==="logo_cloud")return [item.label,item.image].filter(Boolean).join("|");
- return [item.title,item.body,item.image,item.href].filter(Boolean).join("|");
+ if(type==="team")return [item.title,item.body,item.image,item.href].filter(Boolean).join("|");
+ if(type==="pricing"||type==="comparison"||type==="process")return [item.title,item.body,item.value].filter(Boolean).join("|");
+ if(type==="downloads")return [item.title,item.body,item.href,item.value].filter(Boolean).join("|");
+ return [item.title,item.body,item.href].filter(Boolean).join("|");
 }
 function parseItems(text:string,type:CmsPageBlockType):CmsPageItem[]{
  return text.split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{
@@ -42,7 +51,10 @@ function parseItems(text:string,type:CmsPageBlockType):CmsPageItem[]{
   if(type==="testimonials")return {quote:p[0]||"",name:p[1]||"",role:p[2]||""};
   if(type==="gallery")return {image:p[0]||"",label:p[1]||""};
   if(type==="logo_cloud")return {label:p[0]||"",image:p[1]||""};
-  return {title:p[0]||"",body:p[1]||"",image:p[2]||"",href:p[3]||""};
+  if(type==="team")return {title:p[0]||"",body:p[1]||"",image:p[2]||"",href:p[3]||""};
+  if(type==="pricing"||type==="comparison"||type==="process")return {title:p[0]||"",body:p[1]||"",value:p[2]||""};
+  if(type==="downloads")return {title:p[0]||"",body:p[1]||"",href:p[2]||"",value:p[3]||""};
+  return {title:p[0]||"",body:p[1]||"",href:p[2]||""};
  });
 }
 function Field({label,value,onChange,dir="rtl",multiline=false,placeholder=""}:{label:string;value:string;onChange:(v:string)=>void;dir?:"rtl"|"ltr";multiline?:boolean;placeholder?:string}){
@@ -56,7 +68,7 @@ function BlockPreview({block,index}:{block:CmsPageBlock;index:number}){
   {block.type==="hero"&&<div className="mt-4 rounded-xl border border-white/10 bg-black/20 p-5"><p className="text-xs leading-7 text-slate-300">{String(d.body||"متن معرفی یا توضیح اصلی")}</p>{d.button_label&&<span className="mt-4 inline-flex rounded-full bg-[#D4AF37] px-4 py-2 text-xs font-bold text-slate-950">{String(d.button_label)}</span>}</div>}
   {["rich_text","text_image","quote","cta"].includes(block.type)&&<p className="mt-3 whitespace-pre-line text-xs leading-8 text-slate-300">{String(d.body||"محتوای این بخش پس از تکمیل نمایش داده می‌شود.")}</p>}
   {["image","text_image","hero"].includes(block.type)&&d.image&&<div className="mt-4 rounded-xl border border-dashed border-cyan-200/20 bg-white/[.04] p-4 text-center text-[10px] text-slate-400">تصویر: {String(d.image)}</div>}
-  {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud"].includes(block.type)&&<div className="mt-4 grid gap-2 sm:grid-cols-2">{(d.items||[]).slice(0,4).map((item,i)=><div key={i} className="rounded-xl border border-white/[.07] bg-white/[.035] p-3"><strong className="block text-xs text-cyan-100">{item.title||item.value||item.question||item.name||item.label||item.quote||"آیتم "+(i+1)}</strong><p className="mt-1 text-[10px] leading-6 text-slate-400">{item.body||item.answer||item.role||item.label||""}</p></div>)}</div>}
+  {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud","process","team","pricing","comparison","downloads"].includes(block.type)&&<div className="mt-4 grid gap-2 sm:grid-cols-2">{(d.items||[]).slice(0,4).map((item,i)=><div key={i} className="rounded-xl border border-white/[.07] bg-white/[.035] p-3"><strong className="block text-xs text-cyan-100">{item.title||item.value||item.question||item.name||item.label||item.quote||"آیتم "+(i+1)}</strong><p className="mt-1 text-[10px] leading-6 text-slate-400">{item.body||item.answer||item.role||item.label||""}</p></div>)}</div>}
   {block.type==="video"&&<div className="mt-4 grid aspect-video place-items-center rounded-xl bg-black/30 text-3xl text-cyan-200">▷</div>}
   {block.type==="spacer"&&<div className="mt-3 rounded-lg border border-dashed border-white/15 py-4 text-center text-[10px] text-slate-500">فاصله {String(d.height||"64")} پیکسل</div>}
   {block.type==="cta"&&<span className="mt-4 inline-flex rounded-full bg-cyan-300 px-4 py-2 text-xs font-bold text-slate-950">{String(d.button_label||"دکمه اقدام")}</span>}
@@ -98,7 +110,7 @@ export default function CmsPageEditor(){
       {["hero","rich_text","text_image","quote","cta"].includes(block.type)&&<div className="mt-3"><Field label="متن / توضیحات فارسی" value={String(block.data.body||"")} onChange={v=>patchBlock(index,{data:{body:v}})} multiline/><Field label="متن / توضیحات انگلیسی" dir="ltr" value={String(block.data.body_en||"")} onChange={v=>patchBlock(index,{data:{body_en:v}})} multiline/></div>}
       {["hero","text_image","image"].includes(block.type)&&<div className="mt-3 grid gap-3 sm:grid-cols-2"><Field label="آدرس تصویر (URL)" dir="ltr" value={String(block.data.image||"")} onChange={v=>patchBlock(index,{data:{image:v}})} placeholder="https://..."/><Field label="متن جایگزین تصویر / کپشن" value={String(block.data.image_alt||block.data.caption||"")} onChange={v=>patchBlock(index,{data:{image_alt:v,caption:v}})}/></div>}
       {block.type==="text_image"&&<label className="mt-3 block text-[11px] text-slate-400">چیدمان تصویر<select value={String(block.data.layout||"image-left")} onChange={e=>patchBlock(index,{data:{layout:e.target.value}})} className={field}><option value="image-left">تصویر سمت چپ</option><option value="image-right">تصویر سمت راست</option></select></label>}
-      {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud"].includes(block.type)&&<div className="mt-3"><Field label={block.type==="gallery"?"آدرس هر تصویر در یک خط":block.type==="stats"?"هر خط: مقدار | عنوان":block.type==="faq"?"هر خط: پرسش | پاسخ":block.type==="testimonials"?"هر خط: متن نظر | نام | سمت":block.type==="logo_cloud"?"هر خط: نام | آدرس تصویر":"هر خط: عنوان | توضیح | آدرس تصویر | لینک"} value={(block.data.items||[]).map(item=>itemLine(item,block.type)).join("\n")} onChange={v=>updateItems(index,v)} multiline placeholder="عنوان | توضیحات | https://..."/></div>}
+      {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud"].includes(block.type)&&<div className="mt-3"><Field label={block.type==="gallery"?"آدرس هر تصویر در یک خط":block.type==="stats"?"هر خط: مقدار | عنوان":block.type==="faq"?"هر خط: پرسش | پاسخ":block.type==="testimonials"?"هر خط: متن نظر | نام | سمت":block.type==="logo_cloud"?"هر خط: نام | آدرس تصویر":block.type==="team"?"هر خط: نام | سمت و معرفی | آدرس تصویر | لینک":block.type==="pricing"?"هر خط: نام پلن | توضیح | قیمت":block.type==="comparison"?"هر خط: عنوان ویژگی | توضیح | وضعیت یا مقدار":block.type==="process"?"هر خط: عنوان مرحله | توضیح | شماره":block.type==="downloads"?"هر خط: نام فایل | توضیح | لینک دانلود | نوع یا حجم":"هر خط: عنوان | توضیح | لینک"} value={(block.data.items||[]).map(item=>itemLine(item,block.type)).join("\n")} onChange={v=>updateItems(index,v)} multiline placeholder="عنوان | توضیحات | https://..."/></div>}
       {block.type==="cta"&&<div className="mt-3 grid gap-3 sm:grid-cols-2"><Field label="متن دکمه" value={String(block.data.button_label||"درخواست مشاوره")} onChange={v=>patchBlock(index,{data:{button_label:v}})}/><Field label="لینک دکمه" dir="ltr" value={String(block.data.button_href||"/#contact")} onChange={v=>patchBlock(index,{data:{button_href:v}})}/></div>}
       {block.type==="video"&&<div className="mt-3"><Field label="لینک ویدئو (YouTube / Vimeo)" dir="ltr" value={String(block.data.video_url||"")} onChange={v=>patchBlock(index,{data:{video_url:v}})}/></div>}
       {block.type==="spacer"&&<div className="mt-3"><Field label="ارتفاع فاصله (px)" dir="ltr" value={String(block.data.height||"64")} onChange={v=>patchBlock(index,{data:{height:v}})}/></div>}
