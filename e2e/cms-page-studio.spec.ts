@@ -141,5 +141,5 @@ test("new page opens required settings, generates a valid slug, creates via POST
   const preview = await popupPromise;
   await expect.poll(() => api.writes.some(write => write.method === "POST" && write.body.slug === "darbare-radman")).toBeTruthy();
   await expect(preview).toHaveURL(/\\/preview\\/darbare-radman\\?preview=/);
-  await expect(preview.getByText("عنوان صفحه")).toBeVisible();
+  await expect(preview.getByRole("heading", { name: "درباره رادمان" })).toBeVisible();
 });
