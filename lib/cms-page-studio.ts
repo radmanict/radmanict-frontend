@@ -25,7 +25,8 @@ export function validateCmsPageForPreview(page: Partial<CmsPage>): string | null
   return null;
 }
 
-export function cmsPreviewPath(site: CmsPage["site"] | undefined, slug: string): string {
+export function cmsPreviewPath(site: CmsPage["site"] | undefined, slug: string, locale?: string): string {
+  const prefix = locale && /^[a-z]{2}(?:-[A-Z]{2})?$/.test(locale) ? `/${locale}` : "";
   const base = site === "blog" ? "/blog/preview/" : site === "academy" ? "/academy/preview/" : "/preview/";
-  return base + encodeURIComponent(slug);
+  return prefix + base + encodeURIComponent(slug);
 }
