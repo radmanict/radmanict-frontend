@@ -42,15 +42,15 @@ jobs:
           app/page.tsx
       - name: CMS page studio unit tests
         run: npm run test:cms
+      - name: Production build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
       - name: Install Chromium for browser tests
         run: npx playwright install --with-deps chromium
       - name: CMS page studio browser tests
         run: npm run test:e2e
         env:
           CI: true
-      - name: Production build
-        run: npm run build
-        env:
-          NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
       - name: Lint CMS page studio
         run: npx eslint 'app/admin/pages/[id]/page.tsx' lib/cms-page-studio.ts
