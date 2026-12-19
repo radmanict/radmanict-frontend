@@ -30,6 +30,14 @@ async function mockAdminApi(page: Page) {
       await route.fulfill({ json: { data: { user: { id: 1, name: "Radman Admin", email: "admin@example.test", role: "admin", last_login_at: null } } } });
       return;
     }
+    if (url.pathname === "/api/v1/admin/pages/upload-media" && request.method() === "POST") {
+      await route.fulfill({ json: { data: { url: "http://127.0.0.1:8000/api/v1/media/pages/image/hero-test.png", path: "pages/image/hero-test.png", mime: "image/png", size: 68, name: "hero-test.png" } } });
+      return;
+    }
+    if (url.pathname === "/api/v1/media/pages/image/hero-test.png") {
+      await route.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lS8AAAAASUVORK5CYII=", "base64") });
+      return;
+    }
     if (url.pathname === "/api/v1/admin/pages" && request.method() === "POST") {
       const body = request.postDataJSON() as Record<string, unknown>;
       writes.push({ method: "POST", body });
@@ -142,4 +150,29 @@ test("new page opens required settings, generates a valid slug, creates via POST
   await expect.poll(() => api.writes.some(write => write.method === "POST" && write.body.slug === "darbare-radman")).toBeTruthy();
   await expect(preview).toHaveURL(/\\/preview\\/darbare-radman\\?preview=/);
   await expect(preview.getByRole("heading", { name: "درباره رادمان" })).toBeVisible();
+});
+
+
+test("hero image uploaded in the editor is rendered in canvas and saved preview", async ({ page }) => {
+  await mockAdminApi(page);
+  await page.goto("/admin/pages/about-us");
+  await expect(page.getByRole("heading", { name: "ویرایشگر بصری صفحه" })).toBeVisible();
+  await page.getByRole("button", { name: "محتوا", exact: true }).click();
+  await page.getByLabel("تصویر بخش").setInputFiles({
+    name: "hero-test.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lS8AAAAASUVORK5CYII=", "base64"),
+  });
+  const canvasImage = page.locator(".cms-live-canvas img[data-cms-hero-image]");
+  await expect(canvasImage).toHaveAttribute("src", /api\\/v1\\/media\\/pages\\/image\\/hero-test\\.png/);
+  await expect(canvasImage).toBeVisible();
+  await expect(canvasImage).toHaveJSProperty("complete", true);
+  await page.getByRole("button", { name: "ذخیره تغییرات" }).click();
+  await expect(page.getByRole("status")).toContainText("تغییرات با موفقیت در سرور ذخیره شد");
+  const popupPromise = page.waitForEvent("popup");
+  await page.getByRole("button", { name: "پیش‌نمایش در تب جدید" }).click();
+  const preview = await popupPromise;
+  const previewImage = preview.locator("img[data-cms-hero-image]");
+  await expect(previewImage).toBeVisible();
+  await expect(previewImage).toHaveAttribute("src", /api\\/v1\\/media\\/pages\\/image\\/hero-test\\.png/);
 });
