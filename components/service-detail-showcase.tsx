@@ -132,6 +132,10 @@ const details: Record<string, Detail> = {
     deliverables: ["سند نیازمندی‌ها و دامنه محصول", "نقشه مسیر کاربر و طرح رابط", "معماری فنی و مدل داده", "نسخه قابل آزمون و نسخه عملیاتی", "مستندات API و راهنمای بهره‌برداری", "برنامه پشتیبانی و توسعه آتی"],
     sectors: ["سازمان‌ها و نهادهای عمومی", "شرکت‌ها و کسب‌وکارها", "سامانه‌های خدماتی و عملیاتی", "پلتفرم‌های آموزشی و محتوایی"],
     faqs: [
+      { q: "آیا امکان طراحی وب‌سایت با هویت بصری اختصاصی برند وجود دارد؟", a: "بله. طراحی از شناخت برند، مخاطبان و اهداف ارتباطی آغاز می‌شود؛ سپس ساختار صفحات، زبان بصری، تایپوگرافی، رنگ‌ها، اجزای رابط و نسخه واکنش‌گرا به‌صورت هماهنگ طراحی می‌شوند." },
+      { q: "آیا وب‌سایت از نظر سئو و سرعت نیز بهینه می‌شود؟", a: "ملاحظات سئوی فنی از مرحله معماری و پیاده‌سازی در نظر گرفته می‌شود؛ از ساختار معنایی صفحات و متادیتا تا بهینه‌سازی تصاویر، بارگذاری منابع، ساختار URL و داده‌های ساختاریافته متناسب با نوع وب‌سایت. جایگاه در نتایج جست‌وجو به عوامل متعدد و استمرار فعالیت محتوایی نیز وابسته است." },
+      { q: "آیا امکان مدیریت محتوا توسط تیم خود سازمان وجود دارد؟", a: "بله. با توجه به نیاز پروژه می‌توان پنل مدیریت محتوا، نقش‌های کاربری، گردش تأیید و ساختار انتشار تعریف کرد تا تیم سازمان بتواند صفحات، خبرها، خدمات و محتوای وب‌سایت را مدیریت کند." },
+      { q: "آیا امکان اتصال وب‌سایت به سامانه‌های دیگر وجود دارد؟", a: "در صورت فراهم بودن API یا مسیر تبادل داده مناسب، اتصال به CRM، سامانه‌های مالی، درگاه پرداخت، سرویس پیامکی، ابزارهای تحلیل و سایر سامانه‌های سازمانی بررسی و پیاده‌سازی می‌شود." },
       { q: "آیا امکان توسعه سامانه بر اساس فرایندهای خاص سازمان وجود دارد؟", a: "بله. پس از تحلیل فرایندها و نقش‌ها، قابلیت‌ها و گردش کارها متناسب با نیاز واقعی طراحی می‌شوند و دامنه پروژه به‌صورت شفاف تعریف می‌شود." },
       { q: "آیا سامانه قابلیت اتصال به نرم‌افزارهای موجود را دارد؟", a: "در صورت وجود رابط فنی یا امکان تعریف آن، اتصال از طریق API، تبادل فایل یا روش مناسب دیگر بررسی و طراحی می‌شود." },
       { q: "پس از تحویل، امکان توسعه و پشتیبانی وجود دارد؟", a: "بله. ساختار توسعه مرحله‌ای و مستندات فنی کمک می‌کند محصول پس از استقرار نیز قابل نگهداری و گسترش باشد." }
@@ -398,6 +402,43 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       </div>
     </section>
 
+    {detail.webDesign && <section className="relative overflow-hidden border-y border-cyan-100/[.07] bg-[linear-gradient(125deg,rgba(13,36,54,.96),rgba(8,24,39,.96)_55%,rgba(18,39,62,.94))] py-20 sm:py-28">
+      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-[#4055df]/[.12] blur-[120px]"/>
+      <div aria-hidden="true" className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-[#00a99d]/[.11] blur-[120px]"/>
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="max-w-4xl">
+          <p dir="ltr" className="text-[9px] font-extrabold tracking-[.3em] text-cyan-200">WEB DESIGN / DIGITAL PRESENCE</p>
+          <h2 className="mt-5 text-3xl font-black leading-[1.7] sm:text-4xl">طراحی وب‌سایت؛ از هویت برند تا تجربه‌ای که نتیجه می‌سازد</h2>
+          <p className="mt-6 text-sm leading-9 text-slate-300 sm:text-base sm:leading-10">{detail.webDesign.intro}</p>
+        </div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {detail.webDesign.types.map((item, i) => <article key={item.title} className="group relative overflow-hidden rounded-[24px] border border-white/[.08] bg-white/[.035] p-6 transition-all duration-700 hover:-translate-y-2 hover:border-cyan-200/30 hover:bg-cyan-100/[.055] hover:shadow-[0_24px_60px_rgba(0,0,0,.24)]">
+            <span dir="ltr" className="text-4xl font-extralight tracking-[-.08em] text-white/15 transition-colors duration-500 group-hover:text-cyan-200/50">0{i+1}</span>
+            <h3 className="mt-7 text-base font-extrabold text-white">{item.title}</h3>
+            <p className="mt-3 text-xs leading-8 text-slate-400 transition-colors group-hover:text-slate-300">{item.body}</p>
+            <span className="absolute inset-x-6 bottom-0 h-px origin-right scale-x-0 bg-gradient-to-l from-cyan-200/70 to-blue-400/20 transition-transform duration-700 group-hover:scale-x-100"/>
+          </article>)}
+        </div>
+        <div className="mt-16 grid gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
+          <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">OUR WEB DESIGN METHOD</p><h3 className="mt-4 text-2xl font-black leading-[1.8]">چهار مرحله برای ساخت یک حضور دیجیتال حرفه‌ای</h3><p className="mt-4 text-sm leading-9 text-white/50">هر تصمیم طراحی باید به هدف مشخصی خدمت کند؛ از اولین برداشت مخاطب تا اقدام نهایی و تجربه استفاده روزمره.</p></div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {detail.webDesign.stages.map((item, i) => <article key={item.title} className="group rounded-2xl border border-white/[.08] bg-[#071a2a]/55 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cyan-200/30 hover:bg-cyan-200/[.045]">
+              <div className="flex items-center justify-between"><span className="text-sm font-extrabold text-cyan-200">مرحله {String(i+1).toLocaleString("fa-IR")}</span><span className="h-px w-12 bg-gradient-to-l from-cyan-200/60 to-transparent transition-all group-hover:w-20"/></div>
+              <h4 className="mt-5 text-sm font-extrabold text-white">{item.title}</h4>
+              <p className="mt-3 text-xs leading-8 text-slate-400">{item.body}</p>
+            </article>)}
+          </div>
+        </div>
+        <div className="mt-12 rounded-[26px] border border-cyan-100/10 bg-gradient-to-l from-cyan-200/[.07] via-white/[.025] to-blue-300/[.06] p-7 sm:p-9">
+          <div className="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
+            <div className="max-w-sm"><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-200">WEBSITE PROJECT DELIVERABLES</p><h3 className="mt-4 text-xl font-black">در پایان پروژه چه چیزی تحویل می‌گیرید؟</h3></div>
+            <div className="grid flex-1 gap-3 sm:grid-cols-2">
+              {detail.webDesign.outputs.map((item, i) => <div key={item} className="flex items-start gap-3 text-xs leading-7 text-white/70"><span className="mt-1 text-cyan-200">✦</span>{item}</div>)}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>}
     <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
       <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
         <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">HOW WE WORK</p><h2 className="mt-5 text-3xl font-black leading-[1.7]">مسیر همکاری با رادمان</h2><p className="mt-5 text-sm leading-9 text-white/50">فرایند شفاف، از شناخت مسئله تا تحویل و پشتیبانی؛ با خروجی مشخص در هر مرحله.</p></div>
