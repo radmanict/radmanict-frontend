@@ -317,3 +317,11 @@
 .cms-page-settings input:not([type="checkbox"]),.cms-page-settings textarea,.cms-page-settings select{color:#20384e!important;background:#f7fafc!important;border-color:#dce6ee!important}
 .cms-page-settings input::placeholder,.cms-page-settings textarea::placeholder{color:#8b9aaa!important}
 .cms-page-settings [class*="text-slate-400"],.cms-page-settings [class*="text-slate-500"]{color:#718397!important}
+
+
+/* CMS canvas: ensure media layers remain visible inside the editor preview. */
+.cms-live-canvas .cms-block-hero{position:relative;isolation:isolate;min-height:520px;background:#0b1725!important}
+.cms-live-canvas .cms-block-hero [data-cms-hero-image]{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center!important;pointer-events:none!important}
+.cms-public-page :is(.cms-block-slider,.cms-block-hero) img{max-width:100%}
+.cms-public-page :is(article,details){-webkit-backdrop-filter:saturate(1.08);backdrop-filter:saturate(1.08)}
+@media(prefers-reduced-motion:reduce){.cms-public-page article,.cms-public-page img{transition:none!important}}
