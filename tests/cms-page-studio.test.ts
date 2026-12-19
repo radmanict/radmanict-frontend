@@ -32,4 +32,6 @@ test("routes preview to the correct site section and encodes the slug", () => {
   assert.equal(cmsPreviewPath("main", "about-us"), "/preview/about-us");
   assert.equal(cmsPreviewPath("blog", "about-us"), "/blog/preview/about-us");
   assert.equal(cmsPreviewPath("academy", "a b"), "/academy/preview/a%20b");
+  assert.equal(cmsPreviewPath("main", "about-us", "fa"), "/fa/preview/about-us");
+  assert.equal(cmsPreviewPath("blog", "about-us", "en-US"), "/en-US/blog/preview/about-us");
 });
