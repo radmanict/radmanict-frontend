@@ -94,7 +94,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
           <p className="mt-4 text-sm leading-9 text-slate-400">کیفیت یک راهکار تخصصی در جزئیاتی مشخص می‌شود که از مرحله شناخت تا طراحی، اجرا و بهره‌برداری به‌صورت پیوسته مدیریت می‌شوند.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {(servicePrinciples[service.slug] || []).map((item, i) => <article key={item.title} className="radman-service-card group relative isolate overflow-hidden rounded-[24px] border border-white/[.08] p-6">
+          {((detail.principles || servicePrinciples[service.slug] || [])).map((item, i) => <article key={item.title} className="radman-service-card group relative isolate overflow-hidden rounded-[24px] border border-white/[.08] p-6">
             <span dir="ltr" className="text-4xl font-extralight tracking-[-.08em] text-cyan-100/20 transition-colors group-hover:text-cyan-100/55">0{i+1}</span>
             <h3 className="mt-6 text-base font-extrabold text-white">{item.title}</h3>
             <p className="mt-3 text-xs leading-8 text-slate-400">{item.body}</p>
