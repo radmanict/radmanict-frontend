@@ -31,5 +31,5 @@ export default async function SectionCmsPage({ params }: { params: Promise<{ slu
   const [page, locale] = await Promise.all([getPage(slug), getPublicLocale()]);
   if (!page) notFound();
   const english = locale === "en";
-  return <PublicCmsPageContent title={(english && page.title_en) || page.title} excerpt={(english && page.excerpt_en) || page.excerpt} blocks={page.blocks || []} english={english} />;
+  return <PublicCmsPageContent title={(english && page.title_en) || page.title} excerpt={(english && page.excerpt_en) || page.excerpt} blocks={page.blocks || []} english={english} site="academy" />;
 }
