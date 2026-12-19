@@ -454,7 +454,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       </div>
     </section>
 
-    <section className="relative overflow-hidden border-y border-white/[.06] bg-[linear-gradient(115deg,rgba(13,31,48,.96),rgba(7,22,36,.96))] py-20 sm:py-24">
+    <section className="radman-service-principles relative overflow-hidden border-y border-white/[.06] bg-[linear-gradient(115deg,rgba(13,31,48,.96),rgba(7,22,36,.96))] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-10 max-w-3xl">
           <p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">ENGINEERING PRINCIPLES / RADMAN METHOD</p>
@@ -511,7 +511,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
           <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">OUR WEB DESIGN METHOD</p><h3 className="mt-4 text-2xl font-black leading-[1.8]">چهار مرحله برای ساخت یک حضور دیجیتال حرفه‌ای</h3><p className="mt-4 text-sm leading-9 text-white/50">هر تصمیم طراحی باید به هدف مشخصی خدمت کند؛ از اولین برداشت مخاطب تا اقدام نهایی و تجربه استفاده روزمره.</p></div>
           <div className="grid gap-3 sm:grid-cols-2">
             {detail.webDesign.stages.map((item, i) => <article key={item.title} className="group rounded-2xl border border-white/[.08] bg-[#071a2a]/55 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cyan-200/30 hover:bg-cyan-200/[.045]">
-              <div className="flex items-center justify-between"><span className="text-sm font-extrabold text-cyan-200">مرحله {String(i+1).toLocaleString("fa-IR")}</span><span className="h-px w-12 bg-gradient-to-l from-cyan-200/60 to-transparent transition-all group-hover:w-20"/></div>
+              <div className="flex items-center justify-between"><span className="text-sm font-extrabold text-cyan-200">مرحله {new Intl.NumberFormat("fa-IR").format(i+1)}</span><span className="h-px w-12 bg-gradient-to-l from-cyan-200/60 to-transparent transition-all group-hover:w-20"/></div>
               <h4 className="mt-5 text-sm font-extrabold text-white">{item.title}</h4>
               <p className="mt-3 text-xs leading-8 text-slate-400">{item.body}</p>
             </article>)}
