@@ -416,7 +416,8 @@ export async function uploadCmsMedia(
   form.append("kind", kind);
   form.append("file", file, file.name);
 
-  const payload = await new Promise<Record<string, any>>((resolve, reject) => {
+  type UploadResponse = { message?: string; errors?: Record<string, string[]>; data?: { url?: string; path?: string; mime?: string; size?: number; name?: string } };
+  const payload = await new Promise<UploadResponse>((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", API_URL + "/api/v1/admin/pages/upload-media");
     xhr.withCredentials = true;
@@ -427,7 +428,7 @@ export async function uploadCmsMedia(
       if (event.lengthComputable) onProgress?.(Math.round((event.loaded / event.total) * 100));
     };
     xhr.onload = () => {
-      let body: Record<string, any> = {};
+      let body: UploadResponse = {};
       try { body = JSON.parse(xhr.responseText || "{}"); } catch { /* The server may return an HTML/PHP error page. */ }
       if (xhr.status >= 200 && xhr.status < 300) return resolve(body);
       const validationMessage = body?.errors ? Object.values(body.errors as Record<string, string[]>).flat()[0] : null;
@@ -444,7 +445,7 @@ export async function uploadCmsMedia(
     xhr.send(form);
   });
 
-  const result = payload as { data?: { url?: string; path: string; mime: string; size: number; name: string } };
+  const result = payload;
   const uploadedUrl = result.data?.url;
   if (!uploadedUrl) throw new Error("سرور پاسخ موفق داد اما آدرس فایل را برنگرداند.");
   if (uploadedUrl.startsWith("/")) result.data!.url = API_URL + uploadedUrl;
