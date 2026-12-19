@@ -40,12 +40,12 @@ function Field({label,value,onChange,dir="rtl",multiline=false,placeholder=""}:{
  return <label className="block text-[11px] font-semibold text-slate-400">{label}{multiline?<textarea rows={5} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field+" resize-y"} />:<input dir={dir} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field}/>}</label>;
 }
 function MediaField({label,value,kind,onChange}:{label:string;value:string;kind:"image"|"video"|"audio";onChange:(url:string)=>void}) {
- const [busy,setBusy]=useState(false),[error,setError]=useState(""),[progress,setProgress]=useState(0);
+ const [busy,setBusy]=useState(false),[error,setError]=useState(""),[progress,setProgress]=useState(0),[previewError,setPreviewError]=useState(false);
  const accept=kind==="image"?"image/jpeg,image/png,image/webp,image/gif,image/avif":kind==="video"?"video/mp4,video/webm,video/quicktime":"audio/mpeg,audio/wav,audio/ogg,audio/mp4,audio/aac";
  async function upload(file?:File) {
   if(!file)return;
   setBusy(true);setError("");setProgress(0);
-  try { const result=await uploadCmsMedia(file,kind,setProgress);onChange(result.url);setProgress(100); }
+  try { const result=await uploadCmsMedia(file,kind,setProgress);onChange(result.url);setPreviewError(false);setProgress(100); }
   catch(e){setError(e instanceof Error?e.message:"بارگذاری فایل انجام نشد.");}
   finally{setBusy(false);}
  }
@@ -56,12 +56,12 @@ function MediaField({label,value,kind,onChange}:{label:string;value:string;kind:
     {busy?`در حال بارگذاری ${progress}٪`:"↑ انتخاب و بارگذاری فایل"}
     <input type="file" accept={accept} disabled={busy} className="hidden" onChange={e=>{void upload(e.target.files?.[0]);e.currentTarget.value="";}}/>
    </label>
-   {value&&<button type="button" onClick={()=>onChange("")} className="rounded-xl border border-rose-300/20 px-3 py-2.5 text-xs font-bold text-rose-300 hover:bg-rose-300/10">حذف فایل</button>}
+   {value&&<button type="button" onClick={()=>{onChange("");setPreviewError(false);}} className="rounded-xl border border-rose-300/20 px-3 py-2.5 text-xs font-bold text-rose-300 hover:bg-rose-300/10">حذف فایل</button>}
    <span className="text-[10px] text-slate-500">{kind==="image"?"حداکثر ۱۰ مگابایت":kind==="video"?"حداکثر ۲۰۰ مگابایت":"حداکثر ۵۰ مگابایت"}</span>
   </div>
   {busy&&<div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-l from-cyan-300 to-blue-500 transition-all" style={{width:progress+"%"}}/></div>}
   {value&&<div className="overflow-hidden rounded-xl border border-white/10 bg-black/20 p-2">
-   {kind==="image"?<img src={value} alt="" className="max-h-44 w-full rounded-lg object-contain"/>:kind==="video"?<video src={value} controls className="max-h-52 w-full rounded-lg"/>:<audio src={value} controls className="w-full"/>}
+   {kind==="image"?<><img key={value} src={value} alt="پیش‌نمایش تصویر بارگذاری‌شده" referrerPolicy="no-referrer" onError={()=>setPreviewError(true)} className="max-h-56 w-full rounded-lg bg-slate-100 object-contain"/>{previewError&&<p role="alert" className="mt-2 text-[10px] text-rose-600">آدرس فایل ثبت شده، اما تصویر از سرور دریافت نشد. مسیر فایل و پیوند storage را بررسی کنید.</p>}</>:kind==="video"?<video src={value} controls className="max-h-52 w-full rounded-lg"/>:<audio src={value} controls className="w-full"/>}
    <p dir="ltr" className="mt-2 truncate text-[9px] text-slate-500">{value}</p>
   </div>}
   {error&&<p role="alert" className="text-[10px] text-rose-300">{error}</p>}
