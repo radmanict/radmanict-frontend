@@ -376,7 +376,7 @@ export async function deleteAcademyMembershipPlan(id:number){await csrfCookie();
 
 export type CmsPageBlockType = "hero" | "rich_text" | "text_image" | "image" | "gallery" | "slider" | "feature_grid" | "stats" | "testimonials" | "faq" | "quote" | "cta" | "video" | "spacer" | "logo_cloud";
 export type CmsPageItem = { title?: string; body?: string; image?: string; href?: string; label?: string; value?: string; name?: string; role?: string; question?: string; answer?: string; quote?: string };
-export type CmsPageBlock = { id: string; type: CmsPageBlockType; enabled: boolean; data: { eyebrow?: string; title?: string; body?: string; image?: string; image_alt?: string; caption?: string; button_label?: string; button_href?: string; layout?: string; height?: string; video_url?: string; items?: CmsPageItem[] } };
+export type CmsPageBlock = { id: string; type: CmsPageBlockType; enabled: boolean; data: { eyebrow?: string; eyebrow_en?: string; title?: string; title_en?: string; body?: string; body_en?: string; button_label_en?: string; image?: string; image_alt?: string; caption?: string; button_label?: string; button_href?: string; layout?: string; height?: string; video_url?: string; items?: CmsPageItem[] } };
 export type CmsPage = { id: number; slug: string; site: "main" | "blog" | "academy"; title: string; title_en?: string | null; excerpt?: string | null; excerpt_en?: string | null; status: "draft" | "published"; blocks: CmsPageBlock[]; seo_title?: string | null; seo_description?: string | null; published_at?: string | null; updated_at?: string };
 
 export async function getAdminPages() {
