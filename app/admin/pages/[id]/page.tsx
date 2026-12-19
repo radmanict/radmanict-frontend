@@ -174,6 +174,5 @@ export default function CmsPageEditor(){
    </aside>
   </div>
   <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#101d2d] p-4"><span className="text-[10px] text-slate-500">مسیر صفحه: {(page.site==="blog"?"/blog/pages/":page.site==="academy"?"/academy/pages/":"/pages/")+(page.slug||"your-page")}</span><button type="submit" disabled={saving} className="rounded-xl bg-gradient-to-l from-[#087f91] to-[#4055df] px-6 py-3 text-xs font-extrabold text-white disabled:opacity-50">{saving?"در حال ذخیره…":"ذخیره و انتشار تغییرات"}</button></div>
- </form>; to-[#4055df] px-6 py-3 text-xs font-extrabold text-white shadow-lg disabled:opacity-50">{saving?"در حال ذخیره…":"ذخیره و ثبت تغییرات"}</button></div></div>
  </form>;
 }
