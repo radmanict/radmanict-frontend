@@ -213,6 +213,7 @@ export type AdminService = {
   description: string;
   lead: string; content: string; features: string[]; outcomes: string[]; seo_title: string; seo_description: string;
   page_sections?: PageSection[];
+  detail_content?: Record<string, unknown>;
   icon: string;
   enabled: boolean;
   sort_order: number;
