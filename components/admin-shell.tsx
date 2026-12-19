@@ -121,7 +121,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   const pageTitle = adminPath === "/admin" ? "نمای کلی" :
     adminPath.startsWith("/admin/academy") ? "مدیریت آکادمی" :
     adminPath.startsWith("/admin/blog") ? "مدیریت وبلاگ" :
-    adminPath.startsWith("/admin/pages") ? "مدیریت صفحات" :\n    adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections") ? "محتوای وب‌سایت" :
+    adminPath.startsWith("/admin/pages") ? "مدیریت صفحات" :
+    adminPath.startsWith("/admin/content") || adminPath.startsWith("/admin/homepage-sections") ? "محتوای وب‌سایت" :
     adminPath.startsWith("/admin/services") ? "حوزه‌های تخصصی" :
     adminPath.startsWith("/admin/solutions") ? "راهکارهای سازمانی" :
     pathname.startsWith("/admin/media") ? "کتابخانه رسانه" :
