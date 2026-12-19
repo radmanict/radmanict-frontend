@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
+import PublicFooter from "@/components/public-footer";
 import PublicPageSections from "@/components/public-page-sections";
 import { getPublicLocale } from "@/lib/server-locale";
 
@@ -86,6 +87,7 @@ async function SolutionDetailContent({ params }: { params: Promise<{slug:string}
     <section className="border-y border-white/[.07] bg-white/[.02] py-20"><div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10"><p dir="ltr" className="text-[10px] font-bold tracking-[.25em] text-cyan-300">SCOPE OF SOLUTIONS</p><h2 className="mt-4 text-2xl font-black sm:text-3xl">{english?"Solution scope & capabilities":"دامنه خدمات و تخصص‌ها"}</h2><div className="mt-10 grid gap-3 sm:grid-cols-2">{item.services.map((v: string,i: number)=><div key={v} className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#111f30] p-5"><span className="text-xs text-amber-300">0{i+1}</span><p className="text-sm leading-7 text-slate-200">{v}</p></div>)}</div></div></section>
     <PublicPageSections sections={live?.page_sections || []} />
     <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-10"><Link href="/solutions" className="text-sm font-semibold text-cyan-300 transition-colors duration-500 hover:text-amber-300">{english?"Back to enterprise solutions ←":"بازگشت به راهکارهای سازمانی ←"}</Link></div>
+    <PublicFooter site="main" />
   </main>;
 }
 
