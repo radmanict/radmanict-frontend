@@ -21,7 +21,7 @@ export default function AcademyMembershipAdmin(){
     <label className="block space-y-2"><span className="text-xs font-bold text-slate-600">عنوان پلن</span><input className={input} value={p.name} onChange={e=>patch(p.id,"name",e.target.value)}/></label>
     <label className="block space-y-2"><span className="text-xs font-bold text-slate-600">قیمت اشتراک (تومان)</span><input type="number" min="1000" className={input} value={p.price} onChange={e=>patch(p.id,"price",Number(e.target.value))}/></label>
     <label className="block space-y-2"><span className="text-xs font-bold text-slate-600">توضیحات کوتاه</span><textarea rows={2} className={input} value={p.description||""} onChange={e=>patch(p.id,"description",e.target.value)}/></label>
-    <label className="block space-y-2"><span className="text-xs font-bold text-slate-600">مزایای پلن (هر مورد در یک خط)</span><textarea rows={3} className={input} value={(p.benefits||[]).join("\n")} onChange={e=>patch(p.id,"benefits",e.target.value.split("\n"))}/></label>
+    <ItemChipEditor label="مزایای پلن اشتراک" value={p.benefits||[]} onChange={v=>patch(p.id,"benefits",v)}/>
     <div className="flex items-center justify-between gap-3"><label className="flex items-center gap-2 text-xs font-bold text-slate-600"><input type="checkbox" checked={p.is_featured} onChange={e=>patch(p.id,"is_featured",e.target.checked)} className="h-4 w-4 accent-[#087f91]"/>پیشنهاد ویژه</label><button disabled={saving===p.id} onClick={()=>save(p)} className="rounded-xl bg-[#087f91] px-5 py-3 text-xs font-extrabold text-white disabled:opacity-50">{saving===p.id?"در حال ذخیره...":"ذخیره پلن"}</button></div>
    </article>)}
   </section>
