@@ -98,7 +98,6 @@ export default function CmsPageEditor(){
  function addBlock(type:CmsPageBlockType,index?:number){const module=modules.find(x=>x.type===type)!;const data:CmsPageBlock["data"]={title:module.title,body:"",items:[]};if(type==="spacer")data.height="64";setPage(v=>{const next=[...(v.blocks||[])];const block:CmsPageBlock={id:uid(),type,enabled:true,data};next.splice(index===undefined?next.length:index,0,block);return {...v,blocks:next};});}
  function patchBlock(index:number,patch:Partial<CmsPageBlock>){setPage(v=>({...v,blocks:(v.blocks||[]).map((b,i)=>i===index?{...b,...patch,data:{...b.data,...(patch.data||{})}}:b)}));}
  function reorder(from:number,to:number){if(from===to)return;setPage(v=>{const next=[...(v.blocks||[])];const [moved]=next.splice(from,1);next.splice(to,0,moved);return {...v,blocks:next};});}
- function updateItems(index:number,text:string){const block=blocks[index];patchBlock(index,{data:{items:parseItems(text,block.type)}});}
  async function openPreview(){
   if(!page.slug){setError("ابتدا شناسه URL صفحه را تعیین کنید.");return;}
   const tab=window.open("about:blank","_blank");
@@ -141,7 +140,8 @@ export default function CmsPageEditor(){
       {block.type==="text_image"&&<label className="mt-3 block text-[11px] text-slate-400">چیدمان تصویر<select value={String(block.data.layout||"image-left")} onChange={e=>patchBlock(index,{data:{layout:e.target.value}})} className={field}><option value="image-left">تصویر سمت چپ</option><option value="image-right">تصویر سمت راست</option></select></label>}
       {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud","team","pricing","comparison","process","downloads"].includes(block.type)&&<ItemListEditor type={block.type} items={block.data.items||[]} onChange={items=>patchBlock(index,{data:{items}})}/>}
       {(block.type==="cta"||block.type==="contact")&&<div className="mt-3 grid gap-3 sm:grid-cols-2"><Field label="متن دکمه" value={String(block.data.button_label||"درخواست مشاوره")} onChange={v=>patchBlock(index,{data:{button_label:v}})}/><Field label="لینک دکمه" dir="ltr" value={String(block.data.button_href||"/#contact")} onChange={v=>patchBlock(index,{data:{button_href:v}})}/></div>}
-      {block.type==="video"&&<div className="mt-4"><MediaField label="فایل ویدئویی" kind="video" value={String(block.data.video_url||"")} onChange={v=>patchBlock(index,{data:{video_url:v}})}/></div>}\n      {block.type==="audio"&&<div className="mt-4"><MediaField label="فایل صوتی" kind="audio" value={String(block.data.audio_url||"")} onChange={v=>patchBlock(index,{data:{audio_url:v}})}/></div>}
+      {block.type==="video"&&<div className="mt-4"><MediaField label="فایل ویدئویی" kind="video" value={String(block.data.video_url||"")} onChange={v=>patchBlock(index,{data:{video_url:v}})}/></div>}
+      {block.type==="audio"&&<div className="mt-4"><MediaField label="فایل صوتی" kind="audio" value={String(block.data.audio_url||"")} onChange={v=>patchBlock(index,{data:{audio_url:v}})}/></div>}
       {block.type==="spacer"&&<div className="mt-3"><Field label="ارتفاع فاصله (px)" dir="ltr" value={String(block.data.height||"64")} onChange={v=>patchBlock(index,{data:{height:v}})}/></div>}
       {!block.enabled&&<p className="mt-3 rounded-lg bg-amber-300/[.07] px-3 py-2 text-[10px] text-amber-200">این ماژول در صفحه عمومی نمایش داده نمی‌شود.</p>}
     </article>)}
