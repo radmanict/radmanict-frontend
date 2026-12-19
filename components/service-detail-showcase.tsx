@@ -33,6 +33,7 @@ type Detail = {
   visualSubtitle: string;
   visualNodes: string[];
   visualMetric: string;
+  webDesign?: { intro: string; types: { title: string; body: string }[]; stages: { title: string; body: string }[]; outputs: string[] };
 };
 
 const details: Record<string, Detail> = {
@@ -143,7 +144,32 @@ const details: Record<string, Detail> = {
     visualTitle: "چرخه ساخت محصول دیجیتال",
     visualSubtitle: "از مسئله تا تجربه قابل استفاده",
     visualNodes: ["DISCOVERY", "UX / UI", "ENGINEERING", "DEPLOYMENT"],
-    visualMetric: "PRODUCT-LED"
+    visualMetric: "DIGITAL PRODUCT STUDIO",
+    webDesign: {
+      intro: "وب‌سایت حرفه‌ای، نقطه اتصال هویت برند، تجربه مخاطب و اهداف کسب‌وکار است. طراحی اثربخش از انتخاب رنگ و چیدمان آغاز نمی‌شود؛ ابتدا باید مخاطب، ارزش پیشنهادی، مسیرهای تصمیم‌گیری و اقدام‌های کلیدی شناخته شوند. سپس معماری اطلاعات، محتوا، تجربه کاربری و فناوری در قالب یک محصول دیجیتال منسجم شکل می‌گیرند.",
+      types: [
+        { title: "وب‌سایت شرکتی و سازمانی", body: "معرفی ساختارمند شرکت، خدمات، پروژه‌ها، توانمندی‌ها و دستاوردها؛ با هویت بصری اختصاصی، صفحات هدفمند و مسیرهای ارتباطی روشن برای مشتریان و ذی‌نفعان." },
+        { title: "وب‌سایت خدماتی و پورتال", body: "ارائه خدمات، ثبت و پیگیری درخواست، فرم‌های هوشمند، ناحیه کاربری، نقش‌های دسترسی و گردش کارهای متناسب با فرایندهای سازمان." },
+        { title: "وب‌سایت فروشگاهی", body: "کاتالوگ و مدیریت محصولات، دسته‌بندی و فیلتر، جست‌وجو، سبد خرید، پرداخت، مدیریت سفارش و اتصال به سامانه‌های موردنیاز کسب‌وکار." },
+        { title: "وب‌سایت آموزشی و محتوایی", body: "ساختار دوره و مدرس، دسته‌بندی محتوا، جست‌وجو، ثبت‌نام، دسترسی کاربران و تجربه‌ای منظم برای یادگیری و انتشار دانش." }
+      ],
+      stages: [
+        { title: "شناخت برند و هدف", body: "تحلیل مخاطبان، رقبا، ارزش پیشنهادی و شاخص‌های موفقیت؛ تعیین اقدام‌های کلیدی و نقشه سفر مخاطب در وب‌سایت." },
+        { title: "معماری اطلاعات و محتوا", body: "تدوین نقشه سایت، سلسله‌مراتب صفحات، ساختار منو، دسته‌بندی محتوا و طراحی مسیرهای دسترسی ساده و قابل فهم." },
+        { title: "طراحی تجربه و رابط کاربری", body: "وایرفریم، طراحی بصری اختصاصی، سیستم طراحی، نمونه تعاملی و بازبینی تجربه در اندازه‌های مختلف صفحه." },
+        { title: "توسعه، آزمون و انتشار", body: "پیاده‌سازی واکنش‌گرا، توسعه پنل و قابلیت‌ها، اتصال سرویس‌ها، آزمون کیفیت و آماده‌سازی برای انتشار و بهره‌برداری." }
+      ],
+      outputs: [
+        "سند اهداف، مخاطبان و نقشه ساختار وب‌سایت",
+        "معماری اطلاعات و نقشه صفحات و مسیرهای کاربری",
+        "طرح رابط کاربری و سیستم طراحی اختصاصی برند",
+        "وب‌سایت واکنش‌گرا برای موبایل، تبلت و دسکتاپ",
+        "پنل مدیریت محتوا و نقش‌های دسترسی بر اساس نیاز",
+        "بهینه‌سازی فنی سرعت، ساختار صفحات و سئوی تکنیکال",
+        "اتصال ابزارهای تحلیل، فرم‌ها و سرویس‌های سازمانی",
+        "آزمون، مستندات تحویل و آموزش مدیریت وب‌سایت"
+      ]
+    }
   },
   "artificial-intelligence-data": {
     eyebrow: "DATA INTELLIGENCE & APPLIED AI",
@@ -331,9 +357,9 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
     "it-support-maintenance": "پشتیبانی و نگهداری IT"
   };
 
-  return <main dir="rtl" className="min-h-screen overflow-hidden bg-[#081321] text-[#edf4fa]">
+  return <main dir="rtl" className="radman-service-page relative min-h-screen overflow-hidden bg-[#071522] text-[#edf4fa]">
     <SiteHeader/>
-    <section className="relative isolate overflow-hidden border-b border-white/[.07]">
+    <section className="radman-service-hero relative isolate overflow-hidden border-b border-white/[.07]">
       <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 opacity-50"/>
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-cyan-400/[.09] blur-[140px]"/>
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-indigo-500/[.10] blur-[130px]"/>
@@ -391,7 +417,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
           <p className="max-w-lg text-xs leading-8 text-white/45">هر قابلیت بر اساس نیاز واقعی، شرایط محیطی و اولویت‌های عملیاتی سازمان تعریف و در قالب یک راهکار منسجم ارائه می‌شود.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {detail.capabilities.map((item, i) => <article key={item.title} className="group relative overflow-hidden rounded-[24px] border border-white/[.08] bg-[#102235] p-7 transition duration-500 hover:-translate-y-1 hover:border-cyan-200/30 hover:bg-[#132b40] hover:shadow-[0_24px_60px_rgba(0,0,0,.22)]">
+          {detail.capabilities.map((item, i) => <article key={item.title} className="radman-service-card group relative isolate overflow-hidden rounded-[26px] border border-white/[.08] bg-[#102235] p-7">
             <div className="flex items-center justify-between"><span dir="ltr" className="text-3xl font-extralight tracking-[-.08em] text-white/15">0{i+1}</span><span className="grid h-10 w-10 place-items-center rounded-xl border border-cyan-200/15 bg-cyan-200/[.055] text-cyan-200 transition group-hover:rotate-[-8deg] group-hover:bg-cyan-200/[.12]">↗</span></div>
             <p dir="ltr" className="mt-7 text-[8px] font-extrabold tracking-[.2em] text-cyan-300/70">{item.tag}</p>
             <h3 className="mt-3 text-lg font-extrabold text-white">{item.title}</h3>
@@ -444,7 +470,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
         <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">HOW WE WORK</p><h2 className="mt-5 text-3xl font-black leading-[1.7]">مسیر همکاری با رادمان</h2><p className="mt-5 text-sm leading-9 text-white/50">فرایند شفاف، از شناخت مسئله تا تحویل و پشتیبانی؛ با خروجی مشخص در هر مرحله.</p></div>
         <div className="relative space-y-4">
           <div aria-hidden="true" className="absolute right-[19px] top-8 bottom-8 w-px bg-gradient-to-b from-cyan-300/50 via-blue-400/25 to-transparent"/>
-          {detail.process.map((item, i) => <article key={item.title} className="relative flex gap-5 rounded-2xl border border-white/[.07] bg-white/[.025] p-5 sm:gap-7 sm:p-7">
+          {detail.process.map((item, i) => <article key={item.title} className="radman-service-row relative flex gap-5 rounded-[24px] border border-white/[.07] bg-white/[.025] p-5 sm:gap-7 sm:p-7">
             <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-200/20 bg-[#0b1a2a] text-xs font-black text-cyan-200">{String(i+1).padStart(2,"0")}</span>
             <div><h3 className="text-base font-extrabold text-white">{item.title}</h3><p className="mt-3 text-xs leading-8 text-slate-400">{item.body}</p></div>
           </article>)}
@@ -456,7 +482,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
         <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">PROJECT OUTPUTS</p><h2 className="mt-5 text-3xl font-black leading-[1.7]">خروجی‌های قابل تحویل</h2><p className="mt-5 text-sm leading-9 text-white/45">خروجی‌ها با دامنه پروژه و توافق طرفین نهایی می‌شوند؛ هدف، تحویل نتیجه‌ای روشن، قابل ارزیابی و قابل بهره‌برداری است.</p></div>
         <div className="grid gap-3 sm:grid-cols-2">
-          {detail.deliverables.map((item, i) => <div key={item} className="flex items-start gap-3 rounded-xl border border-white/[.07] bg-white/[.025] p-4"><span dir="ltr" className="mt-0.5 text-[10px] font-black text-[#00c5b5]">0{i+1}</span><p className="text-xs leading-7 text-white/70">{item}</p></div>)}
+          {detail.deliverables.map((item, i) => <div key={item} className="radman-service-output flex items-start gap-3 rounded-2xl border border-white/[.07] bg-white/[.025] p-5"><span dir="ltr" className="mt-0.5 text-[10px] font-black text-[#00c5b5]">0{i+1}</span><p className="text-xs leading-7 text-white/70">{item}</p></div>)}
         </div>
       </div>
     </section>
