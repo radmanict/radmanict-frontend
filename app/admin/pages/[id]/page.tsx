@@ -35,6 +35,17 @@ const modules: {type:CmsPageBlockType;title:string;description:string;icon:strin
 ];
 const labels = Object.fromEntries(modules.map(x=>[x.type,x.title])) as Record<CmsPageBlockType,string>;
 const field="mt-2 w-full rounded-xl border border-white/10 bg-[#091625] px-3.5 py-3 text-sm leading-6 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-4 focus:ring-cyan-300/[.06]";
+function resolveAdminMediaUrl(value:string) {
+ const apiRaw=process.env.NEXT_PUBLIC_API_URL||"http://localhost:8000";
+ const api=apiRaw.endsWith("/")?apiRaw.slice(0,-1):apiRaw;
+ try {
+  const parsed=new URL(value,api);
+  const legacy=parsed.pathname.match(/^\\/storage\\/pages\\/(image|video|audio)\\/([A-Za-z0-9._-]+)$/);
+  if(legacy)return api+"/api/v1/media/pages/"+legacy[1]+"/"+legacy[2];
+  if(!/^https?:\\/\\//i.test(value)&&parsed.pathname.startsWith("/"))return api+parsed.pathname+parsed.search+parsed.hash;
+  return parsed.toString();
+ } catch { return value; }
+}
 const emptyPage:Partial<CmsPage>={slug:"",site:"main",title:"",title_en:"",excerpt:"",excerpt_en:"",status:"draft",blocks:[],seo_title:"",seo_description:""};
 function Field({label,value,onChange,dir="rtl",multiline=false,placeholder=""}:{label:string;value:string;onChange:(v:string)=>void;dir?:"rtl"|"ltr";multiline?:boolean;placeholder?:string}){
  return <label className="block text-[11px] font-semibold text-slate-400">{label}{multiline?<textarea rows={5} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field+" resize-y"} />:<input dir={dir} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field}/>}</label>;
@@ -61,7 +72,7 @@ function MediaField({label,value,kind,onChange}:{label:string;value:string;kind:
   </div>
   {busy&&<div className="h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-l from-cyan-300 to-blue-500 transition-all" style={{width:progress+"%"}}/></div>}
   {value&&<div className="overflow-hidden rounded-xl border border-white/10 bg-black/20 p-2">
-   {kind==="image"?<><img key={value} src={value} alt="پیش‌نمایش تصویر بارگذاری‌شده" referrerPolicy="no-referrer" onError={()=>setPreviewError(true)} className="max-h-56 w-full rounded-lg bg-slate-100 object-contain"/>{previewError&&<p role="alert" className="mt-2 text-[10px] text-rose-600">آدرس فایل ثبت شده، اما تصویر از سرور دریافت نشد. مسیر فایل و پیوند storage را بررسی کنید.</p>}</>:kind==="video"?<video src={value} controls className="max-h-52 w-full rounded-lg"/>:<audio src={value} controls className="w-full"/>}
+   {kind==="image"?<><img key={value} src={resolveAdminMediaUrl(value)} alt="پیش‌نمایش تصویر بارگذاری‌شده" referrerPolicy="no-referrer" onError={()=>setPreviewError(true)} className="max-h-56 w-full rounded-lg bg-slate-100 object-contain"/>{previewError&&<p role="alert" className="mt-2 text-[10px] text-rose-600">آدرس فایل ثبت شده، اما تصویر از سرور دریافت نشد. مسیر فایل و پیوند storage را بررسی کنید.</p>}</>:kind==="video"?<video src={resolveAdminMediaUrl(value)} controls className="max-h-52 w-full rounded-lg"/>:<audio src={resolveAdminMediaUrl(value)} controls className="w-full"/>}
    <p dir="ltr" className="mt-2 truncate text-[9px] text-slate-500">{value}</p>
   </div>}
   {error&&<p role="alert" className="text-[10px] text-rose-300">{error}</p>}
