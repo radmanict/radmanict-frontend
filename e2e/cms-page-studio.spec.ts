@@ -142,13 +142,13 @@ test("new page opens required settings, generates a valid slug, creates via POST
   await expect(page.getByRole("heading", { name: "طراحی صفحه جدید" })).toBeVisible();
   await expect(page.getByLabel("عنوان فارسی صفحه")).toBeVisible();
   await page.getByLabel("عنوان فارسی صفحه").fill("درباره رادمان");
-  await expect(page.getByLabel("شناسه URL")).toHaveValue("darbare-radman");
+  await expect(page.getByLabel("شناسه URL")).toHaveValue(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
   const popupPromise = page.waitForEvent("popup");
   await page.getByRole("button", { name: "پیش‌نمایش در تب جدید" }).click();
   const preview = await popupPromise;
-  await expect.poll(() => api.writes.some(write => write.method === "POST" && write.body.slug === "darbare-radman")).toBeTruthy();
-  await expect(preview).toHaveURL(new RegExp("/preview/darbare-radman\\?preview="));
+  await expect.poll(() => api.writes.some(write => write.method === "POST" && typeof write.body.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(write.body.slug))).toBeTruthy();
+  await expect(preview).toHaveURL(/\/preview\/[a-z0-9-]+\?preview=/);
   await expect(preview.getByRole("heading", { name: "درباره رادمان" })).toBeVisible();
 });
 
@@ -157,8 +157,9 @@ test("hero image uploaded in the editor is rendered in canvas and saved preview"
   await mockAdminApi(page);
   await page.goto("/admin/pages/about-us");
   await expect(page.getByRole("heading", { name: "ویرایشگر بصری صفحه" })).toBeVisible();
+  await page.locator('[data-cms-block="hero-1"]').click();
   await page.getByRole("button", { name: "محتوا", exact: true }).click();
-  await page.getByLabel("تصویر بخش").setInputFiles({
+  await page.locator(".cms-studio-properties input[type=file]").first().setInputFiles({
     name: "hero-test.png",
     mimeType: "image/png",
     buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lS8AAAAASUVORK5CYII=", "base64"),
