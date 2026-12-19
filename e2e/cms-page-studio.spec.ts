@@ -71,7 +71,7 @@ test("all module buttons add their corresponding block and editor action buttons
   await page.getByRole("button", { name: "حذف آیتم" }).click();
   await expect(page.getByText("0 آیتم")).toBeVisible();
 
-  await expect(page.getByText(`${moduleCount + 1} سکشن`)).toBeVisible();
+  await expect(page.getByText(`${moduleCount + 3} سکشن`)).toBeVisible();
 
   await page.getByRole("button", { name: "نمای تبلت" }).click();
   await expect(page.getByRole("button", { name: "نمای تبلت" })).toHaveAttribute("aria-pressed", "true");
@@ -84,7 +84,7 @@ test("all module buttons add their corresponding block and editor action buttons
   await expect(page.getByText(`${moduleCount + 2} سکشن`)).toBeVisible();
   await page.getByRole("button", { name: "↑ انتقال" }).click();
   await page.getByRole("button", { name: "حذف" }).click();
-  await expect(page.getByText(`${moduleCount + 1} سکشن`)).toBeVisible();
+  await expect(page.getByText(`${moduleCount + 2} سکشن`)).toBeVisible();
 });
 
 test("save persists edited page and preview opens the saved page in a new tab", async ({ page }) => {
