@@ -30,7 +30,14 @@ async function mockAdminApi(page: Page) {
       await route.fulfill({ json: { data: { user: { id: 1, name: "Radman Admin", email: "admin@example.test", role: "admin", last_login_at: null } } } });
       return;
     }
-    if (url.pathname === "/api/v1/admin/pages/about-us") {
+    if (url.pathname === "/api/v1/admin/pages" && request.method() === "POST") {
+      const body = request.postDataJSON() as Record<string, unknown>;
+      writes.push({ method: "POST", body });
+      stored = { ...stored, ...body, id: 42 };
+      await route.fulfill({ status: 201, json: { message: "created", data: stored } });
+      return;
+    }
+    if (/^\\/api\\/v1\\/admin\\/pages\\/[^/]+$/.test(url.pathname)) {
       if (request.method() === "GET") {
         await route.fulfill({ json: { data: stored } });
         return;
@@ -118,4 +125,21 @@ test("save persists edited page and preview opens the saved page in a new tab", 
   await expect(preview).toHaveURL(/\/preview\/about-us\?preview=/);
   await expect(preview.getByText("عنوان زنده برای پیش‌نمایش")).toBeVisible();
   expect(api.writes.length).toBeGreaterThanOrEqual(4);
+});
+
+
+test("new page opens required settings, generates a valid slug, creates via POST and opens saved preview", async ({ page }) => {
+  const api = await mockAdminApi(page);
+  await page.goto("/admin/pages/new");
+  await expect(page.getByRole("heading", { name: "طراحی صفحه جدید" })).toBeVisible();
+  await expect(page.getByLabel("عنوان فارسی صفحه")).toBeVisible();
+  await page.getByLabel("عنوان فارسی صفحه").fill("درباره رادمان");
+  await expect(page.getByLabel("شناسه URL")).toHaveValue("darbare-radman");
+
+  const popupPromise = page.waitForEvent("popup");
+  await page.getByRole("button", { name: "پیش‌نمایش در تب جدید" }).click();
+  const preview = await popupPromise;
+  await expect.poll(() => api.writes.some(write => write.method === "POST" && write.body.slug === "darbare-radman")).toBeTruthy();
+  await expect(preview).toHaveURL(/\\/preview\\/darbare-radman\\?preview=/);
+  await expect(preview.getByText("عنوان صفحه")).toBeVisible();
 });
