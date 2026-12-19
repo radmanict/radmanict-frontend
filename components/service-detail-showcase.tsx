@@ -46,8 +46,38 @@ function ServiceVisual({ detail, number }: { detail: ServiceDetail; number: stri
   </div>;
 }
 
+function mergeServiceContent<T>(defaults: T, overrides: unknown): T {
+  if (Array.isArray(defaults)) {
+    if (!Array.isArray(overrides) || overrides.length === 0) return defaults;
+    return overrides.map((item, index) => mergeServiceContent(defaults[index] ?? item, item)) as T;
+  }
+
+  const isRecord = (value: unknown): value is Record<string, unknown> =>
+    typeof value === "object" && value !== null && !Array.isArray(value);
+
+  if (isRecord(defaults) || isRecord(overrides)) {
+    const base = isRecord(defaults) ? defaults : {};
+    const incoming = isRecord(overrides) ? overrides : {};
+    const merged: Record<string, unknown> = { ...base };
+    for (const key of Object.keys(incoming)) {
+      merged[key] = key in base
+        ? mergeServiceContent(base[key], incoming[key])
+        : incoming[key];
+    }
+    return merged as T;
+  }
+
+  if (typeof defaults === "string") {
+    return (typeof overrides === "string" && overrides.trim() ? overrides : defaults) as T;
+  }
+
+  return (overrides ?? defaults) as T;
+}
+
 export default function ServiceDetailShowcase({ service }: { service: ServiceProps }) {
-  const detail = details[service.slug] ? { ...details[service.slug], ...(service.detail_content || {}) } as ServiceDetail : null;
+  const detail = details[service.slug]
+    ? mergeServiceContent(details[service.slug], service.detail_content || {})
+    : null;
   if (!detail) return null;
   const next = Object.keys(details);
   const index = next.indexOf(service.slug);
@@ -122,7 +152,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
           <p className="mt-4 text-sm leading-9 text-slate-400">کیفیت یک راهکار تخصصی در جزئیاتی مشخص می‌شود که از مرحله شناخت تا طراحی، اجرا و بهره‌برداری به‌صورت پیوسته مدیریت می‌شوند.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {((detail.principles || servicePrinciples[service.slug] || [])).map((item, i) => <article key={item.title} className="radman-service-card group relative isolate overflow-hidden rounded-[24px] border border-white/[.08] p-6">
+          {((detail.principles?.length ? detail.principles : servicePrinciples[service.slug] || [])).map((item, i) => <article key={item.title} className="radman-service-card group relative isolate overflow-hidden rounded-[24px] border border-white/[.08] p-6">
             <span dir="ltr" className="text-4xl font-extralight tracking-[-.08em] text-cyan-100/20 transition-colors group-hover:text-cyan-100/55">0{i+1}</span>
             <h3 className="mt-6 text-base font-extrabold text-white">{item.title}</h3>
             <p className="mt-3 text-xs leading-8 text-slate-400">{item.body}</p>
