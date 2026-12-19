@@ -102,10 +102,19 @@ test("save persists edited page and preview opens the saved page in a new tab", 
   await expect(page.getByRole("status")).toContainText("تغییرات با موفقیت در سرور ذخیره شد");
   expect(api.writes.some((write) => write.body.title === "عنوان ذخیره‌شده برای آزمون")).toBeTruthy();
 
+  await page.getByRole("button", { name: "ذخیره و انتشار تغییرات" }).click();
+  await expect(page.getByRole("status")).toContainText("تغییرات با موفقیت در سرور ذخیره شد");
+
+  const livePopupPromise = page.waitForEvent("popup");
+  await page.getByRole("button", { name: "ذخیره و نمایش زنده" }).click();
+  const livePreview = await livePopupPromise;
+  await expect(livePreview).toHaveURL(/\/preview\/about-us\?preview=/);
+  await expect(livePreview.getByText("عنوان ذخیره‌شده برای آزمون")).toBeVisible();
+
   const popupPromise = page.waitForEvent("popup");
   await page.getByRole("button", { name: "پیش‌نمایش در تب جدید" }).click();
   const preview = await popupPromise;
   await expect(preview).toHaveURL(/\/preview\/about-us\?preview=/);
   await expect(preview.getByText("عنوان ذخیره‌شده برای آزمون")).toBeVisible();
-  expect(api.writes.length).toBeGreaterThanOrEqual(2);
+  expect(api.writes.length).toBeGreaterThanOrEqual(4);
 });
