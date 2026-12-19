@@ -314,16 +314,16 @@ const details: Record<string, Detail> = {
 };
 
 function ServiceVisual({ detail, number }: { detail: Detail; number: string }) {
-  return <div className="relative mx-auto w-full max-w-[560px]">
+  return <div className="radman-service-visual relative mx-auto w-full max-w-[560px]">
     <div className="absolute -inset-8 rounded-[42px] bg-[radial-gradient(ellipse_at_50%_45%,rgba(0,212,255,.15),transparent_65%)] blur-2xl"/>
-    <div className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#0e1b2b]/90 p-5 shadow-[0_35px_100px_rgba(0,0,0,.4)] backdrop-blur-xl sm:p-7">
+    <div className="radman-service-visual-panel relative overflow-hidden rounded-[30px] border border-white/10 bg-[#0e1b2b]/90 p-5 shadow-[0_35px_100px_rgba(0,0,0,.4)] backdrop-blur-xl sm:p-7">
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div><p dir="ltr" className="text-[9px] font-bold tracking-[.24em] text-cyan-300">RADMAN / SYSTEM VIEW</p><p className="mt-2 text-sm font-bold text-white">{detail.visualTitle}</p></div>
         <span dir="ltr" className="rounded-full border border-emerald-300/20 bg-emerald-300/[.08] px-3 py-1.5 text-[9px] font-bold tracking-wider text-emerald-200">● ACTIVE</span>
       </div>
       <p className="mt-5 text-[11px] text-slate-400">{detail.visualSubtitle}</p>
       <div className="relative mt-5 space-y-3">
-        {detail.visualNodes.map((node, i) => <div key={node} className="relative flex items-center gap-3">
+        {detail.visualNodes.map((node, i) => <div key={node} className="radman-service-visual-node relative flex items-center gap-3">
           <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-200/15 bg-gradient-to-br from-cyan-300/15 to-blue-500/10 text-xs font-black text-cyan-200">{String(i + 1).padStart(2, "0")}</div>
           <div className="min-w-0 flex-1 rounded-xl border border-white/[.08] bg-white/[.035] px-4 py-3">
             <div className="flex items-center justify-between gap-3"><span dir="ltr" className="truncate text-[9px] font-bold tracking-[.13em] text-white/75">{node}</span><span className="h-1.5 w-1.5 rounded-full bg-cyan-300 shadow-[0_0_10px_rgba(0,212,255,.8)]"/></div>
