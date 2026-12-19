@@ -106,7 +106,7 @@ export default function CmsPageEditor(){
  function addBlock(type:CmsPageBlockType,index?:number){const moduleConfig=modules.find(x=>x.type===type)!;const block=createCmsBlock(type,moduleConfig.title);setSelectedBlockId(block.id);setPanelTab("content");setPage(v=>{const next=[...(v.blocks||[])];next.splice(index===undefined?next.length:index,0,block);return {...v,blocks:next};});}
  function patchBlock(index:number,patch:Partial<CmsPageBlock>){setPage(v=>({...v,blocks:(v.blocks||[]).map((b,i)=>i===index?{...b,...patch,data:{...b.data,...(patch.data||{})}}:b)}));}
  function reorder(from:number,to:number){setPage(v=>({...v,blocks:moveCmsBlock(v.blocks||[],from,to)}));}
- function patchInlineText(blockId:string,key:string,value:string){setPage(v=>({...v,blocks:(v.blocks||[]).map(b=>b.id===blockId?{...b,data:{...b.data,[key]:value}}:b)}));}
+ function patchInlineText(blockId:string,key:string,value:string){setPage(v=>({...v,blocks:(v.blocks||[]).map(b=>{if(b.id!==blockId)return b;const match=key.match(/^items\.(\d+)\.([a-z_]+)$/);if(!match)return {...b,data:{...b.data,[key]:value}};const index=Number(match[1]),fieldName=match[2],items=[...(b.data.items||[])];if(!items[index])return b;items[index]={...items[index],[fieldName]:value};return {...b,data:{...b.data,items}};})}));}
  async function openPreview(){
   const validation=validateCmsPageForPreview(page);
   if(validation){setError(validation);setSettingsOpen(true);return;}
@@ -126,7 +126,7 @@ export default function CmsPageEditor(){
    previewUrl.searchParams.set("preview",String(Date.now()));
    // Keep the synchronously opened tab alive and navigate it only after the
    // server confirms the save and the exact saved page snapshot is available.
-   tab.location.replace(previewUrl.toString());
+   tab.location.href=previewUrl.toString();
    tab.focus();
    if(isNew){const locale=window.location.pathname.match(/^\/([a-z]{2}(?:-[A-Z]{2})?)\/admin\//)?.[1];router.replace((locale?"/"+locale:"")+"/admin/pages/"+result.data.slug);}
   }catch(e){tab.close();setError(e instanceof Error?e.message:"ذخیره پیش‌نمایش انجام نشد.");}
