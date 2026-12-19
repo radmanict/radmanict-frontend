@@ -78,6 +78,18 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
   const detail = details[service.slug]
     ? mergeServiceContent(details[service.slug], service.detail_content || {})
     : null;
+  const webDefaults = details["software-web-development"]?.webDesign;
+  const webOverride = service.detail_content?.webDesign;
+  const webDesign = service.slug === "software-web-development" && webDefaults
+    ? {
+        ...webDefaults,
+        ...(webOverride || {}),
+        intro: webOverride?.intro?.trim() ? webOverride.intro : webDefaults.intro,
+        types: webOverride?.types?.length ? webOverride.types : webDefaults.types,
+        stages: webOverride?.stages?.length ? webOverride.stages : webDefaults.stages,
+        outputs: webOverride?.outputs?.length ? webOverride.outputs : webDefaults.outputs,
+      }
+    : detail?.webDesign;
   if (!detail) return null;
   const next = Object.keys(details);
   const index = next.indexOf(service.slug);
@@ -180,17 +192,17 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       </div>
     </section>
 
-    {detail.webDesign && <section className="relative overflow-hidden border-y border-cyan-100/[.07] bg-[linear-gradient(125deg,rgba(13,36,54,.96),rgba(8,24,39,.96)_55%,rgba(18,39,62,.94))] py-20 sm:py-28">
+    {webDesign && <section className="relative overflow-hidden border-y border-cyan-100/[.07] bg-[linear-gradient(125deg,rgba(13,36,54,.96),rgba(8,24,39,.96)_55%,rgba(18,39,62,.94))] py-20 sm:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-[#4055df]/[.12] blur-[120px]"/>
       <div aria-hidden="true" className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-[#00a99d]/[.11] blur-[120px]"/>
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-4xl">
           <p dir="ltr" className="text-[9px] font-extrabold tracking-[.3em] text-cyan-200">WEB DESIGN / DIGITAL PRESENCE</p>
           <h2 className="mt-5 text-3xl font-black leading-[1.7] sm:text-4xl">طراحی وب‌سایت؛ از هویت برند تا تجربه‌ای که نتیجه می‌سازد</h2>
-          <p className="mt-6 text-sm leading-9 text-slate-300 sm:text-base sm:leading-10">{detail.webDesign.intro}</p>
+          <p className="mt-6 text-sm leading-9 text-slate-300 sm:text-base sm:leading-10">{webDesign.intro}</p>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {detail.webDesign.types.map((item, i) => <article key={item.title} className="group relative overflow-hidden rounded-[24px] border border-white/[.08] bg-white/[.035] p-6 transition-all duration-700 hover:-translate-y-2 hover:border-cyan-200/30 hover:bg-cyan-100/[.055] hover:shadow-[0_24px_60px_rgba(0,0,0,.24)]">
+          {webDesign.types.map((item, i) => <article key={item.title} className="group relative overflow-hidden rounded-[24px] border border-white/[.08] bg-white/[.035] p-6 transition-all duration-700 hover:-translate-y-2 hover:border-cyan-200/30 hover:bg-cyan-100/[.055] hover:shadow-[0_24px_60px_rgba(0,0,0,.24)]">
             <span dir="ltr" className="text-4xl font-extralight tracking-[-.08em] text-white/15 transition-colors duration-500 group-hover:text-cyan-200/50">0{i+1}</span>
             <h3 className="mt-7 text-base font-extrabold text-white">{item.title}</h3>
             <p className="mt-3 text-xs leading-8 text-slate-400 transition-colors group-hover:text-slate-300">{item.body}</p>
@@ -200,7 +212,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
         <div className="mt-16 grid gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
           <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">OUR WEB DESIGN METHOD</p><h3 className="mt-4 text-2xl font-black leading-[1.8]">چهار مرحله برای ساخت یک حضور دیجیتال حرفه‌ای</h3><p className="mt-4 text-sm leading-9 text-white/50">هر تصمیم طراحی باید به هدف مشخصی خدمت کند؛ از اولین برداشت مخاطب تا اقدام نهایی و تجربه استفاده روزمره.</p></div>
           <div className="grid gap-3 sm:grid-cols-2">
-            {detail.webDesign.stages.map((item, i) => <article key={item.title} className="group rounded-2xl border border-white/[.08] bg-[#071a2a]/55 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cyan-200/30 hover:bg-cyan-200/[.045]">
+            {webDesign.stages.map((item, i) => <article key={item.title} className="group rounded-2xl border border-white/[.08] bg-[#071a2a]/55 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cyan-200/30 hover:bg-cyan-200/[.045]">
               <div className="flex items-center justify-between"><span className="text-sm font-extrabold text-cyan-200">مرحله {new Intl.NumberFormat("fa-IR").format(i+1)}</span><span className="h-px w-12 bg-gradient-to-l from-cyan-200/60 to-transparent transition-all group-hover:w-20"/></div>
               <h4 className="mt-5 text-sm font-extrabold text-white">{item.title}</h4>
               <p className="mt-3 text-xs leading-8 text-slate-400">{item.body}</p>
@@ -211,7 +223,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
           <div className="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
             <div className="max-w-sm"><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-200">WEBSITE PROJECT DELIVERABLES</p><h3 className="mt-4 text-xl font-black">در پایان پروژه چه چیزی تحویل می‌گیرید؟</h3></div>
             <div className="grid flex-1 gap-3 sm:grid-cols-2">
-              {detail.webDesign.outputs.map((item, i) => <div key={item} className="flex items-start gap-3 text-xs leading-7 text-white/70"><span className="mt-1 text-cyan-200">✦</span>{item}</div>)}
+              {webDesign.outputs.map((item, i) => <div key={item} className="flex items-start gap-3 text-xs leading-7 text-white/70"><span className="mt-1 text-cyan-200">✦</span>{item}</div>)}
             </div>
           </div>
         </div>
