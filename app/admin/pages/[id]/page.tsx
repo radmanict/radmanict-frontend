@@ -32,31 +32,6 @@ const labels = Object.fromEntries(modules.map(x=>[x.type,x.title])) as Record<Cm
 const field="mt-2 w-full rounded-xl border border-white/10 bg-[#091625] px-3.5 py-3 text-sm leading-6 text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-cyan-300/50 focus:ring-4 focus:ring-cyan-300/[.06]";
 const uid=()=> "block-"+Math.random().toString(36).slice(2,10);
 const emptyPage:Partial<CmsPage>={slug:"",site:"main",title:"",title_en:"",excerpt:"",excerpt_en:"",status:"draft",blocks:[],seo_title:"",seo_description:""};
-function itemLine(item:CmsPageItem,type:CmsPageBlockType){
- if(type==="stats")return [item.value,item.label].filter(Boolean).join("|");
- if(type==="faq")return [item.question,item.answer].filter(Boolean).join("|");
- if(type==="testimonials")return [item.quote,item.name,item.role].filter(Boolean).join("|");
- if(type==="gallery")return String(item.image||"");
- if(type==="logo_cloud")return [item.label,item.image].filter(Boolean).join("|");
- if(type==="team")return [item.title,item.body,item.image,item.href].filter(Boolean).join("|");
- if(type==="pricing"||type==="comparison"||type==="process")return [item.title,item.body,item.value].filter(Boolean).join("|");
- if(type==="downloads")return [item.title,item.body,item.href,item.value].filter(Boolean).join("|");
- return [item.title,item.body,item.href].filter(Boolean).join("|");
-}
-function parseItems(text:string,type:CmsPageBlockType):CmsPageItem[]{
- return text.split("\n").map(line=>line.trim()).filter(Boolean).map(line=>{
-  const p=line.split("|").map(x=>x.trim());
-  if(type==="stats")return {value:p[0]||"",label:p[1]||""};
-  if(type==="faq")return {question:p[0]||"",answer:p[1]||""};
-  if(type==="testimonials")return {quote:p[0]||"",name:p[1]||"",role:p[2]||""};
-  if(type==="gallery")return {image:p[0]||"",label:p[1]||""};
-  if(type==="logo_cloud")return {label:p[0]||"",image:p[1]||""};
-  if(type==="team")return {title:p[0]||"",body:p[1]||"",image:p[2]||"",href:p[3]||""};
-  if(type==="downloads")return {title:p[0]||"",body:p[1]||"",href:p[2]||"",value:p[3]||""};
-  if(type==="pricing"||type==="comparison"||type==="process")return {title:p[0]||"",body:p[1]||"",value:p[2]||""};
-  return {title:p[0]||"",body:p[1]||"",href:p[2]||""};
- });
-}
 function Field({label,value,onChange,dir="rtl",multiline=false,placeholder=""}:{label:string;value:string;onChange:(v:string)=>void;dir?:"rtl"|"ltr";multiline?:boolean;placeholder?:string}){
  return <label className="block text-[11px] font-semibold text-slate-400">{label}{multiline?<textarea rows={5} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field+" resize-y"} />:<input dir={dir} value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder} className={field}/>}</label>;
 }
@@ -149,7 +124,7 @@ export default function CmsPageEditor(){
       {["hero","rich_text","text_image","quote","cta","contact"].includes(block.type)&&<div className="mt-3"><Field label="متن / توضیحات فارسی" value={String(block.data.body||"")} onChange={v=>patchBlock(index,{data:{body:v}})} multiline/><Field label="متن / توضیحات انگلیسی" dir="ltr" value={String(block.data.body_en||"")} onChange={v=>patchBlock(index,{data:{body_en:v}})} multiline/></div>}
       {["hero","text_image","image"].includes(block.type)&&<div className="mt-3 grid gap-3 sm:grid-cols-2"><Field label="آدرس تصویر (URL)" dir="ltr" value={String(block.data.image||"")} onChange={v=>patchBlock(index,{data:{image:v}})} placeholder="https://..."/><Field label="متن جایگزین تصویر / کپشن" value={String(block.data.image_alt||block.data.caption||"")} onChange={v=>patchBlock(index,{data:{image_alt:v,caption:v}})}/></div>}
       {block.type==="text_image"&&<label className="mt-3 block text-[11px] text-slate-400">چیدمان تصویر<select value={String(block.data.layout||"image-left")} onChange={e=>patchBlock(index,{data:{layout:e.target.value}})} className={field}><option value="image-left">تصویر سمت چپ</option><option value="image-right">تصویر سمت راست</option></select></label>}
-      {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud","team","pricing","comparison","process","downloads"].includes(block.type)&&<ItemListEditor type={block.type} items={block.data.items||[]} onChange={items=>patchBlock(index,{data:{items}})}/ >}
+      {["gallery","slider","feature_grid","stats","testimonials","faq","logo_cloud","team","pricing","comparison","process","downloads"].includes(block.type)&&<ItemListEditor type={block.type} items={block.data.items||[]} onChange={items=>patchBlock(index,{data:{items}})}/>}
       {(block.type==="cta"||block.type==="contact")&&<div className="mt-3 grid gap-3 sm:grid-cols-2"><Field label="متن دکمه" value={String(block.data.button_label||"درخواست مشاوره")} onChange={v=>patchBlock(index,{data:{button_label:v}})}/><Field label="لینک دکمه" dir="ltr" value={String(block.data.button_href||"/#contact")} onChange={v=>patchBlock(index,{data:{button_href:v}})}/></div>}
       {block.type==="video"&&<div className="mt-4"><MediaField label="فایل ویدئویی" kind="video" value={String(block.data.video_url||"")} onChange={v=>patchBlock(index,{data:{video_url:v}})}/></div>}\n      {block.type==="audio"&&<div className="mt-4"><MediaField label="فایل صوتی" kind="audio" value={String(block.data.audio_url||"")} onChange={v=>patchBlock(index,{data:{audio_url:v}})}/></div>}
       {block.type==="spacer"&&<div className="mt-3"><Field label="ارتفاع فاصله (px)" dir="ltr" value={String(block.data.height||"64")} onChange={v=>patchBlock(index,{data:{height:v}})}/></div>}
