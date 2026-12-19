@@ -30,7 +30,8 @@ function itemLine(item:CmsPageItem,type:CmsPageBlockType){
  if(type==="stats")return [item.value,item.label].filter(Boolean).join("|");
  if(type==="faq")return [item.question,item.answer].filter(Boolean).join("|");
  if(type==="testimonials")return [item.quote,item.name,item.role].filter(Boolean).join("|");
- if(type==="gallery")return String(item.image||"");\n if(type==="logo_cloud")return [item.label,item.image].filter(Boolean).join("|");
+ if(type==="gallery")return String(item.image||"");
+ if(type==="logo_cloud")return [item.label,item.image].filter(Boolean).join("|");
  return [item.title,item.body,item.image,item.href].filter(Boolean).join("|");
 }
 function parseItems(text:string,type:CmsPageBlockType):CmsPageItem[]{
@@ -39,7 +40,8 @@ function parseItems(text:string,type:CmsPageBlockType):CmsPageItem[]{
   if(type==="stats")return {value:p[0]||"",label:p[1]||""};
   if(type==="faq")return {question:p[0]||"",answer:p[1]||""};
   if(type==="testimonials")return {quote:p[0]||"",name:p[1]||"",role:p[2]||""};
-  if(type==="gallery")return {image:p[0]||"",label:p[1]||""};\n  if(type==="logo_cloud")return {label:p[0]||"",image:p[1]||""};
+  if(type==="gallery")return {image:p[0]||"",label:p[1]||""};
+  if(type==="logo_cloud")return {label:p[0]||"",image:p[1]||""};
   return {title:p[0]||"",body:p[1]||"",image:p[2]||"",href:p[3]||""};
  });
 }
