@@ -62,6 +62,15 @@ async function csrfCookie() {
   if (!response.ok) throw new Error(`دریافت توکن امنیتی از سرور انجام نشد (HTTP ${response.status}).`);
 }
 
+async function getCsrfToken() {
+  await csrfCookie();
+  const token = readCookie("XSRF-TOKEN");
+  if (!token) {
+    throw new Error("توکن امنیتی مرورگر دریافت نشد. آدرس سایت و NEXT_PUBLIC_API_URL باید از یک میزبان یکسان استفاده کنند (هر دو localhost یا هر دو 127.0.0.1) و تنظیمات کوکی Sanctum/CORS بک‌اند بررسی شود.");
+  }
+  return token;
+}
+
 export async function adminLogin(email: string, password: string) {
   await csrfCookie();
   const token = readCookie("XSRF-TOKEN");
@@ -389,7 +398,7 @@ export async function getAdminPage(slug: string) {
   return request<{ data: CmsPage }>("/api/v1/admin/pages/" + encodeURIComponent(slug));
 }
 export async function createAdminPage(page: Partial<CmsPage> & Pick<CmsPage, "slug" | "title">) {
-  await csrfCookie(); const token = readCookie("XSRF-TOKEN");
+  const token = await getCsrfToken();
   return request<{ message: string; data: CmsPage }>("/api/v1/admin/pages", { method: "POST", headers: token ? { "X-XSRF-TOKEN": token } : {}, body: JSON.stringify(page) });
 }
 export async function updateAdminPage(slug: string, page: Partial<CmsPage>) {
