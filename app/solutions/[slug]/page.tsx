@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getPublicLocale } from "@/lib/server-locale";
-import { getEnterpriseSolutionContent, getEnterpriseSolutionMeta } from "@/lib/enterprise-solution-content";
+import { getEnterpriseSolutionContent, getEnterpriseSolutionMeta, type EnterpriseSolutionContent } from "@/lib/enterprise-solution-content";
 import EnterpriseSolutionDetail from "@/components/enterprise-solution-detail";
 
 export const instant = false;
@@ -45,13 +45,15 @@ async function SolutionDetailContent({ params }: { params: Promise<{ slug: strin
 
   if (Array.isArray(payload?.data) && !live) notFound();
 
-  const content = live ? {
+  const localizedDetail = live?.detail_content?.[locale] as Partial<EnterpriseSolutionContent> | undefined;
+  const content: EnterpriseSolutionContent = live ? {
     ...base,
     number: String(live.sort_order || base.number).padStart(2, "0"),
     code: live.english_title || base.code,
-    title: live.title || base.title,
-    lead: live.lead || base.lead,
-    intro: live.description || base.intro,
+    title: localizedDetail?.title || (locale === "en" ? live.title_en : live.title) || base.title,
+    lead: localizedDetail?.lead || (locale === "en" ? live.lead_en : live.lead) || base.lead,
+    intro: localizedDetail?.intro || (locale === "en" ? live.description_en : live.description) || base.intro,
+    ...localizedDetail,
   } : base;
 
   return <EnterpriseSolutionDetail content={content} locale={locale} customSections={live?.page_sections || []} />;
