@@ -203,6 +203,8 @@ export async function updateSiteContent(content: SiteContent) {
 }
 
 
+import type { EnterpriseSolutionContent } from "@/lib/enterprise-solution-content";
+
 export type PageSection = { id:string; type:"text"|"list"|"features"|"process"|"faq"|"stats"|"image"|"gallery"|"quote"|"cta"; eyebrow?:string; title:string; body?:string; items?:string[]; faq_items?:{question:string;answer:string}[]; image?:string; value?:string; label?:string; button_label?:string; button_href?:string; };
 
 export type AdminService = {
@@ -243,9 +245,12 @@ export async function deleteAdminService(id: string) {
 }
 
 export type AdminSolution = {
-  id: string; slug: string; title: string; english_title: string; lead: string;
-  description: string; services: string[]; outcomes: string[]; seo_title?: string; seo_description?: string; page_sections?: PageSection[]; icon: string;
-  enabled: boolean; sort_order: number;
+  id: string; slug: string; title: string; title_en?: string; english_title: string;
+  lead: string; lead_en?: string; description: string; description_en?: string;
+  services: string[]; services_en?: string[]; outcomes: string[]; outcomes_en?: string[];
+  seo_title?: string; seo_description?: string; page_sections?: PageSection[];
+  detail_content?: { fa?: Partial<EnterpriseSolutionContent>; en?: Partial<EnterpriseSolutionContent> };
+  icon: string; enabled: boolean; sort_order: number;
 };
 export async function getAdminSolutions() {
   return request<{data:AdminSolution[]}>("/api/v1/admin/solutions");
