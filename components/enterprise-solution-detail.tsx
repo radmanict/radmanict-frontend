@@ -132,17 +132,33 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1380px] px-5 pb-16 sm:px-8 lg:px-12">
-          <div className="grid gap-3 rounded-[22px] border border-white/[.09] bg-white/[.035] p-4 backdrop-blur sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
-            {[
-              [en ? "Designed around" : "طراحی بر پایه", en ? "Business context" : "واقعیت سازمان"],
-              [en ? "Security" : "امنیت", en ? "Built into the design" : "از مرحله معماری"],
-              [en ? "Delivery" : "اجرا", en ? "Phased & accountable" : "مرحله‌ای و پاسخ‌گو"],
-              [en ? "Operations" : "بهره‌برداری", en ? "Documented & supported" : "مستند و پشتیبانی‌شده"]
-            ].map(([label,value],i)=> <div key={label} className="flex items-center gap-3 px-3 py-2">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#00a99d]/10 text-xs font-black text-[#78ddd6]">0{i+1}</span>
-              <div><p className="text-[9px] text-[#7f99ac]">{label}</p><p className="mt-1 text-xs font-bold text-[#dcebf1]">{value}</p></div>
-            </div>)}
+        <section className="radman-solution-proof-strip relative isolate overflow-hidden border-y border-white/[.08] py-12 sm:py-14">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,169,157,.12),transparent_58%),linear-gradient(180deg,rgba(13,35,52,.78),rgba(7,22,36,.94))]" />
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
+              <div>
+                <p className="text-[9px] font-black tracking-[.24em] text-[#6bd9d2]" dir="ltr">{en ? "THE RADMAN DELIVERY STANDARD" : "RADMAN / DELIVERY STANDARD"}</p>
+                <h2 className="mt-2 text-lg font-black leading-8 text-white sm:text-xl">{en ? "Built for dependable outcomes, from day one" : "استانداردی روشن برای راهکاری قابل اتکا؛ از نخستین گام"}</h2>
+              </div>
+              <span className="hidden items-center gap-2 text-[9px] font-bold tracking-[.16em] text-[#7898aa] sm:inline-flex" dir="ltr">
+                <span className="h-px w-8 bg-gradient-to-l from-[#00a99d] to-[#4055df]" /> DISCOVER / DESIGN / DELIVER
+              </span>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                [en ? "DESIGN PRINCIPLE" : "مبنای طراحی", en ? "Business context" : "واقعیت عملیاتی سازمان", en ? "01" : "۰۱"],
+                [en ? "SECURITY MODEL" : "مدل امنیت", en ? "Built into architecture" : "از مرحله معماری", en ? "02" : "۰۲"],
+                [en ? "DELIVERY METHOD" : "روش اجرا", en ? "Phased & accountable" : "مرحله‌ای و پاسخ‌گو", en ? "03" : "۰۳"],
+                [en ? "AFTER DELIVERY" : "پس از تحویل", en ? "Documented & supported" : "مستند و پشتیبانی‌شده", en ? "04" : "۰۴"]
+              ].map(([label,value,number])=> <article key={label} className="radman-solution-proof-item group relative min-h-[132px] overflow-hidden rounded-[20px] border border-white/[.09] bg-[linear-gradient(145deg,rgba(18,47,65,.82),rgba(9,27,43,.9))] px-5 py-5 transition duration-300 hover:-translate-y-1 hover:border-[#60d5cf]/35 sm:px-6">
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[9px] font-extrabold tracking-[.13em] text-[#81a4b5]">{label}</p>
+                  <span className="text-[11px] font-black text-[#5bd2cb]/70" dir="ltr">{number}</span>
+                </div>
+                <p className="mt-5 text-sm font-black leading-7 text-[#e5f1f5] sm:text-[15px]">{value}</p>
+                <span aria-hidden="true" className="absolute bottom-0 right-5 left-5 h-px origin-right scale-x-0 bg-gradient-to-l from-[#00a99d] via-[#4e9fce] to-transparent transition-transform duration-500 group-hover:scale-x-100" />
+              </article>)}
+            </div>
           </div>
         </section>
 
