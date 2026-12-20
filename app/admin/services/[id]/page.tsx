@@ -104,7 +104,7 @@ export default function ServiceEditorPage() {
     finally { setSaving(false); }
   }
   if (loading) return <div className="p-16 text-center text-sm text-slate-400">در حال بارگذاری محتوای صفحه…</div>;
-  const tabs: { id: Tab; title: string; hint: string; icon: string }[] = [
+  const tabs: { id: Tab; title: string; hint: string; icon: "file" | "layers" | "settings" }[] = [
     { id: "basic", title: "اطلاعات پایه", hint: "شناسه و مشخصات صفحه", icon: "file" },
     { id: "detail", title: "محتوای تخصصی", hint: "تمام سکشن‌های اصلی", icon: "layers" },
     { id: "content", title: "بخش‌های تکمیلی", hint: "متن و بلوک‌های سفارشی", icon: "layers" },
