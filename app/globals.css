@@ -4795,16 +4795,16 @@ html[data-theme="light"] .radman-service-page .radman-service-intro {
   background: linear-gradient(105deg,rgba(0,169,157,.075),rgba(255,255,255,.88) 48%,rgba(64,85,223,.065));
   box-shadow: 0 16px 38px rgba(35,69,96,.07),inset 0 1px 0 #fff;
 }
-html[data-theme="light"] .radman-service-page :is(h1,h2,h3,h4,h5) { color: #183650; }
-html[data-theme="light"] .radman-service-page :is(p,li,summary) { color: #536b82; }
-html[data-theme="light"] .radman-service-page [class*="text-white"] { color: #29445d !important; }
-html[data-theme="light"] .radman-service-page [class*="text-slate-300"],
-html[data-theme="light"] .radman-service-page [class*="text-slate-400"] { color: #5d7489 !important; }
-html[data-theme="light"] .radman-service-page [class*="text-cyan-100"],
-html[data-theme="light"] .radman-service-page [class*="text-cyan-200"],
-html[data-theme="light"] .radman-service-page [class*="text-cyan-300"] { color: #087f91 !important; }
-html[data-theme="light"] .radman-service-page [class*="border-white"] { border-color: rgba(45,82,113,.15) !important; }
-html[data-theme="light"] .radman-service-page [class*="bg-white/"] { background-color: rgba(255,255,255,.66); }
+html[data-theme="light"] .radman-service-page > section :is(h1,h2,h3,h4,h5) { color: #183650; }
+html[data-theme="light"] .radman-service-page > section :is(p,li,summary) { color: #536b82; }
+html[data-theme="light"] .radman-service-page > section [class*="text-white"] { color: #29445d !important; }
+html[data-theme="light"] .radman-service-page > section [class*="text-slate-300"],
+html[data-theme="light"] .radman-service-page > section [class*="text-slate-400"] { color: #5d7489 !important; }
+html[data-theme="light"] .radman-service-page > section [class*="text-cyan-100"],
+html[data-theme="light"] .radman-service-page > section [class*="text-cyan-200"],
+html[data-theme="light"] .radman-service-page > section [class*="text-cyan-300"] { color: #087f91 !important; }
+html[data-theme="light"] .radman-service-page > section [class*="border-white"] { border-color: rgba(45,82,113,.15) !important; }
+html[data-theme="light"] .radman-service-page > section [class*="bg-white/"] { background-color: rgba(255,255,255,.66); }
 html[data-theme="light"] .radman-service-page .radman-service-hero [class*="text-white"] { color: #29445d !important; }
 html[data-theme="light"] .radman-service-page .radman-service-hero h1 { color: #142f49 !important; }
 html[data-theme="light"] .radman-service-page .radman-service-hero .text-cyan-100\/80,
@@ -4822,4 +4822,9 @@ html[data-theme="light"] .radman-service-page article:hover h4 { color: #007f83 
 @media (prefers-reduced-motion: reduce) {
   .radman-service-page, .radman-service-page > section,
   .radman-service-page article, .radman-service-page details { transition: none !important; }
+}
+
+html[data-theme="light"] .radman-service-page > section a[class*="bg-gradient"],
+html[data-theme="light"] .radman-service-page > section a[class*="bg-gradient"] * {
+  color: #fff !important;
 }
