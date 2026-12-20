@@ -202,15 +202,18 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       <div aria-hidden="true" className="pointer-events-none absolute -left-28 top-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#4055df]/[.13] blur-[130px]"/>
       <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#00a99d]/[.13] blur-[130px]"/>
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="grid gap-8 border-b border-white/10 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(260px,.55fr)] lg:items-end lg:gap-16 lg:pb-12">
-          <div className="max-w-4xl">
+        <div className="border-b border-white/10 pb-10 lg:pb-12">
+          <div className="max-w-5xl">
             <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-cyan-100/15 bg-cyan-100/[.055] px-4 py-2">
               <span className="h-1.5 w-1.5 rounded-full bg-[#00c5b5] shadow-[0_0_12px_rgba(0,197,181,.8)]"/>
               <p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-100/85">{canonicalSlug === "network-infrastructure" ? "NETWORK INFRASTRUCTURE / DIGITAL CONNECTIVITY" : "WEB DESIGN / DIGITAL PRESENCE"}</p>
             </div>
             <h2 className="max-w-4xl text-3xl font-black leading-[1.65] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">{canonicalSlug === "network-infrastructure" ? "زیرساخت ارتباطی؛ از اتصال تجهیزات تا تداوم خدمات دیجیتال" : "طراحی وب‌سایت؛ از هویت برند تا تجربه‌ای که نتیجه می‌سازد"}</h2>
           </div>
-          <p className="text-sm leading-9 text-slate-300/75">{webDesign.intro}</p>
+          <div className="radman-service-intro relative mt-8 max-w-5xl overflow-hidden rounded-2xl border border-cyan-100/10 bg-[linear-gradient(110deg,rgba(0,169,157,.075),rgba(255,255,255,.025)_48%,rgba(64,85,223,.055))] px-6 py-5 sm:mt-9 sm:px-8 sm:py-6">
+            <span aria-hidden="true" className="absolute inset-y-5 right-0 w-1 rounded-l-full bg-gradient-to-b from-[#00c5b5] via-[#4055df] to-[#ffc857]"/>
+            <p className="text-sm leading-9 text-slate-200/80 sm:text-[15px] sm:leading-10">{webDesign.intro}</p>
+          </div>
         </div>
 
         <div className="mt-10 flex flex-wrap items-end justify-between gap-4">
