@@ -7,21 +7,9 @@ import type { PageSection } from "@/lib/admin-api";
 
 type Props = { content: EnterpriseSolutionContent; locale: "fa" | "en"; customSections?: PageSection[] };
 
-const navLabels = {
-  fa: [
-    ["challenge", "چالش‌ها"], ["architecture", "معماری راهکار"], ["capabilities", "توانمندی‌ها"],
-    ["scenarios", "کاربردها"], ["process", "روش اجرا"], ["deliverables", "خروجی‌ها"], ["faq", "پرسش‌ها"]
-  ],
-  en: [
-    ["challenge", "Challenges"], ["architecture", "Architecture"], ["capabilities", "Capabilities"],
-    ["scenarios", "Use cases"], ["process", "Delivery"], ["deliverables", "Deliverables"], ["faq", "FAQs"]
-  ]
-} as const;
-
 export default function EnterpriseSolutionDetail({ content, locale, customSections = [] }: Props) {
   const en = locale === "en";
   const direction = en ? "ltr" : "rtl";
-  const labels = navLabels[locale];
   const text = en ? {
     all: "Enterprise solutions", consult: "Discuss your project", explore: "Explore the approach",
     challengeEyebrow: "THE CONTEXT", architectureEyebrow: "SOLUTION ARCHITECTURE",
