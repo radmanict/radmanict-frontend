@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { getAdminServices, saveAdminService } from "@/lib/admin-api";
@@ -87,7 +87,6 @@ export default function ServiceEditorPage() {
       .finally(() => setLoading(false));
   }, [id, isNew]);
   const patch = (key: keyof typeof blank, value: unknown) => setDraft(current => ({ ...current, [key]: value }));
-  const previewTitle = useMemo(() => String(detailContent.heroTitle || draft.lead || draft.title), [detailContent.heroTitle, draft.lead, draft.title]);
   function patchPreviewTitle(value: string) {
     setDetailContent(current => ({ ...current, heroTitle: value }));
     setDraft(current => ({ ...current, lead: value }));
