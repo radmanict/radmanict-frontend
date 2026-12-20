@@ -149,10 +149,10 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           </div>
         </section>
 
-        <section className="radman-solution-proof-strip relative isolate overflow-hidden border-y border-white/[.08] py-12 sm:py-14">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,169,157,.12),transparent_58%),linear-gradient(180deg,rgba(13,35,52,.78),rgba(7,22,36,.94))]" />
-          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-                        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="radman-solution-proof-strip relative isolate overflow-hidden border-y border-white/[.08] bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,169,157,.16),transparent_58%),linear-gradient(180deg,#102b3d_0%,#0a1d30_100%)] py-12 sm:py-14">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 opacity-60" style={{backgroundImage:"linear-gradient(rgba(133,194,214,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(133,194,214,.055) 1px,transparent 1px)",backgroundSize:"32px 32px"}} />
+          <div className="relative z-10 mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {content.principles.map((item,index)=> <article key={item.title} className="radman-solution-proof-item group relative min-h-[150px] overflow-hidden rounded-[20px] border border-white/[.09] bg-[linear-gradient(145deg,rgba(18,47,65,.82),rgba(9,27,43,.9))] px-5 py-5 transition duration-300 hover:-translate-y-1 hover:border-[#60d5cf]/35 sm:px-6">
                 <div className="flex items-center justify-between gap-3">
                   <p className="text-[9px] font-extrabold tracking-[.13em] text-[#81a4b5]">{en ? "DESIGN PRINCIPLE" : "اصل راهکار"}</p>
@@ -267,7 +267,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
               </div>
             </div>
             <div className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {content.deliverables.map((item,index)=><article key={item} className="group relative isolate flex min-h-[142px] min-w-0 items-start gap-4 overflow-hidden rounded-[22px] border border-white/[.09] bg-[linear-gradient(145deg,rgba(20,49,67,.82),rgba(8,25,41,.96))] p-5 shadow-[0_14px_38px_rgba(0,0,0,.12)] transition duration-500 hover:-translate-y-1 hover:border-[#67d9d1]/35 hover:shadow-[0_22px_48px_rgba(0,0,0,.25)] sm:p-6">
+              {content.deliverables.map((item,index)=><article key={item} className="radman-solution-output-card group relative isolate flex min-h-[156px] min-w-0 items-start gap-4 overflow-hidden rounded-[22px] border border-white/[.11] bg-[linear-gradient(145deg,rgba(18,47,66,.94),rgba(7,23,39,.98))] p-5 shadow-[0_18px_42px_rgba(0,0,0,.18)] transition duration-500 hover:-translate-y-1.5 hover:border-[#67d9d1]/45 hover:shadow-[0_25px_52px_rgba(0,0,0,.28)] sm:p-6">
                 <span aria-hidden="true" className="absolute -left-7 -top-8 -z-10 h-28 w-28 rounded-full bg-[#00a99d]/[.08] blur-2xl transition duration-500 group-hover:bg-[#00a99d]/[.18]" />
                 <span className="relative mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-[14px] border border-[#67d9d1]/25 bg-gradient-to-br from-[#00a99d]/20 to-[#4055df]/15 text-[#8ce9e1] shadow-[inset_0_1px_0_rgba(255,255,255,.08)] transition duration-500 group-hover:scale-105 group-hover:rotate-[-4deg]">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
