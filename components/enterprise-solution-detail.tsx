@@ -1,12 +1,11 @@
-"use client";
-
 import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import PublicFooter from "@/components/public-footer";
 import PublicPageSections from "@/components/public-page-sections";
 import type { EnterpriseSolutionContent } from "@/lib/enterprise-solution-content";
+import type { PageSection } from "@/lib/admin-api";
 
-type Props = { content: EnterpriseSolutionContent; locale: "fa" | "en"; customSections?: any[] };
+type Props = { content: EnterpriseSolutionContent; locale: "fa" | "en"; customSections?: PageSection[] };
 
 const navLabels = {
   fa: [
