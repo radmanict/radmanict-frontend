@@ -1,3 +1,5 @@
+import type { EnterpriseSolutionContent } from "@/lib/enterprise-solution-content";
+
 export type AdminUser = {
   id: number;
   name: string;
@@ -202,8 +204,6 @@ export async function updateSiteContent(content: SiteContent) {
   });
 }
 
-
-import type { EnterpriseSolutionContent } from "@/lib/enterprise-solution-content";
 
 export type PageSection = { id:string; type:"text"|"list"|"features"|"process"|"faq"|"stats"|"image"|"gallery"|"quote"|"cta"; eyebrow?:string; title:string; body?:string; items?:string[]; faq_items?:{question:string;answer:string}[]; image?:string; value?:string; label?:string; button_label?:string; button_href?:string; };
 
