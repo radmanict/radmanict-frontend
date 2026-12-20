@@ -5292,3 +5292,43 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-proof-ite
   border-color: rgba(0,145,151,.36);
   box-shadow: 0 18px 36px rgba(35,69,96,.10),0 0 24px rgba(0,169,157,.07);
 }
+
+
+/* Enterprise hero refinement: compact system panel and the service-hero upper-right ring. */
+.radman-enterprise-solutions .radman-solution-hero {
+  isolation: isolate;
+}
+.radman-enterprise-solutions .radman-solution-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  width: clamp(300px, 42vw, 560px);
+  aspect-ratio: 1;
+  top: -34%;
+  right: -9%;
+  border-radius: 9999px;
+  border: 1px solid rgba(126,224,220,.16);
+  background:
+    radial-gradient(circle at center, rgba(0,169,157,.075) 0%, rgba(0,169,157,.025) 38%, transparent 68%);
+  box-shadow: inset 0 0 0 34px rgba(110,215,215,.018), inset 0 0 0 35px rgba(110,215,215,.075);
+}
+.radman-enterprise-solutions .radman-solution-system-view {
+  max-width: 455px;
+  width: 100%;
+}
+.radman-enterprise-solutions .radman-solution-system-view > div {
+  backdrop-filter: blur(18px);
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero::before {
+  border-color: rgba(0,137,153,.16);
+  background: radial-gradient(circle at center, rgba(0,169,157,.075) 0%, rgba(0,169,157,.025) 38%, transparent 68%);
+  box-shadow: inset 0 0 0 34px rgba(0,137,153,.018), inset 0 0 0 35px rgba(0,137,153,.07);
+}
+@media (max-width: 1023px) {
+  .radman-enterprise-solutions .radman-solution-hero::before {
+    width: 360px;
+    top: -12%;
+    right: -22%;
+  }
+}
