@@ -9,6 +9,7 @@ import ItemChipEditor from "@/components/admin/item-chip-editor";
 import RichTextEditor from "@/components/admin/rich-text-editor";
 import ServiceDetailEditor from "@/components/admin/service-detail-editor";
 import { servicePageDefaults, type ServiceDetail } from "@/lib/service-page-content";
+import { englishServiceCopy } from "@/lib/service-english-content";
 const blank={slug:"",title:"",english_title:"",description:"",lead:"",content:"",features:[] as string[],outcomes:[] as string[],seo_title:"",seo_description:"",icon:"✧",enabled:true};
 const field="w-full rounded-xl border border-white/10 bg-[#091625] px-4 py-3.5 text-sm leading-7 text-slate-100 outline-none transition placeholder:text-slate-600 hover:border-white/20 focus:border-[#D4AF37]/60 focus:ring-4 focus:ring-[#D4AF37]/[.07]";
 function Field({label,children}:{label:string;children:React.ReactNode}){return <EditorField label={label}>{children}</EditorField>;}
@@ -46,7 +47,20 @@ const makeEnglish = (source: unknown): unknown => {
 };
 setDetailContent({
  fa: mergeEditorContent(base, faSaved) as Partial<ServiceDetail>,
- en: mergeEditorContent(makeEnglish(base), enSaved) as Partial<ServiceDetail>,
+ en: mergeEditorContent({
+  ...makeEnglish(base) as Partial<ServiceDetail>,
+  ...(englishServiceCopy[x.slug] ? {
+   eyebrow: x.english_title || englishServiceCopy[x.slug].title.toUpperCase(),
+   heroTitle: englishServiceCopy[x.slug].title,
+   heroLead: englishServiceCopy[x.slug].lead,
+   challengeTitle: "Operational challenges",
+   challenge: englishServiceCopy[x.slug].description,
+   solutionTitle: "The Radman approach",
+   solution: englishServiceCopy[x.slug].outcome,
+   proof: ["Designed around operational needs", "Scalable and documented", "Security and reliability by design"],
+   capabilities: englishServiceCopy[x.slug].items.map((title, index) => ({ title, body: "", tag: `CAPABILITY 0${index + 1}` })),
+  } : {}),
+ }, enSaved) as Partial<ServiceDetail>,
 });}).catch(e=>setError(e instanceof Error?e.message:"خطا در دریافت صفحه")).finally(()=>setLoading(false));},[id,isNew]);
  const patch=(key:keyof typeof blank,value:unknown)=>setDraft(v=>({...v,[key]:value}));
  async function submit(e:React.FormEvent){e.preventDefault();setSaving(true);setError("");try{await saveAdminService({...draft,page_sections:sections,detail_content:detailContent as unknown as Record<string,unknown>},isNew?undefined:id);router.push("/admin/services");}catch(e){setError(e instanceof Error?e.message:"ذخیره انجام نشد.");}finally{setSaving(false);}}
