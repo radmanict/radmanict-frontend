@@ -127,7 +127,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
               <span dir="ltr" className="text-[9px] font-extrabold tracking-[.2em] text-cyan-100/80">{detail.eyebrow}</span>
               <span dir="ltr" className="text-[10px] text-white/30">/{service.number}</span>
             </div>
-            <h1 className="max-w-3xl text-[2rem] font-black leading-[1.65] tracking-tight sm:text-5xl sm:leading-[1.5] lg:text-[3.55rem]">{detail.heroTitle}</h1>
+            <h1 className="max-w-3xl text-[1.8rem] font-black leading-[1.7] tracking-tight sm:text-4xl sm:leading-[1.5] lg:text-[3rem]">{detail.heroTitle}</h1>
             <p className="mt-7 max-w-2xl text-sm leading-9 text-slate-300 sm:text-base sm:leading-10">{detail.heroLead}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/#contact" className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-7 py-4 text-sm font-extrabold text-white shadow-[0_14px_38px_rgba(0,120,160,.25)] transition hover:-translate-y-1 hover:shadow-[0_18px_48px_rgba(0,169,157,.28)]">درخواست جلسه تخصصی <span className="transition group-hover:-translate-x-1">←</span></Link>
@@ -269,8 +269,8 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
         <div className="mt-20 grid gap-8 border-t border-white/10 pt-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-14">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">{canonicalSlug === "network-infrastructure" ? "OUR NETWORK DESIGN METHOD" : "OUR WEB DESIGN METHOD"}</p>
-            <h3 className="mt-4 text-2xl font-black leading-[1.8] text-white">{canonicalSlug === "network-infrastructure" ? "چهار مرحله برای طراحی و استقرار زیرساخت شبکه سازمانی" : "چهار مرحله برای ساخت یک حضور دیجیتال حرفه‌ای"}</h3>
-            <p className="mt-4 text-sm leading-9 text-slate-300/65">{canonicalSlug === "network-infrastructure" ? "از شناخت دقیق وضع موجود تا طراحی، پیاده‌سازی و تحویل مستند؛ هر مرحله با خروجی مشخص و معیار کنترل کیفیت پیش می‌رود." : "هر تصمیم طراحی باید به هدف مشخصی خدمت کند؛ از اولین برداشت مخاطب تا اقدام نهایی و تجربه استفاده روزمره."}</p>
+            <h3 className="mt-4 text-2xl font-black leading-[1.8] text-white">{canonicalSlug === "network-infrastructure" ? `${new Intl.NumberFormat("fa-IR").format(webDesign.stages.length)} مرحله برای طراحی و استقرار زیرساخت شبکه سازمانی` : `${new Intl.NumberFormat("fa-IR").format(webDesign.stages.length)} مرحله برای ساخت یک حضور دیجیتال حرفه‌ای`}</h3>
+            <p className="mt-4 text-sm leading-9 text-slate-300/65">{canonicalSlug === "network-infrastructure" ? "مسیر کار از شناخت دقیق وضع موجود آغاز می‌شود و تا طراحی، پیاده‌سازی، آزمون و تحویل مستند ادامه پیدا می‌کند؛ هر مرحله خروجی روشن و معیار کنترل کیفیت دارد." : "فرایند طراحی و توسعه، از شناخت اهداف و کاربران تا معماری، تجربه و رابط کاربری، پیاده‌سازی، آزمون و بهبود پس از راه‌اندازی را پوشش می‌دهد. تعداد مراحل با برنامه واقعی پروژه هماهنگ است."}</p>
             <div className="mt-7 hidden h-1 w-24 rounded-full bg-gradient-to-l from-[#00a99d] via-[#4055df] to-[#ffc857] lg:block"/>
           </div>
           <div className="grid items-stretch gap-3 sm:grid-cols-2">
