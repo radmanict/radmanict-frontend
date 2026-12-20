@@ -12,11 +12,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const fallback = getEnterpriseSolutionMeta(slug);
+  const locale = await getPublicLocale();
+  const fallback = getEnterpriseSolutionMeta(slug, locale);
   if (!fallback) return { title: "صفحه پیدا نشد | توسعه فناوری رادمان", robots: { index: false, follow: false } };
 
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
-  const payload = await fetch(apiUrl + "/api/v1/solutions?locale=fa", { cache: "no-store" })
+  const payload = await fetch(apiUrl + "/api/v1/solutions?locale=" + locale, { cache: "no-store" })
     .then((response) => response.ok ? response.json() : null)
     .catch(() => null);
   const live = Array.isArray(payload?.data) ? payload.data.find((entry: { slug: string }) => entry.slug === slug) : null;
@@ -24,10 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (Array.isArray(payload?.data) && !live) return { title: "صفحه پیدا نشد | توسعه فناوری رادمان", robots: { index: false, follow: false } };
 
   return {
-    title: live?.seo_title || fallback.title + " | توسعه فناوری رادمان",
-    description: live?.seo_description || live?.description || fallback.intro,
-    alternates: { canonical: "/solutions/" + slug },
-    openGraph: { title: live?.seo_title || fallback.title, description: live?.seo_description || live?.description || fallback.intro, type: "website" }
+    title: live?.seo_title || fallback.title + " | Radman Technology Development",
+    description: live?.seo_description || (locale === "en" ? live?.description_en : live?.description) || fallback.intro,
+    alternates: { canonical: (locale === "en" ? "/en" : "/fa") + "/solutions/" + slug },
+    openGraph: { title: live?.seo_title || fallback.title, description: live?.seo_description || (locale === "en" ? live?.description_en : live?.description) || fallback.intro, type: "website" }
   };
 }
 
@@ -56,7 +57,7 @@ async function SolutionDetailContent({ params }: { params: Promise<{ slug: strin
     intro: localizedDetail?.intro || (locale === "en" ? live.description_en : live.description) || base.intro,
   } : base;
 
-  return <EnterpriseSolutionDetail content={content} locale={locale} customSections={live?.page_sections || []} />;
+  return <EnterpriseSolutionDetail content={content} locale={locale} customSections={locale === "en" ? (live?.page_sections_en || []) : (live?.page_sections || [])} />;
 }
 
 export default function SolutionDetailPage({ params }: { params: Promise<{ slug: string }> }) {
