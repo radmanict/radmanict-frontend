@@ -56,7 +56,7 @@ export const servicePageDefaults: Record<string, ServiceDetail> = {
     visualTitle: "معماری ارتباطی سازمان",
     visualSubtitle: "از اتصال کاربران تا سرویس‌های حیاتی و پایش متمرکز",
     visualNodes: ["CORE & ROUTING", "LAN / VLAN SEGMENTATION", "SECURE WI-FI & WAN", "MONITORING / RESILIENCE"],
-    visualMetric: "CONNECTED. SECURE. SCALABLE."
+    visualMetric: "CONNECTED. SECURE. SCALABLE.",
     webDesign: {
       intro: "شبکه و زیرساخت دیجیتال، بستر ارتباط امن و پیوسته میان کاربران، سامانه‌ها، شعب و تجهیزات سازمان است. طراحی این بستر باید فراتر از اتصال اولیه باشد و ظرفیت امروز، مسیر توسعه، سطح حساسیت سرویس‌ها، امنیت اطلاعات، تداوم خدمت و سهولت مدیریت را هم‌زمان پوشش دهد. در رادمان، معماری شبکه بر پایه شناخت فرآیندهای سازمان، تحلیل جریان ترافیک و طراحی لایه‌ای شکل می‌گیرد تا زیرساخت نهایی قابل اتکا، قابل پایش و آماده رشد باشد.",
       types: [
