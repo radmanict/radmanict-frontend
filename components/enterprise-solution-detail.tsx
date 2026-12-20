@@ -63,87 +63,80 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
       <div className="absolute inset-x-0 top-0 z-[60] h-0"><SiteHeader /></div>
       <div className="relative isolate">
         <section className="radman-solution-hero relative isolate overflow-hidden border-b border-white/[.08]">
-          <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 z-0 opacity-50" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 z-0 h-[520px] w-[520px] rounded-full bg-cyan-400/[.09] blur-[140px]" />
-          <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 z-0 h-[420px] w-[420px] rounded-full bg-indigo-500/[.10] blur-[130px]" />
-          <div className="relative z-10 mx-auto max-w-[1380px] px-5 pb-16 pt-[190px] sm:px-8 sm:pb-20 sm:pt-[190px] lg:px-12 lg:pb-24">
-          <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
-            <Link href="/solutions" className="inline-flex items-center gap-2 text-xs font-semibold text-[#8edee2] transition hover:text-white">
-              <span aria-hidden="true">{en ? "←" : "→"}</span>{text.all}
-            </Link>
-            <div className="flex items-center gap-2 text-[9px] font-bold tracking-[.22em] text-[#7893a8]" dir="ltr">
-              <span>RADMAN</span><span className="h-px w-7 bg-[#00a99d]" /><span>{content.code}</span>
-            </div>
-          </div>
-
-          <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
-            <div className="relative z-10 max-w-3xl">
-              <div className="mb-7 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#62d4d1]/25 bg-[#0e2939]/70 px-4 py-2 text-[10px] font-extrabold text-[#a6e9e4] shadow-[0_8px_28px_rgba(0,0,0,.14)]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#5ce0d3] shadow-[0_0_12px_#5ce0d3]" />
-                  {en ? "ENTERPRISE SOLUTION" : "راهکار تخصصی سازمانی"}
-                </span>
-                <span className="text-[10px] font-bold tracking-[.18em] text-[#7893a8]" dir="ltr">RADMAN / {content.code}</span>
-              </div>
-              <h1 className="max-w-4xl text-[2.15rem] font-black leading-[1.5] tracking-tight text-white sm:text-4xl lg:text-[3.35rem] lg:leading-[1.42]">
-                {content.title}
-              </h1>
-              <p className="mt-7 max-w-2xl text-lg font-extrabold leading-[2.05] text-[#d8f0f1] sm:text-xl sm:leading-[2]">{content.lead}</p>
-              <p className="mt-4 max-w-2xl text-sm leading-9 text-[#a7bdcb] sm:text-[15px]">{content.intro}</p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Link href={en ? "/en/#contact" : "/#contact"} className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] via-[#249bb3] to-[#4055df] px-7 py-4 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(0,169,157,.20)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(0,169,157,.3)]">
-                  {text.consult}<span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">↖</span>
-                </Link>
-                <a href="#challenge" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.045] px-6 py-4 text-xs font-bold text-[#d0e0e9] transition hover:border-[#5bd4d0]/40 hover:bg-white/[.08] hover:text-white">
-                  {en ? "See how we solve it" : "ببینید چطور مسئله را حل می‌کنیم"}<span aria-hidden="true">↓</span>
-                </a>
-              </div>
-              <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/[.10] pt-6 text-[11px] font-semibold text-[#9bb4c3]">
-                <span className="inline-flex items-center gap-2"><span className="text-[#63d9d1]">✓</span>{en ? "Designed around your needs" : "طراحی متناسب با نیاز واقعی"}</span>
-                <span className="inline-flex items-center gap-2"><span className="text-[#63d9d1]">✓</span>{en ? "Clear delivery stages" : "مراحل اجرای شفاف"}</span>
-                <span className="inline-flex items-center gap-2"><span className="text-[#63d9d1]">✓</span>{en ? "Documented and supportable" : "مستند و قابل پشتیبانی"}</span>
-              </div>
+          <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 z-0 opacity-30" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-32 z-0 h-[560px] w-[560px] rounded-full border border-[#75d9d5]/10 shadow-[0_0_0_42px_rgba(117,217,213,.018),0_0_0_84px_rgba(117,217,213,.012)]" />
+          <div className="relative z-10 mx-auto max-w-[1380px] px-5 pb-16 pt-[170px] sm:px-8 sm:pb-20 sm:pt-[185px] lg:px-12 lg:pb-24">
+            <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+              <Link href="/solutions" className="inline-flex items-center gap-2 text-xs font-bold text-[#9bdedc] transition hover:text-white">
+                <span aria-hidden="true">{en ? "←" : "→"}</span>{text.all}
+              </Link>
+              <span className="rounded-full border border-white/15 bg-white/[.045] px-4 py-2 text-[9px] font-extrabold tracking-[.18em] text-[#9bb7c5]" dir="ltr">{content.code}</span>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[510px] lg:justify-self-start">
-              <div aria-hidden="true" className="pointer-events-none absolute -inset-8 rounded-[42px] bg-[radial-gradient(ellipse_at_50%_45%,rgba(0,169,157,.16),transparent_68%)] blur-2xl" />
-              <div className="radman-solution-hero-visual relative overflow-hidden rounded-[30px] border border-[#75d9d5]/25 bg-[linear-gradient(145deg,rgba(16,48,66,.96),rgba(8,25,42,.98)_68%,rgba(17,34,59,.98))] p-5 shadow-[0_28px_75px_rgba(0,0,0,.28)] sm:rounded-[34px] sm:p-7">
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.16]" style={{backgroundImage:"linear-gradient(rgba(133,194,214,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(133,194,214,.14) 1px,transparent 1px)",backgroundSize:"32px 32px"}} />
-                <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#64d5d4]/20 shadow-[0_0_0_24px_rgba(100,213,212,.025),0_0_0_48px_rgba(100,213,212,.018)]" />
-                <div className="relative">
-                  <div className="flex items-start justify-between gap-4 border-b border-white/[.10] pb-5">
-                    <div>
-                      <p className="text-[9px] font-black tracking-[.22em] text-[#72ddd6]" dir="ltr">{en ? "THE RADMAN APPROACH" : "رویکرد رادمان"}</p>
-                      <h2 className="mt-2 text-lg font-black leading-8 text-white sm:text-xl">{en ? "From a real need to a working solution" : "از شناخت نیاز تا راهکار قابل بهره‌برداری"}</h2>
-                      <p className="mt-1 text-[11px] leading-6 text-[#9bb5c5]">{en ? "Four connected layers, one coherent outcome" : "چهار لایه مکمل، برای رسیدن به یک نتیجه منسجم"}</p>
-                    </div>
-                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[#65d9d2]/25 bg-[#00a99d]/10 text-xl text-[#8de8df]">✳</span>
-                  </div>
-                  <div className="relative mt-5 grid grid-cols-2 gap-3">
-                    {content.architecture.map((item,index)=>(
-                      <article key={item.title} className="radman-solution-hero-layer group relative min-h-[150px] overflow-hidden rounded-[20px] border border-white/[.10] bg-[linear-gradient(145deg,rgba(22,57,74,.86),rgba(10,31,49,.94))] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#65d9d2]/40 hover:shadow-[0_16px_30px_rgba(0,0,0,.2)] sm:min-h-[164px] sm:p-5">
-                        <span className="grid h-9 w-9 place-items-center rounded-xl border border-[#65d9d2]/25 bg-[#00a99d]/10 text-base text-[#85e4dc]">{["◎","◇","⌘","↗"][index%4]}</span>
-                        <h3 className="mt-4 text-[12px] font-extrabold leading-6 text-[#eff9fa] sm:text-[13px]">{item.title}</h3>
-                        <p className="mt-1.5 text-[10px] leading-[1.85] text-[#a5bdca] sm:text-[11px]">{item.body}</p>
-                        <span aria-hidden="true" className="absolute bottom-0 right-4 left-4 h-px scale-x-0 bg-gradient-to-l from-[#00a99d] to-[#4055df] transition-transform duration-300 group-hover:scale-x-100" />
-                      </article>
-                    ))}
-                  </div>
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#65d9d2]/15 bg-[#00a99d]/[.055] px-4 py-3">
-                    <span className="text-[10px] font-bold text-[#c5dce4]">{en ? "A solution shaped around your organization" : "راهکاری متناسب با ساختار سازمان شما"}</span>
-                    <span className="text-[9px] font-black tracking-[.14em] text-[#77ddd6]" dir="ltr">DISCOVER · DESIGN · DELIVER</span>
-                  </div>
+            <div className="grid items-center gap-12 lg:grid-cols-[1fr_.88fr] lg:gap-20">
+              <div className="relative z-10 max-w-[690px]">
+                <p className="mb-5 inline-flex items-center gap-2 text-[11px] font-extrabold text-[#73ddd5]">
+                  <span className="h-px w-8 bg-[#45c9c1]" />
+                  {en ? "A PRACTICAL ENTERPRISE SOLUTION" : "راهکار سازمانی، با تمرکز بر نتیجه"}
+                </p>
+                <h1 className="max-w-[680px] text-[2.25rem] font-black leading-[1.48] tracking-tight text-white sm:text-[2.8rem] lg:text-[3.55rem] lg:leading-[1.38]">
+                  {content.title}
+                </h1>
+                <p className="mt-6 max-w-[620px] text-lg font-extrabold leading-[2] text-[#d8eff0] sm:text-xl">
+                  {content.lead}
+                </p>
+                <p className="mt-4 max-w-[610px] text-sm leading-9 text-[#a8bdca]">
+                  {content.intro}
+                </p>
+                <div className="mt-9 flex flex-wrap items-center gap-3">
+                  <Link href={en ? "/en/#contact" : "/#contact"} className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-7 py-4 text-sm font-extrabold text-white shadow-[0_14px_34px_rgba(0,169,157,.22)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_42px_rgba(0,169,157,.3)]">
+                    {text.consult}<span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">↖</span>
+                  </Link>
+                  <a href="#challenge" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.04] px-6 py-4 text-xs font-bold text-[#d0e0e9] transition hover:border-[#65d9d2]/40 hover:bg-white/[.08] hover:text-white">
+                    {text.explore}<span aria-hidden="true">↓</span>
+                  </a>
+                </div>
+                <div className="mt-9 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/[.10] pt-6 text-[11px] font-semibold text-[#a3bac7]">
+                  <span className="inline-flex items-center gap-2"><span className="text-[#63d9d1]">✓</span>{en ? "Built around real needs" : "متناسب با نیاز واقعی"}</span>
+                  <span className="inline-flex items-center gap-2"><span className="text-[#63d9d1]">✓</span>{en ? "Clear implementation path" : "مسیر اجرای شفاف"}</span>
+                  <span className="inline-flex items-center gap-2"><span className="text-[#63d9d1]">✓</span>{en ? "Documented handover" : "تحویل مستند و قابل پشتیبانی"}</span>
                 </div>
               </div>
-              <div className="relative mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold text-[#8daaba]">
-                <span className="h-px w-8 bg-gradient-to-l from-[#00a99d] to-transparent" />
-                {en ? "A practical, connected and measurable approach" : "رویکردی عملی، یکپارچه و قابل ارزیابی"}
-                <span className="h-px w-8 bg-gradient-to-r from-[#4055df] to-transparent" />
+
+              <div className="relative mx-auto w-full max-w-[540px] lg:justify-self-start">
+                <div aria-hidden="true" className="pointer-events-none absolute -inset-8 rounded-[36px] bg-[radial-gradient(ellipse_at_50%_45%,rgba(0,169,157,.19),transparent_68%)] blur-2xl" />
+                <div className="radman-solution-hero-visual relative overflow-hidden rounded-[28px] border border-[#75d9d5]/20 bg-[linear-gradient(145deg,rgba(15,43,60,.96),rgba(7,24,40,.98)_72%,rgba(18,34,57,.98))] p-5 shadow-[0_30px_80px_rgba(0,0,0,.28)] sm:rounded-[32px] sm:p-7">
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.12]" style={{backgroundImage:"linear-gradient(rgba(133,194,214,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(133,194,214,.18) 1px,transparent 1px)",backgroundSize:"28px 28px"}} />
+                  <div className="relative">
+                    <div className="flex items-center justify-between gap-4 border-b border-white/[.10] pb-5">
+                      <div>
+                        <p className="text-[9px] font-black tracking-[.2em] text-[#72ddd6]" dir="ltr">{en ? "THE RADMAN APPROACH" : "رویکرد اجرایی رادمان"}</p>
+                        <h2 className="mt-2 text-lg font-black leading-8 text-white sm:text-xl">{en ? "One connected solution" : "یک راهکار منسجم و قابل اجرا"}</h2>
+                      </div>
+                      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[#65d9d2]/25 bg-[#00a99d]/10 text-xl text-[#8de8df]">✳</span>
+                    </div>
+                    <div className="mt-5 space-y-2.5">
+                      {content.architecture.map((item,index)=>(
+                        <article key={item.title} className="radman-solution-hero-layer group flex items-start gap-4 rounded-[18px] border border-white/[.09] bg-white/[.035] p-4 transition duration-300 hover:translate-x-[-3px] hover:border-[#65d9d2]/35 hover:bg-[#00a99d]/[.07] sm:p-4">
+                          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#65d9d2]/25 bg-[#00a99d]/10 text-[11px] font-black text-[#8de8df]">{String(index+1).padStart(2,"0")}</span>
+                          <div className="min-w-0 flex-1">
+                            <h3 className="text-[12px] font-extrabold leading-6 text-[#eff9fa] sm:text-[13px]">{item.title}</h3>
+                            <p className="mt-1 text-[10px] leading-[1.9] text-[#a5bdca] sm:text-[11px]">{item.body}</p>
+                          </div>
+                          <span className="mt-1 text-sm text-[#68d8d1]/60 transition group-hover:text-[#68d8d1]" aria-hidden="true">↗</span>
+                        </article>
+                      ))}
+                    </div>
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[.10] pt-4">
+                      <span className="text-[10px] font-bold text-[#c5dce4]">{en ? "Designed for your organization" : "متناسب با ساختار سازمان شما"}</span>
+                      <span className="text-[9px] font-black tracking-[.14em] text-[#77ddd6]" dir="ltr">DISCOVER · DESIGN · DELIVER</span>
+                    </div>
+                  </div>
+                </div>
+                <p className="mt-4 text-center text-[10px] font-semibold text-[#8daaba]">{en ? "From understanding the need to measurable outcomes" : "از شناخت دقیق نیاز تا دستیابی به نتیجه‌ای قابل سنجش"}</p>
               </div>
             </div>
           </div>
-          </div>
-          <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-px w-2/3 bg-gradient-to-l from-[#00a99d]/70 via-[#4055df]/40 to-transparent" />
         </section>
 
         <section className="radman-solution-proof-strip relative isolate overflow-hidden border-y border-white/[.08] py-12 sm:py-14">
