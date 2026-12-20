@@ -166,7 +166,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           </div>
         </section>
 
-        <section id="challenge" className="scroll-mt-24 py-20 sm:py-28">
+        <section id="challenge" className="scroll-mt-24 py-14 sm:py-18">
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
             <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
               <div className="lg:sticky lg:top-28 lg:self-start">
@@ -255,28 +255,25 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
         <section id="deliverables" className="relative isolate scroll-mt-24 overflow-hidden border-y border-white/[.07] bg-[radial-gradient(ellipse_at_12%_0%,rgba(0,169,157,.16),transparent_38%),radial-gradient(ellipse_at_100%_100%,rgba(64,85,223,.15),transparent_42%),linear-gradient(130deg,#081827,#0d2939_55%,#0a1d30)] py-20 sm:py-28">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[.16] [background-image:linear-gradient(rgba(139,210,220,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(139,210,220,.16)_1px,transparent_1px)] [background-size:54px_54px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-            <div className="flex flex-col justify-between gap-7 border-b border-white/[.09] pb-8 sm:flex-row sm:items-end">
+            <div className="flex flex-col justify-between gap-5 border-b border-white/[.09] pb-6 sm:flex-row sm:items-end">
               <div className="max-w-3xl">
                 <p className="inline-flex items-center gap-2 text-[10px] font-black tracking-[.24em] text-[#75e0d8]" dir="ltr"><span className="h-1.5 w-1.5 rounded-full bg-[#61d9d0] shadow-[0_0_14px_rgba(97,217,208,.8)]" />{labels.deliverablesEyebrow}</p>
-                <h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{labels.deliverablesTitle}</h2>
-                <p className="mt-3 max-w-2xl text-xs leading-8 text-[#9ab2c2]">{en ? "A clear handover package that makes the solution understandable, maintainable and ready for operation." : "مجموعه‌ای شفاف و مستند از اقلام تحویلی که بهره‌برداری، نگهداری و توسعه راهکار را برای سازمان ساده‌تر می‌کند."}</p>
+                <h2 className="mt-3 text-2xl font-black leading-[1.5] text-white sm:text-3xl">{labels.deliverablesTitle}</h2>
+                <p className="mt-2 max-w-2xl text-[11px] leading-7 text-[#9ab2c2]">{en ? "A clear handover package that makes the solution understandable, maintainable and ready for operation." : "مجموعه‌ای شفاف و مستند از اقلام تحویلی که بهره‌برداری، نگهداری و توسعه راهکار را برای سازمان ساده‌تر می‌کند."}</p>
               </div>
-              <div className="flex shrink-0 items-center gap-3 self-start rounded-2xl border border-[#66d8d1]/20 bg-[#0b2938]/80 px-4 py-3 sm:self-auto">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#00a99d]/15 text-[#78e1d9]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-5 w-5"><path d="M7 3.8h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.3A1.5 1.5 0 0 1 7.5 3.8Z"/><path d="M14 4v4h4M9 13h6M9 16.5h6"/></svg></span>
+              <div className="flex shrink-0 items-center gap-2.5 self-start rounded-xl border border-[#66d8d1]/20 bg-[#0b2938]/65 px-3 py-2 sm:self-auto">
+                <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#00a99d]/15 text-[#78e1d9]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-4 w-4"><path d="M7 3.8h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.3A1.5 1.5 0 0 1 7.5 3.8Z"/><path d="M14 4v4h4M9 13h6M9 16.5h6"/></svg></span>
                 <span><strong className="block text-xl font-black tabular-nums text-white">{String(content.deliverables.length).padStart(2,"0")}</strong><span className="mt-0.5 block text-[9px] font-bold text-[#91b2c1]">{en ? "DELIVERY ITEMS" : "قلم قابل تحویل"}</span></span>
               </div>
             </div>
-            <div className="mt-9 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {content.deliverables.map((item,index)=><article key={item} className="radman-solution-output-card group relative isolate flex min-h-[156px] min-w-0 items-start gap-4 overflow-hidden rounded-[22px] border border-white/[.11] bg-[linear-gradient(145deg,rgba(18,47,66,.94),rgba(7,23,39,.98))] p-5 shadow-[0_18px_42px_rgba(0,0,0,.18)] transition duration-500 hover:-translate-y-1.5 hover:border-[#67d9d1]/45 hover:shadow-[0_25px_52px_rgba(0,0,0,.28)] sm:p-6">
-                <span aria-hidden="true" className="absolute -left-7 -top-8 -z-10 h-28 w-28 rounded-full bg-[#00a99d]/[.08] blur-2xl transition duration-500 group-hover:bg-[#00a99d]/[.18]" />
-                <span className="relative mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-[14px] border border-[#67d9d1]/25 bg-gradient-to-br from-[#00a99d]/20 to-[#4055df]/15 text-[#8ce9e1] shadow-[inset_0_1px_0_rgba(255,255,255,.08)] transition duration-500 group-hover:scale-105 group-hover:rotate-[-4deg]">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
+            <div className="mt-7 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
+              {content.deliverables.map((item,index)=><article key={item} className="radman-solution-output-card group relative flex min-h-[82px] min-w-0 items-center gap-3 overflow-hidden rounded-[16px] border border-white/[.10] bg-white/[.035] px-3.5 py-3 transition duration-300 hover:-translate-y-0.5 hover:border-[#62d8d0]/45 hover:bg-white/[.065] sm:px-4">
+                <span aria-hidden="true" className="pointer-events-none absolute inset-y-3 right-0 w-[2px] rounded-full bg-gradient-to-b from-[#00a99d] via-[#65c8d3] to-[#4055df] opacity-70 transition-all duration-300 group-hover:inset-y-2 group-hover:opacity-100" />
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[11px] border border-[#68d8d0]/20 bg-[#00a99d]/[.09] text-[#83e4dc] transition duration-300 group-hover:scale-105 group-hover:bg-[#00a99d]/[.16]">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
                 </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-3"><span className="text-[9px] font-black tracking-[.18em] text-[#70dcd4]/75" dir="ltr">{en ? "DELIVERABLE" : "خروجی پروژه"}</span><span className="text-[10px] font-black tabular-nums text-white/35" dir="ltr">{String(index+1).padStart(2,"0")}</span></div>
-                  <p className="mt-3 text-[13px] font-semibold leading-8 text-[#e1edf2] transition-colors duration-300 group-hover:text-white">{item}</p>
-                </div>
-                <span aria-hidden="true" className="absolute bottom-0 right-5 left-5 h-px origin-right scale-x-0 bg-gradient-to-l from-[#00a99d] via-[#63b8d2] to-transparent transition-transform duration-500 group-hover:scale-x-100" />
+                <p className="min-w-0 flex-1 text-[11px] font-semibold leading-6 text-[#dce9ef] transition-colors duration-300 group-hover:text-white sm:text-xs">{item}</p>
+                <span className="shrink-0 self-start pt-0.5 text-[9px] font-black tabular-nums tracking-[.12em] text-[#76d9d2]/55 transition-colors group-hover:text-[#8de8e0]" dir="ltr">{String(index+1).padStart(2,"0")}</span>
               </article>)}
             </div>
           </div>
