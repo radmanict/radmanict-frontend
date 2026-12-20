@@ -5022,10 +5022,10 @@ html[data-theme="light"] .radman-service-page article:hover h4 { color: #007f83 
 .radman-enterprise-solutions section {
   border-color: var(--solution-line) !important;
 }
-.radman-enterprise-solutions section:nth-of-type(odd) {
+.radman-enterprise-solutions section:not(.radman-solution-hero):nth-of-type(odd) {
   background: linear-gradient(115deg,rgba(13,37,57,.56),rgba(8,25,42,.44)) !important;
 }
-.radman-enterprise-solutions section:nth-of-type(even) {
+.radman-enterprise-solutions section:not(.radman-solution-hero):nth-of-type(even) {
   background: linear-gradient(115deg,rgba(17,45,65,.72),rgba(9,29,47,.70)) !important;
 }
 .radman-enterprise-solutions > div > section:first-child {
@@ -5045,7 +5045,7 @@ html[data-theme="light"] .radman-service-page article:hover h4 { color: #007f83 
 }
 .radman-enterprise-solutions article:hover h3,
 .radman-enterprise-solutions article:hover h4 { color: #8df0df !important; }
-.radman-enterprise-solutions nav {
+.radman-enterprise-solutions .radman-solution-section-nav {
   background: rgba(6,20,34,.86) !important;
   border-color: rgba(157,208,226,.16) !important;
   box-shadow: 0 12px 32px rgba(0,0,0,.15);
@@ -5085,10 +5085,10 @@ html[data-theme="light"] .radman-enterprise-solutions::after {
 html[data-theme="light"] .radman-enterprise-solutions section {
   border-color: rgba(48,83,111,.14) !important;
 }
-html[data-theme="light"] .radman-enterprise-solutions section:nth-of-type(odd) {
+html[data-theme="light"] .radman-enterprise-solutions section:not(.radman-solution-hero):nth-of-type(odd) {
   background: linear-gradient(115deg,rgba(255,255,255,.72),rgba(239,246,250,.80)) !important;
 }
-html[data-theme="light"] .radman-enterprise-solutions section:nth-of-type(even) {
+html[data-theme="light"] .radman-enterprise-solutions section:not(.radman-solution-hero):nth-of-type(even) {
   background: linear-gradient(115deg,rgba(226,239,246,.86),rgba(247,250,252,.92)) !important;
 }
 html[data-theme="light"] .radman-enterprise-solutions > div > section:first-child {
@@ -5109,12 +5109,12 @@ html[data-theme="light"] .radman-enterprise-solutions article:hover {
 }
 html[data-theme="light"] .radman-enterprise-solutions article:hover h3,
 html[data-theme="light"] .radman-enterprise-solutions article:hover h4 { color: #007f83 !important; }
-html[data-theme="light"] .radman-enterprise-solutions nav {
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-section-nav {
   background: rgba(250,253,254,.90) !important;
   border-color: rgba(48,83,111,.15) !important;
   box-shadow: 0 12px 30px rgba(35,69,96,.075);
 }
-html[data-theme="light"] .radman-enterprise-solutions nav a {
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-section-nav a {
   color: #49647b !important;
   border-color: rgba(48,83,111,.16) !important;
 }
@@ -5183,8 +5183,12 @@ html[data-theme="light"] .radman-enterprise-solutions [class*="text-[#91a9ba]"] 
 
 /* Enterprise solution pages — refined hero, legible challenge numerals and robust delivery cards */
 .radman-enterprise-solutions .radman-solution-hero {
-  background: radial-gradient(ellipse at 82% 18%,rgba(0,190,180,.23),transparent 35rem), radial-gradient(ellipse at 8% 90%,rgba(64,85,223,.24),transparent 35rem), linear-gradient(120deg,#071827 0%,#102d43 48%,#171f3b 100%) !important;
-  box-shadow: inset 0 -1px 0 rgba(112,222,218,.12);
+  background:
+    radial-gradient(ellipse at 76% 34%,rgba(0,199,184,.19),transparent 34rem),
+    radial-gradient(ellipse at 8% 86%,rgba(64,85,223,.23),transparent 32rem),
+    linear-gradient(118deg,#081827 0%,#102b40 48%,#151f3c 100%) !important;
+  border-color:rgba(125,220,220,.2) !important;
+  box-shadow:none !important;
 }
 .radman-enterprise-solutions .radman-solution-hero::after { content:""; position:absolute; pointer-events:none; inset:auto 0 0; height:180px; background:linear-gradient(to top,rgba(0,169,157,.055),transparent); }
 .radman-enterprise-solutions .radman-solution-challenge-card { min-height:220px; background:linear-gradient(145deg,rgba(20,43,61,.9),rgba(11,28,44,.96)) !important; box-shadow:0 18px 42px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.055) !important; }
@@ -5205,7 +5209,13 @@ html[data-theme="light"] .radman-enterprise-solutions [class*="text-[#91a9ba]"] 
 .radman-enterprise-solutions .radman-solution-deliverable-card:hover .radman-solution-deliverable-index { transform:translateY(-2px) rotate(-5deg); border-color:rgba(111,239,226,.55) !important; background:linear-gradient(145deg,rgba(0,169,157,.24),rgba(64,85,223,.18)) !important; box-shadow:0 8px 25px rgba(0,169,157,.16); }
 .radman-enterprise-solutions .radman-solution-deliverable-card { min-height:112px; }
 .radman-enterprise-solutions .radman-solution-deliverable-card p { overflow-wrap:anywhere; }
-html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero { background:radial-gradient(ellipse at 82% 18%,rgba(0,169,157,.18),transparent 35rem),radial-gradient(ellipse at 8% 90%,rgba(64,85,223,.13),transparent 35rem),linear-gradient(120deg,#fff 0%,#e9f3f8 48%,#f0effa 100%) !important; }
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero {
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(0,169,157,.17),transparent 35rem),
+    radial-gradient(ellipse at 8% 90%,rgba(64,85,223,.12),transparent 34rem),
+    linear-gradient(120deg,#ffffff 0%,#e9f3f8 48%,#f0effa 100%) !important;
+  border-color:rgba(45,82,113,.14) !important;
+}
 html[data-theme="light"] .radman-enterprise-solutions .radman-solution-challenge-card,
 html[data-theme="light"] .radman-enterprise-solutions .radman-solution-process-card,
 html[data-theme="light"] .radman-enterprise-solutions .radman-solution-deliverable-card { background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(235,244,249,.98)) !important; border-color:rgba(48,83,111,.15) !important; box-shadow:0 16px 38px rgba(35,69,96,.085),inset 0 1px 0 #fff !important; }
@@ -5216,3 +5226,14 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-deliverab
 html[data-theme="light"] .radman-enterprise-solutions .radman-solution-step-number,
 html[data-theme="light"] .radman-enterprise-solutions .radman-solution-deliverable-index { color:#087f91 !important; background:rgba(0,169,157,.08) !important; }
 @media (max-width:639px) { .radman-enterprise-solutions .radman-solution-process-card, .radman-enterprise-solutions .radman-solution-deliverable-card { min-height:0; } }
+
+
+/* Keep enterprise solution hero decorative layers above the canvas and below content. */
+.radman-enterprise-solutions .radman-solution-hero > .site-grid,
+.radman-enterprise-solutions .radman-solution-hero > [aria-hidden="true"] { pointer-events:none; }
+.radman-enterprise-solutions .radman-solution-hero > .relative { position:relative; z-index:10; }
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero [class*="text-white"] { color:#29445d !important; }
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero h1 { color:#142f49 !important; }
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero [class*="text-[#"] { color:#536b82 !important; }
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero a[class*="bg-gradient"],
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero a[class*="bg-gradient"] * { color:#fff !important; }
