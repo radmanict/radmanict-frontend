@@ -53,7 +53,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
         <section className="radman-solution-hero relative isolate overflow-hidden border-b border-white/[.08]">
           <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 z-0 opacity-30" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-32 z-0 h-[560px] w-[560px] rounded-full border border-[#75d9d5]/10 shadow-[0_0_0_42px_rgba(117,217,213,.018),0_0_0_84px_rgba(117,217,213,.012)]" />
-          <div className="relative z-10 mx-auto max-w-[1380px] px-5 pb-16 pt-[170px] sm:px-8 sm:pb-20 sm:pt-[185px] lg:px-12 lg:pb-24">
+          <div className="relative z-10 mx-auto max-w-[1380px] px-5 pb-16 pt-[215px] sm:px-8 sm:pb-20 sm:pt-[235px] lg:px-12 lg:pb-24 lg:pt-[250px]">
             <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
               <Link href="/solutions" className="inline-flex items-center gap-2 text-xs font-bold text-[#9bdedc] transition hover:text-white">
                 <span aria-hidden="true">{en ? "←" : "→"}</span>{text.all}
