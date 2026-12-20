@@ -111,12 +111,12 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
   };
 
   return <main dir="rtl" className="radman-service-page relative min-h-screen overflow-hidden bg-[#071522] text-[#edf4fa]">
-    <SiteHeader/>
+    <div className="absolute inset-x-0 top-0 z-[60] h-0"><SiteHeader/></div>
     <section className="radman-service-hero relative isolate overflow-hidden border-b border-white/[.07] bg-[radial-gradient(ellipse_at_78%_22%,rgba(0,169,157,.10),transparent_36%),linear-gradient(135deg,#091725_0%,#0d2032_55%,#0a1928_100%)]">
       <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 opacity-50"/>
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-cyan-400/[.09] blur-[140px]"/>
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-indigo-500/[.10] blur-[130px]"/>
-      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-10 sm:px-8 sm:pb-28 sm:pt-14 lg:pb-32">
+      <div className="relative mx-auto max-w-7xl px-5 pb-20 pt-[270px] sm:px-8 sm:pb-28 sm:pt-[220px] lg:pb-32">
         <div className="mb-12 flex flex-wrap items-center gap-2 text-[11px] text-white/40">
           <Link href="/" className="transition hover:text-cyan-200">خانه</Link><span>/</span><Link href="/services" className="transition hover:text-cyan-200">خدمات رادمان</Link><span>/</span><span className="text-cyan-100/80">{service.title}</span>
         </div>
