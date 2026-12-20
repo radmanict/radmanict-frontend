@@ -266,8 +266,8 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
                 <span><strong className="block text-xl font-black tabular-nums text-white">{String(content.deliverables.length).padStart(2,"0")}</strong><span className="mt-0.5 block text-[9px] font-bold text-[#91b2c1]">{en ? "DELIVERY ITEMS" : "قلم قابل تحویل"}</span></span>
               </div>
             </div>
-            <div className="mt-7 grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-              {content.deliverables.map((item,index)=><article key={item} className="radman-solution-output-card group relative flex min-h-[82px] min-w-0 items-center gap-3 overflow-hidden rounded-[16px] border border-white/[.10] bg-white/[.035] px-3.5 py-3 transition duration-300 hover:-translate-y-0.5 hover:border-[#62d8d0]/45 hover:bg-white/[.065] sm:px-4">
+            <div className="radman-solution-output-list mt-7 flex flex-wrap items-stretch gap-2.5">
+              {content.deliverables.map((item,index)=><article key={item} className="radman-solution-output-card group relative flex min-h-[76px] min-w-0 flex-[1_1_250px] items-center gap-3 overflow-hidden rounded-[16px] border border-white/[.10] bg-white/[.035] px-3.5 py-3 transition duration-300 hover:-translate-y-0.5 hover:border-[#62d8d0]/45 hover:bg-white/[.065] sm:px-4">
                 <span aria-hidden="true" className="pointer-events-none absolute inset-y-3 right-0 w-[2px] rounded-full bg-gradient-to-b from-[#00a99d] via-[#65c8d3] to-[#4055df] opacity-70 transition-all duration-300 group-hover:inset-y-2 group-hover:opacity-100" />
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[11px] border border-[#68d8d0]/20 bg-[#00a99d]/[.09] text-[#83e4dc] transition duration-300 group-hover:scale-105 group-hover:bg-[#00a99d]/[.16]">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="m5 12.5 4.2 4.2L19 7"/></svg>
