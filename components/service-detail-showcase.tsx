@@ -79,13 +79,13 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
   const detail = details[canonicalSlug]
     ? mergeServiceContent(details[canonicalSlug], service.detail_content || {})
     : null;
-  const webDefaults = details["software-web-development"]?.webDesign;
+  const webDefaults = details[canonicalSlug]?.webDesign;
   const webOverride = service.detail_content?.webDesign;
   const hasText = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
   const usableTypes = Array.isArray(webOverride?.types) ? webOverride.types.filter((item) => hasText(item?.title) && hasText(item?.body)) : [];
   const usableStages = Array.isArray(webOverride?.stages) ? webOverride.stages.filter((item) => hasText(item?.title) && hasText(item?.body)) : [];
   const usableOutputs = Array.isArray(webOverride?.outputs) ? webOverride.outputs.filter(hasText) : [];
-  const webDesign = canonicalSlug === "software-web-development" && webDefaults
+  const webDesign = webDefaults
     ? {
         ...webDefaults,
         ...(webOverride || {}),
@@ -202,8 +202,8 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       <div aria-hidden="true" className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-[#00a99d]/[.11] blur-[120px]"/>
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="max-w-4xl">
-          <p dir="ltr" className="text-[9px] font-extrabold tracking-[.3em] text-cyan-200">WEB DESIGN / DIGITAL PRESENCE</p>
-          <h2 className="mt-5 text-3xl font-black leading-[1.7] sm:text-4xl">طراحی وب‌سایت؛ از هویت برند تا تجربه‌ای که نتیجه می‌سازد</h2>
+          <p dir="ltr" className="text-[9px] font-extrabold tracking-[.3em] text-cyan-200">{canonicalSlug === "network-infrastructure" ? "NETWORK INFRASTRUCTURE / DIGITAL CONNECTIVITY" : "WEB DESIGN / DIGITAL PRESENCE"}</p>
+          <h2 className="mt-5 text-3xl font-black leading-[1.7] sm:text-4xl">{canonicalSlug === "network-infrastructure" ? "زیرساخت ارتباطی؛ از اتصال تجهیزات تا تداوم خدمات دیجیتال" : "طراحی وب‌سایت؛ از هویت برند تا تجربه‌ای که نتیجه می‌سازد"}</h2>
           <p className="mt-6 text-sm leading-9 text-slate-300 sm:text-base sm:leading-10">{webDesign.intro}</p>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -215,7 +215,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
           </article>)}
         </div>
         <div className="mt-16 grid gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
-          <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">OUR WEB DESIGN METHOD</p><h3 className="mt-4 text-2xl font-black leading-[1.8]">چهار مرحله برای ساخت یک حضور دیجیتال حرفه‌ای</h3><p className="mt-4 text-sm leading-9 text-white/50">هر تصمیم طراحی باید به هدف مشخصی خدمت کند؛ از اولین برداشت مخاطب تا اقدام نهایی و تجربه استفاده روزمره.</p></div>
+          <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">{canonicalSlug === "network-infrastructure" ? "OUR NETWORK DESIGN METHOD" : "OUR WEB DESIGN METHOD"}</p><h3 className="mt-4 text-2xl font-black leading-[1.8]">{canonicalSlug === "network-infrastructure" ? "چهار مرحله برای طراحی و استقرار زیرساخت شبکه سازمانی" : "چهار مرحله برای ساخت یک حضور دیجیتال حرفه‌ای"}</h3><p className="mt-4 text-sm leading-9 text-white/50">هر تصمیم طراحی باید به هدف مشخصی خدمت کند؛ از اولین برداشت مخاطب تا اقدام نهایی و تجربه استفاده روزمره.</p></div>
           <div className="grid gap-3 sm:grid-cols-2">
             {webDesign.stages.map((item, i) => <article key={item.title} className="group rounded-2xl border border-white/[.08] bg-[#071a2a]/55 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cyan-200/30 hover:bg-cyan-200/[.045]">
               <div className="flex items-center justify-between"><span className="text-sm font-extrabold text-cyan-200">مرحله {new Intl.NumberFormat("fa-IR").format(i+1)}</span><span className="h-px w-12 bg-gradient-to-l from-cyan-200/60 to-transparent transition-all group-hover:w-20"/></div>
@@ -226,7 +226,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
         </div>
         <div className="mt-12 rounded-[26px] border border-cyan-100/10 bg-gradient-to-l from-cyan-200/[.07] via-white/[.025] to-blue-300/[.06] p-7 sm:p-9">
           <div className="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
-            <div className="max-w-sm"><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-200">WEBSITE PROJECT DELIVERABLES</p><h3 className="mt-4 text-xl font-black">در پایان پروژه چه چیزی تحویل می‌گیرید؟</h3></div>
+            <div className="max-w-sm"><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-200">{canonicalSlug === "network-infrastructure" ? "NETWORK PROJECT DELIVERABLES" : "WEBSITE PROJECT DELIVERABLES"}</p><h3 className="mt-4 text-xl font-black">در پایان پروژه چه چیزی تحویل می‌گیرید؟</h3></div>
             <div className="grid flex-1 gap-3 sm:grid-cols-2">
               {webDesign.outputs.map((item, i) => <div key={item} className="flex items-start gap-3 text-xs leading-7 text-white/70"><span className="mt-1 text-cyan-200">✦</span>{item}</div>)}
             </div>
