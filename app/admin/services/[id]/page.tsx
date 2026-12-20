@@ -12,7 +12,7 @@ import { servicePageDefaults, type ServiceDetail } from "@/lib/service-page-cont
 const blank={slug:"",title:"",english_title:"",description:"",lead:"",content:"",features:[] as string[],outcomes:[] as string[],seo_title:"",seo_description:"",icon:"✧",enabled:true};
 const field="w-full rounded-xl border border-white/10 bg-[#091625] px-4 py-3.5 text-sm leading-7 text-slate-100 outline-none transition placeholder:text-slate-600 hover:border-white/20 focus:border-[#D4AF37]/60 focus:ring-4 focus:ring-[#D4AF37]/[.07]";
 function Field({label,children}:{label:string;children:React.ReactNode}){return <EditorField label={label}>{children}</EditorField>;}
-export default function mergeEditorContent<T>(defaults: T, overrides: unknown): T {
+function mergeEditorContent<T>(defaults: T, overrides: unknown): T {
  if (Array.isArray(defaults)) {
   if (!Array.isArray(overrides) || overrides.length === 0) return defaults;
   return overrides.map((item, index) => mergeEditorContent(defaults[index] ?? item, item)) as T;
@@ -31,7 +31,7 @@ export default function mergeEditorContent<T>(defaults: T, overrides: unknown): 
  if (typeof defaults === "string") return (typeof overrides === "string" && overrides.trim() ? overrides : defaults) as T;
  return (overrides ?? defaults) as T;
 }
-function ServiceEditorPage(){
+export default function ServiceEditorPage(){
  const {id}=useParams<{id:string}>(),router=useRouter(),isNew=id==="new";
  const [draft,setDraft]=useState(blank),[sections,setSections]=useState<PageSection[]>([]),[detailContent,setDetailContent]=useState<Partial<ServiceDetail>>({}),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("basic");
  useEffect(()=>{if(isNew)return;getAdminServices().then(r=>{const x=r.data.find(v=>v.id===id);if(!x)throw new Error("حوزه موردنظر پیدا نشد.");setDraft({slug:x.slug,title:x.title,english_title:x.english_title||"",description:x.description,lead:x.lead||"",content:x.content||"",features:x.features||[],outcomes:x.outcomes||[],seo_title:x.seo_title||"",seo_description:x.seo_description||"",icon:x.icon||"✧",enabled:x.enabled});setSections(x.page_sections||[]);setDetailContent(mergeEditorContent(servicePageDefaults[x.slug] || {}, x.detail_content || {}) as Partial<ServiceDetail>);}).catch(e=>setError(e instanceof Error?e.message:"خطا در دریافت صفحه")).finally(()=>setLoading(false));},[id,isNew]);
