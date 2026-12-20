@@ -131,17 +131,13 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,169,157,.12),transparent_58%),linear-gradient(180deg,rgba(13,35,52,.78),rgba(7,22,36,.94))]" />
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
                         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                [en ? "DESIGN PRINCIPLE" : "مبنای طراحی", en ? "Business context" : "واقعیت عملیاتی سازمان", en ? "01" : "۰۱"],
-                [en ? "SECURITY MODEL" : "مدل امنیت", en ? "Built into architecture" : "از مرحله معماری", en ? "02" : "۰۲"],
-                [en ? "DELIVERY METHOD" : "روش اجرا", en ? "Phased & accountable" : "مرحله‌ای و پاسخ‌گو", en ? "03" : "۰۳"],
-                [en ? "AFTER DELIVERY" : "پس از تحویل", en ? "Documented & supported" : "مستند و پشتیبانی‌شده", en ? "04" : "۰۴"]
-              ].map(([label,value,number])=> <article key={label} className="radman-solution-proof-item group relative min-h-[132px] overflow-hidden rounded-[20px] border border-white/[.09] bg-[linear-gradient(145deg,rgba(18,47,65,.82),rgba(9,27,43,.9))] px-5 py-5 transition duration-300 hover:-translate-y-1 hover:border-[#60d5cf]/35 sm:px-6">
+              {content.principles.map((item,index)=> <article key={item.title} className="radman-solution-proof-item group relative min-h-[150px] overflow-hidden rounded-[20px] border border-white/[.09] bg-[linear-gradient(145deg,rgba(18,47,65,.82),rgba(9,27,43,.9))] px-5 py-5 transition duration-300 hover:-translate-y-1 hover:border-[#60d5cf]/35 sm:px-6">
                 <div className="flex items-center justify-between gap-3">
-                  <p className="text-[9px] font-extrabold tracking-[.13em] text-[#81a4b5]">{label}</p>
-                  <span className="text-[11px] font-black text-[#5bd2cb]/70" dir="ltr">{number}</span>
+                  <p className="text-[9px] font-extrabold tracking-[.13em] text-[#81a4b5]">{en ? "DESIGN PRINCIPLE" : "اصل راهکار"}</p>
+                  <span className="text-[11px] font-black text-[#5bd2cb]/70" dir="ltr">{String(index+1).padStart(2,"0")}</span>
                 </div>
-                <p className="mt-5 text-sm font-black leading-7 text-[#e5f1f5] sm:text-[15px]">{value}</p>
+                <p className="mt-4 text-sm font-black leading-7 text-[#e5f1f5] sm:text-[15px]">{item.title}</p>
+                <p className="mt-2 text-[11px] leading-7 text-[#9ab0c0]">{item.body}</p>
                 <span aria-hidden="true" className="absolute bottom-0 right-5 left-5 h-px origin-right scale-x-0 bg-gradient-to-l from-[#00a99d] via-[#4e9fce] to-transparent transition-transform duration-500 group-hover:scale-x-100" />
               </article>)}
             </div>
