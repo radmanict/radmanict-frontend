@@ -86,6 +86,7 @@ export default function SolutionDetailContentEditor({ value, onChange }: Props) 
       <TextField label="توضیح بخش چالش‌ها" multiline value={current.challengeIntro} onChange={v => patch("challengeIntro", v)} />
       <TextField label="عنوان دعوت به اقدام" multiline value={current.ctaTitle} onChange={v => patch("ctaTitle", v)} />
       <TextField label="توضیح دعوت به اقدام" multiline value={current.ctaBody} onChange={v => patch("ctaBody", v)} />
+      </div>
     <details className="group rounded-xl border border-white/[.08] bg-[#0b1827]">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-lg bg-[#00a99d]/10 text-[10px] font-black text-[#83ded8]">02</span><span className="text-xs font-extrabold text-white">عنوان‌ها و متن‌های ثابت سکشن‌ها</span></span><span className="text-base text-slate-500 transition group-open:rotate-180">⌄</span></summary>
       <div className="space-y-3 border-t border-white/[.07] p-4">
@@ -108,8 +109,6 @@ export default function SolutionDetailContentEditor({ value, onChange }: Props) 
       </div>
       </div>
     </details>
-
-      </div>
     </details>
     <CardList title="چالش‌های مخاطب" items={current.challenges} onChange={v => patch("challenges", v)} />
     <CardList title="اصول و رویکردهای راهکار" items={current.principles} onChange={v => patch("principles", v)} />
