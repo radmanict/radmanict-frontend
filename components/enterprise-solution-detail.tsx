@@ -89,10 +89,10 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
                   {content.intro}
                 </p>
                 <div className="mt-9 flex flex-wrap items-center gap-3">
-                  <Link href={en ? "/en/#contact" : "/#contact"} className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-7 py-4 text-sm font-extrabold text-white shadow-[0_14px_34px_rgba(0,169,157,.22)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_42px_rgba(0,169,157,.3)]">
+                  <Link href={en ? "/en/#contact" : "/#contact"} className="radman-solution-action radman-solution-action-primary group inline-flex items-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-7 py-4 text-sm font-extrabold text-white shadow-[0_14px_34px_rgba(0,169,157,.22)] transition duration-300">
                     {text.consult}<span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">↖</span>
                   </Link>
-                  <a href="#challenge" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.04] px-6 py-4 text-xs font-bold text-[#d0e0e9] transition hover:border-[#65d9d2]/40 hover:bg-white/[.08] hover:text-white">
+                  <a href="#challenge" className="radman-solution-action radman-solution-action-secondary inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.04] px-6 py-4 text-xs font-bold text-[#d0e0e9] transition">
                     {text.explore}<span aria-hidden="true">↓</span>
                   </a>
                 </div>
@@ -159,12 +159,6 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
             </div>
           </div>
         </section>
-
-        <nav aria-label={en ? "Page sections" : "بخش‌های صفحه"} className="radman-solution-section-nav sticky top-0 z-30 border-y border-white/[.08] bg-[#081725]/90 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-[1380px] items-center gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:px-8 lg:px-12">
-            {labels.map(([id,label])=><a key={id} href={"#"+id} className="shrink-0 rounded-full border border-white/[.08] px-4 py-2 text-[10px] font-bold text-[#9fb5c5] transition hover:border-[#5bd4d0]/35 hover:bg-[#00a99d]/10 hover:text-white">{label}</a>)}
-          </div>
-        </nav>
 
         <section id="challenge" className="scroll-mt-24 py-20 sm:py-28">
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
@@ -299,7 +293,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">CONNECTED CAPABILITIES</p><h2 className="mt-4 text-3xl font-black text-white sm:text-4xl">{text.relatedTitle}</h2><p className="mt-3 text-xs leading-8 text-[#91a9b9]">{text.relatedBody}</p></div>
-              <Link href="/services" className="text-xs font-bold text-[#78ddd6] transition hover:text-white">{en ? "All specialist services ↖" : "مشاهده همه خدمات تخصصی ↖"}</Link>
+              <Link href="/services" className="radman-solution-text-action text-xs font-bold text-[#78ddd6] transition">{en ? "All specialist services ↖" : "مشاهده همه خدمات تخصصی ↖"}</Link>
             </div>
             <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {content.related.map((item,index)=><Link key={item.href} href={item.href} className="group rounded-2xl border border-white/[.09] bg-[#0d2031] p-5 transition hover:-translate-y-1 hover:border-[#55cfc9]/30 hover:bg-[#10283a]">
@@ -317,7 +311,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
             <div className="absolute -left-16 -top-24 h-64 w-64 rounded-full border border-white/[.07]" /><div className="absolute -left-4 -top-12 h-40 w-40 rounded-full border border-white/[.06]" />
             <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
               <div className="max-w-3xl"><p className="text-[9px] font-black tracking-[.25em] text-[#81e1dc]" dir="ltr">LET'S BUILD THE RIGHT SOLUTION</p><h2 className="mt-5 text-2xl font-black leading-[1.55] text-white sm:text-3xl">{content.ctaTitle}</h2><p className="mt-4 text-xs leading-8 text-[#b2c8d5] sm:text-sm">{content.ctaBody}</p></div>
-              <Link href={en ? "/en/#contact" : "/#contact"} className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-8 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(0,169,157,.2)] transition hover:-translate-y-1">{text.ctaButton}<span aria-hidden="true">↖</span></Link>
+              <Link href={en ? "/en/#contact" : "/#contact"} className="radman-solution-action radman-solution-action-primary inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-8 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(0,169,157,.2)] transition">{text.ctaButton}<span aria-hidden="true">↖</span></Link>
             </div>
           </div>
           <p className="mt-6 text-center text-[10px] text-[#637f93]">{text.footerNote}</p>
