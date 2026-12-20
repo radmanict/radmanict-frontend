@@ -111,7 +111,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
 
   return <main dir="rtl" className="radman-service-page relative min-h-screen overflow-hidden bg-[#071522] text-[#edf4fa]">
     <SiteHeader/>
-    <section className="radman-service-hero relative isolate overflow-hidden border-b border-white/[.07]">
+    <section className="radman-service-hero relative isolate overflow-hidden border-b border-white/[.07] bg-[radial-gradient(ellipse_at_78%_22%,rgba(0,169,157,.10),transparent_36%),linear-gradient(135deg,#091725_0%,#0d2032_55%,#0a1928_100%)]">
       <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 opacity-50"/>
       <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 h-[520px] w-[520px] rounded-full bg-cyan-400/[.09] blur-[140px]"/>
       <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 h-[420px] w-[420px] rounded-full bg-indigo-500/[.10] blur-[130px]"/>
@@ -161,7 +161,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       </div>
     </section>
 
-    <section className="radman-service-principles relative overflow-hidden border-y border-white/[.06] bg-[linear-gradient(115deg,rgba(13,31,48,.96),rgba(7,22,36,.96))] py-20 sm:py-24">
+    <section className="radman-service-principles relative overflow-hidden border-y border-white/[.06] bg-[radial-gradient(ellipse_at_12%_0%,rgba(64,85,223,.10),transparent_35%),linear-gradient(115deg,rgba(13,31,48,.98),rgba(7,22,36,.98))] py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mb-10 max-w-3xl">
           <p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">ENGINEERING PRINCIPLES / RADMAN METHOD</p>
@@ -169,7 +169,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
           <p className="mt-4 text-sm leading-9 text-slate-400">کیفیت یک راهکار تخصصی در جزئیاتی مشخص می‌شود که از مرحله شناخت تا طراحی، اجرا و بهره‌برداری به‌صورت پیوسته مدیریت می‌شوند.</p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {((detail.principles?.length ? detail.principles : servicePrinciples[service.slug] || [])).map((item, i) => <article key={item.title} className="radman-service-card group relative isolate overflow-hidden rounded-[24px] border border-white/[.08] p-6">
+          {((detail.principles?.length ? detail.principles : servicePrinciples[service.slug] || [])).map((item, i) => <article key={item.title} className="radman-service-card group relative isolate overflow-hidden rounded-[24px] border border-white/[.09] bg-[linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015))] p-6 shadow-[0_16px_45px_rgba(0,0,0,.10)] transition-all duration-500 hover:-translate-y-1 hover:border-cyan-200/25 hover:shadow-[0_22px_50px_rgba(0,0,0,.20)]">
             <span dir="ltr" className="text-4xl font-extralight tracking-[-.08em] text-cyan-100/20 transition-colors group-hover:text-cyan-100/55">0{i+1}</span>
             <h3 className="mt-6 text-base font-extrabold text-white">{item.title}</h3>
             <p className="mt-3 text-xs leading-8 text-slate-400">{item.body}</p>
@@ -186,7 +186,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
           <p className="max-w-lg text-xs leading-8 text-white/45">هر قابلیت بر اساس نیاز واقعی، شرایط محیطی و اولویت‌های عملیاتی سازمان تعریف و در قالب یک راهکار منسجم ارائه می‌شود.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {detail.capabilities.map((item, i) => <article key={item.title} className="radman-service-card group relative isolate overflow-hidden rounded-[26px] border border-white/[.08] bg-[#102235] p-7">
+          {detail.capabilities.map((item, i) => <article key={item.title} className="radman-service-card group relative isolate overflow-hidden rounded-[26px] border border-white/[.09] bg-[linear-gradient(145deg,#132b40,#0e2031)] p-7 shadow-[0_18px_48px_rgba(0,0,0,.13)] transition-all duration-500 hover:-translate-y-1.5 hover:border-cyan-200/25 hover:shadow-[0_24px_55px_rgba(0,0,0,.23)]">
             <div className="flex items-center justify-between"><span dir="ltr" className="text-3xl font-extralight tracking-[-.08em] text-white/15">0{i+1}</span><span className="grid h-10 w-10 place-items-center rounded-xl border border-cyan-200/15 bg-cyan-200/[.055] text-cyan-200 transition group-hover:rotate-[-8deg] group-hover:bg-cyan-200/[.12]">↗</span></div>
             <p dir="ltr" className="mt-7 text-[8px] font-extrabold tracking-[.2em] text-cyan-300/70">{item.tag}</p>
             <h3 className="mt-3 text-lg font-extrabold text-white">{item.title}</h3>
@@ -197,38 +197,66 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       </div>
     </section>
 
-    {webDesign && <section className="relative overflow-hidden border-y border-cyan-100/[.07] bg-[linear-gradient(125deg,rgba(13,36,54,.96),rgba(8,24,39,.96)_55%,rgba(18,39,62,.94))] py-20 sm:py-28">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-[#4055df]/[.12] blur-[120px]"/>
-      <div aria-hidden="true" className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-[#00a99d]/[.11] blur-[120px]"/>
+    {webDesign && <section className="relative isolate overflow-hidden border-y border-white/[.07] bg-[linear-gradient(135deg,#0b1c2b_0%,#102b3d_48%,#0b2132_100%)] py-20 sm:py-28">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(148,205,220,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(148,205,220,.045)_1px,transparent_1px)] [background-size:46px_46px]"/>
+      <div aria-hidden="true" className="pointer-events-none absolute -left-28 top-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#4055df]/[.13] blur-[130px]"/>
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-[26rem] w-[26rem] rounded-full bg-[#00a99d]/[.13] blur-[130px]"/>
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="max-w-4xl">
-          <p dir="ltr" className="text-[9px] font-extrabold tracking-[.3em] text-cyan-200">{canonicalSlug === "network-infrastructure" ? "NETWORK INFRASTRUCTURE / DIGITAL CONNECTIVITY" : "WEB DESIGN / DIGITAL PRESENCE"}</p>
-          <h2 className="mt-5 text-3xl font-black leading-[1.7] sm:text-4xl">{canonicalSlug === "network-infrastructure" ? "زیرساخت ارتباطی؛ از اتصال تجهیزات تا تداوم خدمات دیجیتال" : "طراحی وب‌سایت؛ از هویت برند تا تجربه‌ای که نتیجه می‌سازد"}</h2>
-          <p className="mt-6 text-sm leading-9 text-slate-300 sm:text-base sm:leading-10">{webDesign.intro}</p>
+        <div className="grid gap-8 border-b border-white/10 pb-10 lg:grid-cols-[minmax(0,1fr)_minmax(260px,.55fr)] lg:items-end lg:gap-16 lg:pb-12">
+          <div className="max-w-4xl">
+            <div className="mb-5 inline-flex items-center gap-3 rounded-full border border-cyan-100/15 bg-cyan-100/[.055] px-4 py-2">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#00c5b5] shadow-[0_0_12px_rgba(0,197,181,.8)]"/>
+              <p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-100/85">{canonicalSlug === "network-infrastructure" ? "NETWORK INFRASTRUCTURE / DIGITAL CONNECTIVITY" : "WEB DESIGN / DIGITAL PRESENCE"}</p>
+            </div>
+            <h2 className="max-w-4xl text-3xl font-black leading-[1.65] tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">{canonicalSlug === "network-infrastructure" ? "زیرساخت ارتباطی؛ از اتصال تجهیزات تا تداوم خدمات دیجیتال" : "طراحی وب‌سایت؛ از هویت برند تا تجربه‌ای که نتیجه می‌سازد"}</h2>
+          </div>
+          <p className="text-sm leading-9 text-slate-300/75">{webDesign.intro}</p>
         </div>
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {webDesign.types.map((item, i) => <article key={item.title} className="group relative overflow-hidden rounded-[24px] border border-white/[.08] bg-white/[.035] p-6 transition-all duration-700 hover:-translate-y-2 hover:border-cyan-200/30 hover:bg-cyan-100/[.055] hover:shadow-[0_24px_60px_rgba(0,0,0,.24)]">
-            <span dir="ltr" className="text-4xl font-extralight tracking-[-.08em] text-white/15 transition-colors duration-500 group-hover:text-cyan-200/50">0{i+1}</span>
-            <h3 className="mt-7 text-base font-extrabold text-white">{item.title}</h3>
-            <p className="mt-3 text-xs leading-8 text-slate-400 transition-colors group-hover:text-slate-300">{item.body}</p>
-            <span className="absolute inset-x-6 bottom-0 h-px origin-right scale-x-0 bg-gradient-to-l from-cyan-200/70 to-blue-400/20 transition-transform duration-700 group-hover:scale-x-100"/>
+
+        <div className="mt-10 flex flex-wrap items-end justify-between gap-4">
+          <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-[#00c5b5]">SOLUTION AREAS</p><h3 className="mt-3 text-xl font-black text-white sm:text-2xl">{canonicalSlug === "network-infrastructure" ? "لایه‌های اصلی یک زیرساخت استاندارد" : "راهکارهای طراحی و توسعه وب"}</h3></div>
+          <span className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-[10px] font-bold text-white/55">{new Intl.NumberFormat("fa-IR").format(webDesign.types.length)} حوزه تخصصی</span>
+        </div>
+        <div className="mt-6 grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {webDesign.types.map((item, i) => <article key={item.title} className="group relative flex h-full min-h-[245px] flex-col overflow-hidden rounded-[24px] border border-white/[.09] bg-[linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.018))] p-6 shadow-[0_16px_45px_rgba(0,0,0,.12)] transition-all duration-500 hover:-translate-y-1.5 hover:border-cyan-200/30 hover:bg-[linear-gradient(145deg,rgba(0,197,181,.10),rgba(255,255,255,.025))] hover:shadow-[0_24px_55px_rgba(0,0,0,.22)]">
+            <div className="flex items-center justify-between">
+              <span dir="ltr" className="text-[2.5rem] font-extralight leading-none tracking-[-.08em] text-cyan-100/25 transition-colors group-hover:text-cyan-100/70">{String(i+1).padStart(2,"0")}</span>
+              <span className="grid h-10 w-10 place-items-center rounded-xl border border-cyan-100/15 bg-cyan-100/[.06] text-lg text-cyan-100/80 transition duration-500 group-hover:rotate-6 group-hover:border-cyan-100/30 group-hover:bg-cyan-100/[.12]">✳</span>
+            </div>
+            <h4 className="mt-7 text-base font-extrabold leading-8 text-white">{item.title}</h4>
+            <p className="mt-3 flex-1 text-xs leading-8 text-slate-300/70 transition-colors group-hover:text-slate-200">{item.body}</p>
+            <div className="mt-6 h-px w-full origin-right scale-x-50 bg-gradient-to-l from-[#00c5b5]/70 via-[#4055df]/40 to-transparent transition-transform duration-500 group-hover:scale-x-100"/>
           </article>)}
         </div>
-        <div className="mt-16 grid gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-16">
-          <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">{canonicalSlug === "network-infrastructure" ? "OUR NETWORK DESIGN METHOD" : "OUR WEB DESIGN METHOD"}</p><h3 className="mt-4 text-2xl font-black leading-[1.8]">{canonicalSlug === "network-infrastructure" ? "چهار مرحله برای طراحی و استقرار زیرساخت شبکه سازمانی" : "چهار مرحله برای ساخت یک حضور دیجیتال حرفه‌ای"}</h3><p className="mt-4 text-sm leading-9 text-white/50">هر تصمیم طراحی باید به هدف مشخصی خدمت کند؛ از اولین برداشت مخاطب تا اقدام نهایی و تجربه استفاده روزمره.</p></div>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {webDesign.stages.map((item, i) => <article key={item.title} className="group rounded-2xl border border-white/[.08] bg-[#071a2a]/55 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cyan-200/30 hover:bg-cyan-200/[.045]">
-              <div className="flex items-center justify-between"><span className="text-sm font-extrabold text-cyan-200">مرحله {new Intl.NumberFormat("fa-IR").format(i+1)}</span><span className="h-px w-12 bg-gradient-to-l from-cyan-200/60 to-transparent transition-all group-hover:w-20"/></div>
-              <h4 className="mt-5 text-sm font-extrabold text-white">{item.title}</h4>
-              <p className="mt-3 text-xs leading-8 text-slate-400">{item.body}</p>
+
+        <div className="mt-20 grid gap-8 border-t border-white/10 pt-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-14">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">{canonicalSlug === "network-infrastructure" ? "OUR NETWORK DESIGN METHOD" : "OUR WEB DESIGN METHOD"}</p>
+            <h3 className="mt-4 text-2xl font-black leading-[1.8] text-white">{canonicalSlug === "network-infrastructure" ? "چهار مرحله برای طراحی و استقرار زیرساخت شبکه سازمانی" : "چهار مرحله برای ساخت یک حضور دیجیتال حرفه‌ای"}</h3>
+            <p className="mt-4 text-sm leading-9 text-slate-300/65">{canonicalSlug === "network-infrastructure" ? "از شناخت دقیق وضع موجود تا طراحی، پیاده‌سازی و تحویل مستند؛ هر مرحله با خروجی مشخص و معیار کنترل کیفیت پیش می‌رود." : "هر تصمیم طراحی باید به هدف مشخصی خدمت کند؛ از اولین برداشت مخاطب تا اقدام نهایی و تجربه استفاده روزمره."}</p>
+            <div className="mt-7 hidden h-1 w-24 rounded-full bg-gradient-to-l from-[#00a99d] via-[#4055df] to-[#ffc857] lg:block"/>
+          </div>
+          <div className="grid items-stretch gap-3 sm:grid-cols-2">
+            {webDesign.stages.map((item, i) => <article key={item.title} className="group relative flex h-full min-h-[190px] flex-col overflow-hidden rounded-[22px] border border-white/[.09] bg-[#071a2a]/65 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cyan-200/25 hover:bg-cyan-200/[.045]">
+              <div className="flex items-center justify-between"><span className="text-xs font-extrabold text-cyan-200">مرحله {new Intl.NumberFormat("fa-IR").format(i+1)}</span><span dir="ltr" className="text-2xl font-extralight text-white/15">0{i+1}</span></div>
+              <h4 className="mt-5 text-sm font-extrabold leading-7 text-white">{item.title}</h4>
+              <p className="mt-3 flex-1 text-xs leading-8 text-slate-400">{item.body}</p>
+              <div className="mt-5 h-px w-10 bg-cyan-200/50 transition-all duration-500 group-hover:w-full"/>
             </article>)}
           </div>
         </div>
-        <div className="mt-12 rounded-[26px] border border-cyan-100/10 bg-gradient-to-l from-cyan-200/[.07] via-white/[.025] to-blue-300/[.06] p-7 sm:p-9">
-          <div className="flex flex-col gap-7 lg:flex-row lg:items-start lg:justify-between">
-            <div className="max-w-sm"><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-200">{canonicalSlug === "network-infrastructure" ? "NETWORK PROJECT DELIVERABLES" : "WEBSITE PROJECT DELIVERABLES"}</p><h3 className="mt-4 text-xl font-black">در پایان پروژه چه چیزی تحویل می‌گیرید؟</h3></div>
-            <div className="grid flex-1 gap-3 sm:grid-cols-2">
-              {webDesign.outputs.map((item, i) => <div key={item} className="flex items-start gap-3 text-xs leading-7 text-white/70"><span className="mt-1 text-cyan-200">✦</span>{item}</div>)}
+
+        <div className="relative mt-14 overflow-hidden rounded-[28px] border border-cyan-100/15 bg-[linear-gradient(110deg,rgba(0,169,157,.10),rgba(255,255,255,.035)_45%,rgba(64,85,223,.10))] p-7 sm:p-9">
+          <div aria-hidden="true" className="pointer-events-none absolute -left-16 -top-20 h-56 w-56 rounded-full border border-cyan-100/[.08]"/>
+          <div className="relative grid gap-7 lg:grid-cols-[.65fr_1.35fr] lg:gap-12">
+            <div>
+              <p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-200">{canonicalSlug === "network-infrastructure" ? "NETWORK PROJECT DELIVERABLES" : "WEBSITE PROJECT DELIVERABLES"}</p>
+              <h3 className="mt-4 text-xl font-black leading-[1.8] text-white">در پایان پروژه چه چیزی تحویل می‌گیرید؟</h3>
+              <p className="mt-3 text-xs leading-8 text-slate-300/60">خروجی‌های شفاف و مستند، مبنای بهره‌برداری، ارزیابی کیفیت و توسعه آینده خواهند بود.</p>
+              <span className="mt-6 inline-flex rounded-full border border-white/10 bg-black/10 px-4 py-2 text-[10px] font-bold text-cyan-100/75">{new Intl.NumberFormat("fa-IR").format(webDesign.outputs.length)} خروجی قابل تحویل</span>
+            </div>
+            <div className="grid content-start gap-x-7 gap-y-4 sm:grid-cols-2">
+              {webDesign.outputs.map((item, i) => <div key={item} className="flex items-start gap-3 border-b border-white/[.07] pb-3 text-xs leading-7 text-white/75"><span dir="ltr" className="mt-0.5 text-[10px] font-black text-cyan-200/80">{String(i+1).padStart(2,"0")}</span><span>{item}</span></div>)}
             </div>
           </div>
         </div>
@@ -239,7 +267,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
         <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">HOW WE WORK</p><h2 className="mt-5 text-3xl font-black leading-[1.7]">مسیر همکاری با رادمان</h2><p className="mt-5 text-sm leading-9 text-white/50">فرایند شفاف، از شناخت مسئله تا تحویل و پشتیبانی؛ با خروجی مشخص در هر مرحله.</p></div>
         <div className="relative space-y-4">
           <div aria-hidden="true" className="absolute right-[19px] top-8 bottom-8 w-px bg-gradient-to-b from-cyan-300/50 via-blue-400/25 to-transparent"/>
-          {detail.process.map((item, i) => <article key={item.title} className="radman-service-row relative flex gap-5 rounded-[24px] border border-white/[.07] bg-white/[.025] p-5 sm:gap-7 sm:p-7">
+          {detail.process.map((item, i) => <article key={item.title} className="radman-service-row relative flex gap-5 rounded-[24px] border border-white/[.08] bg-[linear-gradient(110deg,rgba(255,255,255,.045),rgba(255,255,255,.015))] p-5 shadow-[0_12px_35px_rgba(0,0,0,.08)] transition-all duration-300 hover:border-cyan-200/20 hover:bg-cyan-200/[.025] sm:gap-7 sm:p-7">
             <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-200/20 bg-[#0b1a2a] text-xs font-black text-cyan-200">{String(i+1).padStart(2,"0")}</span>
             <div><h3 className="text-base font-extrabold text-white">{item.title}</h3><p className="mt-3 text-xs leading-8 text-slate-400">{item.body}</p></div>
           </article>)}
@@ -251,7 +279,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
         <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">PROJECT OUTPUTS</p><h2 className="mt-5 text-3xl font-black leading-[1.7]">خروجی‌های قابل تحویل</h2><p className="mt-5 text-sm leading-9 text-white/45">خروجی‌ها با دامنه پروژه و توافق طرفین نهایی می‌شوند؛ هدف، تحویل نتیجه‌ای روشن، قابل ارزیابی و قابل بهره‌برداری است.</p></div>
         <div className="grid gap-3 sm:grid-cols-2">
-          {detail.deliverables.map((item, i) => <div key={item} className="radman-service-output flex items-start gap-3 rounded-2xl border border-white/[.07] bg-white/[.025] p-5"><span dir="ltr" className="mt-0.5 text-[10px] font-black text-[#00c5b5]">0{i+1}</span><p className="text-xs leading-7 text-white/70">{item}</p></div>)}
+          {detail.deliverables.map((item, i) => <div key={item} className="radman-service-output flex items-start gap-3 rounded-2xl border border-white/[.08] bg-[linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012))] p-5 transition-all duration-300 hover:border-cyan-200/20 hover:bg-cyan-200/[.025]"><span dir="ltr" className="mt-0.5 text-[10px] font-black text-[#00c5b5]">0{i+1}</span><p className="text-xs leading-7 text-white/70">{item}</p></div>)}
         </div>
       </div>
     </section>
