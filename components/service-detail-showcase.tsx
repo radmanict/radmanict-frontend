@@ -3,6 +3,7 @@ import SiteHeader from "@/components/site-header";
 import PublicFooter from "@/components/public-footer";
 import PublicPageSections from "@/components/public-page-sections";
 import { servicePageDefaults as details, servicePagePrinciples as servicePrinciples, type ServiceDetail } from "@/lib/service-page-content";
+import { serviceKnowledge } from "@/lib/service-knowledge-content";
 
 type ServiceProps = {
   slug: string;
@@ -197,6 +198,39 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       </div>
     </section>
 
+    {serviceKnowledge[canonicalSlug] && <section className="relative overflow-hidden border-y border-white/[.06] bg-[#091827] py-20 sm:py-28">
+      <div aria-hidden="true" className="pointer-events-none absolute -right-36 top-20 h-96 w-96 rounded-full bg-[#00a99d]/[.07] blur-[120px]"/>
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mx-auto mb-14 max-w-4xl text-center">
+          <p dir="ltr" className="text-[9px] font-extrabold tracking-[.3em] text-[#00c5b5]">THE KNOWLEDGE / ENGINEERING GUIDE</p>
+          <h2 className="mt-5 text-2xl font-black leading-[1.8] text-white sm:text-4xl">راهنمای تخصصی این حوزه؛ از شناخت مسئله تا تصمیم‌گیری آگاهانه</h2>
+          <p className="mt-6 text-sm leading-9 text-slate-300/75 sm:text-base sm:leading-10">{serviceKnowledge[canonicalSlug].intro}</p>
+        </div>
+        <div className="space-y-5">
+          {serviceKnowledge[canonicalSlug].sections.map((section,i)=><article key={section.title} className="group grid gap-6 rounded-[26px] border border-white/[.08] bg-[linear-gradient(115deg,rgba(255,255,255,.045),rgba(255,255,255,.012))] p-6 transition-colors hover:border-cyan-200/20 sm:p-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-12">
+            <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-300/75">{section.eyebrow}</p><h3 className="mt-4 text-xl font-black leading-[1.8] text-white sm:text-2xl">{section.title}</h3><p className="mt-4 text-xs leading-8 text-slate-400 sm:text-sm sm:leading-9">{section.summary}</p></div>
+            <ul className="grid content-start gap-3">
+              {section.points.map((point,j)=><li key={point} className="flex items-start gap-3 rounded-xl border border-white/[.055] bg-black/[.10] px-4 py-3.5 text-xs leading-8 text-slate-300/80 sm:text-sm"><span className="mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full border border-cyan-200/20 bg-cyan-200/[.06] text-[9px] font-bold text-cyan-200">{new Intl.NumberFormat("fa-IR").format(j+1)}</span><span>{point}</span></li>)}
+            </ul>
+          </article>)}
+        </div>
+        <div className="mt-10 grid gap-5 lg:grid-cols-2">
+          <div className="rounded-[26px] border border-cyan-200/10 bg-[linear-gradient(145deg,rgba(0,169,157,.09),rgba(255,255,255,.018))] p-6 sm:p-8">
+            <p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-200">KEY DECISION FACTORS</p><h3 className="mt-3 text-lg font-black text-white">پیش از انتخاب راهکار، چه مواردی باید بررسی شوند؟</h3>
+            <ul className="mt-5 space-y-3">{serviceKnowledge[canonicalSlug].decisionFactors.map((item,i)=><li key={item} className="flex items-start gap-3 text-xs leading-8 text-slate-300/75"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00c5b5]"/>{item}</li>)}</ul>
+          </div>
+          <div className="rounded-[26px] border border-white/[.08] bg-white/[.025] p-6 sm:p-8">
+            <p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-200/75">MEASURING SUCCESS</p><h3 className="mt-3 text-lg font-black text-white">موفقیت پروژه چگونه سنجیده می‌شود؟</h3>
+            <p className="mt-3 text-xs leading-8 text-slate-400">شاخص‌های زیر نمونه‌هایی برای تعریف خط مبنا و هدف پروژه‌اند؛ معیار نهایی با توجه به وضعیت موجود و توافق طرفین تعیین می‌شود.</p>
+            <ul className="mt-5 space-y-3">{serviceKnowledge[canonicalSlug].successMetrics.map((item,i)=><li key={item} className="flex items-start gap-3 text-xs leading-8 text-slate-300/75"><span className="mt-1 text-cyan-300">↗</span>{item}</li>)}</ul>
+          </div>
+        </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-white/[.07] bg-white/[.02] px-5 py-5 sm:px-7">
+          <div><p className="text-xs font-bold text-white/80">چارچوب‌ها و منابع فنی برای مطالعه بیشتر</p><p className="mt-1 text-[11px] leading-7 text-slate-500">این منابع مبنای پژوهش و تدوین محتوای راهنما بوده‌اند؛ ارجاع به آن‌ها به‌معنای ادعای اخذ گواهی یا انطباق رسمی رادمان نیست.</p></div>
+          <div className="flex flex-wrap gap-2">{serviceKnowledge[canonicalSlug].standards.map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer" className="rounded-full border border-cyan-200/15 bg-cyan-200/[.045] px-3 py-2 text-[10px] font-semibold text-cyan-100/80 transition hover:border-cyan-200/35 hover:bg-cyan-200/[.09]">{source.label} ↗</a>)}</div>
+        </div>
+      </div>
+    </section>}
     {webDesign && <section className="relative isolate overflow-hidden border-y border-white/[.07] bg-[linear-gradient(135deg,#0b1c2b_0%,#102b3d_48%,#0b2132_100%)] py-20 sm:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-60 [background-image:linear-gradient(rgba(148,205,220,.045)_1px,transparent_1px),linear-gradient(90deg,rgba(148,205,220,.045)_1px,transparent_1px)] [background-size:46px_46px]"/>
       <div aria-hidden="true" className="pointer-events-none absolute -left-28 top-0 -z-10 h-[28rem] w-[28rem] rounded-full bg-[#4055df]/[.13] blur-[130px]"/>
