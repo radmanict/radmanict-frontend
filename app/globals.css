@@ -5498,3 +5498,22 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-output-ca
   border-color:rgba(0,145,151,.42) !important;
   box-shadow:0 23px 42px rgba(35,69,96,.13),0 0 24px rgba(0,169,157,.08) !important;
 }
+
+/* Compact editorial deliverables: smaller, quieter and more distinctive. */
+.radman-enterprise-solutions .radman-solution-output-card { isolation:isolate; }
+.radman-enterprise-solutions .radman-solution-output-card::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0;
+  background:linear-gradient(105deg,rgba(0,169,157,.10),transparent 55%,rgba(64,85,223,.08));
+  transition:opacity .3s ease;
+}
+.radman-enterprise-solutions .radman-solution-output-card:hover::after { opacity:1; }
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-output-card {
+  background:linear-gradient(110deg,rgba(255,255,255,.96),rgba(239,247,249,.92)) !important;
+  border-color:rgba(48,83,111,.13) !important;
+  box-shadow:0 7px 20px rgba(35,69,96,.055),inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-output-card p { color:#29445d !important; }
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-output-card:hover {
+  border-color:rgba(0,145,151,.4) !important;
+  box-shadow:0 12px 25px rgba(35,69,96,.10),0 0 18px rgba(0,169,157,.06) !important;
+}
