@@ -248,7 +248,7 @@ export type AdminSolution = {
   id: string; slug: string; title: string; title_en?: string; english_title: string;
   lead: string; lead_en?: string; description: string; description_en?: string;
   services: string[]; services_en?: string[]; outcomes: string[]; outcomes_en?: string[];
-  seo_title?: string; seo_description?: string; page_sections?: PageSection[];
+  seo_title?: string; seo_description?: string; page_sections?: PageSection[]; page_sections_en?: PageSection[];
   detail_content?: { fa?: Partial<EnterpriseSolutionContent>; en?: Partial<EnterpriseSolutionContent> };
   icon: string; enabled: boolean; sort_order: number;
 };
