@@ -31,7 +31,7 @@ function ObjectList({label,value,fields,onChange}:{label:string;value:CardItem[]
     <div className="mb-3 flex items-center justify-between gap-3"><h4 className="text-xs font-black text-slate-800">{label}</h4><span className="rounded-full bg-cyan-50 px-3 py-1 text-[10px] font-bold text-cyan-800">{value.length} مورد</span></div>
     <div className="space-y-3">{value.map((item,index)=><article key={index} className="rounded-xl border border-slate-200 bg-white p-3">
       <div className="mb-3 flex items-center justify-between"><span className="text-[10px] font-extrabold text-cyan-800">مورد {String(index+1).padStart(2,"0")}</span><button type="button" onClick={()=>onChange(value.filter((_,i)=>i!==index))} className="rounded-lg border border-rose-200 px-3 py-1.5 text-[10px] font-bold text-rose-600">حذف</button></div>
-      <div className="grid gap-3 sm:grid-cols-2">{fields.map(f=><TextField key={f.key} label={f.label} multiline={!!f.multiline} dir={f.key==="tag"?"ltr":"rtl"} value={item[f.key]||""} onChange={v=>patch(index,f.key,v)}/>)}</div>
+      <div className="grid gap-3 sm:grid-cols-2">{fields.map(f=><TextField key={f.key} label={f.label} multiline={!!f.multiline} dir={f.key==="tag"?"ltr":undefined} value={item[f.key]||""} onChange={v=>patch(index,f.key,v)}/>)}</div>
     </article>)}</div>
     <button type="button" onClick={()=>onChange([...value,blank()])} className="mt-3 w-full rounded-xl border border-dashed border-cyan-300 bg-cyan-50 px-4 py-3 text-xs font-extrabold text-cyan-800">＋ افزودن {label}</button>
   </section>;
