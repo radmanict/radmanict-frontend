@@ -1,0 +1,312 @@
+"use client";
+
+import Link from "next/link";
+import SiteHeader from "@/components/site-header";
+import PublicFooter from "@/components/public-footer";
+import PublicPageSections from "@/components/public-page-sections";
+import type { EnterpriseSolutionContent } from "@/lib/enterprise-solution-content";
+
+type Props = { content: EnterpriseSolutionContent; locale: "fa" | "en"; customSections?: any[] };
+
+const navLabels = {
+  fa: [
+    ["challenge", "چالش‌ها"], ["architecture", "معماری راهکار"], ["capabilities", "توانمندی‌ها"],
+    ["scenarios", "کاربردها"], ["process", "روش اجرا"], ["deliverables", "خروجی‌ها"], ["faq", "پرسش‌ها"]
+  ],
+  en: [
+    ["challenge", "Challenges"], ["architecture", "Architecture"], ["capabilities", "Capabilities"],
+    ["scenarios", "Use cases"], ["process", "Delivery"], ["deliverables", "Deliverables"], ["faq", "FAQs"]
+  ]
+} as const;
+
+export default function EnterpriseSolutionDetail({ content, locale, customSections = [] }: Props) {
+  const en = locale === "en";
+  const direction = en ? "ltr" : "rtl";
+  const labels = navLabels[locale];
+  const text = en ? {
+    all: "Enterprise solutions", consult: "Discuss your project", explore: "Explore the approach",
+    challengeEyebrow: "THE CONTEXT", architectureEyebrow: "SOLUTION ARCHITECTURE",
+    capabilitiesEyebrow: "WHAT WE DELIVER", scenariosEyebrow: "IN PRACTICE",
+    processEyebrow: "OUR DELIVERY MODEL", deliverablesEyebrow: "PROJECT OUTPUTS",
+    measuresEyebrow: "MEASURING WHAT MATTERS", faqEyebrow: "GOOD QUESTIONS",
+    architectureTitle: "A connected solution, designed around your operating reality",
+    capabilitiesTitle: "The capabilities to move from fragmented tools to a dependable system",
+    scenariosTitle: "Where the solution creates practical value",
+    processTitle: "A transparent path from discovery to continuous improvement",
+    deliverablesTitle: "Clear outputs. Traceable decisions. A usable handover.",
+    measuresTitle: "Define success before implementation begins",
+    faqTitle: "Answers to the questions that matter before you start",
+    relatedTitle: "Connected capabilities across Radman",
+    relatedBody: "Explore the specialist services that can support this solution.",
+    ctaButton: "Request a consultation",
+    footerNote: "A practical conversation is the first step toward a solution that fits."
+  } : {
+    all: "همه راهکارهای سازمانی", consult: "درباره پروژه گفت‌وگو کنیم", explore: "آشنایی با رویکرد اجرا",
+    challengeEyebrow: "شناخت مسئله", architectureEyebrow: "معماری راهکار",
+    capabilitiesEyebrow: "دامنه توانمندی‌ها", scenariosEyebrow: "در میدان عمل",
+    processEyebrow: "مدل اجرا و تحویل", deliverablesEyebrow: "خروجی‌های پروژه",
+    measuresEyebrow: "سنجش آنچه اهمیت دارد", faqEyebrow: "پرسش‌های مهم",
+    architectureTitle: "راهکاری یکپارچه، متناسب با واقعیت عملیاتی سازمان",
+    capabilitiesTitle: "توانمندی‌هایی برای عبور از ابزارهای پراکنده به یک سیستم قابل اتکا",
+    scenariosTitle: "راهکار در عمل چه ارزشی ایجاد می‌کند؟",
+    processTitle: "مسیر شفاف از شناخت تا بهبود مستمر",
+    deliverablesTitle: "خروجی روشن، تصمیم قابل پیگیری و تحویل قابل بهره‌برداری",
+    measuresTitle: "معیار موفقیت را پیش از شروع اجرا تعریف می‌کنیم",
+    faqTitle: "پاسخ به پرسش‌هایی که پیش از شروع اهمیت دارند",
+    relatedTitle: "توانمندی‌های مکمل در رادمان",
+    relatedBody: "خدمات تخصصی مرتبط با این راهکار را بررسی کنید.",
+    ctaButton: "درخواست جلسه مشاوره",
+    footerNote: "یک گفت‌وگوی دقیق، نخستین گام برای طراحی راهکاری متناسب است."
+  };
+
+  return (
+    <main dir={direction} className="radman-enterprise-solutions min-h-screen overflow-hidden bg-[#071321] text-[#eaf2f8]">
+      <SiteHeader />
+      <div className="relative isolate">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[780px] overflow-hidden">
+          <div className="absolute -left-40 top-12 h-[520px] w-[520px] rounded-full bg-[#4055df]/20 blur-[150px]" />
+          <div className="absolute right-[28%] top-[-190px] h-[470px] w-[470px] rounded-full bg-[#00a99d]/15 blur-[145px]" />
+          <div className="absolute inset-0 opacity-[.16]" style={{backgroundImage:"linear-gradient(rgba(118,174,197,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(118,174,197,.15) 1px,transparent 1px)",backgroundSize:"56px 56px",maskImage:"linear-gradient(to bottom,black,transparent 85%)"}} />
+        </div>
+
+        <section className="mx-auto max-w-[1380px] px-5 pb-12 pt-12 sm:px-8 sm:pt-20 lg:px-12 lg:pb-16">
+          <div className="mb-9 flex flex-wrap items-center justify-between gap-4">
+            <Link href="/solutions" className="inline-flex items-center gap-2 text-xs font-semibold text-[#8edee2] transition hover:text-white">
+              <span aria-hidden="true">{en ? "←" : "→"}</span>{text.all}
+            </Link>
+            <div className="flex items-center gap-2 text-[9px] font-bold tracking-[.22em] text-[#7893a8]" dir="ltr">
+              <span>RADMAN</span><span className="h-px w-7 bg-[#00a99d]" /><span>{content.code}</span>
+            </div>
+          </div>
+
+          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
+            <div className="relative z-10">
+              <div className="inline-flex items-center gap-3 rounded-full border border-[#62d4d1]/20 bg-[#0e2939]/75 px-4 py-2 text-[10px] font-bold text-[#9be6e1] shadow-[0_8px_35px_rgba(0,0,0,.18)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#5ce0d3] shadow-[0_0_12px_#5ce0d3]" />
+                {en ? "ENTERPRISE SOLUTION / " : "راهکار تخصصی سازمانی / "} {content.number}
+              </div>
+              <h1 className="mt-7 max-w-4xl text-[2.25rem] font-black leading-[1.55] tracking-tight text-white sm:text-4xl lg:text-[3.55rem] lg:leading-[1.48]">
+                {content.title}
+              </h1>
+              <p className="mt-6 max-w-3xl text-base font-bold leading-9 text-[#c7e9ed] sm:text-lg sm:leading-10">{content.lead}</p>
+              <p className="mt-5 max-w-3xl text-sm leading-9 text-[#9aafc1] sm:text-[15px]">{content.intro}</p>
+              <div className="mt-9 flex flex-wrap items-center gap-3">
+                <Link href={en ? "/en/#contact" : "/#contact"} className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] via-[#249bb3] to-[#4055df] px-7 py-4 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(0,169,157,.20)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(0,169,157,.3)]">
+                  {text.consult}<span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">↖</span>
+                </Link>
+                <a href="#architecture" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.035] px-6 py-4 text-xs font-bold text-[#c5d6e3] transition hover:border-[#5bd4d0]/35 hover:bg-white/[.07] hover:text-white">
+                  {text.explore}<span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="relative mx-auto w-full max-w-[570px]">
+              <div className="relative aspect-[1.04] overflow-hidden rounded-[34px] border border-[#6bd6d6]/20 bg-[linear-gradient(145deg,rgba(18,53,70,.92),rgba(8,24,39,.94)_62%,rgba(15,35,57,.95))] p-6 shadow-[0_35px_90px_rgba(0,0,0,.35)] sm:p-8">
+                <div className="absolute inset-0 opacity-30" style={{backgroundImage:"radial-gradient(circle at 1px 1px,rgba(143,213,218,.32) 1px,transparent 0)",backgroundSize:"20px 20px"}} />
+                <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-[#64d5d4]/20" />
+                <div className="absolute -right-7 -top-7 h-64 w-64 rounded-full border border-dashed border-[#64d5d4]/20" />
+                <div className="relative flex h-full flex-col justify-between">
+                  <div className="flex items-start justify-between gap-4">
+                    <div><p className="text-[9px] font-bold tracking-[.25em] text-[#75dcd8]" dir="ltr">RADMAN / SYSTEM VIEW</p><p className="mt-2 text-xs text-[#8da9bb]">{en ? "A connected operating model" : "نمای یکپارچه از راهکار"}</p></div>
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#7be0dc]/25 bg-[#3ab8b2]/10 text-sm font-black text-[#a2f1e9]">{content.number}</span>
+                  </div>
+                  <div className="relative mx-auto grid w-full max-w-[390px] gap-3">
+                    <div className="absolute bottom-8 left-1/2 top-8 w-px -translate-x-1/2 bg-gradient-to-b from-[#00a99d]/0 via-[#55d5d1]/70 to-[#4055df]/0" />
+                    {content.architecture.map((item,index)=>(
+                      <div key={item.title} className="relative flex items-center gap-4 rounded-2xl border border-white/[.11] bg-[#0b2031]/90 px-4 py-3.5 shadow-[0_10px_24px_rgba(0,0,0,.16)] backdrop-blur">
+                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#55cfc9]/25 bg-[#1a8e91]/15 text-[10px] font-black text-[#7ce0d9]">{String(index+1).padStart(2,"0")}</span>
+                        <div className="min-w-0 flex-1"><p className="text-xs font-extrabold text-[#edf8fa]">{item.title}</p><p className="mt-1 line-clamp-1 text-[9px] leading-5 text-[#7893a8]">{item.body}</p></div>
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5ed7d0] shadow-[0_0_10px_#5ed7d0]" />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                    <span className="text-[9px] font-bold tracking-[.18em] text-[#91a9ba]" dir="ltr">DISCOVER → DESIGN → DELIVER</span>
+                    <span className="text-[9px] text-[#73d8d2]">{en ? "Built around your context" : "متناسب با زمینه و نیاز شما"}</span>
+                  </div>
+                </div>
+              </div>
+              <div className="absolute -bottom-5 -left-3 hidden rounded-2xl border border-[#73d9d3]/20 bg-[#102b3c]/95 px-5 py-3 shadow-xl backdrop-blur sm:block">
+                <span className="block text-[8px] font-bold tracking-[.2em] text-[#78dcd6]" dir="ltr">DESIGNED FOR OPERATIONS</span>
+                <span className="mt-1 block text-[10px] text-[#b8cbd8]">{en ? "Secure • Connected • Measurable" : "امن • یکپارچه • قابل سنجش"}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1380px] px-5 pb-16 sm:px-8 lg:px-12">
+          <div className="grid gap-3 rounded-[22px] border border-white/[.09] bg-white/[.035] p-4 backdrop-blur sm:grid-cols-2 sm:p-5 lg:grid-cols-4">
+            {[
+              [en ? "Designed around" : "طراحی بر پایه", en ? "Business context" : "واقعیت سازمان"],
+              [en ? "Security" : "امنیت", en ? "Built into the design" : "از مرحله معماری"],
+              [en ? "Delivery" : "اجرا", en ? "Phased & accountable" : "مرحله‌ای و پاسخ‌گو"],
+              [en ? "Operations" : "بهره‌برداری", en ? "Documented & supported" : "مستند و پشتیبانی‌شده"]
+            ].map(([label,value],i)=> <div key={label} className="flex items-center gap-3 px-3 py-2">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#00a99d]/10 text-xs font-black text-[#78ddd6]">0{i+1}</span>
+              <div><p className="text-[9px] text-[#7f99ac]">{label}</p><p className="mt-1 text-xs font-bold text-[#dcebf1]">{value}</p></div>
+            </div>)}
+          </div>
+        </section>
+
+        <nav aria-label={en ? "Page sections" : "بخش‌های صفحه"} className="sticky top-0 z-30 border-y border-white/[.08] bg-[#081725]/90 backdrop-blur-xl">
+          <div className="mx-auto flex max-w-[1380px] items-center gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:px-8 lg:px-12">
+            {labels.map(([id,label])=><a key={id} href={"#"+id} className="shrink-0 rounded-full border border-white/[.08] px-4 py-2 text-[10px] font-bold text-[#9fb5c5] transition hover:border-[#5bd4d0]/35 hover:bg-[#00a99d]/10 hover:text-white">{label}</a>)}
+          </div>
+        </nav>
+
+        <section id="challenge" className="scroll-mt-24 py-20 sm:py-28">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
+              <div className="lg:sticky lg:top-28 lg:self-start">
+                <p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{text.challengeEyebrow}</p>
+                <h2 className="mt-4 text-3xl font-black leading-[1.55] text-white sm:text-4xl">{content.challengeTitle}</h2>
+                <p className="mt-5 text-sm leading-9 text-[#93aabd]">{content.challengeIntro}</p>
+                <div className="mt-8 rounded-2xl border border-[#6bd6d6]/15 bg-[#0c2638] p-5">
+                  <p className="text-[9px] font-bold tracking-[.18em] text-[#77d9d4]" dir="ltr">{en ? "DESIGNED FOR" : "مخاطبان راهکار"}</p>
+                  <p className="mt-3 text-xs leading-8 text-[#c2d5e0]">{content.audience}</p>
+                </div>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {content.challenges.map((item,index)=><article key={item.title} className="group relative overflow-hidden rounded-[22px] border border-white/[.09] bg-[linear-gradient(145deg,rgba(20,43,61,.85),rgba(11,28,44,.92))] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#55cfc9]/30 hover:shadow-[0_18px_40px_rgba(0,0,0,.2)]">
+                  <span className="text-[10px] font-black tracking-[.2em] text-[#55cfc9]" dir="ltr">ISSUE / 0{index+1}</span>
+                  <h3 className="mt-6 text-base font-extrabold leading-8 text-white">{item.title}</h3>
+                  <p className="mt-3 text-xs leading-8 text-[#92a9ba]">{item.body}</p>
+                  <span className="pointer-events-none absolute -bottom-8 -left-4 text-8xl font-black text-white/[.025]">{String(index+1).padStart(2,"0")}</span>
+                </article>)}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="architecture" className="scroll-mt-24 border-y border-white/[.07] bg-[radial-gradient(ellipse_at_85%_20%,rgba(0,169,157,.10),transparent_35%),linear-gradient(120deg,#0b1c2b,#0d2234_52%,#0a1a2a)] py-20 sm:py-28">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="max-w-3xl"><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{text.architectureEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{text.architectureTitle}</h2></div>
+            <div className="mt-12 grid gap-3 lg:grid-cols-4">
+              {content.architecture.map((item,index)=><article key={item.title} className="relative overflow-hidden rounded-[22px] border border-[#76d8d5]/15 bg-[#0b1b2b]/75 p-6 shadow-[0_14px_38px_rgba(0,0,0,.12)]">
+                <div className="flex items-center justify-between"><span className="text-3xl font-black text-[#6ad8d1]/25">{String(index+1).padStart(2,"0")}</span><span className="h-px w-12 bg-gradient-to-l from-[#00a99d] to-[#4055df]" /></div>
+                <h3 className="mt-8 text-base font-extrabold text-white">{item.title}</h3>
+                <p className="mt-3 text-xs leading-8 text-[#9ab0c0]">{item.body}</p>
+              </article>)}
+            </div>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-white/[.08] bg-white/[.025] px-5 py-4 text-[9px] font-bold tracking-[.16em] text-[#85a6b8]" dir="ltr">
+              <span>DISCOVERY</span><span className="text-[#42c9c1]">→</span><span>ARCHITECTURE</span><span className="text-[#42c9c1]">→</span><span>INTEGRATION</span><span className="text-[#42c9c1]">→</span><span>OPERATIONS</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="capabilities" className="scroll-mt-24 py-20 sm:py-28">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div className="max-w-3xl"><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{text.capabilitiesEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{text.capabilitiesTitle}</h2></div>
+              <p className="max-w-sm text-xs leading-8 text-[#8fa8ba]">{en ? "The final scope is tailored to your environment, existing systems and delivery priorities." : "دامنه نهایی بر اساس محیط، سامانه‌های موجود و اولویت‌های اجرایی سازمان شما تعیین می‌شود."}</p>
+            </div>
+            <div className="mt-12 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              {content.capabilities.map((item,index)=><article key={item.title} className="group rounded-[22px] border border-white/[.09] bg-[#0d2031] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#55cfc9]/30 hover:bg-[#10283a]">
+                <div className="flex items-center justify-between"><span className="grid h-10 w-10 place-items-center rounded-xl border border-[#4cc9c4]/20 bg-[#00a99d]/10 text-xs font-black text-[#75ded7]">{String(index+1).padStart(2,"0")}</span><span className="text-xl text-[#5bd0ca]/35 transition group-hover:text-[#5bd0ca]">↗</span></div>
+                <h3 className="mt-6 text-base font-extrabold text-white">{item.title}</h3>
+                <p className="mt-3 text-xs leading-8 text-[#91a9bb]">{item.body}</p>
+              </article>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="scenarios" className="scroll-mt-24 border-y border-white/[.07] bg-[#0a1a29] py-20 sm:py-28">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="max-w-3xl"><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{text.scenariosEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{text.scenariosTitle}</h2></div>
+            <div className="mt-12 grid gap-4 lg:grid-cols-2">
+              {content.scenarios.map((item,index)=><article key={item.title} className="grid gap-5 rounded-[24px] border border-white/[.09] bg-[linear-gradient(110deg,rgba(19,47,65,.8),rgba(12,31,48,.9))] p-6 sm:grid-cols-[76px_1fr] sm:items-start sm:p-8">
+                <span className="grid h-16 w-16 place-items-center rounded-[20px] border border-[#67d7d1]/20 bg-[#00a99d]/[.08] text-lg font-black text-[#73dcd6]">{String(index+1).padStart(2,"0")}</span>
+                <div><h3 className="text-base font-extrabold leading-8 text-white">{item.title}</h3><p className="mt-3 text-xs leading-8 text-[#94adbd]">{item.body}</p></div>
+              </article>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="process" className="scroll-mt-24 py-20 sm:py-28">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="max-w-3xl"><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{text.processEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{text.processTitle}</h2></div>
+            <div className="relative mt-14 grid gap-8 md:grid-cols-5">
+              <div className="absolute right-[8%] left-[8%] top-5 hidden h-px bg-gradient-to-l from-[#4055df]/0 via-[#1db9b2]/60 to-[#4055df]/0 md:block" />
+              {content.process.map((item,index)=><article key={item.title} className="relative">
+                <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-[#63d8d2]/35 bg-[#0a2536] text-[10px] font-black text-[#81e3dc] shadow-[0_0_0_7px_#071321]">{String(index+1).padStart(2,"0")}</span>
+                <h3 className="mt-6 text-sm font-extrabold leading-7 text-white">{item.title}</h3>
+                <p className="mt-3 text-xs leading-8 text-[#8fa8b9]">{item.body}</p>
+              </article>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="deliverables" className="scroll-mt-24 border-y border-white/[.07] bg-[linear-gradient(130deg,#0b1d2c,#0c2635)] py-20 sm:py-28">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="max-w-3xl"><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{text.deliverablesEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{text.deliverablesTitle}</h2></div>
+            <div className="mt-11 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {content.deliverables.map((item,index)=><div key={item} className="flex items-start gap-3 rounded-xl border border-white/[.075] bg-[#081927]/65 px-4 py-4">
+                <span className="mt-0.5 text-[9px] font-black text-[#68d7d1]" dir="ltr">{String(index+1).padStart(2,"0")}</span>
+                <p className="text-xs leading-7 text-[#c0d0dc]">{item}</p>
+              </div>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="py-20 sm:py-24">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="max-w-3xl"><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{text.measuresEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{text.measuresTitle}</h2><p className="mt-4 text-xs leading-8 text-[#8fa8ba]">{en ? "Measures are selected with the client and baselined before delivery. They are not generic performance promises." : "شاخص‌ها با کارفرما انتخاب و پیش از اجرا مبناگذاری می‌شوند؛ این موارد وعده عددی عمومی نیستند و باید با شرایط واقعی پروژه سنجیده شوند."}</p></div>
+            <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {content.measures.map((item,index)=><article key={item.title} className="rounded-[20px] border border-[#6bd6d6]/15 bg-[#0d2536] p-5">
+                <span className="text-[9px] font-black tracking-[.18em] text-[#67d8d1]" dir="ltr">MEASURE / 0{index+1}</span>
+                <h3 className="mt-5 text-sm font-extrabold text-white">{item.title}</h3>
+                <p className="mt-3 text-[11px] leading-7 text-[#91aabc]">{item.body}</p>
+              </article>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" className="scroll-mt-24 border-y border-white/[.07] bg-[#091a29] py-20 sm:py-28">
+          <div className="mx-auto grid max-w-[1380px] gap-10 px-5 sm:px-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-16 lg:px-12">
+            <div><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{text.faqEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{text.faqTitle}</h2><p className="mt-5 text-xs leading-8 text-[#8fa8ba]">{en ? "Every engagement begins with a clear understanding of context, constraints and responsibilities." : "هر همکاری با شناخت دقیق زمینه، محدودیت‌ها و مسئولیت‌ها آغاز می‌شود؛ پاسخ نهایی نیز بر اساس شرایط همان پروژه تنظیم خواهد شد."}</p></div>
+            <div className="space-y-3">
+              {content.faqs.map((faq,index)=><details key={faq.question} className="group rounded-2xl border border-white/[.09] bg-[#0e2233] open:border-[#54cfc9]/25 open:bg-[#10283a]">
+                <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-5 text-sm font-bold leading-7 text-[#e7f0f5] marker:hidden">
+                  <span className="text-[9px] font-black text-[#62d5cf]" dir="ltr">0{index+1}</span><span className="min-w-0 flex-1">{faq.question}</span>
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-white/10 text-[#70dcd5] transition group-open:rotate-45 group-open:border-[#58d5ce]/35">+</span>
+                </summary>
+                <div className="px-5 pb-5"><p className="border-t border-white/[.07] pt-4 text-xs leading-8 text-[#9ab0bf]">{faq.answer}</p></div>
+              </details>)}
+            </div>
+          </div>
+        </section>
+
+        {customSections.length > 0 && <div className="radman-solution-custom-sections"><PublicPageSections sections={customSections} /></div>}
+
+        <section className="py-20 sm:py-28">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+              <div><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">CONNECTED CAPABILITIES</p><h2 className="mt-4 text-3xl font-black text-white sm:text-4xl">{text.relatedTitle}</h2><p className="mt-3 text-xs leading-8 text-[#91a9b9]">{text.relatedBody}</p></div>
+              <Link href="/services" className="text-xs font-bold text-[#78ddd6] transition hover:text-white">{en ? "All specialist services ↖" : "مشاهده همه خدمات تخصصی ↖"}</Link>
+            </div>
+            <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+              {content.related.map((item,index)=><Link key={item.href} href={item.href} className="group rounded-2xl border border-white/[.09] bg-[#0d2031] p-5 transition hover:-translate-y-1 hover:border-[#55cfc9]/30 hover:bg-[#10283a]">
+                <span className="text-[9px] font-black tracking-[.18em] text-[#64d6d0]" dir="ltr">SERVICE / 0{index+1}</span>
+                <h3 className="mt-5 text-sm font-extrabold text-white">{item.title}</h3>
+                <p className="mt-2 text-[10px] leading-6 text-[#8fa8b9]">{item.description}</p>
+                <span className="mt-5 inline-flex text-xs text-[#69d8d1] transition-transform group-hover:-translate-x-1">↖</span>
+              </Link>)}
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-[1380px] px-5 pb-20 sm:px-8 sm:pb-28 lg:px-12">
+          <div className="relative overflow-hidden rounded-[30px] border border-[#65d7d2]/25 bg-[radial-gradient(ellipse_at_12%_0%,rgba(64,85,223,.35),transparent_42%),radial-gradient(ellipse_at_92%_100%,rgba(0,169,157,.30),transparent_40%),linear-gradient(115deg,#112b40,#0c2638_58%,#10253b)] p-8 shadow-[0_25px_70px_rgba(0,0,0,.24)] sm:p-12 lg:p-16">
+            <div className="absolute -left-16 -top-24 h-64 w-64 rounded-full border border-white/[.07]" /><div className="absolute -left-4 -top-12 h-40 w-40 rounded-full border border-white/[.06]" />
+            <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+              <div className="max-w-3xl"><p className="text-[9px] font-black tracking-[.25em] text-[#81e1dc]" dir="ltr">LET'S BUILD THE RIGHT SOLUTION</p><h2 className="mt-5 text-2xl font-black leading-[1.55] text-white sm:text-3xl">{content.ctaTitle}</h2><p className="mt-4 text-xs leading-8 text-[#b2c8d5] sm:text-sm">{content.ctaBody}</p></div>
+              <Link href={en ? "/en/#contact" : "/#contact"} className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-8 py-4 text-sm font-extrabold text-white shadow-[0_10px_30px_rgba(0,169,157,.2)] transition hover:-translate-y-1">{text.ctaButton}<span aria-hidden="true">↖</span></Link>
+            </div>
+          </div>
+          <p className="mt-6 text-center text-[10px] text-[#637f93]">{text.footerNote}</p>
+        </section>
+      </div>
+      <PublicFooter site="main" />
+    </main>
+  );
+}
