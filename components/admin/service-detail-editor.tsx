@@ -41,47 +41,50 @@ const list=(v:unknown)=>Array.isArray(v)?v.filter((x):x is string=>typeof x==="s
 const records=(v:unknown)=>Array.isArray(v)?v.filter((x):x is CardItem=>!!x&&typeof x==="object").map(x=>x as CardItem):[];
 
 export default function ServiceDetailEditor({value,onChange,serviceSlug}:Props) {
-  const patch=(key:keyof ServiceDetail,v:unknown)=>onChange({...value,[key]:v} as Partial<ServiceDetail>);
-  const web=(key:string,v:unknown)=>onChange({...value,webDesign:{...(value.webDesign||{intro:"",types:[],stages:[],outputs:[]}),[key]:v} as NonNullable<ServiceDetail["webDesign"]>});
-  const webDesign=value.webDesign||{intro:"",types:[],stages:[],outputs:[]};
+  const [locale,setLocale]=useState<Locale>("fa");
+  const current=value[locale];
+  const patch=(key:keyof ServiceDetail,v:unknown)=>onChange({...value,[locale]:{...current,[key]:v}});
+  const web=(key:string,v:unknown)=>onChange({...value,[locale]:{...current,webDesign:{...(current.webDesign||{intro:"",types:[],stages:[],outputs:[]}),[key]:v}}});
+  const webDesign=current.webDesign||{intro:"",types:[],stages:[],outputs:[]};
   const isNetwork = serviceSlug === "network-infrastructure";
   const hasWebDesignSection = serviceSlug === "software-web-development" || isNetwork;
   const webSectionTitle = isNetwork ? "محتوای تخصصی معماری و طراحی شبکه" : "محتوای اختصاصی طراحی وب";
   const webSectionDescription = isNetwork ? "این محتوا در بخش اتصال‌پذیری دیجیتال، حوزه‌های راهکار، روش طراحی و اقلام قابل تحویل صفحه شبکه نمایش داده می‌شود." : "این محتوا در بخش طراحی وب، انواع راهکارها، روش اجرا و خروجی‌های پروژه در صفحه توسعه نرم‌افزار و وب نمایش داده می‌شود.";
-  return <div dir="rtl" className="space-y-3">
+  return <div dir={locale==="en"?"ltr":"rtl"} className="space-y-3">
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D4AF37]/20 bg-[#0b1827] p-3"><div><p dir="ltr" className="text-[9px] font-bold tracking-[.18em] text-[#E8CD79]">SERVICE DETAIL CONTENT</p><p className="mt-1 text-[11px] text-slate-400">محتوای تخصصی این صفحه را به‌صورت مستقل برای هر زبان مدیریت کنید.</p></div><div className="flex rounded-xl border border-white/10 bg-black/20 p-1"><button type="button" onClick={()=>setLocale("fa")} className={locale==="fa"?"rounded-lg bg-[#D4AF37]/20 px-4 py-2 text-xs font-bold text-[#E8CD79]":"rounded-lg px-4 py-2 text-xs text-slate-400"}>فارسی</button><button type="button" onClick={()=>setLocale("en")} className={locale==="en"?"rounded-lg bg-[#D4AF37]/20 px-4 py-2 text-xs font-bold text-[#E8CD79]":"rounded-lg px-4 py-2 text-xs text-slate-400"}>English</button></div></div>
     <div className="rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-xs leading-7 text-cyan-950">
       این ویرایشگر محتوای اصلی صفحه خدمات را کنترل می‌کند. زبان انتخاب‌شده را از دکمه‌های بالا تغییر دهید؛ محتوای فارسی و انگلیسی مستقل ذخیره می‌شوند.
     </div>
     <Accordion number="01" title="معرفی و بخش آغازین" description="عنوان، پیام اصلی و مزیت‌های کلیدی که در ابتدای صفحه خدمات نمایش داده می‌شوند.">
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField label="عنوان انگلیسی / شناسه بصری" dir="ltr" value={str(value.eyebrow)} onChange={v=>patch("eyebrow",v)}/>
-        <TextField label="عنوان اصلی صفحه" value={str(value.heroTitle)} onChange={v=>patch("heroTitle",v)}/>
-        <div className="sm:col-span-2"><TextField label="توضیح و پیام اصلی" multiline value={str(value.heroLead)} onChange={v=>patch("heroLead",v)}/></div>
+        <TextField label="عنوان انگلیسی / شناسه بصری" dir="ltr" value={str(current.eyebrow)} onChange={v=>patch("eyebrow",v)}/>
+        <TextField label="عنوان اصلی صفحه" value={str(current.heroTitle)} onChange={v=>patch("heroTitle",v)}/>
+        <div className="sm:col-span-2"><TextField label="توضیح و پیام اصلی" multiline value={str(current.heroLead)} onChange={v=>patch("heroLead",v)}/></div>
       </div>
-      <TextList label="سه مزیت کوتاه زیر معرفی (هر مورد یک خط)" value={list(value.proof)} onChange={v=>patch("proof",v)}/>
+      <TextList label="سه مزیت کوتاه زیر معرفی (هر مورد یک خط)" value={list(current.proof)} onChange={v=>patch("proof",v)}/>
     </Accordion>
     <Accordion number="02" title="مسئله، چالش و راهکار رادمان" description="شرح مسئله مخاطب و رویکرد راه‌حل پیشنهادی رادمان.">
 
-      <TextField label="عنوان بخش چالش" value={str(value.challengeTitle)} onChange={v=>patch("challengeTitle",v)}/>
-      <TextField label="شرح چالش مخاطب" multiline value={str(value.challenge)} onChange={v=>patch("challenge",v)}/>
-      <TextField label="عنوان راهکار رادمان" value={str(value.solutionTitle)} onChange={v=>patch("solutionTitle",v)}/>
-      <TextField label="شرح راهکار" multiline value={str(value.solution)} onChange={v=>patch("solution",v)}/>
+      <TextField label="عنوان بخش چالش" value={str(current.challengeTitle)} onChange={v=>patch("challengeTitle",v)}/>
+      <TextField label="شرح چالش مخاطب" multiline value={str(current.challenge)} onChange={v=>patch("challenge",v)}/>
+      <TextField label="عنوان راهکار رادمان" value={str(current.solutionTitle)} onChange={v=>patch("solutionTitle",v)}/>
+      <TextField label="شرح راهکار" multiline value={str(current.solution)} onChange={v=>patch("solution",v)}/>
     </Accordion>
-    <Accordion number="03" title="ملاحظات کلیدی در طراحی و اجرای راهکار"><ObjectList label="ملاحظات کلیدی در طراحی و اجرای راهکار" value={records(value.principles)} fields={[{key:"title",label:"عنوان ملاحظه"},{key:"body",label:"توضیحات",multiline:true}]} onChange={v=>patch("principles",v)}/></Accordion>
-    <Accordion number="04" title="قابلیت‌ها و خدمات تخصصی"><ObjectList label="قابلیت‌ها و خدمات تخصصی" value={records(value.capabilities)} fields={[{key:"title",label:"عنوان قابلیت"},{key:"tag",label:"برچسب انگلیسی",},{key:"body",label:"توضیحات",multiline:true}]} onChange={v=>patch("capabilities",v)}/></Accordion>
-    <Accordion number="05" title="مراحل اجرا و تحویل"><ObjectList label="مراحل اجرا و تحویل" value={records(value.process)} fields={[{key:"title",label:"عنوان مرحله"},{key:"body",label:"شرح مرحله",multiline:true}]} onChange={v=>patch("process",v)}/></Accordion>
-    <Accordion number="06" title="خروجی‌ها و اقلام قابل تحویل"><TextList label="خروجی‌ها و اقلام قابل تحویل (هر مورد یک خط)" value={list(value.deliverables)} onChange={v=>patch("deliverables",v)}/></Accordion>
-    <Accordion number="07" title="مخاطبان و صنایع هدف"><TextList label="مخاطبان و صنایع هدف (هر مورد یک خط)" value={list(value.sectors)} onChange={v=>patch("sectors",v)}/></Accordion>
-    <Accordion number="08" title="پرسش‌های متداول"><ObjectList label="پرسش‌های متداول" value={records(value.faqs)} fields={[{key:"q",label:"پرسش"},{key:"a",label:"پاسخ",multiline:true}]} onChange={v=>patch("faqs",v)}/></Accordion>
+    <Accordion number="03" title="ملاحظات کلیدی در طراحی و اجرای راهکار"><ObjectList label="ملاحظات کلیدی در طراحی و اجرای راهکار" value={records(current.principles)} fields={[{key:"title",label:"عنوان ملاحظه"},{key:"body",label:"توضیحات",multiline:true}]} onChange={v=>patch("principles",v)}/></Accordion>
+    <Accordion number="04" title="قابلیت‌ها و خدمات تخصصی"><ObjectList label="قابلیت‌ها و خدمات تخصصی" value={records(current.capabilities)} fields={[{key:"title",label:"عنوان قابلیت"},{key:"tag",label:"برچسب انگلیسی",},{key:"body",label:"توضیحات",multiline:true}]} onChange={v=>patch("capabilities",v)}/></Accordion>
+    <Accordion number="05" title="مراحل اجرا و تحویل"><ObjectList label="مراحل اجرا و تحویل" value={records(current.process)} fields={[{key:"title",label:"عنوان مرحله"},{key:"body",label:"شرح مرحله",multiline:true}]} onChange={v=>patch("process",v)}/></Accordion>
+    <Accordion number="06" title="خروجی‌ها و اقلام قابل تحویل"><TextList label="خروجی‌ها و اقلام قابل تحویل (هر مورد یک خط)" value={list(current.deliverables)} onChange={v=>patch("deliverables",v)}/></Accordion>
+    <Accordion number="07" title="مخاطبان و صنایع هدف"><TextList label="مخاطبان و صنایع هدف (هر مورد یک خط)" value={list(current.sectors)} onChange={v=>patch("sectors",v)}/></Accordion>
+    <Accordion number="08" title="پرسش‌های متداول"><ObjectList label="پرسش‌های متداول" value={records(current.faqs)} fields={[{key:"q",label:"پرسش"},{key:"a",label:"پاسخ",multiline:true}]} onChange={v=>patch("faqs",v)}/></Accordion>
     <Accordion number="09" title="پنل گرافیکی و نمای سیستمی" description="متن‌ها و گره‌هایی که داخل پنل تصویری کنار بخش معرفی نمایش داده می‌شوند.">
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <TextField label="عنوان پنل" value={str(value.visualTitle)} onChange={v=>patch("visualTitle",v)}/>
-        <TextField label="زیرعنوان پنل" value={str(value.visualSubtitle)} onChange={v=>patch("visualSubtitle",v)}/>
-        <TextField label="شاخص پایانی" dir="ltr" value={str(value.visualMetric)} onChange={v=>patch("visualMetric",v)}/>
+        <TextField label="عنوان پنل" value={str(current.visualTitle)} onChange={v=>patch("visualTitle",v)}/>
+        <TextField label="زیرعنوان پنل" value={str(current.visualSubtitle)} onChange={v=>patch("visualSubtitle",v)}/>
+        <TextField label="شاخص پایانی" dir="ltr" value={str(current.visualMetric)} onChange={v=>patch("visualMetric",v)}/>
       </div>
-      <TextList label="لایه‌ها یا گره‌های نمای سیستمی (هر مورد یک خط)" value={list(value.visualNodes)} onChange={v=>patch("visualNodes",v)}/>
+      <TextList label="لایه‌ها یا گره‌های نمای سیستمی (هر مورد یک خط)" value={list(current.visualNodes)} onChange={v=>patch("visualNodes",v)}/>
     </Accordion>
     {hasWebDesignSection && <Accordion number="10" title={webSectionTitle} description={webSectionDescription}>
 
