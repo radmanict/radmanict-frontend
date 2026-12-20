@@ -3,7 +3,7 @@
 import ItemChipEditor from "@/components/admin/item-chip-editor";
 import type { ServiceDetail } from "@/lib/service-page-content";
 
-type Props = { value: Partial<ServiceDetail>; onChange: (value: Partial<ServiceDetail>) => void };
+type Props = { value: Partial<ServiceDetail>; onChange: (value: Partial<ServiceDetail>) => void; serviceSlug: string };
 type CardItem = Record<string, string>;
 
 function TextField({label,value,onChange,multiline=false,dir="rtl"}:{label:string;value:string;onChange:(value:string)=>void;multiline?:boolean;dir?:"rtl"|"ltr"}) {
@@ -29,10 +29,14 @@ const str=(v:unknown)=>typeof v==="string"?v:"";
 const list=(v:unknown)=>Array.isArray(v)?v.filter((x):x is string=>typeof x==="string"):[];
 const records=(v:unknown)=>Array.isArray(v)?v.filter((x):x is CardItem=>!!x&&typeof x==="object").map(x=>x as CardItem):[];
 
-export default function ServiceDetailEditor({value,onChange}:Props) {
+export default function ServiceDetailEditor({value,onChange,serviceSlug}:Props) {
   const patch=(key:keyof ServiceDetail,v:unknown)=>onChange({...value,[key]:v} as Partial<ServiceDetail>);
   const web=(key:string,v:unknown)=>onChange({...value,webDesign:{...(value.webDesign||{intro:"",types:[],stages:[],outputs:[]}),[key]:v} as NonNullable<ServiceDetail["webDesign"]>});
   const webDesign=value.webDesign||{intro:"",types:[],stages:[],outputs:[]};
+  const isNetwork = serviceSlug === "network-infrastructure";
+  const hasWebDesignSection = serviceSlug === "software-web-development" || isNetwork;
+  const webSectionTitle = isNetwork ? "محتوای تخصصی معماری و طراحی شبکه" : "محتوای اختصاصی طراحی وب";
+  const webSectionDescription = isNetwork ? "این محتوا در بخش اتصال‌پذیری دیجیتال، حوزه‌های راهکار، روش طراحی و اقلام قابل تحویل صفحه شبکه نمایش داده می‌شود." : "این محتوا در بخش طراحی وب، انواع راهکارها، روش اجرا و خروجی‌های پروژه در صفحه توسعه نرم‌افزار و وب نمایش داده می‌شود.";
   return <div dir="rtl" className="space-y-6">
     <div className="rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-xs leading-7 text-cyan-950">
       این ویرایشگر محتوای اصلی صفحه خدمات را کنترل می‌کند. عنوان و توضیح معرفی، چالش و راهکار، کارت‌های تخصصی، مراحل اجرا، خروجی‌ها، مخاطبان، پرسش‌های متداول و پنل گرافیکی را از همین‌جا تغییر دهید. ترتیب آیتم‌ها در فهرست‌ها، ترتیب نمایش در سایت است.
@@ -68,12 +72,12 @@ export default function ServiceDetailEditor({value,onChange}:Props) {
       </div>
       <TextList label="لایه‌ها یا گره‌های نمای سیستمی (هر مورد یک خط)" value={list(value.visualNodes)} onChange={v=>patch("visualNodes",v)}/>
     </section>
-    <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
-      <div><h3 className="text-sm font-black text-slate-900">۹. محتوای اختصاصی طراحی وب</h3><p className="mt-1 text-[10px] text-slate-500">این بخش در صفحه توسعه نرم‌افزار و وب نمایش داده می‌شود.</p></div>
-      <TextField label="مقدمه روش طراحی وب" multiline value={str(webDesign.intro)} onChange={v=>web("intro",v)}/>
-      <ObjectList label="انواع خدمات طراحی وب" value={records(webDesign.types)} fields={[{key:"title",label:"عنوان"},{key:"body",label:"توضیحات",multiline:true}]} onChange={v=>web("types",v)}/>
-      <ObjectList label="مراحل طراحی وب" value={records(webDesign.stages)} fields={[{key:"title",label:"عنوان مرحله"},{key:"body",label:"شرح مرحله",multiline:true}]} onChange={v=>web("stages",v)}/>
-      <TextList label="خروجی‌های طراحی وب (هر مورد یک خط)" value={list(webDesign.outputs)} onChange={v=>web("outputs",v)}/>
-    </section>
+    {hasWebDesignSection && <section className="space-y-4 rounded-2xl border border-cyan-200 bg-gradient-to-br from-white to-cyan-50/50 p-5">
+      <div><h3 className="text-sm font-black text-slate-900">۹. {webSectionTitle}</h3><p className="mt-1 text-[10px] leading-6 text-slate-500">{webSectionDescription}</p></div>
+      <TextField label={isNetwork ? "معرفی معماری و زیرساخت شبکه" : "مقدمه طراحی وب و حضور دیجیتال"} multiline value={str(webDesign.intro)} onChange={v=>web("intro",v)}/>
+      <ObjectList label={isNetwork ? "حوزه‌های راهکار شبکه و زیرساخت" : "انواع خدمات طراحی وب"} value={records(webDesign.types)} fields={[{key:"title",label:"عنوان"},{key:"body",label:"توضیحات",multiline:true}]} onChange={v=>web("types",v)}/>
+      <ObjectList label={isNetwork ? "مراحل طراحی و پیاده‌سازی شبکه" : "مراحل طراحی و توسعه وب"} value={records(webDesign.stages)} fields={[{key:"title",label:"عنوان مرحله"},{key:"body",label:"شرح مرحله",multiline:true}]} onChange={v=>web("stages",v)}/>
+      <TextList label={isNetwork ? "مستندات و اقلام قابل تحویل زیرساخت" : "خروجی‌های پروژه طراحی وب"} value={list(webDesign.outputs)} onChange={v=>web("outputs",v)}/>
+    </section>}
   </div>;
 }
