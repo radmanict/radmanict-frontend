@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getPublicLocale } from "@/lib/server-locale";
-import { getEnterpriseSolutionContent, getEnterpriseSolutionMeta } from "@/lib/enterprise-solution-content";
+import { getEnterpriseSolutionContent } from "@/lib/enterprise-solution-content";
 import EnterpriseSolutionDetail from "@/components/enterprise-solution-detail";
 
 export const instant = false;
