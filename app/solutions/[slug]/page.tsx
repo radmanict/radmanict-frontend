@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getPublicLocale } from "@/lib/server-locale";
-import { getEnterpriseSolutionContent, getEnterpriseSolutionMeta, type EnterpriseSolutionContent } from "@/lib/enterprise-solution-content";
+import { getEnterpriseSolutionContent, type EnterpriseSolutionContent } from "@/lib/enterprise-solution-content";
 import EnterpriseSolutionDetail from "@/components/enterprise-solution-detail";
 
 export const instant = false;
@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const locale = await getPublicLocale();
-  const fallback = getEnterpriseSolutionMeta(slug, locale);
+  const fallback = getEnterpriseSolutionContent(slug, locale);
   if (!fallback) return { title: "صفحه پیدا نشد | توسعه فناوری رادمان", robots: { index: false, follow: false } };
 
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
