@@ -53,10 +53,10 @@ export const servicePageDefaults: Record<string, ServiceDetail> = {
       { q: "برای اجرای شبکه در ساختمان فعال، آیا لازم است فعالیت مجموعه متوقف شود؟", a: "خیر؛ در صورت امکان، اجرا به‌صورت مرحله‌ای و با پنجره‌های تغییر از پیش هماهنگ‌شده برنامه‌ریزی می‌شود. مسیرهای جایگزین و اولویت سرویس‌های حیاتی پیش از هر جابه‌جایی بررسی می‌شوند تا اختلال به حداقل برسد." },
       { q: "چگونه می‌توان کیفیت و ظرفیت شبکه را پس از تحویل ارزیابی کرد؟", a: "با آزمون ارتباط، بررسی پوشش و کارایی، کنترل خطاها و ثبت شاخص‌های پایه مانند دسترس‌پذیری و مصرف لینک‌ها. این مقادیر مبنای مقایسه در پایش دوره‌ای و تصمیم‌گیری برای ارتقا خواهند بود." }
     ],
-    visualTitle: "نقشه یک زیرساخت یکپارچه",
-    visualSubtitle: "از لایه دسترسی تا هسته شبکه",
-    visualNodes: ["CORE / DISTRIBUTION", "ACCESS SWITCHING", "SECURE WI-FI", "USERS & SERVICES"],
-    visualMetric: "END-TO-END",
+    visualTitle: "معماری ارتباطی سازمان",
+    visualSubtitle: "از اتصال کاربران تا سرویس‌های حیاتی و پایش متمرکز",
+    visualNodes: ["CORE & ROUTING", "LAN / VLAN SEGMENTATION", "SECURE WI-FI & WAN", "MONITORING / RESILIENCE"],
+    visualMetric: "CONNECTED. SECURE. SCALABLE."
     webDesign: {
       intro: "شبکه و زیرساخت دیجیتال، بستر ارتباط امن و پیوسته میان کاربران، سامانه‌ها، شعب و تجهیزات سازمان است. طراحی این بستر باید فراتر از اتصال اولیه باشد و ظرفیت امروز، مسیر توسعه، سطح حساسیت سرویس‌ها، امنیت اطلاعات، تداوم خدمت و سهولت مدیریت را هم‌زمان پوشش دهد. در رادمان، معماری شبکه بر پایه شناخت فرآیندهای سازمان، تحلیل جریان ترافیک و طراحی لایه‌ای شکل می‌گیرد تا زیرساخت نهایی قابل اتکا، قابل پایش و آماده رشد باشد.",
       types: [
@@ -123,10 +123,10 @@ export const servicePageDefaults: Record<string, ServiceDetail> = {
       { q: "ظرفیت هارد یا سرور ضبط چگونه تعیین می‌شود؟", a: "تعداد و نوع دوربین، وضوح تصویر، نرخ فریم، فشرده‌سازی، ساعات ضبط، ضبط مبتنی بر رخداد و مدت نگهداری در محاسبه لحاظ می‌شوند. ظرفیت نهایی باید با سناریوی بازیابی و حاشیه رشد مورد توافق باشد." },
       { q: "آیا می‌توان سامانه نظارت تصویری موجود را توسعه داد؟", a: "بله؛ ابتدا سازگاری تجهیزات، ظرفیت شبکه و ذخیره‌سازی، وضعیت نرم‌افزار مدیریت تصویر و کیفیت پوشش فعلی ارزیابی می‌شود. سپس توسعه مرحله‌ای یا جایگزینی بخش‌های ناکارآمد پیشنهاد خواهد شد." }
     ],
-    visualTitle: "دید یکپارچه از محیط",
-    visualSubtitle: "پوشش، کنترل و ثبت رخداد",
-    visualNodes: ["CAMERA LAYER", "ACCESS EVENTS", "VIDEO MANAGEMENT", "CONTROL CENTER"],
-    visualMetric: "360° VISIBILITY"
+    visualTitle: "اکوسیستم نظارت و امنیت",
+    visualSubtitle: "از دریافت تصویر و رویداد تا تحلیل، بازبینی و واکنش",
+    visualNodes: ["VIDEO CAPTURE", "ACCESS CONTROL", "RECORDING & ANALYTICS", "ALERT / RESPONSE CENTER"],
+    visualMetric: "AWARENESS → RESPONSE"
   },
   "software-web-development": {
     eyebrow: "DIGITAL PRODUCTS & ENGINEERING",
@@ -164,10 +164,10 @@ export const servicePageDefaults: Record<string, ServiceDetail> = {
       { q: "آیا پس از تحویل نرم‌افزار، امکان توسعه قابلیت‌های جدید وجود دارد؟", a: "بله؛ معماری ماژولار، مستندات فنی و مرزبندی روشن اجزا با هدف توسعه‌پذیری طراحی می‌شوند. درخواست‌های جدید پس از تحلیل اثر بر داده، امنیت، عملکرد و فرایندهای موجود برآورد و اولویت‌بندی خواهند شد." },
       { q: "مالکیت کد منبع و داده‌های سامانه چگونه تعیین می‌شود؟", a: "حدود مالکیت کد، داده، مستندات، دسترسی‌های زیرساختی و مجوزهای اجزای ثالث در قرارداد و محدوده تحویل مشخص می‌شود. دسترسی و انتقال اقلام توافق‌شده نیز در فرایند تحویل مستندسازی خواهد شد." }
     ],
-    visualTitle: "چرخه ساخت محصول دیجیتال",
-    visualSubtitle: "از مسئله تا تجربه قابل استفاده",
-    visualNodes: ["DISCOVERY", "UX / UI", "ENGINEERING", "DEPLOYMENT"],
-    visualMetric: "DIGITAL PRODUCT STUDIO",
+    visualTitle: "چرخه مهندسی محصول دیجیتال",
+    visualSubtitle: "از شناخت نیاز تا محصول امن، آزموده و قابل توسعه",
+    visualNodes: ["DISCOVERY & REQUIREMENTS", "UX / UI DESIGN", "SOFTWARE ENGINEERING", "QA / RELEASE / ITERATION"],
+    visualMetric: "IDEA → RELIABLE PRODUCT"
     webDesign: {
       intro: "حضور دیجیتال حرفه‌ای، فقط داشتن یک وب‌سایت زیبا نیست؛ وب‌سایت باید هویت و اعتبار برند را بازتاب دهد، خدمات و مزیت‌های سازمان را روشن معرفی کند، به پرسش‌های مخاطب پاسخ دهد و او را به اقدام بعدی برساند. رادمان طراحی وب را با شناخت اهداف کسب‌وکار، ذی‌نفعان، مخاطبان و فرایندهای واقعی آغاز می‌کند و سپس راهبرد محتوا، معماری اطلاعات، تجربه کاربری، هویت بصری و زیرساخت فنی را در یک مسیر منسجم به هم پیوند می‌دهد. نتیجه، بستری قابل اعتماد، سریع، امن، قابل مدیریت و توسعه‌پذیر است که می‌تواند همراه با رشد سازمان تکامل پیدا کند.",
       types: [
@@ -236,10 +236,10 @@ export const servicePageDefaults: Record<string, ServiceDetail> = {
       { q: "اگر داده‌های سازمان ناقص یا پراکنده باشند، پروژه از کجا شروع می‌شود؟", a: "نخست منابع داده، کیفیت، دسترس‌پذیری، مالکیت و معنای فیلدها بررسی می‌شوند. در صورت نیاز، پروژه با پاک‌سازی، یکپارچه‌سازی و تعریف شاخص‌های پایه آغاز می‌شود و دامنه مدل‌سازی بر اساس بلوغ واقعی داده تعیین خواهد شد." },
       { q: "چگونه می‌توان عملکرد مدل هوش مصنوعی را بعد از استقرار کنترل کرد؟", a: "شاخص‌های ارزیابی متناسب با مسئله، خطاهای قابل قبول، تغییر توزیع داده و بازخورد کاربران تعریف می‌شوند. پایش دوره‌ای و ثبت نسخه داده و مدل کمک می‌کند افت کیفیت شناسایی و اصلاحات قابل ردیابی انجام شود." }
     ],
-    visualTitle: "مسیر تبدیل داده به بینش",
-    visualSubtitle: "داده معتبر، تحلیل، تصمیم",
-    visualNodes: ["DATA SOURCES", "DATA QUALITY", "ANALYTICS / AI", "ACTIONABLE INSIGHT"],
-    visualMetric: "INSIGHT → ACTION"
+    visualTitle: "زنجیره ارزش داده و هوش مصنوعی",
+    visualSubtitle: "از داده قابل اعتماد تا تحلیل، پیش‌بینی و تصمیم قابل اقدام",
+    visualNodes: ["DATA SOURCES & PIPELINES", "QUALITY / GOVERNANCE", "BI / ML / APPLIED AI", "DECISION & MONITORING"],
+    visualMetric: "DATA → INSIGHT → VALUE"
   },
   "servers-datacenter": {
     eyebrow: "COMPUTE, STORAGE & RESILIENCE",
@@ -273,10 +273,10 @@ export const servicePageDefaults: Record<string, ServiceDetail> = {
       { q: "برای تعیین سطح پشتیبان‌گیری و بازیابی چه معیارهایی بررسی می‌شوند؟", a: "اهمیت هر سرویس، میزان داده قابل از دست‌رفتن، زمان قابل قبول برای بازگشت سرویس، وابستگی‌ها و هزینه توقف بررسی می‌شوند. بر همین اساس سیاست نسخه‌برداری، نگهداری و آزمون بازیابی تعریف می‌شود." },
       { q: "آیا مجازی‌سازی و تجمیع سرورها همیشه انتخاب مناسبی است؟", a: "خیر؛ الگوی بار، مجوز نرم‌افزارها، نیازهای کارایی، وابستگی سخت‌افزاری، تاب‌آوری و هزینه چرخه عمر باید سنجیده شوند. معماری پیشنهادی بر اساس سناریوی واقعی سازمان انتخاب می‌شود، نه صرفاً تعداد کمتر سرورها." }
     ],
-    visualTitle: "لایه‌های زیرساخت حیاتی",
-    visualSubtitle: "پردازش، ذخیره‌سازی و بازیابی",
-    visualNodes: ["COMPUTE CLUSTER", "VIRTUALIZATION", "BACKUP REPOSITORY", "MONITORING"],
-    visualMetric: "SERVICE RESILIENCE"
+    visualTitle: "معماری زیرساخت و مرکز داده",
+    visualSubtitle: "منابع پردازشی، ذخیره‌سازی، حفاظت داده و تداوم سرویس",
+    visualNodes: ["COMPUTE & VIRTUALIZATION", "STORAGE / NETWORK", "BACKUP & RECOVERY", "POWER / SECURITY / MONITORING"],
+    visualMetric: "AVAILABILITY & RECOVERY"
   },
   "enterprise-it-consulting": {
     eyebrow: "IT STRATEGY & ENTERPRISE ARCHITECTURE",
@@ -310,10 +310,10 @@ export const servicePageDefaults: Record<string, ServiceDetail> = {
       { q: "خروجی مشاوره چگونه به برنامه اجرایی قابل پیگیری تبدیل می‌شود؟", a: "پیشنهادها به پروژه‌ها و اقدام‌های مشخص با مسئول، اولویت، وابستگی، زمان‌بندی، برآورد منابع و شاخص نتیجه تبدیل می‌شوند. این ساختار امکان گزارش پیشرفت و بازنگری تصمیم‌ها را فراهم می‌کند." },
       { q: "آیا مشاوره فقط به انتخاب و خرید تجهیزات محدود می‌شود؟", a: "خیر؛ دامنه می‌تواند شامل تحلیل فرایندها، معماری سامانه‌ها، حاکمیت فناوری، مدیریت خدمات، امنیت، داده، بودجه‌بندی و ارزیابی تأمین‌کنندگان باشد. تمرکز بر حل مسئله و هم‌راستایی فناوری با اهداف سازمان است." }
     ],
-    visualTitle: "نقشه راه تحول فناوری",
-    visualSubtitle: "هم‌راستاسازی هدف، سرمایه‌گذاری و اجرا",
-    visualNodes: ["BUSINESS GOALS", "CURRENT STATE", "TARGET ARCHITECTURE", "DELIVERY ROADMAP"],
-    visualMetric: "STRATEGY → DELIVERY"
+    visualTitle: "چارچوب راهبری فناوری سازمان",
+    visualSubtitle: "پیوند اهداف کسب‌وکار، معماری، سرمایه‌گذاری و سنجش نتیجه",
+    visualNodes: ["BUSINESS & SERVICE GOALS", "ASSESSMENT / GAP ANALYSIS", "TARGET MODEL & PRIORITIES", "ROADMAP / GOVERNANCE / KPI"],
+    visualMetric: "ALIGNMENT → OUTCOMES"
   },
   "it-support-maintenance": {
     eyebrow: "MANAGED IT SERVICES & OPERATIONS",
@@ -347,10 +347,10 @@ export const servicePageDefaults: Record<string, ServiceDetail> = {
       { q: "سطح خدمت و زمان پاسخ‌گویی چگونه مشخص می‌شود؟", a: "نوع خدمت، ساعات پوشش، سطح اهمیت سامانه، شدت رخداد، محل ارائه خدمت و ظرفیت پشتیبانی بررسی می‌شوند. سپس سطوح اولویت و زمان‌های هدف پاسخ و پیگیری در توافق سطح خدمت تعریف می‌شوند." },
       { q: "چطور از تکرار خرابی‌های مشابه جلوگیری می‌شود؟", a: "سوابق رخدادها تحلیل و موارد پرتکرار به مسئله‌های ریشه‌ای تبدیل می‌شوند. اقدام اصلاحی، تغییرات پیشگیرانه، به‌روزرسانی مستندات و پایش نتیجه ثبت می‌شوند تا اثربخشی آن‌ها قابل سنجش باشد." }
     ],
-    visualTitle: "چرخه مدیریت خدمات فناوری",
-    visualSubtitle: "ثبت، رسیدگی، پایش و بهبود",
-    visualNodes: ["SERVICE REQUEST", "TRIAGE & PRIORITY", "RESOLUTION", "CONTINUOUS IMPROVEMENT"],
-    visualMetric: "IT OPERATIONS"
+    visualTitle: "مدل عملیاتی پشتیبانی و نگهداری",
+    visualSubtitle: "مدیریت درخواست، پاسخ‌گویی، پیشگیری و بهبود مستمر",
+    visualNodes: ["SERVICE DESK & INTAKE", "TRIAGE / SLA / ESCALATION", "RESOLUTION / PREVENTION", "REPORTING / IMPROVEMENT"],
+    visualMetric: "CONTROLLED IT OPERATIONS"
   }
 };
 
