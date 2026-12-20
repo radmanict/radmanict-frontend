@@ -1,6 +1,7 @@
+"use client";
+
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { getPublicLocale } from "@/lib/server-locale";
+import { useEffect, useState, type ReactNode } from "react";
 
 type FooterLink = { label: string; label_en?: string; href: string };
 type SocialLink = FooterLink & { icon?: string };
@@ -50,10 +51,15 @@ function FooterLinkItem({item}: {item:FooterLink}) {
   return item.href.startsWith("http") || item.href.startsWith("mailto:") || item.href.startsWith("tel:") ? <a href={item.href}>{item.label}</a> : <Link href={item.href}>{item.label}</Link>;
 }
 
-export default async function PublicFooter({site}:{site:"main"|"blog"|"academy"}) {
-  const locale = await getPublicLocale();
-  const english = locale === "en";
-  const rawData = await loadFooter(site);
+export default function PublicFooter({site}:{site:"main"|"blog"|"academy"}) {
+  const [english, setEnglish] = useState(false);
+  const [rawData, setRawData] = useState<FooterData>(fallback[site]);
+  useEffect(() => {
+    setEnglish(document.documentElement.lang === "en");
+    let active = true;
+    loadFooter(site).then((value) => { if (active) setRawData(value); });
+    return () => { active = false; };
+  }, [site]);
   const academyEnglish = { brand_title: "Radman Academy", description: "Practical skills, project-based education and guidance for your professional growth.", columns: [{title:"Learning",links:[{label:"All courses",href:"/academy/courses"},{label:"Learning paths",href:"/academy/categories"},{label:"Instructors",href:"/academy/instructors"}]},{title:"Connect",links:[{label:"Teach with Radman",href:"/academy/teach"},{label:"Radman Journal",href:"/blog"},{label:"Main website",href:"/"}]}], copyright:"© All rights reserved by Radman Academy." };
   const data: FooterData = english && site === "academy" ? { ...rawData, brand_title: (rawData as any).brand_title_en || academyEnglish.brand_title, description: (rawData as any).description_en || academyEnglish.description, columns: academyEnglish.columns.map((fallbackColumn,index)=>({ title:(rawData.columns[index] as any)?.title_en || fallbackColumn.title, links:fallbackColumn.links.map((fallbackLink,linkIndex)=>({ ...fallbackLink, label:(rawData.columns[index]?.links[linkIndex] as any)?.label_en || fallbackLink.label })) })), copyright:(rawData as any).copyright_en || academyEnglish.copyright, contact:{...rawData.contact,address:(rawData.contact as any).address_en || ""}, legal_links:rawData.legal_links.map((item:any)=>({...item,label:item.label_en||"Legal information"})) } : rawData;
   if (!data.enabled) return null;
