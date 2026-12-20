@@ -1,0 +1,19 @@
+/* Site-wide paragraph rhythm: justify multi-line copy while preserving intentional alignment utilities. */
+p:not(.text-center):not(.text-right):not(.text-left):not(.text-start):not(.text-end) {
+  text-align: justify;
+  text-justify: inter-word;
+}
+p.text-center { text-align: center; }
+p.text-right { text-align: right; }
+p.text-left { text-align: left; }
+p.text-start { text-align: start; }
+p.text-end { text-align: end; }
+
+.radman-service-intro {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.035), 0 18px 42px rgba(0,0,0,.10);
+}
+html[data-theme="light"] .radman-service-intro {
+  border-color: rgba(25,112,135,.16);
+  background: linear-gradient(110deg,rgba(0,169,157,.075),rgba(255,255,255,.82) 48%,rgba(64,85,223,.045));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 36px rgba(31,65,91,.07);
+}
