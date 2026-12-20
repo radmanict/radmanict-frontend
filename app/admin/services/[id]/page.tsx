@@ -34,9 +34,22 @@ function mergeEditorContent<T>(defaults: T, overrides: unknown): T {
 export default function ServiceEditorPage(){
  const {id}=useParams<{id:string}>(),router=useRouter(),isNew=id==="new";
  const [draft,setDraft]=useState(blank),[sections,setSections]=useState<PageSection[]>([]),[detailContent,setDetailContent]=useState<Partial<ServiceDetail>>({}),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("basic");
- useEffect(()=>{if(isNew)return;getAdminServices().then(r=>{const x=r.data.find(v=>v.id===id);if(!x)throw new Error("حوزه موردنظر پیدا نشد.");setDraft({slug:x.slug,title:x.title,english_title:x.english_title||"",description:x.description,lead:x.lead||"",content:x.content||"",features:x.features||[],outcomes:x.outcomes||[],seo_title:x.seo_title||"",seo_description:x.seo_description||"",icon:x.icon||"✧",enabled:x.enabled});setSections(x.page_sections||[]);setDetailContent(mergeEditorContent(servicePageDefaults[x.slug] || {}, x.detail_content || {}) as Partial<ServiceDetail>);}).catch(e=>setError(e instanceof Error?e.message:"خطا در دریافت صفحه")).finally(()=>setLoading(false));},[id,isNew]);
+ useEffect(()=>{if(isNew)return;getAdminServices().then(r=>{const x=r.data.find(v=>v.id===id);if(!x)throw new Error("حوزه موردنظر پیدا نشد.");setDraft({slug:x.slug,title:x.title,english_title:x.english_title||"",description:x.description,lead:x.lead||"",content:x.content||"",features:x.features||[],outcomes:x.outcomes||[],seo_title:x.seo_title||"",seo_description:x.seo_description||"",icon:x.icon||"✧",enabled:x.enabled});setSections(x.page_sections||[]);const base = servicePageDefaults[x.slug] || {};
+const saved = x.detail_content || {};
+const savedRecord = saved as Record<string, unknown>;
+const faSaved = savedRecord.fa && typeof savedRecord.fa === "object" ? savedRecord.fa : saved;
+const enSaved = savedRecord.en && typeof savedRecord.en === "object" ? savedRecord.en : {};
+const makeEnglish = (source: unknown): unknown => {
+ if (Array.isArray(source)) return source.map(item => makeEnglish(item));
+ if (source && typeof source === "object") return Object.fromEntries(Object.entries(source as Record<string, unknown>).map(([key,item]) => [key,makeEnglish(item)]));
+ return typeof source === "string" ? "" : source;
+};
+setDetailContent({
+ fa: mergeEditorContent(base, faSaved) as Partial<ServiceDetail>,
+ en: mergeEditorContent(makeEnglish(base), enSaved) as Partial<ServiceDetail>,
+});}).catch(e=>setError(e instanceof Error?e.message:"خطا در دریافت صفحه")).finally(()=>setLoading(false));},[id,isNew]);
  const patch=(key:keyof typeof blank,value:unknown)=>setDraft(v=>({...v,[key]:value}));
- async function submit(e:React.FormEvent){e.preventDefault();setSaving(true);setError("");try{await saveAdminService({...draft,page_sections:sections,detail_content:detailContent as Record<string,unknown>},isNew?undefined:id);router.push("/admin/services");}catch(e){setError(e instanceof Error?e.message:"ذخیره انجام نشد.");}finally{setSaving(false);}}
+ async function submit(e:React.FormEvent){e.preventDefault();setSaving(true);setError("");try{await saveAdminService({...draft,page_sections:sections,detail_content:detailContent as unknown as Record<string,unknown>},isNew?undefined:id);router.push("/admin/services");}catch(e){setError(e instanceof Error?e.message:"ذخیره انجام نشد.");}finally{setSaving(false);}}
  if(loading)return <div className="p-16 text-center text-sm text-slate-400">در حال بارگذاری محتوای صفحه…</div>;
  return <div dir="rtl" className="mx-auto max-w-6xl space-y-6">
  <header className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[.08] bg-gradient-to-br from-[#142438] to-[#0E1A29] p-6 shadow-[0_18px_55px_rgba(0,0,0,.18)]"><div><div className="flex flex-wrap items-center gap-4"><Link href="/admin/services" className="inline-flex items-center gap-2 text-xs font-semibold text-[#E8CD79] transition hover:text-white"><AdminIcon name="arrow-right" /> بازگشت به فهرست حوزه‌های تخصصی</Link><Link href={"/services/"+draft.slug} target="_blank" className="inline-flex items-center gap-2 text-xs font-semibold text-cyan-200 transition hover:text-white">مشاهده صفحه عمومی ↗</Link></div><h1 className="mt-3 text-2xl font-black tracking-tight text-white">{isNew?"ایجاد حوزه تخصصی جدید":"ویرایش صفحه حوزه تخصصی"}</h1><p className="mt-1 text-xs text-slate-500">اطلاعات را در مراحل زیر تکمیل و در پایان ذخیره کنید.</p></div><span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF37]/20 bg-[#D4AF37]/[.07] px-3 py-2 text-xs font-semibold text-[#E8CD79]"><AdminIcon name="sparkles" className="h-3.5 w-3.5" /> ویرایشگر محتوا</span></header>
