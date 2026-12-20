@@ -62,7 +62,17 @@ export default function SolutionEditorPage() {
       .finally(() => setLoading(false));
   }, [id, isNew]);
 
-  const patch = (key: keyof typeof blank, value: unknown) => setDraft(current => ({ ...current, [key]: value }));
+  const patch = (key: keyof typeof blank, value: unknown) => {
+    setDraft(current => ({ ...current, [key]: value }));
+    if (typeof value === "string") {
+      if (key === "title") setDetailContent(current => ({ ...current, fa: { ...current.fa, title: value } }));
+      if (key === "lead") setDetailContent(current => ({ ...current, fa: { ...current.fa, lead: value } }));
+      if (key === "description") setDetailContent(current => ({ ...current, fa: { ...current.fa, intro: value } }));
+      if (key === "title_en") setDetailContent(current => ({ ...current, en: { ...current.en, title: value } }));
+      if (key === "lead_en") setDetailContent(current => ({ ...current, en: { ...current.en, lead: value } }));
+      if (key === "description_en") setDetailContent(current => ({ ...current, en: { ...current.en, intro: value } }));
+    }
+  };
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -124,7 +134,14 @@ export default function SolutionEditorPage() {
 
       {tab === "content" && <section className="space-y-6 rounded-2xl border border-white/[.08] bg-[#101D2D] p-5 shadow-xl shadow-black/10 sm:p-6">
         <div><h2 className="font-bold text-white">محتوای کامل صفحه راهکار</h2><p className="mt-1 text-xs leading-6 text-slate-400">تمام اجزای صفحه اصلی در دو زبان قابل ویرایش‌اند؛ ترتیب و تعداد کارت‌ها و موارد هر بخش نیز قابل تغییر است.</p></div>
-        <SolutionDetailContentEditor value={detailContent} onChange={setDetailContent} />
+        <SolutionDetailContentEditor value={detailContent} onChange={next => {
+          setDetailContent(next);
+          setDraft(current => ({
+            ...current,
+            title: next.fa.title, lead: next.fa.lead, description: next.fa.intro,
+            title_en: next.en.title, lead_en: next.en.lead, description_en: next.en.intro,
+          }));
+        }} />
         <div className="border-t border-white/[.08] pt-5">
           <h3 className="mb-1 text-sm font-bold text-white">خدمات و دستاوردهای خلاصه</h3>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
