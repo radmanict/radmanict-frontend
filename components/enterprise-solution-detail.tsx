@@ -107,7 +107,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
 
             <div className="relative mx-auto w-full max-w-[510px] lg:justify-self-start">
               <div aria-hidden="true" className="pointer-events-none absolute -inset-8 rounded-[42px] bg-[radial-gradient(ellipse_at_50%_45%,rgba(0,169,157,.16),transparent_68%)] blur-2xl" />
-              <div className="relative overflow-hidden rounded-[30px] border border-[#75d9d5]/25 bg-[linear-gradient(145deg,rgba(16,48,66,.96),rgba(8,25,42,.98)_68%,rgba(17,34,59,.98))] p-5 shadow-[0_28px_75px_rgba(0,0,0,.28)] sm:rounded-[34px] sm:p-7">
+              <div className="radman-solution-hero-visual relative overflow-hidden rounded-[30px] border border-[#75d9d5]/25 bg-[linear-gradient(145deg,rgba(16,48,66,.96),rgba(8,25,42,.98)_68%,rgba(17,34,59,.98))] p-5 shadow-[0_28px_75px_rgba(0,0,0,.28)] sm:rounded-[34px] sm:p-7">
                 <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.16]" style={{backgroundImage:"linear-gradient(rgba(133,194,214,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(133,194,214,.14) 1px,transparent 1px)",backgroundSize:"32px 32px"}} />
                 <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#64d5d4]/20 shadow-[0_0_0_24px_rgba(100,213,212,.025),0_0_0_48px_rgba(100,213,212,.018)]" />
                 <div className="relative">
@@ -121,7 +121,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
                   </div>
                   <div className="relative mt-5 grid grid-cols-2 gap-3">
                     {content.architecture.map((item,index)=>(
-                      <article key={item.title} className="group relative min-h-[150px] overflow-hidden rounded-[20px] border border-white/[.10] bg-[linear-gradient(145deg,rgba(22,57,74,.86),rgba(10,31,49,.94))] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#65d9d2]/40 hover:shadow-[0_16px_30px_rgba(0,0,0,.2)] sm:min-h-[164px] sm:p-5">
+                      <article key={item.title} className="radman-solution-hero-layer group relative min-h-[150px] overflow-hidden rounded-[20px] border border-white/[.10] bg-[linear-gradient(145deg,rgba(22,57,74,.86),rgba(10,31,49,.94))] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#65d9d2]/40 hover:shadow-[0_16px_30px_rgba(0,0,0,.2)] sm:min-h-[164px] sm:p-5">
                         <span className="grid h-9 w-9 place-items-center rounded-xl border border-[#65d9d2]/25 bg-[#00a99d]/10 text-base text-[#85e4dc]">{["◎","◇","⌘","↗"][index%4]}</span>
                         <h3 className="mt-4 text-[12px] font-extrabold leading-6 text-[#eff9fa] sm:text-[13px]">{item.title}</h3>
                         <p className="mt-1.5 text-[10px] leading-[1.85] text-[#a5bdca] sm:text-[11px]">{item.body}</p>
