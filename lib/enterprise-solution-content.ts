@@ -8,6 +8,13 @@ export type EnterpriseSolutionContent = {
   deliverables: string[]; measures: SolutionCard[]; faqs: SolutionFaq[];
   related: { title: string; href: string; description: string }[];
   ctaTitle: string; ctaBody: string;
+  challengeEyebrow?: string; architectureEyebrow?: string; capabilitiesEyebrow?: string;
+  scenariosEyebrow?: string; processEyebrow?: string; deliverablesEyebrow?: string;
+  measuresEyebrow?: string; faqEyebrow?: string;
+  architectureTitle?: string; capabilitiesTitle?: string; capabilitiesIntro?: string;
+  scenariosTitle?: string; processTitle?: string; deliverablesTitle?: string;
+  measuresTitle?: string; measuresIntro?: string; faqTitle?: string; faqIntro?: string;
+  relatedTitle?: string; relatedBody?: string; ctaButtonLabel?: string; footerNote?: string;
 };
 type Bilingual = { fa: EnterpriseSolutionContent; en: EnterpriseSolutionContent };
 
