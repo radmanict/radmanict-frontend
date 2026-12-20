@@ -57,8 +57,8 @@ function mergeServiceContent<T>(defaults: T, overrides: unknown): T {
     typeof value === "object" && value !== null && !Array.isArray(value);
 
   if (isRecord(defaults) || isRecord(overrides)) {
-    const base = isRecord(defaults) ? defaults : {};
-    const incoming = isRecord(overrides) ? overrides : {};
+    const base: Record<string, unknown> = isRecord(defaults) ? defaults : {};
+    const incoming: Record<string, unknown> = isRecord(overrides) ? overrides : {};
     const merged: Record<string, unknown> = { ...base };
     for (const key of Object.keys(incoming)) {
       merged[key] = key in base
