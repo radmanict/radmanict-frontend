@@ -5237,3 +5237,22 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero h1 {
 html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero [class*="text-[#"] { color:#536b82 !important; }
 html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero a[class*="bg-gradient"],
 html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero a[class*="bg-gradient"] * { color:#fff !important; }
+
+
+/* Shared hero canvas: both detail-page families begin behind the floating site header. */
+.radman-service-page .radman-service-hero,
+.radman-enterprise-solutions .radman-solution-hero {
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(0,190,180,.23),transparent 34rem),
+    radial-gradient(ellipse at 8% 90%,rgba(64,85,223,.24),transparent 34rem),
+    linear-gradient(120deg,#071827 0%,#102d43 48%,#171f3b 100%) !important;
+  border-color: rgba(125,220,220,.2) !important;
+}
+html[data-theme="light"] .radman-service-page .radman-service-hero,
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero {
+  background:
+    radial-gradient(ellipse at 82% 18%,rgba(0,169,157,.17),transparent 35rem),
+    radial-gradient(ellipse at 8% 90%,rgba(64,85,223,.12),transparent 34rem),
+    linear-gradient(120deg,#ffffff 0%,#e9f3f8 48%,#f0effa 100%) !important;
+  border-color: rgba(45,82,113,.14) !important;
+}
