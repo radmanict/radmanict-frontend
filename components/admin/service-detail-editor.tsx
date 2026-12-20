@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import ItemChipEditor from "@/components/admin/item-chip-editor";
 import type { ServiceDetail } from "@/lib/service-page-content";
 
-type Props = { value: Partial<ServiceDetail>; onChange: (value: Partial<ServiceDetail>) => void; serviceSlug: string };
+type Locale = "fa" | "en";
+type BilingualServiceDetail = { fa: Partial<ServiceDetail>; en: Partial<ServiceDetail> };
+type Props = { value: BilingualServiceDetail; onChange: (value: BilingualServiceDetail) => void; serviceSlug: string };
 type CardItem = Record<string, string>;
 
 function Accordion({title,description,number,children}:{title:string;description?:string;number:string;children:React.ReactNode}) {
@@ -14,7 +17,7 @@ function Accordion({title,description,number,children}:{title:string;description
   </summary><div className="space-y-4 border-t border-white/[.07] p-4 sm:p-5">{children}</div>
  </details>;
 }
-function TextField({label,value,onChange,multiline=false,dir="rtl"}:{label:string;value:string;onChange:(value:string)=>void;multiline?:boolean;dir?:"rtl"|"ltr"}) {
+function TextField({label,value,onChange,multiline=false,dir}:{label:string;value:string;onChange:(value:string)=>void;multiline?:boolean;dir?:"rtl"|"ltr"}) {
   const cls="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-xs leading-7 text-slate-800 outline-none transition focus:border-cyan-600 focus:ring-4 focus:ring-cyan-600/10";
   return <label className="block text-[11px] font-bold text-slate-600">{label}{multiline?<textarea dir={dir} rows={4} value={value} onChange={e=>onChange(e.target.value)} className={cls}/>:<input dir={dir} value={value} onChange={e=>onChange(e.target.value)} className={cls}/>}</label>;
 }
@@ -47,7 +50,7 @@ export default function ServiceDetailEditor({value,onChange,serviceSlug}:Props) 
   const webSectionDescription = isNetwork ? "این محتوا در بخش اتصال‌پذیری دیجیتال، حوزه‌های راهکار، روش طراحی و اقلام قابل تحویل صفحه شبکه نمایش داده می‌شود." : "این محتوا در بخش طراحی وب، انواع راهکارها، روش اجرا و خروجی‌های پروژه در صفحه توسعه نرم‌افزار و وب نمایش داده می‌شود.";
   return <div dir="rtl" className="space-y-3">
     <div className="rounded-2xl border border-cyan-200 bg-cyan-50 p-4 text-xs leading-7 text-cyan-950">
-      این ویرایشگر محتوای اصلی صفحه خدمات را کنترل می‌کند. عنوان و توضیح معرفی، چالش و راهکار، کارت‌های تخصصی، مراحل اجرا، خروجی‌ها، مخاطبان، پرسش‌های متداول و پنل گرافیکی را از همین‌جا تغییر دهید. ترتیب آیتم‌ها در فهرست‌ها، ترتیب نمایش در سایت است.
+      این ویرایشگر محتوای اصلی صفحه خدمات را کنترل می‌کند. زبان انتخاب‌شده را از دکمه‌های بالا تغییر دهید؛ محتوای فارسی و انگلیسی مستقل ذخیره می‌شوند.
     </div>
     <Accordion number="01" title="معرفی و بخش آغازین" description="عنوان، پیام اصلی و مزیت‌های کلیدی که در ابتدای صفحه خدمات نمایش داده می‌شوند.">
 
