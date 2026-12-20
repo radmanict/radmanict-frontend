@@ -75,6 +75,26 @@ export default function SolutionDetailContentEditor({ value, onChange }: Props) 
       <TextField label="توضیح بخش چالش‌ها" multiline value={current.challengeIntro} onChange={v => patch("challengeIntro", v)} />
       <TextField label="عنوان دعوت به اقدام" multiline value={current.ctaTitle} onChange={v => patch("ctaTitle", v)} />
       <TextField label="توضیح دعوت به اقدام" multiline value={current.ctaBody} onChange={v => patch("ctaBody", v)} />
+    <section className="space-y-3 rounded-xl border border-white/[.08] bg-[#0b1827] p-4">
+      <h4 className="text-xs font-extrabold text-white">عنوان‌ها و توضیحات ثابت بخش‌های صفحه</h4>
+      <p className="text-[10px] leading-6 text-slate-500">برچسب‌ها، تیترها و متن‌های معرفی هر سکشن نیز برای هر زبان قابل تنظیم‌اند.</p>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {([
+          ["challengeEyebrow","برچسب بخش چالش‌ها"],["architectureEyebrow","برچسب معماری"],
+          ["capabilitiesEyebrow","برچسب توانمندی‌ها"],["scenariosEyebrow","برچسب سناریوها"],
+          ["processEyebrow","برچسب مراحل اجرا"],["deliverablesEyebrow","برچسب خروجی‌ها"],
+          ["measuresEyebrow","برچسب شاخص‌ها"],["faqEyebrow","برچسب پرسش‌ها"],
+          ["architectureTitle","عنوان معماری"],["capabilitiesTitle","عنوان توانمندی‌ها"],
+          ["capabilitiesIntro","توضیح توانمندی‌ها"],["scenariosTitle","عنوان سناریوها"],
+          ["processTitle","عنوان مراحل اجرا"],["deliverablesTitle","عنوان خروجی‌ها"],
+          ["measuresTitle","عنوان شاخص‌ها"],["measuresIntro","توضیح شاخص‌ها"],
+          ["faqTitle","عنوان پرسش‌های متداول"],["faqIntro","توضیح پرسش‌های متداول"],
+          ["relatedTitle","عنوان خدمات مرتبط"],["relatedBody","توضیح خدمات مرتبط"],
+          ["ctaButtonLabel","متن دکمه پایانی"],["footerNote","متن پایانی صفحه"],
+        ] as const).map(([key,label]) => <TextField key={key} label={label} multiline={["capabilitiesIntro","measuresIntro","faqIntro","relatedBody","footerNote"].includes(key)} value={String(current[key] || "")} onChange={v => patch(key, v as never)} />)}
+      </div>
+    </section>
+
     </div>
     <CardList title="چالش‌های مخاطب" items={current.challenges} onChange={v => patch("challenges", v)} />
     <CardList title="اصول و رویکردهای راهکار" items={current.principles} onChange={v => patch("principles", v)} />
