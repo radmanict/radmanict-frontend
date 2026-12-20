@@ -5332,3 +5332,40 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero::bef
     right: -22%;
   }
 }
+
+
+/* Solution hero — brighter, more human-centered visual in light mode. */
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero-visual {
+  color: #183650 !important;
+  border-color: rgba(0,137,153,.22) !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.97),rgba(231,242,248,.98) 68%,rgba(239,239,250,.98)) !important;
+  box-shadow: 0 28px 68px rgba(35,69,96,.14),inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero-visual h2,
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero-visual h3 {
+  color: #183650 !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero-visual p {
+  color: #536f84 !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero-layer {
+  border-color: rgba(48,83,111,.14) !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(233,243,248,.96)) !important;
+  box-shadow: 0 10px 24px rgba(35,69,96,.065) !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero-layer:hover {
+  border-color: rgba(0,145,151,.38) !important;
+  background: linear-gradient(145deg,#fff,#e5f4f3) !important;
+  box-shadow: 0 16px 30px rgba(35,69,96,.11) !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero-visual [class*="text-[#"] {
+  color: #536f84 !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero-visual [class*="text-[#eff9fa]"],
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero-visual [class*="text-[#8de8df]"] {
+  color: #087f91 !important;
+}
+@media (max-width: 639px) {
+  .radman-enterprise-solutions .radman-solution-hero-visual { border-radius: 24px !important; }
+  .radman-enterprise-solutions .radman-solution-hero-layer { min-height: 0 !important; }
+}
