@@ -38,6 +38,7 @@ export default function SolutionEditorPage() {
   const [draft, setDraft] = useState(blank);
   const [detailContent, setDetailContent] = useState<BilingualContent>(() => makeBase("public-sector"));
   const [sections, setSections] = useState<PageSection[]>([]);
+  const [sectionsEn, setSectionsEn] = useState<PageSection[]>([]);
   const [loading, setLoading] = useState(!isNew);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -58,6 +59,7 @@ export default function SolutionEditorPage() {
       });
       setDetailContent(makeBase(item.slug, item));
       setSections(item.page_sections || []);
+      setSectionsEn(item.page_sections_en || []);
     }).catch(reason => setError(reason instanceof Error ? reason.message : "خطا در دریافت صفحه"))
       .finally(() => setLoading(false));
   }, [id, isNew]);
@@ -87,6 +89,7 @@ export default function SolutionEditorPage() {
         outcomes_en: draft.outcomes_en || [],
         detail_content: detailContent,
         page_sections: sections,
+        page_sections_en: sectionsEn,
       };
       await saveAdminSolution(payload, isNew ? undefined : id);
       router.push("/admin/solutions");
@@ -151,7 +154,10 @@ export default function SolutionEditorPage() {
             <ItemChipEditor label="Outcomes (English)" value={draft.outcomes_en || []} onChange={value => patch("outcomes_en", value)} />
           </div>
         </div>
-        <div className="border-t border-white/[.08] pt-5"><PageBuilder value={sections} onChange={setSections} /></div>
+        <div className="space-y-5 border-t border-white/[.08] pt-5">
+          <div><h3 className="mb-1 text-sm font-bold text-white">بخش‌های سفارشی فارسی</h3><PageBuilder value={sections} onChange={setSections} /></div>
+          <div className="border-t border-white/[.08] pt-5"><h3 className="mb-1 text-sm font-bold text-white">Custom sections (English)</h3><PageBuilder value={sectionsEn} onChange={setSectionsEn} /></div>
+        </div>
       </section>}
 
       {tab === "seo" && <section className="space-y-6 rounded-2xl border border-white/[.08] bg-[#101D2D] p-6 shadow-xl shadow-black/10">
