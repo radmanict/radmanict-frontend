@@ -68,14 +68,11 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           <div className="absolute inset-0 opacity-[.16]" style={{backgroundImage:"linear-gradient(rgba(118,174,197,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(118,174,197,.15) 1px,transparent 1px)",backgroundSize:"56px 56px",maskImage:"linear-gradient(to bottom,black,transparent 85%)"}} />
         </div>
 
-        <section className="radman-solution-hero relative isolate overflow-hidden border-b border-white/[.08] px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:px-12 lg:pb-24">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <div className="absolute -right-36 top-[-8rem] h-[34rem] w-[34rem] rounded-full bg-[#00a99d]/20 blur-[145px]" />
-            <div className="absolute -left-36 bottom-[-8rem] h-[32rem] w-[32rem] rounded-full bg-[#4055df]/25 blur-[145px]" />
-            <div className="absolute inset-0 opacity-[.22] [background-image:linear-gradient(rgba(118,174,197,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(118,174,197,.16)_1px,transparent_1px)] [background-size:58px_58px] [mask-image:linear-gradient(to_bottom,black,transparent_92%)]" />
-            <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-l from-transparent via-[#00a99d]/70 to-transparent" />
-          </div>
-          <div className="relative mx-auto max-w-[1380px]">
+        <section className="radman-solution-hero relative isolate overflow-hidden border-b border-white/[.08]">
+          <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 z-0 opacity-50" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 z-0 h-[520px] w-[520px] rounded-full bg-cyan-400/[.09] blur-[140px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 z-0 h-[420px] w-[420px] rounded-full bg-indigo-500/[.10] blur-[130px]" />
+          <div className="relative z-10 mx-auto max-w-[1380px] px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:px-12 lg:pb-24">
           <div className="mb-9 flex flex-wrap items-center justify-between gap-4">
             <Link href="/solutions" className="inline-flex items-center gap-2 text-xs font-semibold text-[#8edee2] transition hover:text-white">
               <span aria-hidden="true">{en ? "←" : "→"}</span>{text.all}
@@ -155,7 +152,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           </div>
         </section>
 
-        <nav aria-label={en ? "Page sections" : "بخش‌های صفحه"} className="sticky top-0 z-30 border-y border-white/[.08] bg-[#081725]/90 backdrop-blur-xl">
+        <nav aria-label={en ? "Page sections" : "بخش‌های صفحه"} className="radman-solution-section-nav sticky top-0 z-30 border-y border-white/[.08] bg-[#081725]/90 backdrop-blur-xl">
           <div className="mx-auto flex max-w-[1380px] items-center gap-2 overflow-x-auto px-5 py-3 [scrollbar-width:none] sm:px-8 lg:px-12">
             {labels.map(([id,label])=><a key={id} href={"#"+id} className="shrink-0 rounded-full border border-white/[.08] px-4 py-2 text-[10px] font-bold text-[#9fb5c5] transition hover:border-[#5bd4d0]/35 hover:bg-[#00a99d]/10 hover:text-white">{label}</a>)}
           </div>
