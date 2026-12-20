@@ -145,18 +145,24 @@ export default function SolutionEditorPage() {
             title_en: next.en.title, lead_en: next.en.lead, description_en: next.en.intro,
           }));
         }} />
-        <div className="border-t border-white/[.08] pt-5">
-          <h3 className="mb-1 text-sm font-bold text-white">خدمات و دستاوردهای خلاصه</h3>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <details className="group border-t border-white/[.08] pt-4">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl border border-white/[.07] bg-[#0b1827] px-4 py-4 [&::-webkit-details-marker]:hidden"><span className="text-sm font-bold text-white">خدمات و دستاوردهای خلاصه</span><span className="text-base text-slate-500 transition group-open:rotate-180">⌄</span></summary>
+          <div className="mt-4 grid gap-4 rounded-xl border border-white/[.07] bg-[#0b1827] p-4 sm:grid-cols-2">
             <ItemChipEditor label="خدمات فارسی" value={draft.services || []} onChange={value => patch("services", value)} />
             <ItemChipEditor label="Services (English)" value={draft.services_en || []} onChange={value => patch("services_en", value)} />
             <ItemChipEditor label="دستاوردهای فارسی" value={draft.outcomes || []} onChange={value => patch("outcomes", value)} />
             <ItemChipEditor label="Outcomes (English)" value={draft.outcomes_en || []} onChange={value => patch("outcomes_en", value)} />
           </div>
-        </div>
-        <div className="space-y-5 border-t border-white/[.08] pt-5">
-          <div><h3 className="mb-1 text-sm font-bold text-white">بخش‌های سفارشی فارسی</h3><PageBuilder value={sections} onChange={setSections} /></div>
-          <div className="border-t border-white/[.08] pt-5"><h3 className="mb-1 text-sm font-bold text-white">Custom sections (English)</h3><PageBuilder value={sectionsEn} onChange={setSectionsEn} /></div>
+        </details>
+        <div className="space-y-3 border-t border-white/[.08] pt-5">
+          <details className="group rounded-xl border border-white/[.07] bg-[#0b1827]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden"><span className="text-sm font-bold text-white">بخش‌های سفارشی فارسی</span><span className="text-base text-slate-500 transition group-open:rotate-180">⌄</span></summary>
+            <div className="border-t border-white/[.07] p-4"><PageBuilder value={sections} onChange={setSections} /></div>
+          </details>
+          <details className="group rounded-xl border border-white/[.07] bg-[#0b1827]">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden"><span className="text-sm font-bold text-white">Custom sections (English)</span><span className="text-base text-slate-500 transition group-open:rotate-180">⌄</span></summary>
+            <div className="border-t border-white/[.07] p-4"><PageBuilder value={sectionsEn} onChange={setSectionsEn} /></div>
+          </details>
         </div>
       </section>}
 
