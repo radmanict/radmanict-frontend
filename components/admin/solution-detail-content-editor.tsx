@@ -75,7 +75,9 @@ export default function SolutionDetailContentEditor({ value, onChange }: Props) 
         <button type="button" onClick={() => setLocale("en")} className={locale === "en" ? "rounded-lg bg-[#00a99d]/20 px-4 py-2 text-xs font-bold text-[#8ce8df]" : "rounded-lg px-4 py-2 text-xs text-slate-400"}>English</button>
       </div>
     </div>
-    <div className="grid gap-4 rounded-xl border border-white/[.08] bg-[#101f30] p-4 sm:grid-cols-2">
+    <details className="group rounded-xl border border-white/[.08] bg-[#101f30] open:border-[#55cfc9]/20">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-lg bg-[#00a99d]/10 text-[#83ded8]">01</span><span className="text-xs font-extrabold text-white">محتوای پایه و تنظیمات متن صفحه</span></span><span className="text-base text-slate-500 transition group-open:rotate-180">⌄</span></summary>
+      <div className="grid gap-4 border-t border-white/[.07] p-4 sm:grid-cols-2">
       <TextField label="عنوان صفحه" value={current.title} onChange={v => patch("title", v)} />
       <TextField label="تیتر اصلی / Lead" multiline value={current.lead} onChange={v => patch("lead", v)} />
       <div className="sm:col-span-2"><TextField label="معرفی و توضیحات ابتدایی" multiline value={current.intro} onChange={v => patch("intro", v)} /></div>
@@ -84,7 +86,9 @@ export default function SolutionDetailContentEditor({ value, onChange }: Props) 
       <TextField label="توضیح بخش چالش‌ها" multiline value={current.challengeIntro} onChange={v => patch("challengeIntro", v)} />
       <TextField label="عنوان دعوت به اقدام" multiline value={current.ctaTitle} onChange={v => patch("ctaTitle", v)} />
       <TextField label="توضیح دعوت به اقدام" multiline value={current.ctaBody} onChange={v => patch("ctaBody", v)} />
-    <section className="space-y-3 rounded-xl border border-white/[.08] bg-[#0b1827] p-4">
+    <details className="group rounded-xl border border-white/[.08] bg-[#0b1827]">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-lg bg-[#00a99d]/10 text-[10px] font-black text-[#83ded8]">02</span><span className="text-xs font-extrabold text-white">عنوان‌ها و متن‌های ثابت سکشن‌ها</span></span><span className="text-base text-slate-500 transition group-open:rotate-180">⌄</span></summary>
+      <div className="space-y-3 border-t border-white/[.07] p-4">
       <h4 className="text-xs font-extrabold text-white">عنوان‌ها و توضیحات ثابت بخش‌های صفحه</h4>
       <p className="text-[10px] leading-6 text-slate-500">برچسب‌ها، تیترها و متن‌های معرفی هر سکشن نیز برای هر زبان قابل تنظیم‌اند.</p>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -102,9 +106,11 @@ export default function SolutionDetailContentEditor({ value, onChange }: Props) 
           ["ctaButtonLabel","متن دکمه پایانی"],["footerNote","متن پایانی صفحه"],
         ] as const).map(([key,label]) => <TextField key={key} label={label} multiline={["capabilitiesIntro","measuresIntro","faqIntro","relatedBody","footerNote"].includes(key)} value={String(current[key] || "")} onChange={v => patch(key, v as never)} />)}
       </div>
-    </section>
+      </div>
+    </details>
 
-    </div>
+      </div>
+    </details>
     <CardList title="چالش‌های مخاطب" items={current.challenges} onChange={v => patch("challenges", v)} />
     <CardList title="اصول و رویکردهای راهکار" items={current.principles} onChange={v => patch("principles", v)} />
     <CardList title="لایه‌های معماری راهکار" items={current.architecture} onChange={v => patch("architecture", v)} />
@@ -114,7 +120,9 @@ export default function SolutionDetailContentEditor({ value, onChange }: Props) 
     <StringList title="خروجی‌های قابل تحویل پروژه" items={current.deliverables} onChange={v => patch("deliverables", v)} />
     <CardList title="شاخص‌های سنجش و ارزیابی" items={current.measures} onChange={v => patch("measures", v)} />
     <FaqList items={current.faqs} onChange={v => patch("faqs", v)} />
-    <section className="space-y-3 rounded-xl border border-white/[.08] bg-[#0b1827] p-4">
+    <details className="group rounded-xl border border-white/[.08] bg-[#0b1827]">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden"><span className="text-xs font-extrabold text-white">خدمات تخصصی مرتبط</span><span className="text-base text-slate-500 transition group-open:rotate-180">⌄</span></summary>
+      <section className="space-y-3 border-t border-white/[.07] p-4">
       <h4 className="text-xs font-extrabold text-white">خدمات تخصصی مرتبط</h4>
       {current.related.map((item, index) => <div key={index} className="grid gap-2 rounded-xl border border-white/[.07] p-3 sm:grid-cols-3">
         <TextField label="عنوان خدمت" value={item.title} onChange={title => patch("related", current.related.map((x, i) => i === index ? { ...x, title } : x))} />
@@ -123,6 +131,7 @@ export default function SolutionDetailContentEditor({ value, onChange }: Props) 
         <div className="sm:col-span-3 flex justify-end"><button type="button" onClick={() => patch("related", current.related.filter((_, i) => i !== index))} className="text-[10px] text-rose-300">حذف خدمت</button></div>
       </div>)}
       <button type="button" onClick={() => patch("related", [...current.related, { title: "", href: "/services", description: "" }])} className="rounded-lg border border-dashed border-[#55cfc9]/25 px-3 py-2 text-[11px] font-bold text-[#83ded8]">＋ افزودن خدمت مرتبط</button>
-    </section>
+      </section>
+    </details>
   </div>;
 }
