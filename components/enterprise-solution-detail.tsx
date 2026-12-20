@@ -66,8 +66,8 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 z-0 opacity-50" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 z-0 h-[520px] w-[520px] rounded-full bg-cyan-400/[.09] blur-[140px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 z-0 h-[420px] w-[420px] rounded-full bg-indigo-500/[.10] blur-[130px]" />
-          <div className="relative z-10 mx-auto max-w-[1380px] px-5 pb-14 pt-[270px] sm:px-8 sm:pb-20 sm:pt-[220px] lg:px-12 lg:pb-24">
-          <div className="mb-9 flex flex-wrap items-center justify-between gap-4">
+          <div className="relative z-10 mx-auto max-w-[1380px] px-5 pb-16 pt-[190px] sm:px-8 sm:pb-20 sm:pt-[190px] lg:px-12 lg:pb-24">
+          <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
             <Link href="/solutions" className="inline-flex items-center gap-2 text-xs font-semibold text-[#8edee2] transition hover:text-white">
               <span aria-hidden="true">{en ? "←" : "→"}</span>{text.all}
             </Link>
@@ -76,64 +76,71 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
             </div>
           </div>
 
-          <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-16">
-            <div className="relative z-10">
-              <div className="inline-flex items-center gap-3 rounded-full border border-[#62d4d1]/20 bg-[#0e2939]/75 px-4 py-2 text-[10px] font-bold text-[#9be6e1] shadow-[0_8px_35px_rgba(0,0,0,.18)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#5ce0d3] shadow-[0_0_12px_#5ce0d3]" />
-                {en ? "ENTERPRISE SOLUTION / " : "راهکار تخصصی سازمانی / "} {content.number}
+          <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
+            <div className="relative z-10 max-w-3xl">
+              <div className="mb-7 flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#62d4d1]/25 bg-[#0e2939]/70 px-4 py-2 text-[10px] font-extrabold text-[#a6e9e4] shadow-[0_8px_28px_rgba(0,0,0,.14)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#5ce0d3] shadow-[0_0_12px_#5ce0d3]" />
+                  {en ? "ENTERPRISE SOLUTION" : "راهکار تخصصی سازمانی"}
+                </span>
+                <span className="text-[10px] font-bold tracking-[.18em] text-[#7893a8]" dir="ltr">RADMAN / {content.code}</span>
               </div>
-              <h1 className="mt-7 max-w-4xl text-[2.25rem] font-black leading-[1.55] tracking-tight text-white sm:text-4xl lg:text-[3.55rem] lg:leading-[1.48]">
+              <h1 className="max-w-4xl text-[2.15rem] font-black leading-[1.5] tracking-tight text-white sm:text-4xl lg:text-[3.35rem] lg:leading-[1.42]">
                 {content.title}
               </h1>
-              <p className="mt-6 max-w-3xl text-base font-bold leading-9 text-[#c7e9ed] sm:text-lg sm:leading-10">{content.lead}</p>
-              <p className="mt-5 max-w-3xl text-sm leading-9 text-[#9aafc1] sm:text-[15px]">{content.intro}</p>
+              <p className="mt-7 max-w-2xl text-lg font-extrabold leading-[2.05] text-[#d8f0f1] sm:text-xl sm:leading-[2]">{content.lead}</p>
+              <p className="mt-4 max-w-2xl text-sm leading-9 text-[#a7bdcb] sm:text-[15px]">{content.intro}</p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Link href={en ? "/en/#contact" : "/#contact"} className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] via-[#249bb3] to-[#4055df] px-7 py-4 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(0,169,157,.20)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(0,169,157,.3)]">
                   {text.consult}<span className="transition-transform group-hover:-translate-x-1" aria-hidden="true">↖</span>
                 </Link>
-                <a href="#architecture" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.035] px-6 py-4 text-xs font-bold text-[#c5d6e3] transition hover:border-[#5bd4d0]/35 hover:bg-white/[.07] hover:text-white">
-                  {text.explore}<span aria-hidden="true">↓</span>
+                <a href="#challenge" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.045] px-6 py-4 text-xs font-bold text-[#d0e0e9] transition hover:border-[#5bd4d0]/40 hover:bg-white/[.08] hover:text-white">
+                  {en ? "See how we solve it" : "ببینید چطور مسئله را حل می‌کنیم"}<span aria-hidden="true">↓</span>
                 </a>
+              </div>
+              <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-white/[.10] pt-6 text-[11px] font-semibold text-[#9bb4c3]">
+                <span className="inline-flex items-center gap-2"><span className="text-[#63d9d1]">✓</span>{en ? "Designed around your needs" : "طراحی متناسب با نیاز واقعی"}</span>
+                <span className="inline-flex items-center gap-2"><span className="text-[#63d9d1]">✓</span>{en ? "Clear delivery stages" : "مراحل اجرای شفاف"}</span>
+                <span className="inline-flex items-center gap-2"><span className="text-[#63d9d1]">✓</span>{en ? "Documented and supportable" : "مستند و قابل پشتیبانی"}</span>
               </div>
             </div>
 
-            <div className="relative mx-auto w-full radman-solution-system-view max-w-[455px] lg:mt-3">
-              <div className="relative overflow-hidden rounded-[30px] border border-[#6bd6d6]/25 bg-[linear-gradient(145deg,rgba(18,53,70,.96),rgba(8,24,39,.98)_62%,rgba(15,35,57,.98))] p-5 shadow-[0_35px_90px_rgba(0,0,0,.35)] sm:rounded-[34px] sm:p-7">
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.22]" style={{backgroundImage:"radial-gradient(circle at 1px 1px,rgba(143,213,218,.32) 1px,transparent 0)",backgroundSize:"20px 20px"}} />
-                <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#64d5d4]/15" />
-                <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full border border-dashed border-[#64d5d4]/15" />
-                <div className="relative flex flex-col gap-4">
-                  <div className="flex items-center justify-between gap-4 border-b border-white/[.10] pb-5">
-                    <div className="min-w-0">
-                      <p className="text-[10px] font-black tracking-[.22em] text-[#75dcd8]" dir="ltr">RADMAN / SYSTEM VIEW</p>
-                      <p className="mt-2 text-xs leading-6 text-[#a4bdca]">{en ? "A connected operating model" : "نمای یکپارچه از راهکار"}</p>
+            <div className="relative mx-auto w-full max-w-[510px] lg:justify-self-start">
+              <div aria-hidden="true" className="pointer-events-none absolute -inset-8 rounded-[42px] bg-[radial-gradient(ellipse_at_50%_45%,rgba(0,169,157,.16),transparent_68%)] blur-2xl" />
+              <div className="relative overflow-hidden rounded-[30px] border border-[#75d9d5]/25 bg-[linear-gradient(145deg,rgba(16,48,66,.96),rgba(8,25,42,.98)_68%,rgba(17,34,59,.98))] p-5 shadow-[0_28px_75px_rgba(0,0,0,.28)] sm:rounded-[34px] sm:p-7">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.16]" style={{backgroundImage:"linear-gradient(rgba(133,194,214,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(133,194,214,.14) 1px,transparent 1px)",backgroundSize:"32px 32px"}} />
+                <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full border border-[#64d5d4]/20 shadow-[0_0_0_24px_rgba(100,213,212,.025),0_0_0_48px_rgba(100,213,212,.018)]" />
+                <div className="relative">
+                  <div className="flex items-start justify-between gap-4 border-b border-white/[.10] pb-5">
+                    <div>
+                      <p className="text-[9px] font-black tracking-[.22em] text-[#72ddd6]" dir="ltr">{en ? "THE RADMAN APPROACH" : "رویکرد رادمان"}</p>
+                      <h2 className="mt-2 text-lg font-black leading-8 text-white sm:text-xl">{en ? "From a real need to a working solution" : "از شناخت نیاز تا راهکار قابل بهره‌برداری"}</h2>
+                      <p className="mt-1 text-[11px] leading-6 text-[#9bb5c5]">{en ? "Four connected layers, one coherent outcome" : "چهار لایه مکمل، برای رسیدن به یک نتیجه منسجم"}</p>
                     </div>
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#7be0dc]/30 bg-gradient-to-br from-[#3ab8b2]/20 to-[#4055df]/15 text-sm font-black text-[#a2f1e9] shadow-[0_8px_24px_rgba(0,169,157,.12)]">{content.number}</span>
+                    <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-[#65d9d2]/25 bg-[#00a99d]/10 text-xl text-[#8de8df]">✳</span>
                   </div>
-                  <div className="relative grid w-full gap-2.5">
-                    <div aria-hidden="true" className="pointer-events-none absolute bottom-7 right-[19px] top-7 w-px bg-gradient-to-b from-[#00a99d]/0 via-[#55d5d1]/55 to-[#4055df]/0" />
+                  <div className="relative mt-5 grid grid-cols-2 gap-3">
                     {content.architecture.map((item,index)=>(
-                      <article key={item.title} className="group relative flex min-w-0 items-start gap-3.5 rounded-2xl border border-white/[.10] bg-[linear-gradient(110deg,rgba(14,42,59,.96),rgba(10,30,47,.96))] px-3 py-3 shadow-[0_10px_24px_rgba(0,0,0,.14)] transition duration-300 hover:-translate-y-0.5 hover:border-[#5bd4d0]/35 hover:shadow-[0_14px_30px_rgba(0,0,0,.22)] sm:gap-4 sm:px-4">
-                        <span className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-[#55cfc9]/30 bg-gradient-to-br from-[#1a8e91]/25 to-[#4055df]/15 text-[11px] font-black text-[#8ce9e2] shadow-[0_5px_16px_rgba(0,169,157,.10)]">{String(index+1).padStart(2,"0")}</span>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[12px] font-extrabold leading-5 text-[#edf8fa] sm:text-[13px]">{item.title}</p>
-                          <p className="mt-1 whitespace-normal break-words text-[10px] leading-[1.8] text-[#9ab2c2] sm:text-[11px] sm:leading-6">{item.body}</p>
-                        </div>
-                        <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#5ed7d0] shadow-[0_0_10px_#5ed7d0] transition group-hover:scale-125" />
+                      <article key={item.title} className="group relative min-h-[150px] overflow-hidden rounded-[20px] border border-white/[.10] bg-[linear-gradient(145deg,rgba(22,57,74,.86),rgba(10,31,49,.94))] p-4 transition duration-300 hover:-translate-y-1 hover:border-[#65d9d2]/40 hover:shadow-[0_16px_30px_rgba(0,0,0,.2)] sm:min-h-[164px] sm:p-5">
+                        <span className="grid h-9 w-9 place-items-center rounded-xl border border-[#65d9d2]/25 bg-[#00a99d]/10 text-base text-[#85e4dc]">{["◎","◇","⌘","↗"][index%4]}</span>
+                        <h3 className="mt-4 text-[12px] font-extrabold leading-6 text-[#eff9fa] sm:text-[13px]">{item.title}</h3>
+                        <p className="mt-1.5 text-[10px] leading-[1.85] text-[#a5bdca] sm:text-[11px]">{item.body}</p>
+                        <span aria-hidden="true" className="absolute bottom-0 right-4 left-4 h-px scale-x-0 bg-gradient-to-l from-[#00a99d] to-[#4055df] transition-transform duration-300 group-hover:scale-x-100" />
                       </article>
                     ))}
                   </div>
-                  <div className="flex flex-col gap-3 border-t border-white/[.12] pt-5 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="text-[9px] font-bold tracking-[.16em] text-[#91a9ba]" dir="ltr">DISCOVER → DESIGN → DELIVER</span>
-                    <span className="inline-flex max-w-full items-center gap-2 self-start rounded-full border border-[#5bd4d0]/20 bg-[#00a99d]/[.08] px-3.5 py-2 text-[10px] font-bold leading-6 text-[#91e4dd] sm:self-auto sm:text-[11px]">
-                      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5ed7d0]" />
-                      {en ? "Built around your context" : "متناسب با زمینه و نیاز شما"}
-                    </span>
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#65d9d2]/15 bg-[#00a99d]/[.055] px-4 py-3">
+                    <span className="text-[10px] font-bold text-[#c5dce4]">{en ? "A solution shaped around your organization" : "راهکاری متناسب با ساختار سازمان شما"}</span>
+                    <span className="text-[9px] font-black tracking-[.14em] text-[#77ddd6]" dir="ltr">DISCOVER · DESIGN · DELIVER</span>
                   </div>
                 </div>
               </div>
+              <div className="relative mt-4 flex items-center justify-center gap-2 text-[10px] font-semibold text-[#8daaba]">
+                <span className="h-px w-8 bg-gradient-to-l from-[#00a99d] to-transparent" />
+                {en ? "A practical, connected and measurable approach" : "رویکردی عملی، یکپارچه و قابل ارزیابی"}
+                <span className="h-px w-8 bg-gradient-to-r from-[#4055df] to-transparent" />
+              </div>
             </div>
-          </div>
           </div>
           <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-px w-2/3 bg-gradient-to-l from-[#00a99d]/70 via-[#4055df]/40 to-transparent" />
         </section>
