@@ -130,6 +130,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
             </div>
           </div>
           </div>
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-0 h-px w-2/3 bg-gradient-to-l from-[#00a99d]/70 via-[#4055df]/40 to-transparent" />
         </section>
 
         <section className="radman-solution-proof-strip relative isolate overflow-hidden border-y border-white/[.08] py-12 sm:py-14">
