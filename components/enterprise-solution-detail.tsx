@@ -97,35 +97,40 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[570px]">
-              <div className="relative aspect-[1.04] overflow-hidden rounded-[34px] border border-[#6bd6d6]/20 bg-[linear-gradient(145deg,rgba(18,53,70,.92),rgba(8,24,39,.94)_62%,rgba(15,35,57,.95))] p-6 shadow-[0_35px_90px_rgba(0,0,0,.35)] sm:p-8">
-                <div className="absolute inset-0 opacity-30" style={{backgroundImage:"radial-gradient(circle at 1px 1px,rgba(143,213,218,.32) 1px,transparent 0)",backgroundSize:"20px 20px"}} />
-                <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-[#64d5d4]/20" />
-                <div className="absolute -right-7 -top-7 h-64 w-64 rounded-full border border-dashed border-[#64d5d4]/20" />
-                <div className="relative flex h-full flex-col justify-between">
-                  <div className="flex items-start justify-between gap-4">
-                    <div><p className="text-[9px] font-bold tracking-[.25em] text-[#75dcd8]" dir="ltr">RADMAN / SYSTEM VIEW</p><p className="mt-2 text-xs text-[#8da9bb]">{en ? "A connected operating model" : "نمای یکپارچه از راهکار"}</p></div>
-                    <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[#7be0dc]/25 bg-[#3ab8b2]/10 text-sm font-black text-[#a2f1e9]">{content.number}</span>
+            <div className="relative mx-auto w-full max-w-[570px] lg:mt-3">
+              <div className="relative overflow-hidden rounded-[30px] border border-[#6bd6d6]/25 bg-[linear-gradient(145deg,rgba(18,53,70,.96),rgba(8,24,39,.98)_62%,rgba(15,35,57,.98))] p-5 shadow-[0_35px_90px_rgba(0,0,0,.35)] sm:rounded-[34px] sm:p-7">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.22]" style={{backgroundImage:"radial-gradient(circle at 1px 1px,rgba(143,213,218,.32) 1px,transparent 0)",backgroundSize:"20px 20px"}} />
+                <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-[#64d5d4]/15" />
+                <div aria-hidden="true" className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full border border-dashed border-[#64d5d4]/15" />
+                <div className="relative flex flex-col gap-7">
+                  <div className="flex items-center justify-between gap-4 border-b border-white/[.10] pb-5">
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-black tracking-[.22em] text-[#75dcd8]" dir="ltr">RADMAN / SYSTEM VIEW</p>
+                      <p className="mt-2 text-xs leading-6 text-[#a4bdca]">{en ? "A connected operating model" : "نمای یکپارچه از راهکار"}</p>
+                    </div>
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#7be0dc]/30 bg-gradient-to-br from-[#3ab8b2]/20 to-[#4055df]/15 text-sm font-black text-[#a2f1e9] shadow-[0_8px_24px_rgba(0,169,157,.12)]">{content.number}</span>
                   </div>
-                  <div className="relative mx-auto grid w-full max-w-[390px] gap-3">
-                    <div className="absolute bottom-8 left-1/2 top-8 w-px -translate-x-1/2 bg-gradient-to-b from-[#00a99d]/0 via-[#55d5d1]/70 to-[#4055df]/0" />
+                  <div className="relative grid w-full gap-3">
+                    <div aria-hidden="true" className="pointer-events-none absolute bottom-7 right-[19px] top-7 w-px bg-gradient-to-b from-[#00a99d]/0 via-[#55d5d1]/55 to-[#4055df]/0" />
                     {content.architecture.map((item,index)=>(
-                      <div key={item.title} className="relative flex items-center gap-4 rounded-2xl border border-white/[.11] bg-[#0b2031]/90 px-4 py-3.5 shadow-[0_10px_24px_rgba(0,0,0,.16)] backdrop-blur">
-                        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-[#55cfc9]/25 bg-[#1a8e91]/15 text-[10px] font-black text-[#7ce0d9]">{String(index+1).padStart(2,"0")}</span>
-                        <div className="min-w-0 flex-1"><p className="text-xs font-extrabold text-[#edf8fa]">{item.title}</p><p className="mt-1 line-clamp-1 text-[9px] leading-5 text-[#7893a8]">{item.body}</p></div>
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5ed7d0] shadow-[0_0_10px_#5ed7d0]" />
-                      </div>
+                      <article key={item.title} className="group relative flex min-w-0 items-start gap-3.5 rounded-2xl border border-white/[.10] bg-[linear-gradient(110deg,rgba(14,42,59,.96),rgba(10,30,47,.96))] px-3.5 py-4 shadow-[0_10px_24px_rgba(0,0,0,.14)] transition duration-300 hover:-translate-y-0.5 hover:border-[#5bd4d0]/35 hover:shadow-[0_14px_30px_rgba(0,0,0,.22)] sm:gap-4 sm:px-4">
+                        <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#55cfc9]/30 bg-gradient-to-br from-[#1a8e91]/25 to-[#4055df]/15 text-[11px] font-black text-[#8ce9e2] shadow-[0_5px_16px_rgba(0,169,157,.10)]">{String(index+1).padStart(2,"0")}</span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-[13px] font-extrabold leading-6 text-[#edf8fa] sm:text-sm">{item.title}</p>
+                          <p className="mt-1.5 whitespace-normal break-words text-[11px] leading-[1.9] text-[#9ab2c2] sm:text-xs sm:leading-7">{item.body}</p>
+                        </div>
+                        <span aria-hidden="true" className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#5ed7d0] shadow-[0_0_10px_#5ed7d0] transition group-hover:scale-125" />
+                      </article>
                     ))}
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
-                    <span className="text-[9px] font-bold tracking-[.18em] text-[#91a9ba]" dir="ltr">DISCOVER → DESIGN → DELIVER</span>
-                    <span className="text-[9px] text-[#73d8d2]">{en ? "Built around your context" : "متناسب با زمینه و نیاز شما"}</span>
+                  <div className="flex flex-col gap-3 border-t border-white/[.12] pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <span className="text-[9px] font-bold tracking-[.16em] text-[#91a9ba]" dir="ltr">DISCOVER → DESIGN → DELIVER</span>
+                    <span className="inline-flex max-w-full items-center gap-2 self-start rounded-full border border-[#5bd4d0]/20 bg-[#00a99d]/[.08] px-3.5 py-2 text-[10px] font-bold leading-6 text-[#91e4dd] sm:self-auto sm:text-[11px]">
+                      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#5ed7d0]" />
+                      {en ? "Built around your context" : "متناسب با زمینه و نیاز شما"}
+                    </span>
                   </div>
                 </div>
-              </div>
-              <div className="absolute -bottom-5 -left-3 hidden rounded-2xl border border-[#73d9d3]/20 bg-[#102b3c]/95 px-5 py-3 shadow-xl backdrop-blur sm:block">
-                <span className="block text-[8px] font-bold tracking-[.2em] text-[#78dcd6]" dir="ltr">DESIGNED FOR OPERATIONS</span>
-                <span className="mt-1 block text-[10px] text-[#b8cbd8]">{en ? "Secure • Connected • Measurable" : "امن • یکپارچه • قابل سنجش"}</span>
               </div>
             </div>
           </div>
