@@ -5461,3 +5461,40 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-text-acti
   .radman-enterprise-solutions .radman-solution-action::before,
   .radman-enterprise-solutions .radman-solution-text-action { transition: none !important; }
 }
+
+/* Enterprise trust strip: keep the decorative canvas inside the section stacking context. */
+.radman-enterprise-solutions .radman-solution-proof-strip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(0,169,157,.17),transparent 38%),
+    radial-gradient(ellipse at 100% 100%,rgba(64,85,223,.13),transparent 42%),
+    linear-gradient(180deg,#102b3d 0%,#0a1d30 100%) !important;
+}
+.radman-enterprise-solutions .radman-solution-proof-strip > [aria-hidden="true"] { z-index: 0 !important; }
+.radman-enterprise-solutions .radman-solution-proof-strip > div:not([aria-hidden="true"]) { position: relative; z-index: 2; }
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-proof-strip {
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(0,169,157,.09),transparent 38%),
+    radial-gradient(ellipse at 100% 100%,rgba(64,85,223,.07),transparent 42%),
+    linear-gradient(180deg,#f3f8fb 0%,#eaf2f7 100%) !important;
+}
+.radman-enterprise-solutions .radman-solution-output-card { isolation:isolate; }
+.radman-enterprise-solutions .radman-solution-output-card::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0;
+  background:linear-gradient(125deg,rgba(0,169,157,.13),transparent 48%,rgba(64,85,223,.12));
+  transition:opacity .4s ease;
+}
+.radman-enterprise-solutions .radman-solution-output-card:hover::after { opacity:1; }
+.radman-enterprise-solutions .radman-solution-output-card > span:first-child { border-radius:15px; }
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-output-card {
+  background:linear-gradient(145deg,#fff 0%,#eef6f8 100%) !important;
+  border-color:rgba(48,83,111,.15) !important;
+  box-shadow:0 15px 34px rgba(35,69,96,.08),inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-output-card p { color:#29445d !important; }
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-output-card:hover {
+  border-color:rgba(0,145,151,.42) !important;
+  box-shadow:0 23px 42px rgba(35,69,96,.13),0 0 24px rgba(0,169,157,.08) !important;
+}
