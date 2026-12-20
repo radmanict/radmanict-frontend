@@ -68,7 +68,14 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           <div className="absolute inset-0 opacity-[.16]" style={{backgroundImage:"linear-gradient(rgba(118,174,197,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(118,174,197,.15) 1px,transparent 1px)",backgroundSize:"56px 56px",maskImage:"linear-gradient(to bottom,black,transparent 85%)"}} />
         </div>
 
-        <section className="mx-auto max-w-[1380px] px-5 pb-12 pt-12 sm:px-8 sm:pt-20 lg:px-12 lg:pb-16">
+        <section className="radman-solution-hero relative isolate overflow-hidden border-b border-white/[.08] px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:px-12 lg:pb-24">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            <div className="absolute -right-36 top-[-8rem] h-[34rem] w-[34rem] rounded-full bg-[#00a99d]/20 blur-[145px]" />
+            <div className="absolute -left-36 bottom-[-8rem] h-[32rem] w-[32rem] rounded-full bg-[#4055df]/25 blur-[145px]" />
+            <div className="absolute inset-0 opacity-[.22] [background-image:linear-gradient(rgba(118,174,197,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(118,174,197,.16)_1px,transparent_1px)] [background-size:58px_58px] [mask-image:linear-gradient(to_bottom,black,transparent_92%)]" />
+            <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-l from-transparent via-[#00a99d]/70 to-transparent" />
+          </div>
+          <div className="relative mx-auto max-w-[1380px]">
           <div className="mb-9 flex flex-wrap items-center justify-between gap-4">
             <Link href="/solutions" className="inline-flex items-center gap-2 text-xs font-semibold text-[#8edee2] transition hover:text-white">
               <span aria-hidden="true">{en ? "←" : "→"}</span>{text.all}
@@ -131,6 +138,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
               </div>
             </div>
           </div>
+          </div>
         </section>
 
         <section className="mx-auto max-w-[1380px] px-5 pb-16 sm:px-8 lg:px-12">
@@ -166,11 +174,11 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
                 </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                {content.challenges.map((item,index)=><article key={item.title} className="group relative overflow-hidden rounded-[22px] border border-white/[.09] bg-[linear-gradient(145deg,rgba(20,43,61,.85),rgba(11,28,44,.92))] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#55cfc9]/30 hover:shadow-[0_18px_40px_rgba(0,0,0,.2)]">
+                {content.challenges.map((item,index)=><article key={item.title} className="radman-solution-challenge-card group relative isolate min-h-[220px] overflow-hidden rounded-[24px] border border-white/[.10] bg-[linear-gradient(145deg,rgba(20,43,61,.88),rgba(11,28,44,.94))] p-7 transition duration-500">
                   <span className="text-[10px] font-black tracking-[.2em] text-[#55cfc9]" dir="ltr">ISSUE / 0{index+1}</span>
                   <h3 className="mt-6 text-base font-extrabold leading-8 text-white">{item.title}</h3>
                   <p className="mt-3 text-xs leading-8 text-[#92a9ba]">{item.body}</p>
-                  <span className="pointer-events-none absolute -bottom-8 -left-4 text-8xl font-black text-white/[.025]">{String(index+1).padStart(2,"0")}</span>
+                  <span aria-hidden="true" className="radman-solution-watermark pointer-events-none absolute bottom-1 left-5 text-[7.5rem] font-black leading-none tracking-[-.09em] text-cyan-100/[.16] transition duration-500">{String(index+1).padStart(2,"0")}</span>
                 </article>)}
               </div>
             </div>
@@ -224,12 +232,16 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
         <section id="process" className="scroll-mt-24 py-20 sm:py-28">
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
             <div className="max-w-3xl"><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{text.processEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{text.processTitle}</h2></div>
-            <div className="relative mt-14 grid gap-8 md:grid-cols-5">
-              <div className="absolute right-[8%] left-[8%] top-5 hidden h-px bg-gradient-to-l from-[#4055df]/0 via-[#1db9b2]/60 to-[#4055df]/0 md:block" />
-              {content.process.map((item,index)=><article key={item.title} className="relative">
-                <span className="relative z-10 grid h-10 w-10 place-items-center rounded-full border border-[#63d8d2]/35 bg-[#0a2536] text-[10px] font-black text-[#81e3dc] shadow-[0_0_0_7px_#071321]">{String(index+1).padStart(2,"0")}</span>
-                <h3 className="mt-6 text-sm font-extrabold leading-7 text-white">{item.title}</h3>
-                <p className="mt-3 text-xs leading-8 text-[#8fa8b9]">{item.body}</p>
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
+              {content.process.map((item,index)=><article key={item.title} className="radman-solution-process-card group relative flex min-w-0 flex-col overflow-hidden rounded-[24px] border border-white/[.10] bg-[linear-gradient(145deg,rgba(19,48,68,.88),rgba(9,27,44,.96))] p-6 transition duration-500">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="radman-solution-step-number grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#66d9d2]/25 bg-[#00a99d]/[.10] text-sm font-black text-[#9aeee6] transition duration-500">{String(index+1).padStart(2,"0")}</span>
+                  <span className="h-px flex-1 bg-gradient-to-l from-[#00a99d]/60 via-[#4055df]/35 to-transparent" />
+                  <span className="text-[8px] font-black tracking-[.18em] text-[#73d8d2]/65" dir="ltr">STEP {String(index+1).padStart(2,"0")}</span>
+                </div>
+                <h3 className="mt-7 min-h-[3.5rem] text-sm font-extrabold leading-7 text-white">{item.title}</h3>
+                <p className="mt-3 text-xs leading-8 text-[#9ab0c0]">{item.body}</p>
+                <span aria-hidden="true" className="pointer-events-none absolute -bottom-7 -left-3 text-[6rem] font-black leading-none tracking-[-.09em] text-white/[.035] transition duration-500 group-hover:text-[#6ce1d7]/[.12]">{String(index+1).padStart(2,"0")}</span>
               </article>)}
             </div>
           </div>
@@ -238,11 +250,12 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
         <section id="deliverables" className="scroll-mt-24 border-y border-white/[.07] bg-[linear-gradient(130deg,#0b1d2c,#0c2635)] py-20 sm:py-28">
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
             <div className="max-w-3xl"><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{text.deliverablesEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{text.deliverablesTitle}</h2></div>
-            <div className="mt-11 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-              {content.deliverables.map((item,index)=><div key={item} className="flex items-start gap-3 rounded-xl border border-white/[.075] bg-[#081927]/65 px-4 py-4">
-                <span className="mt-0.5 text-[9px] font-black text-[#68d7d1]" dir="ltr">{String(index+1).padStart(2,"0")}</span>
-                <p className="text-xs leading-7 text-[#c0d0dc]">{item}</p>
-              </div>)}
+            <div className="mt-11 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {content.deliverables.map((item,index)=><article key={item} className="radman-solution-deliverable-card group relative flex min-h-[104px] min-w-0 items-start gap-4 overflow-hidden rounded-[20px] border border-white/[.09] bg-[linear-gradient(135deg,rgba(17,45,64,.88),rgba(8,26,42,.94))] p-5 transition duration-500">
+                <span className="radman-solution-deliverable-index relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#62d7d0]/25 bg-[#00a99d]/[.10] text-[10px] font-black text-[#91e9e2] transition duration-500" dir="ltr">{String(index+1).padStart(2,"0")}</span>
+                <p className="relative z-10 min-w-0 flex-1 text-xs leading-8 text-[#d0dee7]">{item}</p>
+                <span aria-hidden="true" className="pointer-events-none absolute -bottom-8 -left-4 text-[5.5rem] font-black leading-none text-white/[.025] transition duration-500 group-hover:text-[#6ce1d7]/[.09]">{String(index+1).padStart(2,"0")}</span>
+              </article>)}
             </div>
           </div>
         </section>
