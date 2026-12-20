@@ -48,12 +48,12 @@ async function SolutionDetailContent({ params }: { params: Promise<{ slug: strin
   const localizedDetail = live?.detail_content?.[locale] as Partial<EnterpriseSolutionContent> | undefined;
   const content: EnterpriseSolutionContent = live ? {
     ...base,
+    ...localizedDetail,
     number: String(live.sort_order || base.number).padStart(2, "0"),
-    code: live.english_title || base.code,
+    code: live.english_title || localizedDetail?.code || base.code,
     title: localizedDetail?.title || (locale === "en" ? live.title_en : live.title) || base.title,
     lead: localizedDetail?.lead || (locale === "en" ? live.lead_en : live.lead) || base.lead,
     intro: localizedDetail?.intro || (locale === "en" ? live.description_en : live.description) || base.intro,
-    ...localizedDetail,
   } : base;
 
   return <EnterpriseSolutionDetail content={content} locale={locale} customSections={live?.page_sections || []} />;
