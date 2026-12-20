@@ -6,6 +6,7 @@ import PublicPageSections from "@/components/public-page-sections";
 import ServiceDetailShowcase from "@/components/service-detail-showcase";
 import PublicFooter from "@/components/public-footer";
 import { getPublicLocale } from "@/lib/server-locale";
+import { englishServiceCopy } from "@/lib/service-english-content";
 
 export const instant = false;
 
@@ -35,15 +36,7 @@ const services = {
 
 type ServiceSlug = keyof typeof services;
 
-const englishServiceCopy: Record<string, {title:string;lead:string;description:string;items:string[];outcome:string}> = {
-  "network-infrastructure": {title:"Network & Infrastructure",lead:"Reliable connectivity is the foundation of every high-performing organization.",description:"Radman designs secure, scalable and manageable networks around your operational needs — from architecture and structured cabling to deployment, documentation and support.",items:["Design and implementation of enterprise LAN, WAN and Wi-Fi networks","Structured cabling, racks, and active and passive equipment","Network segmentation, VLANs and performance optimization","Infrastructure documentation, monitoring and support"],outcome:"More reliable connectivity, simpler operations and a foundation ready for future growth."},
-  "security-surveillance": {title:"Security & Smart Surveillance",lead:"Effective security starts with unified visibility and intelligent control.",description:"Our video surveillance and access-control solutions are designed around your environment, risk profile and operational requirements — bringing physical protection and operational security together.",items:["Design and deployment of CCTV systems","Access-control and visitor-management systems","Video storage, viewing and management","Integration and support of surveillance platforms"],outcome:"Greater situational awareness, stronger control and reduced security exposure."},
-  "software-web-development": {title:"Software & Web Development",lead:"We turn complex processes into simple, effective digital experiences.",description:"From corporate websites to custom portals and business applications, we build scalable solutions around real workflows, thoughtful user experience and integration requirements.",items:["UI/UX design and corporate website development","Custom portals and business applications","API design and service integration","Performance, security and user-experience optimization"],outcome:"Faster, more accurate and more scalable digital operations."},
-  "artificial-intelligence-data": {title:"Artificial Intelligence & Data",lead:"Turn organizational data into insight and confident decisions.",description:"We help organizations transform fragmented data into meaningful intelligence through analytics, dashboards, automation and practical applications of artificial intelligence.",items:["Data analytics and management dashboards","Predictive and data-driven modeling","Evaluation and delivery of AI use cases","Process automation and insight extraction"],outcome:"Better-informed decisions and higher organizational productivity."},
-  "servers-datacenter": {title:"Servers & Data Centers",lead:"Mission-critical services must remain ready, resilient and accessible.",description:"We design and maintain compute and storage environments with a focus on reliability, security, scalability and recoverability — so essential services can operate with confidence.",items:["Deployment and configuration of enterprise servers","Virtualization and compute-resource management","Storage architecture and backup design","Monitoring, maintenance and recovery planning"],outcome:"Less service disruption and stronger infrastructure resilience."},
-  "enterprise-it-consulting": {title:"Enterprise IT Consulting",lead:"Technology creates value when it is aligned with organizational goals.",description:"We assess the current environment and priorities, then shape a practical technology roadmap — from solution selection and architecture to delivery oversight and outcome measurement.",items:["IT maturity and needs assessment","Technology roadmaps and solution architecture","Equipment and platform selection advisory","Technology project governance and evaluation"],outcome:"More purposeful investment and clearer technology decisions."},
-  "it-support-maintenance": {title:"Managed IT Support",lead:"Technology stays reliable through responsive support and preventive care.",description:"Radman provides structured user and equipment support, incident response and service monitoring to resolve issues faster and prevent recurring disruption.",items:["User support and IT service desk","Troubleshooting and preventive equipment maintenance","Network, server and service monitoring","Incident management, reporting and documentation"],outcome:"Reduced downtime and more time for your organization’s core work."}
-};
+
 
 export function generateStaticParams() {
   return Object.keys(services).map((slug) => ({ slug }));
