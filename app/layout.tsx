@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./text-justification.css";
 import "./hero-callouts.css";
 import ThemeBootstrap from "@/components/theme-bootstrap";
 import BackToTop from "@/components/back-to-top";
