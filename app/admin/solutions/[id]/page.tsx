@@ -111,7 +111,7 @@ export default function SolutionEditorPage() {
 
     {error && <p role="alert" className="rounded-xl border border-rose-400/20 bg-rose-400/[.08] p-4 text-sm text-rose-200">{error}</p>}
 
-    <nav className="grid grid-cols-1 gap-2 rounded-2xl border border-white/[.08] bg-[#101D2D] p-2 shadow-xl shadow-black/10 sm:grid-cols-3">
+    <nav className="sticky top-2 z-30 grid grid-cols-1 gap-2 rounded-2xl border border-white/[.10] bg-[#101D2D]/95 p-2 shadow-xl shadow-black/20 backdrop-blur-xl sm:grid-cols-3">
       {[{ id: "basic", title: "۱. اطلاعات اصلی" }, { id: "content", title: "۲. محتوای کامل صفحه" }, { id: "seo", title: "۳. SEO و انتشار" }].map(item =>
         <button type="button" key={item.id} onClick={() => setTab(item.id)} className={tab === item.id
           ? "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-l from-[#70ddd5] to-[#00a99d] px-4 py-3 text-xs font-extrabold text-[#071b25] shadow-lg shadow-[#00a99d]/10"
@@ -167,7 +167,7 @@ export default function SolutionEditorPage() {
         <label className="flex items-center gap-3 text-sm text-slate-200"><input type="checkbox" checked={Boolean(draft.enabled)} onChange={event => patch("enabled", event.target.checked)} className="h-4 w-4 accent-cyan-500" /> انتشار و نمایش در وب‌سایت</label>
       </section>}
 
-      <footer className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[.08] bg-[#101D2D] p-5 shadow-xl shadow-black/10">
+      <footer className="sticky bottom-3 z-30 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#55cfc9]/20 bg-[#101D2D]/95 p-4 shadow-[0_-12px_40px_rgba(0,0,0,.24)] backdrop-blur-xl">
         <button type="button" onClick={() => router.push("/admin/solutions")} className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[.03] px-5 py-3 text-xs font-semibold text-slate-300 transition hover:bg-white/[.07]"><AdminIcon name="x" /><span>انصراف</span></button>
         <div className="flex gap-2">
           {tab !== "basic" && <button type="button" onClick={() => setTab(tab === "seo" ? "content" : "basic")} className="rounded-lg border border-white/10 px-5 py-3 text-xs text-slate-300"><AdminIcon name="arrow-right" /><span>مرحله قبل</span></button>}
