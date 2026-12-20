@@ -167,7 +167,7 @@ export const servicePageDefaults: Record<string, ServiceDetail> = {
     visualTitle: "چرخه مهندسی محصول دیجیتال",
     visualSubtitle: "از شناخت نیاز تا محصول امن، آزموده و قابل توسعه",
     visualNodes: ["DISCOVERY & REQUIREMENTS", "UX / UI DESIGN", "SOFTWARE ENGINEERING", "QA / RELEASE / ITERATION"],
-    visualMetric: "IDEA → RELIABLE PRODUCT"
+    visualMetric: "IDEA → RELIABLE PRODUCT",
     webDesign: {
       intro: "حضور دیجیتال حرفه‌ای، فقط داشتن یک وب‌سایت زیبا نیست؛ وب‌سایت باید هویت و اعتبار برند را بازتاب دهد، خدمات و مزیت‌های سازمان را روشن معرفی کند، به پرسش‌های مخاطب پاسخ دهد و او را به اقدام بعدی برساند. رادمان طراحی وب را با شناخت اهداف کسب‌وکار، ذی‌نفعان، مخاطبان و فرایندهای واقعی آغاز می‌کند و سپس راهبرد محتوا، معماری اطلاعات، تجربه کاربری، هویت بصری و زیرساخت فنی را در یک مسیر منسجم به هم پیوند می‌دهد. نتیجه، بستری قابل اعتماد، سریع، امن، قابل مدیریت و توسعه‌پذیر است که می‌تواند همراه با رشد سازمان تکامل پیدا کند.",
       types: [
