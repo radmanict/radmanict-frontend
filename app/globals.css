@@ -5146,3 +5146,36 @@ html[data-theme="light"] .radman-enterprise-solutions a[class*="bg-gradient"] * 
     transition-duration: .01ms !important; animation-duration: .01ms !important;
   }
 }
+
+
+/* Explicit night-mode palette and light-mode hero diagram surface */
+html[data-theme="dark"] .radman-enterprise-solutions {
+  --solution-ink: #eaf3fa;
+  --solution-muted: #9db2c3;
+  --solution-accent: #65ddd2;
+  color: #eaf3fa !important;
+  background-color: #081827 !important;
+  background-image:
+    radial-gradient(ellipse 70rem 42rem at 5% 0%,rgba(52,75,180,.22),transparent 68%),
+    radial-gradient(ellipse 58rem 44rem at 100% 18%,rgba(0,169,157,.17),transparent 70%),
+    radial-gradient(ellipse 55rem 42rem at 48% 88%,rgba(36,75,111,.18),transparent 72%),
+    linear-gradient(135deg,#071522 0%,#0b2031 48%,#101b32 100%) !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions [class*="bg-[linear-gradient(145deg,rgba(18,53,70"] {
+  background: linear-gradient(145deg,#ffffff 0%,#e9f4f8 58%,#edf0fa 100%) !important;
+  border-color: rgba(0,137,153,.22) !important;
+  box-shadow: 0 28px 68px rgba(35,69,96,.13),inset 0 1px 0 #fff !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions [class*="bg-[#0b2031]"] {
+  background: rgba(255,255,255,.88) !important;
+  border-color: rgba(48,83,111,.15) !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions [class*="bg-[#102b3c]"] {
+  background: rgba(255,255,255,.94) !important;
+  border-color: rgba(48,83,111,.15) !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions [class*="text-[#edf8fa]"],
+html[data-theme="light"] .radman-enterprise-solutions [class*="text-[#a2f1e9]"] { color: #183650 !important; }
+html[data-theme="light"] .radman-enterprise-solutions [class*="text-[#7893a8]"],
+html[data-theme="light"] .radman-enterprise-solutions [class*="text-[#8da9bb]"],
+html[data-theme="light"] .radman-enterprise-solutions [class*="text-[#91a9ba]"] { color: #60798e !important; }
