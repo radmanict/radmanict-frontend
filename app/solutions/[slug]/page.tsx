@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!fallback) return { title: "صفحه پیدا نشد | توسعه فناوری رادمان", robots: { index: false, follow: false } };
 
   const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
-  const payload = await fetch(apiUrl + "/api/v1/solutions?locale=" + locale, { cache: "no-store" })
+  const payload = await fetch(apiUrl + "/api/v1/solutions?locale=fa", { cache: "no-store" })
     .then((response) => response.ok ? response.json() : null)
     .catch(() => null);
   const live = Array.isArray(payload?.data) ? payload.data.find((entry: { slug: string }) => entry.slug === slug) : null;
