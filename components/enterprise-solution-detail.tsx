@@ -60,19 +60,13 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
 
   return (
     <main dir={direction} className="radman-enterprise-solutions min-h-screen overflow-hidden bg-[#071321] text-[#eaf2f8]">
-      <SiteHeader />
+      <div className="absolute inset-x-0 top-0 z-[60] h-0"><SiteHeader /></div>
       <div className="relative isolate">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[780px] overflow-hidden">
-          <div className="absolute -left-40 top-12 h-[520px] w-[520px] rounded-full bg-[#4055df]/20 blur-[150px]" />
-          <div className="absolute right-[28%] top-[-190px] h-[470px] w-[470px] rounded-full bg-[#00a99d]/15 blur-[145px]" />
-          <div className="absolute inset-0 opacity-[.16]" style={{backgroundImage:"linear-gradient(rgba(118,174,197,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(118,174,197,.15) 1px,transparent 1px)",backgroundSize:"56px 56px",maskImage:"linear-gradient(to bottom,black,transparent 85%)"}} />
-        </div>
-
         <section className="radman-solution-hero relative isolate overflow-hidden border-b border-white/[.08]">
           <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 z-0 opacity-50" />
           <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 z-0 h-[520px] w-[520px] rounded-full bg-cyan-400/[.09] blur-[140px]" />
           <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 z-0 h-[420px] w-[420px] rounded-full bg-indigo-500/[.10] blur-[130px]" />
-          <div className="relative z-10 mx-auto max-w-[1380px] px-5 pb-14 pt-10 sm:px-8 sm:pb-20 sm:pt-14 lg:px-12 lg:pb-24">
+          <div className="relative z-10 mx-auto max-w-[1380px] px-5 pb-14 pt-[270px] sm:px-8 sm:pb-20 sm:pt-[220px] lg:px-12 lg:pb-24">
           <div className="mb-9 flex flex-wrap items-center justify-between gap-4">
             <Link href="/solutions" className="inline-flex items-center gap-2 text-xs font-semibold text-[#8edee2] transition hover:text-white">
               <span aria-hidden="true">{en ? "←" : "→"}</span>{text.all}
