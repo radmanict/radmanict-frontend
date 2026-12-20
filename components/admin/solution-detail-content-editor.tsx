@@ -21,35 +21,44 @@ function TextField({ label, value, onChange, multiline = false, dir }: {
 }
 
 function CardList({ title, items, onChange }: { title: string; items: SolutionCard[]; onChange: (items: SolutionCard[]) => void }) {
-  return <section className="space-y-3 rounded-xl border border-white/[.08] bg-[#0b1827] p-4">
-    <div className="flex items-center justify-between gap-3"><h4 className="text-xs font-extrabold text-white">{title}</h4><span className="text-[10px] text-slate-500">{items.length} مورد</span></div>
-    {items.map((item, index) => <div key={index} className="grid gap-2 rounded-xl border border-white/[.07] bg-white/[.02] p-3 sm:grid-cols-[1fr_1.5fr_auto] sm:items-start">
-      <TextField label={`عنوان ${index + 1}`} value={item.title} onChange={title => onChange(items.map((x, i) => i === index ? { ...x, title } : x))} />
-      <TextField label="توضیحات" multiline value={item.body} onChange={body => onChange(items.map((x, i) => i === index ? { ...x, body } : x))} />
-      <button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))} className="mt-5 rounded-lg px-3 py-2 text-xs text-rose-300 transition hover:bg-rose-400/10">حذف</button>
-    </div>)}
-    <button type="button" onClick={() => onChange([...items, { title: "", body: "" }])} className="rounded-lg border border-dashed border-[#55cfc9]/25 px-3 py-2 text-[11px] font-bold text-[#83ded8] transition hover:bg-[#00a99d]/[.07]">＋ افزودن مورد</button>
-  </section>;
+  return <details className="group rounded-xl border border-white/[.08] bg-[#0b1827] open:border-[#55cfc9]/20" >
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-4 transition hover:bg-white/[.025] [&::-webkit-details-marker]:hidden">
+      <span className="flex min-w-0 items-center gap-3"><span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-[#55cfc9]/20 bg-[#00a99d]/10 text-[10px] font-black text-[#83ded8]">{items.length.toString().padStart(2,"0")}</span><span className="text-xs font-extrabold text-white">{title}</span></span>
+      <span className="flex shrink-0 items-center gap-3 text-[10px] text-slate-500"><span>{items.length} مورد</span><span className="text-base transition group-open:rotate-180">⌄</span></span>
+    </summary>
+    <div className="space-y-3 border-t border-white/[.07] p-4">
+      {items.map((item, index) => <div key={index} className="grid gap-2 rounded-xl border border-white/[.07] bg-white/[.02] p-3 sm:grid-cols-[1fr_1.5fr_auto] sm:items-start">
+        <TextField label={`عنوان ${index + 1}`} value={item.title} onChange={title => onChange(items.map((x, i) => i === index ? { ...x, title } : x))} />
+        <TextField label="توضیحات" multiline value={item.body} onChange={body => onChange(items.map((x, i) => i === index ? { ...x, body } : x))} />
+        <button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))} className="mt-5 rounded-lg px-3 py-2 text-xs text-rose-300 transition hover:bg-rose-400/10">حذف</button>
+      </div>)}
+      <button type="button" onClick={() => onChange([...items, { title: "", body: "" }])} className="rounded-lg border border-dashed border-[#55cfc9]/25 px-3 py-2 text-[11px] font-bold text-[#83ded8] transition hover:bg-[#00a99d]/[.07]">＋ افزودن مورد</button>
+    </div>
+  </details>;
 }
 
 function StringList({ title, items, onChange }: { title: string; items: string[]; onChange: (items: string[]) => void }) {
-  return <section className="space-y-3 rounded-xl border border-white/[.08] bg-[#0b1827] p-4">
-    <h4 className="text-xs font-extrabold text-white">{title}</h4>
-    {items.map((item, index) => <div key={index} className="flex items-center gap-2"><input value={item} onChange={e => onChange(items.map((x, i) => i === index ? e.target.value : x))} className={field + " mt-0"} /><button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))} aria-label="حذف مورد" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-rose-300 hover:bg-rose-400/10">×</button></div>)}
-    <button type="button" onClick={() => onChange([...items, ""])} className="rounded-lg border border-dashed border-[#55cfc9]/25 px-3 py-2 text-[11px] font-bold text-[#83ded8] hover:bg-[#00a99d]/[.07]">＋ افزودن مورد</button>
-  </section>;
+  return <details className="group rounded-xl border border-white/[.08] bg-[#0b1827] open:border-[#55cfc9]/20">
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-lg bg-[#00a99d]/10 text-[10px] font-black text-[#83ded8]">{items.length.toString().padStart(2,"0")}</span><span className="text-xs font-extrabold text-white">{title}</span></span><span className="flex items-center gap-3 text-[10px] text-slate-500">{items.length} مورد <span className="text-base transition group-open:rotate-180">⌄</span></span></summary>
+    <div className="space-y-3 border-t border-white/[.07] p-4">
+      {items.map((item, index) => <div key={index} className="flex items-center gap-2"><input value={item} onChange={e => onChange(items.map((x, i) => i === index ? e.target.value : x))} className={field + " mt-0"} /><button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))} aria-label="حذف مورد" className="grid h-10 w-10 shrink-0 place-items-center rounded-lg text-rose-300 hover:bg-rose-400/10">×</button></div>)}
+      <button type="button" onClick={() => onChange([...items, ""])} className="rounded-lg border border-dashed border-[#55cfc9]/25 px-3 py-2 text-[11px] font-bold text-[#83ded8] hover:bg-[#00a99d]/[.07]">＋ افزودن مورد</button>
+    </div>
+  </details>;
 }
 
 function FaqList({ items, onChange }: { items: SolutionFaq[]; onChange: (items: SolutionFaq[]) => void }) {
-  return <section className="space-y-3 rounded-xl border border-white/[.08] bg-[#0b1827] p-4">
-    <h4 className="text-xs font-extrabold text-white">پرسش‌های متداول</h4>
-    {items.map((item, index) => <div key={index} className="space-y-2 rounded-xl border border-white/[.07] p-3">
-      <div className="flex items-center justify-between"><span className="text-[10px] text-cyan-200">پرسش {index + 1}</span><button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))} className="text-[10px] text-rose-300">حذف پرسش</button></div>
-      <TextField label="سؤال" value={item.question} onChange={question => onChange(items.map((x, i) => i === index ? { ...x, question } : x))} />
-      <TextField label="پاسخ" multiline value={item.answer} onChange={answer => onChange(items.map((x, i) => i === index ? { ...x, answer } : x))} />
-    </div>)}
-    <button type="button" onClick={() => onChange([...items, { question: "", answer: "" }])} className="rounded-lg border border-dashed border-[#55cfc9]/25 px-3 py-2 text-[11px] font-bold text-[#83ded8]">＋ افزودن پرسش</button>
-  </section>;
+  return <details className="group rounded-xl border border-white/[.08] bg-[#0b1827] open:border-[#55cfc9]/20">
+    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 [&::-webkit-details-marker]:hidden"><span className="flex items-center gap-3"><span className="grid h-8 w-8 place-items-center rounded-lg bg-[#00a99d]/10 text-[10px] font-black text-[#83ded8]">{items.length.toString().padStart(2,"0")}</span><span className="text-xs font-extrabold text-white">پرسش‌های متداول</span></span><span className="flex items-center gap-3 text-[10px] text-slate-500">{items.length} پرسش <span className="text-base transition group-open:rotate-180">⌄</span></span></summary>
+    <div className="space-y-3 border-t border-white/[.07] p-4">
+      {items.map((item, index) => <div key={index} className="space-y-2 rounded-xl border border-white/[.07] p-3">
+        <div className="flex items-center justify-between"><span className="text-[10px] text-cyan-200">پرسش {index + 1}</span><button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))} className="text-[10px] text-rose-300">حذف پرسش</button></div>
+        <TextField label="سؤال" value={item.question} onChange={question => onChange(items.map((x, i) => i === index ? { ...x, question } : x))} />
+        <TextField label="پاسخ" multiline value={item.answer} onChange={answer => onChange(items.map((x, i) => i === index ? { ...x, answer } : x))} />
+      </div>)}
+      <button type="button" onClick={() => onChange([...items, { question: "", answer: "" }])} className="rounded-lg border border-dashed border-[#55cfc9]/25 px-3 py-2 text-[11px] font-bold text-[#83ded8]">＋ افزودن پرسش</button>
+    </div>
+  </details>;
 }
 
 export default function SolutionDetailContentEditor({ value, onChange }: Props) {
