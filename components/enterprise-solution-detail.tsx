@@ -252,36 +252,81 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           </div>
         </section>
 
-        <section id="deliverables" className="relative isolate scroll-mt-24 overflow-hidden border-y border-white/[.07] bg-[radial-gradient(ellipse_at_12%_0%,rgba(0,169,157,.16),transparent_38%),radial-gradient(ellipse_at_100%_100%,rgba(64,85,223,.15),transparent_42%),linear-gradient(130deg,#081827,#0d2939_55%,#0a1d30)] py-20 sm:py-28">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 opacity-[.16] [background-image:linear-gradient(rgba(139,210,220,.16)_1px,transparent_1px),linear-gradient(90deg,rgba(139,210,220,.16)_1px,transparent_1px)] [background-size:54px_54px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]" />
-          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-            <div className="flex flex-col justify-between gap-5 border-b border-white/[.09] pb-6 sm:flex-row sm:items-end">
-              <div className="max-w-3xl">
-                <p className="inline-flex items-center gap-2 text-[10px] font-black tracking-[.24em] text-[#75e0d8]" dir="ltr"><span className="h-1.5 w-1.5 rounded-full bg-[#61d9d0] shadow-[0_0_14px_rgba(97,217,208,.8)]" />{labels.deliverablesEyebrow}</p>
-                <h2 className="mt-3 text-2xl font-black leading-[1.5] text-white sm:text-3xl">{labels.deliverablesTitle}</h2>
-                <p className="mt-2 max-w-2xl text-[11px] leading-7 text-[#9ab2c2]">{en ? "A clear handover package that makes the solution understandable, maintainable and ready for operation." : "مجموعه‌ای شفاف و مستند از اقلام تحویلی که بهره‌برداری، نگهداری و توسعه راهکار را برای سازمان ساده‌تر می‌کند."}</p>
+        <section id="deliverables" className="radman-deliverables-section relative scroll-mt-24 overflow-hidden py-20 sm:py-24 lg:py-28">
+          <div aria-hidden="true" className="radman-deliverables-atmosphere pointer-events-none absolute inset-0" />
+          <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+            <div className="radman-deliverables-heading grid gap-8 border-b pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-12">
+              <div className="max-w-[850px]">
+                <p className="radman-deliverables-eyebrow inline-flex items-center gap-3 text-[11px] font-black tracking-[.2em]" dir={en ? "ltr" : "rtl"}>
+                  <span className="h-[2px] w-9 rounded-full bg-[#00a99d]" />
+                  {labels.deliverablesEyebrow}
+                  <span className="radman-deliverables-eyebrow-en" dir="ltr"> / DELIVERY DOSSIER</span>
+                </p>
+                <h2 className="radman-deliverables-title mt-5 max-w-[850px] text-[2rem] font-black leading-[1.65] tracking-tight sm:text-[2.5rem] lg:text-[2.85rem]">
+                  {labels.deliverablesTitle}
+                </h2>
+                <p className="radman-deliverables-intro mt-4 max-w-[760px] text-[14px] leading-[2.2] sm:text-[15px]">
+                  {en
+                    ? "A structured handover is more than a list of files. It connects the decisions made during discovery and design to implementation evidence, operational ownership and the next stage of improvement."
+                    : "تحویل حرفه‌ای صرفاً ارائه چند فایل و نقشه نیست؛ زنجیره‌ای منسجم از شناخت و تصمیم‌سازی تا مستندات اجرا، شواهد کنترل کیفیت، انتقال دانش و آمادگی بهره‌برداری است. اقلام زیر متناسب با محدوده نهایی پروژه نهایی‌سازی می‌شوند."}
+                </p>
               </div>
-              <div className="flex shrink-0 items-center gap-2.5 self-start rounded-xl border border-[#66d8d1]/20 bg-[#0b2938]/65 px-3 py-2 sm:self-auto">
-                <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#00a99d]/15 text-[#78e1d9]"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-4 w-4"><path d="M7 3.8h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5.3A1.5 1.5 0 0 1 7.5 3.8Z"/><path d="M14 4v4h4M9 13h6M9 16.5h6"/></svg></span>
-                <span><strong className="block text-xl font-black tabular-nums text-white">{String(content.deliverables.length).padStart(2,"0")}</strong><span className="mt-0.5 block text-[9px] font-bold text-[#91b2c1]">{en ? "DELIVERY ITEMS" : "قلم قابل تحویل"}</span></span>
+              <div className="radman-deliverables-total flex items-center gap-4 lg:min-w-[220px] lg:justify-end">
+                <span className="radman-deliverables-total-number" dir="ltr">{String(content.deliverables.length).padStart(2,"0")}</span>
+                <span className="flex flex-col gap-1">
+                  <strong>{en ? "Defined project outputs" : "قلم خروجی و مستند تحویلی"}</strong>
+                  <small>{en ? "A traceable handover framework" : "چارچوب تحویل قابل ردیابی"}</small>
+                </span>
               </div>
             </div>
-            <div className="radman-solution-output-list mt-7 flex flex-wrap items-stretch gap-3">
-              {content.deliverables.map((item,index)=><article key={item} data-variant={index % 3} className="radman-solution-output-card group relative flex min-h-[104px] min-w-0 flex-[1_1_285px] items-center gap-4 overflow-hidden rounded-[18px] border border-white/[.10] px-4 py-4 transition duration-300">
-                <span aria-hidden="true" className="radman-solution-output-index relative grid h-12 w-12 shrink-0 place-items-center rounded-[14px] border border-[#6bd8d0]/20 bg-[#00a99d]/[.09] text-[12px] font-black tabular-nums text-[#8de4dc] transition duration-300" dir="ltr">
-                  {String(index+1).padStart(2,"0")}
-                  <span className="absolute -bottom-1 -left-1 h-2.5 w-2.5 rounded-full border-2 border-[#102b3d] bg-[#00a99d]" />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="mb-2 flex items-center gap-2">
-                    <span className="h-px w-5 bg-gradient-to-l from-[#00a99d] to-[#4055df]" />
-                    <span className="text-[8px] font-black tracking-[.18em] text-[#72d9d2]/75" dir="ltr">{en ? "DELIVERABLE" : "اقلام تحویلی"}</span>
-                  </div>
-                  <p className="text-[12px] font-bold leading-[1.9] text-[#e3eef2] transition-colors duration-300 group-hover:text-white sm:text-[13px]">{item}</p>
-                </div>
-                <span aria-hidden="true" className="radman-solution-output-arrow shrink-0 text-lg text-[#70d9d2]/45 transition duration-300">{en ? "↗" : "↖"}</span>
-                <span aria-hidden="true" className="radman-solution-output-edge pointer-events-none absolute inset-x-4 bottom-0 h-px origin-right scale-x-0 bg-gradient-to-l from-[#00a99d] via-[#65c8d3] to-[#4055df] transition-transform duration-500 group-hover:scale-x-100" />
-              </article>)}
+
+            <div className="radman-deliverables-stage-grid mt-9 grid gap-4 lg:grid-cols-2">
+              {(en ? [
+                {name:"Discovery & assessment",tag:"01 / UNDERSTAND",note:"Establish a shared, evidence-based view of the organization, current environment, stakeholders and constraints."},
+                {name:"Architecture & planning",tag:"02 / DESIGN",note:"Turn findings into an agreed target state, technical decisions, priorities, specifications and an executable roadmap."},
+                {name:"Implementation & assurance",tag:"03 / DELIVER",note:"Make delivery measurable through controlled execution, documented decisions, quality checks, testing and acceptance evidence."},
+                {name:"Handover & operations",tag:"04 / SUSTAIN",note:"Equip the owner team to operate, maintain, review and improve the solution after project completion."}
+              ] : [
+                {name:"شناخت و ارزیابی",tag:"01 / DISCOVERY",note:"ایجاد تصویری مشترک و مستند از سازمان، وضع موجود، ذی‌نفعان، دارایی‌ها، محدودیت‌ها و اولویت‌های واقعی پروژه."},
+                {name:"معماری و برنامه‌ریزی",tag:"02 / DESIGN",note:"تبدیل یافته‌ها به معماری هدف، تصمیم‌های فنی، الزامات، اولویت‌ها و نقشه راهی که مبنای اجرا و ارزیابی باشد."},
+                {name:"اجرا و تضمین کیفیت",tag:"03 / DELIVERY",note:"قابل‌اندازه‌گیری‌کردن پیشرفت از طریق کنترل محدوده، مستندات تصمیم، بازرسی، آزمون و شواهد پذیرش."},
+                {name:"تحویل و بهره‌برداری",tag:"04 / OPERATIONS",note:"آماده‌سازی تیم کارفرما برای بهره‌برداری، نگهداری، پایش و توسعه راهکار پس از پایان پروژه."}
+              ]).map((stage,stageIndex) => {
+                const chunkSize = Math.ceil(content.deliverables.length / 4);
+                const items = content.deliverables.slice(stageIndex * chunkSize, stageIndex === 3 ? content.deliverables.length : (stageIndex + 1) * chunkSize);
+                if (!items.length) return null;
+                return (
+                  <article key={stage.tag} className="radman-deliverables-stage">
+                    <header className="radman-deliverables-stage-head">
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="radman-deliverables-stage-index" dir="ltr">{String(stageIndex + 1).padStart(2,"0")}</span>
+                        <div className="min-w-0">
+                          <span className="radman-deliverables-stage-tag" dir="ltr">{stage.tag}</span>
+                          <h3>{stage.name}</h3>
+                        </div>
+                      </div>
+                      <span className="radman-deliverables-stage-count" dir="ltr">{String(items.length).padStart(2,"0")}</span>
+                    </header>
+                    <p className="radman-deliverables-stage-note">{stage.note}</p>
+                    <ol className="radman-deliverables-items">
+                      {items.map((item,itemIndex) => {
+                        const number = stageIndex * chunkSize + itemIndex + 1;
+                        return (
+                          <li key={item}>
+                            <span className="radman-deliverables-item-number" dir="ltr">{String(number).padStart(2,"0")}</span>
+                            <span className="radman-deliverables-item-text">{item}</span>
+                            <span aria-hidden="true" className="radman-deliverables-item-mark">↗</span>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  </article>
+                );
+              })}
+            </div>
+            <div className="radman-deliverables-footnote mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <span>{en ? "Each output is aligned with the approved scope, acceptance criteria and accountable owner." : "هر قلم تحویلی بر اساس محدوده مصوب، معیار پذیرش و مسئول مشخص آن پروژه نهایی می‌شود."}</span>
+              <span className="radman-deliverables-footnote-mark" dir="ltr">RADMAN / PROJECT HANDOVER</span>
             </div>
           </div>
         </section>
