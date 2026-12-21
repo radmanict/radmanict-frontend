@@ -103,7 +103,7 @@ export default async function AcademySection() {
       <style>{`
         .academy-home { --academy-line:rgba(193,211,228,.16);background:radial-gradient(ellipse at 82% 10%,rgba(48,151,170,.13),transparent 35%),radial-gradient(ellipse at 8% 90%,rgba(215,189,120,.075),transparent 32%),linear-gradient(135deg,#101d2b 0%,#142436 52%,#101b29 100%);border-color:var(--academy-line); }
         .academy-home-atmosphere { z-index:-1;opacity:.16;background-image:linear-gradient(rgba(185,210,226,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(185,210,226,.13) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent); }
-        .academy-home-feature { border-left:1px solid rgba(193,211,228,.17);background:radial-gradient(ellipse at 8% 0%,rgba(0,212,255,.11),transparent 55%),linear-gradient(145deg,rgba(31,51,70,.72),rgba(24,42,59,.18)); }
+        .academy-home-feature { border-inline-end:1px solid rgba(193,211,228,.17);background:radial-gradient(ellipse at 8% 0%,rgba(0,212,255,.11),transparent 55%),linear-gradient(145deg,rgba(31,51,70,.72),rgba(24,42,59,.18)); }
         .academy-home-enter { color:#b9eaf0;border-color:rgba(120,213,223,.38);transition:color .45s,border-color .45s,gap .45s; }
         .academy-home-enter:hover { color:#D4AF37;border-color:#D4AF37; }
         html[data-theme="light"] .academy-home { color:#172b3e;background:radial-gradient(ellipse at 88% 8%,rgba(8,127,145,.08),transparent 35%),linear-gradient(135deg,#f8fafb 0%,#edf3f6 55%,#f8f7f1 100%); }
