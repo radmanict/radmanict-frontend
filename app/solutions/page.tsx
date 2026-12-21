@@ -85,22 +85,36 @@ async function SolutionsContent() {
             <div><p className="solutions-kicker text-[10px] font-bold tracking-[.28em]" dir="ltr">WHO WE WORK WITH</p><h2 className="mt-4 text-3xl font-black sm:text-4xl">{english ? "A solution for" : "برای هر سازمان،"} <span className="solutions-accent">{english ? "every organization" : "راهکار متناسب"}</span></h2></div>
             <p className="solutions-muted max-w-lg text-sm leading-8">{english ? "There is no one-size-fits-all approach. Every solution starts with an organization’s real challenges and priorities." : "نسخه یکسانی برای همه وجود ندارد. راهکار از مسئله و اولویت‌های واقعی هر مجموعه آغاز می‌شود."}</p>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            {visibleSectors.map((sector: any) => (
-              <Link href={"/solutions/" + (sector.slug || sector.n)} key={sector.id || sector.n} className="solutions-sector-card group relative block overflow-hidden rounded-[26px] border p-7 transition-all duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] hover:-translate-y-1.5 sm:p-9">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="solutions-sector-mark grid h-12 w-12 place-items-center rounded-2xl text-2xl">{sector.mark}</span>
-                  <span className="solutions-number text-sm font-semibold tracking-[.18em]" dir="ltr">{sector.n} / 04</span>
+          {visibleSectors.length > 0 && (() => {
+            const featured = visibleSectors[0];
+            return <div className="solutions-sector-composition">
+              <Link href={"/solutions/" + featured.slug} className="solutions-sector-feature group relative grid overflow-hidden p-7 transition sm:p-10 lg:grid-cols-[.72fr_1.28fr] lg:items-center lg:gap-12">
+                <div className="solutions-sector-feature-visual relative flex min-h-[230px] items-center justify-center overflow-hidden rounded-[24px]">
+                  <span className="solutions-sector-feature-orbit" aria-hidden="true" />
+                  <span className="relative text-[8rem] font-extralight leading-none tracking-[-.1em]" dir="ltr">{featured.n}</span>
+                  <span className="solutions-sector-feature-mark absolute bottom-5 right-5 text-4xl">{featured.mark}</span>
+                  <span className="solutions-sector-feature-code absolute bottom-6 left-6 text-[9px] font-bold tracking-[.2em]" dir="ltr">{featured.code}</span>
                 </div>
-                <p className="solutions-kicker mt-8 text-[9px] font-bold tracking-[.24em]" dir="ltr">{sector.code}</p>
-                <h3 className="mt-3 text-xl font-extrabold sm:text-2xl">{sector.title}</h3>
-                <p className="solutions-muted mt-4 max-w-xl text-sm leading-8">{sector.description || sector.desc}</p>
-                <div className="mt-7 flex flex-wrap gap-2">{sector.tags.map((tag: string) => <span key={tag} className="solutions-tag rounded-full px-3 py-1.5 text-[10px]">{tag}</span>)}</div>
-                <div className="solutions-card-line absolute bottom-0 right-8 left-8 h-px origin-right scale-x-0 transition-transform duration-500 group-hover:scale-x-100" />
-                <span className="mt-6 inline-flex text-xs font-bold text-cyan-300">{english ? "Explore solution" : "مشاهده جزئیات"} <span className="mr-2">←</span></span>
+                <div className="relative">
+                  <div className="flex items-center gap-3"><span className="solutions-kicker text-[9px] font-bold tracking-[.24em]" dir="ltr">01 / {english ? "FLAGSHIP SECTOR" : "حوزه راهبردی"}</span><span className="solutions-sector-feature-rule h-px w-12" /></div>
+                  <h3 className="mt-5 text-2xl font-black leading-[1.55] sm:text-3xl">{featured.title}</h3>
+                  <p className="solutions-muted mt-4 max-w-2xl text-sm leading-8">{featured.description || featured.desc}</p>
+                  <div className="mt-7 flex flex-wrap gap-2">{featured.tags.map((tag: string) => <span key={tag} className="solutions-tag rounded-full px-3 py-1.5 text-[10px]">{tag}</span>)}</div>
+                  <span className="solutions-sector-feature-link mt-8 inline-flex items-center gap-3 text-xs font-bold">{english ? "Explore this solution" : "مشاهده راهکار و معماری پیشنهادی"} <span className="text-lg transition-transform group-hover:-translate-x-1">↖</span></span>
+                </div>
               </Link>
-            ))}
-          </div>
+              <div className="solutions-sector-secondary-grid mt-5 grid gap-3 md:grid-cols-3">
+                {visibleSectors.slice(1).map((sector: any) => <Link href={"/solutions/" + sector.slug} key={sector.id || sector.n} className="solutions-sector-secondary group relative flex min-h-[285px] flex-col overflow-hidden p-6 transition sm:p-7">
+                  <div className="flex items-center justify-between"><span className="solutions-sector-mark grid h-11 w-11 place-items-center rounded-2xl text-xl">{sector.mark}</span><span className="solutions-number text-xs tracking-[.18em]" dir="ltr">{sector.n} / 04</span></div>
+                  <p className="solutions-kicker mt-7 text-[9px] font-bold tracking-[.2em]" dir="ltr">{sector.code}</p>
+                  <h3 className="mt-3 text-lg font-extrabold leading-8">{sector.title}</h3>
+                  <p className="solutions-muted mt-3 flex-1 text-xs leading-8">{sector.description || sector.desc}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">{sector.tags.slice(0,3).map((tag: string) => <span key={tag} className="solutions-tag rounded-full px-3 py-1.5 text-[9px]">{tag}</span>)}</div>
+                  <span className="solutions-sector-feature-link mt-6 inline-flex items-center gap-2 text-xs font-bold">{english ? "Explore solution" : "مشاهده راهکار"} <span className="transition-transform group-hover:-translate-x-1">↖</span></span>
+                </Link>)}
+              </div>
+            </div>;
+          })()}
         </div>
       </section>
 
