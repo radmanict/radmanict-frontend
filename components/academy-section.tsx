@@ -58,71 +58,168 @@ export default async function AcademySection() {
     {title:"Corporate Learning",description:"Learning programs tailored to your organization’s needs, goals and teams.",action:"Explore corporate learning"}
   ];
   return (
-    <section id="academy" dir={english ? "ltr" : "rtl"} className="academy-home relative isolate overflow-hidden border-y py-24 text-white sm:py-28 lg:py-36">
-      <div aria-hidden="true" className="academy-home-atmosphere pointer-events-none absolute inset-0"/>
-      <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="mb-14 grid gap-8 lg:mb-20 lg:grid-cols-[1fr_auto] lg:items-end">
+    <section id="academy" dir={english ? "ltr" : "rtl"} className="academy-home relative isolate overflow-hidden border-y py-16 text-white sm:py-20 lg:py-24">
+      <div aria-hidden="true" className="academy-home-atmosphere pointer-events-none absolute inset-0" />
+      <div className="relative mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-10">
+        <div className="academy-home-heading mb-10 flex flex-col justify-between gap-6 border-b pb-8 sm:mb-12 sm:pb-10 lg:flex-row lg:items-end">
           <div className="max-w-4xl">
-            <div className="mb-6 flex items-center gap-3 text-[10px] font-bold tracking-[.28em] text-[#D4AF37]"><span className="h-px w-10 bg-current"/><span dir="ltr">RADMAN ACADEMY / LEARN & GROW</span></div>
-            <h2 className="text-4xl font-black leading-[1.55] tracking-tight text-white sm:text-5xl lg:text-[3.8rem]">{english ? <>Knowledge becomes <span className="text-cyan-300">capability.</span></> : <>دانش، وقتی ارزشمند است که به <span className="text-cyan-300">توانمندی تبدیل شود.</span></>}</h2>
-            <p className="academy-home-intro mt-6 max-w-2xl text-sm leading-[2.2] text-white/60 sm:text-base">{english ? "A practical learning environment for people and teams who want to build, teach and move forward." : "محیطی برای یادگیری کاربردی، انتقال تجربه و رشد افرادی که می‌خواهند مهارت را به نتیجه واقعی تبدیل کنند."}</p>
+            <div className="mb-5 flex items-center gap-3 text-[10px] font-bold tracking-[.22em] text-[#D4AF37]" dir={english ? "ltr" : "rtl"}>
+              <span className="h-px w-8 bg-current" /> RADMAN ACADEMY <span className="text-white/30">—</span> {english ? "LEARN & GROW" : "یادگیری و رشد"}
+            </div>
+            <h2 className="academy-home-title whitespace-nowrap text-[clamp(1.15rem,3.15vw,2.65rem)] font-bold leading-[1.45] tracking-tight text-white">
+              {english ? "Purposeful learning," : "یادگیری هدفمند،"} <span className="text-[#00D4FF]">{english ? "real progress." : "پیشرفت واقعی."}</span>
+            </h2>
+            <p className="mt-4 max-w-[640px] text-sm leading-8 text-white/60 sm:text-[15px]">
+              {english ? "Radman Academy connects specialist knowledge, hands-on experience and new opportunities for individual and organizational growth." : "آکادمی رادمان؛ نقطه اتصال دانش تخصصی، تجربه عملی و فرصت‌های تازه برای رشد فردی و سازمانی."}
+            </p>
           </div>
-          <Link href={english ? "/en/academy" : "/academy"} className="academy-home-enter group inline-flex w-fit items-center gap-4 border-b px-1 pb-3 text-xs font-bold">{english ? "Enter the Academy" : "ورود به آکادمی"} <span className="text-lg transition-transform group-hover:-translate-x-1">←</span></Link>
+          <Link href={english ? "/en/academy" : "/academy"} className="academy-home-enter group inline-flex w-fit shrink-0 items-center gap-4 rounded-full border px-5 py-3.5 text-xs font-semibold transition">
+            {english ? "Explore the Academy" : "ورود به آکادمی"} <span aria-hidden="true" className="text-base transition-transform duration-300 group-hover:-translate-x-1">←</span>
+          </Link>
         </div>
 
-        <div className="grid gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
-          <div className="academy-home-feature relative flex min-h-[420px] flex-col justify-between overflow-hidden border-e p-7 sm:p-10 lg:min-h-[510px] lg:p-12">
-            <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-[30rem] w-[30rem] rounded-full border border-cyan-100/15 shadow-[0_0_0_36px_rgba(0,212,255,.025),0_0_0_90px_rgba(64,85,223,.025)]"/>
-            <div className="relative flex items-center justify-between gap-4"><span dir="ltr" className="text-[9px] font-bold tracking-[.25em] text-cyan-200/70">01 / LEARNING PATHS</span><span className="grid h-12 w-12 place-items-center rounded-full border border-cyan-100/25 text-cyan-100"><ProgramIcon type="courses"/></span></div>
-            <div className="relative mt-24">
-              <p className="text-[9px] font-bold tracking-[.24em] text-[#D4AF37]">{english ? "BUILD SKILLS THAT MATTER" : "مهارت‌هایی برای دنیای واقعی"}</p>
-              <h3 className="mt-4 max-w-xl text-3xl font-black leading-[1.65] text-white sm:text-4xl">{english ? "Learn deeply. Build confidently." : "عمیق یاد بگیر؛ با اطمینان بساز."}</h3>
-              <p className="academy-home-feature-copy mt-5 max-w-xl text-sm leading-[2.2] text-white/60">{english ? "Explore specialist courses in software, AI, networking and management — designed around practical projects and professional growth." : "دوره‌های تخصصی برنامه‌نویسی، هوش مصنوعی، شبکه و مدیریت را با تمرکز بر پروژه‌های عملی و رشد حرفه‌ای دنبال کن."}</p>
-              <Link href={english ? "/en/academy/courses" : "/academy/courses"} className="academy-home-feature-link mt-8 inline-flex items-center gap-4 border-b border-cyan-200/45 pb-3 text-xs font-bold text-cyan-100 transition hover:gap-6 hover:border-[#D4AF37] hover:text-[#D4AF37]">{english ? "Explore specialist courses" : "مشاهده دوره‌های تخصصی"} <span className="text-lg">←</span></Link>
-            </div>
-            <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 text-[11rem] font-black leading-none tracking-[-.12em] text-white/[.025]" dir="ltr">R/A</span>
-          </div>
-
-          <div className="flex flex-col justify-center">
-            <div className="mb-5 text-[9px] font-bold tracking-[.24em] text-white/35" dir="ltr">{english ? "MORE WAYS TO GROW" : "مسیرهای دیگر یادگیری و همکاری"}</div>
-            {programs.slice(1).map((item,index)=>(
-              <Link key={item.number} href={english ? "/en"+item.href : item.href} className="group grid grid-cols-[3.5rem_minmax(0,1fr)_2.5rem] items-start gap-4 border-t border-white/15 py-7 transition-colors hover:border-cyan-200/40 sm:grid-cols-[4.5rem_minmax(0,1fr)_2.75rem] sm:py-8">
-                <span dir="ltr" className="academy-home-row-number pt-1 text-2xl font-extralight text-white/25 transition-colors group-hover:text-[#D4AF37]">{item.number}</span>
-                <span className="min-w-0">
-                  <span dir="ltr" className="block text-[9px] font-semibold tracking-[.2em] text-cyan-200/50">{item.eyebrow}</span>
-                  <span className="academy-home-row-title mt-2 block text-lg font-bold text-white transition-colors group-hover:text-cyan-100">{english ? englishPrograms[index+1].title : item.title}</span>
-                  <span className="academy-home-row-copy mt-2 block text-xs leading-7 text-white/50">{english ? englishPrograms[index+1].description : item.description}</span>
+        <div className="academy-home-grid grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {programs.map((item, index) => (
+            <Link key={item.number} href={item.href} className={`academy-home-tile group relative flex min-h-[260px] flex-col overflow-hidden rounded-[22px] border p-5 transition sm:min-h-[300px] sm:p-6 ${index === 0 ? "academy-home-tile-featured" : ""}`}>
+              <span aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
+              <span aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
+              <div className="flex items-start justify-between">
+                <span className="academy-home-icon grid h-11 w-11 place-items-center rounded-xl border text-lg transition">
+                  <ProgramIcon type={item.type} />
                 </span>
-                <span className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/45 transition group-hover:-translate-x-1 group-hover:border-cyan-100/35 group-hover:text-cyan-100">↗</span>
-              </Link>
-            ))}
-            <div className="academy-home-footnote border-t border-white/15 pt-6 text-[10px] leading-7 text-white/35">{english ? "Video learning / Live sessions / Instructor network / Corporate programs" : "آموزش ویدیویی / کلاس زنده / شبکه مدرسان / برنامه‌های سازمانی"}</div>
-          </div>
+              </div>
+              <div className="mt-auto pt-12">
+                <p className="academy-home-eyebrow text-[9px] font-semibold tracking-[.17em]" dir={english ? "ltr" : "rtl"}>{english ? item.eyebrow : persianEyebrows[index]}</p>
+                <h3 className="academy-home-card-title mt-2 text-base font-bold leading-7 text-white">{english ? englishPrograms[index].title : item.title}</h3>
+                <p className="academy-home-description mt-3 min-h-[5.25rem] text-xs leading-7">{english ? englishPrograms[index].description : item.description}</p>
+                <div className="academy-home-tile-footer mt-5 flex items-center justify-between border-t pt-4 text-[10px] font-semibold">
+                  <span>{english ? englishPrograms[index].action : item.action}</span>
+                  <span aria-hidden="true" className="text-base transition-transform duration-300 group-hover:-translate-x-1">←</span>
+                </div>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="academy-home-bottom mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
+          <p className="text-[10px] leading-6">{english ? "On-demand video" : "ویدیویی و آفلاین"} <span>/</span> {english ? "Live classes" : "کلاس زنده"} <span>/</span> {english ? "Specialist learning paths" : "مسیرهای تخصصی"} <span>/</span> {english ? "Corporate development" : "توسعه سازمانی"}</p>
+          <Link href={english ? "/en/academy/courses" : "/academy/courses"} className="text-[10px] font-bold tracking-[.12em] transition hover:text-white" dir="ltr">{english ? "START LEARNING" : "شروع یادگیری"} <span className="mr-2">↗</span></Link>
         </div>
       </div>
       <style>{`
-        .academy-home { --academy-line:rgba(193,211,228,.16);background:radial-gradient(ellipse at 82% 10%,rgba(48,151,170,.13),transparent 35%),radial-gradient(ellipse at 8% 90%,rgba(215,189,120,.075),transparent 32%),linear-gradient(135deg,#101d2b 0%,#142436 52%,#101b29 100%);border-color:var(--academy-line); }
-        .academy-home-atmosphere { z-index:-1;opacity:.16;background-image:linear-gradient(rgba(185,210,226,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(185,210,226,.13) 1px,transparent 1px);background-size:56px 56px;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent); }
-        .academy-home-feature { border-inline-end:1px solid rgba(193,211,228,.17);background:radial-gradient(ellipse at 8% 0%,rgba(0,212,255,.11),transparent 55%),linear-gradient(145deg,rgba(31,51,70,.72),rgba(24,42,59,.18)); }
-        .academy-home-enter { color:#b9eaf0;border-color:rgba(120,213,223,.38);transition:color .45s,border-color .45s,gap .45s; }
-        .academy-home-enter:hover { color:#D4AF37;border-color:#D4AF37; }
-        html[data-theme="light"] .academy-home { color:#172b3e;background:radial-gradient(ellipse at 88% 8%,rgba(8,127,145,.08),transparent 35%),linear-gradient(135deg,#f8fafb 0%,#edf3f6 55%,#f8f7f1 100%); }
-        html[data-theme="light"] .academy-home-atmosphere { opacity:.2;background-image:linear-gradient(rgba(30,55,78,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(30,55,78,.08) 1px,transparent 1px); }
-        html[data-theme="light"] .academy-home h2,html[data-theme="light"] .academy-home h3 { color:#172b3e; }
-        html[data-theme="light"] .academy-home h2 span,html[data-theme="light"] .academy-home-feature h3 { color:#087f91; }
-        html[data-theme="light"] .academy-home p,html[data-theme="light"] .academy-home a span { }
-        html[data-theme="light"] .academy-home-feature { border-color:rgba(30,55,78,.15);background:radial-gradient(ellipse at 8% 0%,rgba(8,127,145,.08),transparent 55%),linear-gradient(145deg,rgba(255,255,255,.92),rgba(240,246,248,.4)); }
-        html[data-theme="light"] .academy-home-feature p,html[data-theme="light"] .academy-home a:not(.academy-home-enter) { color:#536579; }
-        html[data-theme="light"] .academy-home a:hover { color:#087f91; }
-        html[data-theme="light"] .academy-home-enter { color:#087f91;border-color:rgba(8,127,145,.35); }
-        html[data-theme="light"] .academy-home .academy-home-intro,html[data-theme="light"] .academy-home .academy-home-feature-copy,html[data-theme="light"] .academy-home .academy-home-row-copy { color:#536579 !important; }
-        html[data-theme="light"] .academy-home .academy-home-row-title { color:#172b3e !important; }
-        html[data-theme="light"] .academy-home .academy-home-row-title:hover { color:#087f91 !important; }
-        html[data-theme="light"] .academy-home .academy-home-row-number { color:rgba(23,43,62,.42) !important; }
-        html[data-theme="light"] .academy-home .academy-home-footnote { color:#607286 !important; border-color:rgba(30,55,78,.14); }
-        html[data-theme="light"] .academy-home .academy-home-feature-link { color:#087f91 !important; border-color:rgba(8,127,145,.35); }
-        html[data-theme="light"] .academy-home .academy-home-feature-link:hover { color:#987321 !important; border-color:#987321; }
-        @media(prefers-reduced-motion:reduce){.academy-home *,.academy-home *::before,.academy-home *::after{transition-duration:.01ms!important;}}
+        .academy-home {
+          --academy-bg:#101d2b;
+          --academy-panel:#142436;
+          --academy-panel-raised:#1c3043;
+          --academy-text:#f2f6fa;
+          --academy-muted:#b1bfce;
+          --academy-soft:#8fa2b5;
+          --academy-line:rgba(193,211,228,.16);
+          --academy-cyan:#00d4ff;
+          --academy-gold:#D4AF37;
+          background:
+            radial-gradient(ellipse at 82% 10%,rgba(48,151,170,.13),transparent 35%),
+            radial-gradient(ellipse at 8% 90%,rgba(215,189,120,.075),transparent 32%),
+            linear-gradient(135deg,#101d2b 0%,#142436 52%,#101b29 100%);
+          border-color:var(--academy-line);
+        }
+        .academy-home-atmosphere {
+          z-index:-1;opacity:.16;
+          background-image:linear-gradient(rgba(185,210,226,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(185,210,226,.13) 1px,transparent 1px);
+          background-size:56px 56px;
+          mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent);
+        }
+        .academy-home-heading { border-color:var(--academy-line); }
+        .academy-home-enter {
+          color:var(--academy-text);border-color:var(--academy-line);
+          background:rgba(255,255,255,.045);
+          transition-property:transform,color,border-color,background,box-shadow;
+          transition-duration:850ms;
+          transition-timing-function:cubic-bezier(.16,1,.3,1);
+        }
+        .academy-home-enter:hover {
+          transform:translateY(-3px);color:#101d2b;border-color:var(--academy-cyan);
+          background:var(--academy-cyan);box-shadow:0 12px 30px rgba(0,212,255,.15);
+        }
+        .academy-home-tile {
+          min-width:0;border-color:var(--academy-line);
+          background:linear-gradient(135deg,rgba(31,51,70,.94),rgba(24,42,59,.96));
+          box-shadow:0 10px 28px rgba(0,0,0,.10),inset 0 1px 0 rgba(255,255,255,.035);
+          transition-property:transform,border-color,background,box-shadow;
+          transition-duration:850ms;
+          transition-timing-function:cubic-bezier(.16,1,.3,1);
+          will-change:transform;
+        }
+        .academy-home-tile::before {
+          content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+          background:radial-gradient(ellipse at 8% 0%,rgba(120,213,223,.16),transparent 54%);
+          transition:opacity 850ms cubic-bezier(.16,1,.3,1);
+        }
+        .academy-home-tile:hover {
+          transform:translate3d(0,-6px,0);border-color:rgba(120,213,223,.48);
+          background:linear-gradient(135deg,#1b3045 0%,#172b40 60%,#17283a 100%);
+          box-shadow:0 24px 55px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.07);
+        }
+        .academy-home-tile:hover::before { opacity:1; }
+        .academy-home-tile-featured {
+          border-color:rgba(120,213,223,.3);
+          background:radial-gradient(ellipse at 5% 0%,rgba(120,213,223,.13),transparent 52%),linear-gradient(145deg,#20394c,#17283a 75%);
+        }
+        .academy-home-icon {
+          position:relative;color:var(--academy-cyan);border-color:rgba(120,213,223,.25);
+          background:rgba(120,213,223,.09);
+          transition:transform 850ms cubic-bezier(.16,1,.3,1),background 850ms cubic-bezier(.16,1,.3,1),color 850ms cubic-bezier(.16,1,.3,1),box-shadow 850ms cubic-bezier(.16,1,.3,1);
+        }
+        .academy-home-icon svg { width:21px;height:21px; }
+        .academy-home-tile:hover .academy-home-icon {
+          transform:translateY(-3px) rotate(-5deg);color:#101d2b;background:var(--academy-cyan);
+          box-shadow:0 8px 22px rgba(120,213,223,.22);
+        }
+        .academy-home-number { color:var(--academy-soft); }
+        .academy-home-eyebrow { color:var(--academy-cyan); }
+        .academy-home-description { color:var(--academy-muted); }
+        .academy-home-tile-footer { color:var(--academy-cyan);border-color:var(--academy-line); }
+        .academy-home-tile-footer span:last-child { transition:transform 850ms cubic-bezier(.16,1,.3,1),color 850ms cubic-bezier(.16,1,.3,1); }
+        .academy-home-tile:hover .academy-home-tile-footer span:last-child { transform:translateX(-5px);color:var(--academy-gold); }
+        .academy-home-bottom { border-color:var(--academy-line);color:var(--academy-muted); }
+        .academy-home-bottom p span { color:var(--academy-gold);margin:0 7px; }
+        .academy-home-bottom a { color:var(--academy-gold);transition:color 850ms cubic-bezier(.16,1,.3,1); }
+        .academy-home-bottom a:hover { color:var(--academy-cyan); }
+        @media (max-width:640px) {
+          .academy-home-title { font-size:clamp(1.08rem,4.2vw,1.55rem); }
+        }
+        html[data-theme="light"] .academy-home {
+          --academy-text:#172b3e;--academy-muted:#536579;--academy-soft:#8493a3;
+          --academy-line:rgba(30,55,78,.13);--academy-cyan:#087f91;--academy-gold:#987321;
+          color:var(--academy-text);
+          background:radial-gradient(ellipse at 88% 8%,rgba(8,127,145,.085),transparent 35%),radial-gradient(ellipse at 8% 90%,rgba(152,115,33,.065),transparent 32%),linear-gradient(135deg,#f8fafb 0%,#edf3f6 55%,#f8f7f1 100%);
+        }
+        html[data-theme="light"] .academy-home-atmosphere {
+          opacity:.2;background-image:linear-gradient(rgba(30,55,78,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(30,55,78,.09) 1px,transparent 1px);
+        }
+        html[data-theme="light"] .academy-home-title { color:#172b3e; }
+        html[data-theme="light"] .academy-home-title span { color:#087f91; }
+        html[data-theme="light"] .academy-home-enter { color:#243b50;border-color:var(--academy-line);background:rgba(255,255,255,.72); }
+        html[data-theme="light"] .academy-home-enter:hover { color:#fff;background:#087f91;border-color:#087f91; }
+        html[data-theme="light"] .academy-home-tile {
+          border-color:var(--academy-line);background:linear-gradient(120deg,rgba(255,255,255,.98),rgba(247,250,252,.96));
+          box-shadow:0 10px 28px rgba(30,55,78,.055),inset 0 1px 0 #fff;
+        }
+        html[data-theme="light"] .academy-home-tile:hover {
+          border-color:rgba(8,127,145,.36);background:linear-gradient(120deg,#fff,#f0f8f9);
+          box-shadow:0 20px 42px rgba(30,55,78,.12),inset 0 1px 0 #fff;
+        }
+        html[data-theme="light"] .academy-home-tile-featured { background:linear-gradient(145deg,#e4f1f3,#f7fafb 72%); }
+        html[data-theme="light"] .academy-home-icon { color:#087f91;border-color:rgba(8,127,145,.22);background:rgba(8,127,145,.075); }
+        html[data-theme="light"] .academy-home-tile:hover .academy-home-icon { color:#fff;background:#087f91; }
+        html[data-theme="light"] .academy-home-tile h3 { color:#172b3e; }
+        html[data-theme="light"] .academy-home-description { color:#536579; }
+        html[data-theme="light"] .academy-home-tile-footer { color:#087f91;border-color:var(--academy-line); }
+        html[data-theme="light"] .academy-home-bottom { color:#536579; }
+        html[data-theme="light"] .academy-home-bottom a { color:#987321; }
+        @media (prefers-reduced-motion:reduce) {
+          .academy-home *, .academy-home *::before, .academy-home *::after { transition-duration:.01ms !important; }
+        }
       `}</style>
     </section>
   );
