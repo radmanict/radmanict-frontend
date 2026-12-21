@@ -3422,3 +3422,22 @@ html[data-theme="light"] .radman-journal .journal-news-meta{border-color:rgba(30
   background:var(--jf-gold);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--jf-gold) 13%,transparent);
 }
+
+
+/* Editorial and article-card titles: show the complete headline at every breakpoint. */
+.radman-journal .radman-blog-title-wrap {
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  flex:0 0 auto !important; overflow:visible !important;
+}
+.radman-journal .radman-blog-card h3,
+.radman-journal .journal-latest-card h3,
+.radman-journal .journal-latest-card-title,
+.radman-journal .radman-featured-card h3,
+.radman-journal .journal-news-copy > b,
+.radman-journal .journal-saved-copy > b {
+  display:block !important; height:auto !important; max-height:none !important;
+  min-height:0; overflow:visible !important;
+  white-space:normal !important; text-overflow:clip !important;
+  -webkit-line-clamp:unset !important; line-clamp:unset !important;
+  -webkit-box-orient:initial !important;
+}
