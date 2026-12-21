@@ -6168,3 +6168,23 @@ html[data-theme="light"] .radman-process-note strong{color:#087f83}
 html[data-theme="light"] .radman-method-step-index span{color:#087f83}
 @media(max-width:900px){.radman-service-page .radman-industries-layout,.radman-service-page .radman-process-layout{grid-template-columns:1fr}.radman-process-heading{position:relative;top:auto}.radman-industries-grid{max-width:760px}.radman-process-list::before{right:35px}}
 @media(max-width:600px){.radman-industries-grid,.radman-method-steps{grid-template-columns:1fr}.radman-industries-callout{grid-template-columns:1fr}.radman-industries-callout>span{grid-column:auto}.radman-process-card{gap:14px;padding:18px}.radman-process-card-number{width:42px;height:42px;flex-basis:42px}.radman-process-list::before{right:30px}.radman-method-step{gap:9px}.radman-method-step-card{padding:18px}}
+
+
+/* Industry cards: separate the sequence number from the icon and strengthen hierarchy. */
+.radman-industry-card{min-height:158px;justify-content:space-between;padding:18px 20px 17px;border-radius:22px;background:linear-gradient(145deg,rgba(17,48,66,.92),rgba(8,27,43,.88))}
+.radman-industry-card::before{position:absolute;inset:0 auto 0 0;width:2px;background:linear-gradient(180deg,transparent,#00a99d 42%,#4055df 78%,transparent);content:"";opacity:0;transition:opacity .35s}
+.radman-industry-card:hover::before{opacity:1}
+.radman-industry-card::after{inset:auto -34px -76px auto;width:190px;height:190px;border-color:rgba(0,197,181,.10);pointer-events:none}
+.radman-industry-card-top,.radman-industry-card-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.radman-industry-icon{display:grid;width:43px;height:43px;flex:0 0 43px;place-items:center;border:1px solid rgba(0,197,181,.22);border-radius:15px;background:linear-gradient(145deg,rgba(0,197,181,.14),rgba(64,85,223,.10));box-shadow:inset 0 1px rgba(255,255,255,.07);color:#8be4dc;transition:transform .35s,border-color .35s,background .35s}
+.radman-industry-icon span{font-size:20px;line-height:1;transform:translateY(-1px)}
+.radman-industry-card:hover .radman-industry-icon{transform:translateY(-3px) rotate(8deg);border-color:rgba(0,197,181,.48);background:linear-gradient(145deg,rgba(0,197,181,.23),rgba(64,85,223,.16))}
+.radman-industry-index{display:grid;min-width:34px;height:27px;place-items:center;border:1px solid rgba(127,225,222,.14);border-radius:999px;background:rgba(255,255,255,.025);color:rgba(155,226,222,.65);font-size:10px;letter-spacing:.13em}
+.radman-industry-card h3{margin:0;max-width:calc(100% - 35px);font-size:13px;line-height:2.05}
+.radman-industry-arrow{position:static;display:grid;width:30px;height:30px;flex:0 0 30px;place-items:center;border:1px solid rgba(153,220,224,.16);border-radius:50%;background:rgba(255,255,255,.025);color:rgba(153,220,224,.55);font-size:15px;transition:transform .3s,color .3s,border-color .3s,background .3s}
+.radman-industry-card:hover .radman-industry-arrow{transform:translate(-2px,-2px);border-color:rgba(0,197,181,.35);background:rgba(0,197,181,.10);color:#8be4dc}
+html[data-theme="light"] .radman-industry-card{background:linear-gradient(145deg,#fff,#edf6f8);box-shadow:0 10px 28px rgba(27,65,84,.06)}
+html[data-theme="light"] .radman-industry-index{background:rgba(0,145,145,.045);border-color:rgba(0,125,135,.16);color:#087f83}
+html[data-theme="light"] .radman-industry-icon{background:linear-gradient(145deg,rgba(0,169,157,.10),rgba(64,85,223,.07));border-color:rgba(0,145,145,.20);color:#087f83}
+html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18);color:#087f83}
+@media(max-width:600px){.radman-industry-card{min-height:145px;padding:17px}.radman-industry-icon{width:40px;height:40px;flex-basis:40px}}
