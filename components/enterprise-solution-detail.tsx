@@ -166,7 +166,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           </div>
         </section>
 
-        <section id="challenge" className="scroll-mt-24 py-14 sm:py-18">
+        <section id="challenge" className="radman-solution-industries-section scroll-mt-24">
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
             <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
               <div className="lg:sticky lg:top-28 lg:self-start">
@@ -234,7 +234,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           </div>
         </section>
 
-        <section id="process" className="scroll-mt-24 py-20 sm:py-28">
+        <section id="process" className="radman-solution-process-section scroll-mt-24">
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
             <div className="max-w-3xl"><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{labels.processEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{labels.processTitle}</h2></div>
             <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
@@ -344,7 +344,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           </div>
         </section>
 
-        <section id="faq" className="scroll-mt-24 border-y border-white/[.07] bg-[#091a29] py-20 sm:py-28">
+        <section id="faq" className="radman-solution-faq-section scroll-mt-24">
           <div className="mx-auto grid max-w-[1380px] gap-10 px-5 sm:px-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-16 lg:px-12">
             <div><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">{labels.faqEyebrow}</p><h2 className="mt-4 text-3xl font-black leading-[1.5] text-white sm:text-4xl">{labels.faqTitle}</h2><p className="mt-5 text-xs leading-8 text-[#8fa8ba]">{content.faqIntro || (en ? "Every engagement begins with a clear understanding of context, constraints and responsibilities." : "هر همکاری با شناخت دقیق زمینه، محدودیت‌ها و مسئولیت‌ها آغاز می‌شود؛ پاسخ نهایی نیز بر اساس شرایط همان پروژه تنظیم خواهد شد.")}</p></div>
             <div className="space-y-3">
@@ -361,7 +361,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
 
         {customSections.length > 0 && <div className="radman-solution-custom-sections"><PublicPageSections sections={customSections} /></div>}
 
-        <section className="py-20 sm:py-28">
+        <section className="radman-solution-related-section">
           <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
             <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
               <div><p className="text-[10px] font-black tracking-[.24em] text-[#66d8d1]" dir="ltr">CONNECTED CAPABILITIES</p><h2 className="mt-4 text-3xl font-black text-white sm:text-4xl">{labels.relatedTitle}</h2><p className="mt-3 text-xs leading-8 text-[#91a9b9]">{labels.relatedBody}</p></div>
@@ -378,7 +378,8 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1380px] px-5 pb-20 sm:px-8 sm:pb-28 lg:px-12">
+        <section className="radman-solution-cta-section">
+          <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
           <div className="relative overflow-hidden rounded-[30px] border border-[#65d7d2]/25 bg-[radial-gradient(ellipse_at_12%_0%,rgba(64,85,223,.35),transparent_42%),radial-gradient(ellipse_at_92%_100%,rgba(0,169,157,.30),transparent_40%),linear-gradient(115deg,#112b40,#0c2638_58%,#10253b)] p-8 shadow-[0_25px_70px_rgba(0,0,0,.24)] sm:p-12 lg:p-16">
             <div className="absolute -left-16 -top-24 h-64 w-64 rounded-full border border-white/[.07]" /><div className="absolute -left-4 -top-12 h-40 w-40 rounded-full border border-white/[.06]" />
             <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
@@ -387,6 +388,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
             </div>
           </div>
           <p className="mt-6 text-center text-[10px] text-[#637f93]">{labels.footerNote}</p>
+          </div>
         </section>
       </div>
       <PublicFooter site="main" />
