@@ -334,10 +334,53 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
     </section>
 
     <section className="radman-service-cta-section">
-      <div className="radman-service-section-inner relative overflow-hidden rounded-[32px] border border-cyan-100/15 bg-[#10283a] px-7 py-12 text-center sm:px-12 sm:py-16">
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-cyan-300/10 blur-[90px]"/>
-        <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-indigo-400/10 blur-[90px]"/>
-        <div className="relative"><p dir="ltr" className="text-[9px] font-extrabold tracking-[.3em] text-cyan-200">LET'S BUILD WHAT'S NEXT</p><h2 className="mx-auto mt-5 max-w-3xl text-2xl font-black leading-[1.8] sm:text-4xl">برای طراحی راهکار متناسب با نیاز سازمانتان آماده‌ایم</h2><p className="mx-auto mt-5 max-w-2xl text-xs leading-8 text-white/55">در یک گفت‌وگوی تخصصی، مسئله، شرایط موجود و مسیرهای قابل اجرا را بررسی می‌کنیم.</p><Link href="/#contact" className="mt-8 inline-flex items-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-8 py-4 text-sm font-extrabold text-white shadow-xl shadow-cyan-950/30 transition hover:-translate-y-1">درخواست مشاوره <span>←</span></Link></div>
+      <div className="radman-service-section-inner">
+        <div className="radman-service-cta-card relative isolate overflow-hidden rounded-[30px] border border-cyan-100/15 bg-[#0d2638] shadow-[0_30px_100px_rgba(0,0,0,.22)]">
+          <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-36 -z-10 h-[26rem] w-[26rem] rounded-full border border-cyan-200/[.08]"/>
+          <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 -z-10 h-[20rem] w-[20rem] rounded-full border border-cyan-200/[.10]"/>
+          <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-[28%] -z-10 h-[28rem] w-[28rem] rounded-full bg-indigo-500/[.10] blur-[100px]"/>
+          <div className="grid lg:grid-cols-[1.15fr_.85fr]">
+            <div className="relative px-7 py-11 sm:px-12 sm:py-14 lg:px-14 lg:py-16">
+              <div className="mb-8 flex items-center gap-3">
+                <span className="h-px w-9 bg-gradient-to-l from-[#00c5b5] to-[#4055df]"/>
+                <p dir="ltr" className="text-[10px] font-extrabold tracking-[.28em] text-cyan-200">LET'S BUILD WHAT'S NEXT</p>
+              </div>
+              <h2 className="max-w-2xl text-[2rem] font-black leading-[1.65] text-white sm:text-[2.7rem] sm:leading-[1.55]">قدم بعدی سازمان شما،<span className="block bg-gradient-to-l from-[#55e0d0] via-[#8db8ff] to-[#ffc857] bg-clip-text text-transparent">با یک تصمیم هوشمندانه</span>آغاز می‌شود.</h2>
+              <p className="mt-6 max-w-xl text-sm leading-8 text-slate-300/75 sm:text-[15px]">چالش‌ها و اهداف خود را با ما مطرح کنید؛ با نگاهی تخصصی، مسیر اجرایی متناسب با نیاز و ظرفیت سازمانتان را طراحی می‌کنیم.</p>
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <Link href="/#contact" className="group inline-flex items-center gap-4 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-7 py-4 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(0,169,157,.22)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(0,169,157,.32)]">شروع گفت‌وگو <span className="text-lg transition-transform group-hover:-translate-x-1">←</span></Link>
+                <span className="text-[11px] font-medium text-slate-400">از شناخت مسئله تا طراحی راهکار</span>
+              </div>
+            </div>
+            <div className="relative flex min-h-[300px] items-center border-t border-white/[.08] bg-gradient-to-br from-white/[.035] to-transparent px-7 py-10 sm:px-12 lg:border-r lg:border-t-0 lg:px-10">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-60" style={{backgroundImage:"radial-gradient(rgba(139,220,224,.22) .8px, transparent .8px)",backgroundSize:"19px 19px",maskImage:"linear-gradient(135deg,black,transparent 78%)"}}/>
+              <div className="relative w-full">
+                <div className="mb-7 flex items-center justify-between">
+                  <span className="text-[10px] font-bold tracking-[.18em] text-cyan-100/70">THE RADMAN APPROACH</span>
+                  <span className="rounded-full border border-emerald-200/20 bg-emerald-200/[.07] px-3 py-1.5 text-[9px] font-bold text-emerald-200">همراهی تخصصی</span>
+                </div>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#102f43]/80 p-4 backdrop-blur-sm">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-cyan-300/10 text-xs font-black text-cyan-200">01</span>
+                    <div><p className="text-sm font-extrabold text-white">شناخت دقیق نیاز</p><p className="mt-1 text-[10px] leading-6 text-slate-400">بررسی مسئله، اهداف و شرایط موجود</p></div>
+                    <span className="mr-auto text-cyan-200/70">↙</span>
+                  </div>
+                  <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-[#102f43]/80 p-4 backdrop-blur-sm">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-indigo-300/10 text-xs font-black text-indigo-200">02</span>
+                    <div><p className="text-sm font-extrabold text-white">طراحی مسیر اجرا</p><p className="mt-1 text-[10px] leading-6 text-slate-400">تدوین راهکار متناسب با اولویت‌ها</p></div>
+                    <span className="mr-auto text-indigo-200/70">↙</span>
+                  </div>
+                  <div className="flex items-center gap-4 rounded-2xl border border-cyan-200/20 bg-gradient-to-l from-cyan-300/[.10] to-indigo-400/[.08] p-4">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#00a99d]/25 to-[#4055df]/25 text-xs font-black text-cyan-100">03</span>
+                    <div><p className="text-sm font-extrabold text-white">حرکت به‌سوی نتیجه</p><p className="mt-1 text-[10px] leading-6 text-slate-300/65">همراهی در تبدیل ایده به اقدام</p></div>
+                    <span className="mr-auto text-cyan-100">✦</span>
+                  </div>
+                </div>
+                <p className="mt-6 text-left text-[9px] font-semibold tracking-[.2em] text-white/25" dir="ltr">STRATEGY · TECHNOLOGY · IMPACT</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
