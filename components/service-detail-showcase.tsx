@@ -299,8 +299,8 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
         </div>
       </div>
     </section>}
-    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-      <div className="grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+    <section className="radman-service-process-section">
+      <div className="radman-service-section-inner grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
         <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">HOW WE WORK</p><h2 className="mt-5 text-3xl font-black leading-[1.7]">مسیر همکاری با رادمان</h2><p className="mt-5 text-sm leading-9 text-white/50">فرایند شفاف، از شناخت مسئله تا تحویل و پشتیبانی؛ با خروجی مشخص در هر مرحله.</p></div>
         <div className="relative space-y-4">
           <div aria-hidden="true" className="absolute right-[19px] top-8 bottom-8 w-px bg-gradient-to-b from-cyan-300/50 via-blue-400/25 to-transparent"/>
@@ -312,8 +312,8 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       </div>
     </section>
 
-    <section className="border-y border-white/[.06] bg-[#0c1928] py-20 sm:py-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
+    <section className="radman-service-deliverables-section">
+      <div className="radman-service-section-inner grid gap-10 lg:grid-cols-[.75fr_1.25fr] lg:gap-20">
         <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">PROJECT OUTPUTS</p><h2 className="mt-5 text-3xl font-black leading-[1.7]">خروجی‌های قابل تحویل</h2><p className="mt-5 text-sm leading-9 text-white/45">خروجی‌ها با دامنه پروژه و توافق طرفین نهایی می‌شوند؛ هدف، تحویل نتیجه‌ای روشن، قابل ارزیابی و قابل بهره‌برداری است.</p></div>
         <div className="grid gap-3 sm:grid-cols-2">
           {detail.deliverables.map((item, i) => <div key={item} className="radman-service-output flex items-start gap-3 rounded-2xl border border-white/[.08] bg-[linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012))] p-5 transition-all duration-300 hover:border-cyan-200/20 hover:bg-cyan-200/[.025]"><span dir="ltr" className="mt-0.5 text-[10px] font-black text-[#00c5b5]">0{i+1}</span><p className="text-xs leading-7 text-white/70">{item}</p></div>)}
@@ -321,27 +321,27 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       </div>
     </section>
 
-    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
-      <div className="flex flex-col gap-7 rounded-[28px] border border-white/[.08] bg-gradient-to-l from-[#142b3c] via-[#102235] to-[#0d1b2b] p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+    <section className="radman-service-industries-section">
+      <div className="radman-service-section-inner flex flex-col gap-7 rounded-[28px] border border-white/[.08] bg-gradient-to-l from-[#142b3c] via-[#102235] to-[#0d1b2b] p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
         <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-300">INDUSTRIES & ORGANIZATIONS</p><h2 className="mt-4 text-xl font-black">این راهکار برای چه مجموعه‌هایی طراحی می‌شود؟</h2><div className="mt-6 flex flex-wrap gap-2">{detail.sectors.map(item => <span key={item} className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-[11px] text-white/65">{item}</span>)}</div></div>
         <div className="shrink-0 rounded-2xl border border-cyan-200/15 bg-cyan-200/[.055] p-5 lg:max-w-[230px]"><p className="text-xs font-bold text-cyan-100">راهکار متناسب با سازمان شما</p><p className="mt-2 text-[11px] leading-7 text-white/50">ابعاد پروژه، محدودیت‌ها و اولویت‌ها در جلسه شناخت بررسی می‌شوند.</p></div>
       </div>
     </section>
 
-    <section className="mx-auto max-w-5xl px-5 pb-20 sm:px-8 sm:pb-28">
+    <section className="radman-service-faq-section">
       <div className="mb-10 text-center"><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">FREQUENTLY ASKED QUESTIONS</p><h2 className="mt-4 text-3xl font-black">پرسش‌های متداول</h2></div>
       <div className="space-y-3">{detail.faqs.map((faq, i) => <details key={faq.q} className="group rounded-2xl border border-white/[.08] bg-white/[.025] open:border-cyan-200/20 open:bg-cyan-200/[.025]"><summary className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-5 text-sm font-bold text-white/85 marker:hidden sm:px-7"><span>{faq.q}</span><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-white/10 text-lg font-light text-cyan-200 transition group-open:rotate-45">+</span></summary><div className="px-5 pb-6 text-xs leading-8 text-slate-400 sm:px-7">{faq.a}</div></details>)}</div>
     </section>
 
-    <section className="px-5 pb-20 sm:px-8 sm:pb-28">
-      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] border border-cyan-100/15 bg-[#10283a] px-7 py-12 text-center sm:px-12 sm:py-16">
+    <section className="radman-service-cta-section">
+      <div className="radman-service-section-inner relative overflow-hidden rounded-[32px] border border-cyan-100/15 bg-[#10283a] px-7 py-12 text-center sm:px-12 sm:py-16">
         <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full bg-cyan-300/10 blur-[90px]"/>
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-16 h-72 w-72 rounded-full bg-indigo-400/10 blur-[90px]"/>
         <div className="relative"><p dir="ltr" className="text-[9px] font-extrabold tracking-[.3em] text-cyan-200">LET'S BUILD WHAT'S NEXT</p><h2 className="mx-auto mt-5 max-w-3xl text-2xl font-black leading-[1.8] sm:text-4xl">برای طراحی راهکار متناسب با نیاز سازمانتان آماده‌ایم</h2><p className="mx-auto mt-5 max-w-2xl text-xs leading-8 text-white/55">در یک گفت‌وگوی تخصصی، مسئله، شرایط موجود و مسیرهای قابل اجرا را بررسی می‌کنیم.</p><Link href="/#contact" className="mt-8 inline-flex items-center gap-3 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-8 py-4 text-sm font-extrabold text-white shadow-xl shadow-cyan-950/30 transition hover:-translate-y-1">درخواست مشاوره <span>←</span></Link></div>
       </div>
     </section>
 
-    {related.length > 0 && <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8"><div className="mb-7 flex items-end justify-between"><div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-[#00c5b5]">RELATED EXPERTISE</p><h2 className="mt-3 text-xl font-black">حوزه‌های مکمل رادمان</h2></div><Link href="/services" className="text-xs text-cyan-200">همه خدمات ←</Link></div><div className="grid gap-3 sm:grid-cols-2">{related.map(slug => <Link key={slug} href={"/services/" + slug} className="group flex items-center justify-between rounded-2xl border border-white/[.08] bg-white/[.025] p-5 transition hover:border-cyan-200/25 hover:bg-cyan-200/[.035]"><span className="text-sm font-bold text-white/75 transition group-hover:text-white">{titleBySlug[slug]}</span><span className="text-cyan-200 transition group-hover:-translate-x-1">←</span></Link>)}</div></section>}
+    {related.length > 0 && <section className="radman-service-related-section"><div className="radman-service-section-inner"><div className="mb-7 flex items-end justify-between"><div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-[#00c5b5]">RELATED EXPERTISE</p><h2 className="mt-3 text-xl font-black">حوزه‌های مکمل رادمان</h2></div><Link href="/services" className="text-xs text-cyan-200">همه خدمات ←</Link></div><div className="grid gap-3 sm:grid-cols-2">{related.map(slug => <Link key={slug} href={"/services/" + slug} className="group flex items-center justify-between rounded-2xl border border-white/[.08] bg-white/[.025] p-5 transition hover:border-cyan-200/25 hover:bg-cyan-200/[.035]"><span className="text-sm font-bold text-white/75 transition group-hover:text-white">{titleBySlug[slug]}</span><span className="text-cyan-200 transition group-hover:-translate-x-1">←</span></Link>)}</div></section>}
     <PublicPageSections sections={service.page_sections}/>
     <PublicFooter site="main" />
   </main>;
