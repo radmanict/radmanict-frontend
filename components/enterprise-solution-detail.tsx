@@ -78,7 +78,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
           <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 z-0 h-[420px] w-[420px] rounded-full bg-indigo-500/[.10] blur-[130px]" />
           <div className="relative z-10 mx-auto max-w-7xl px-5 pb-20 pt-[270px] sm:px-8 sm:pb-28 sm:pt-[220px] lg:pb-32">
             <div className="mb-12 flex flex-wrap items-center gap-2 text-[11px] text-white/40">
-              <Link href={en ? "/en/" : "/"} className="transition hover:text-cyan-200">{en ? "Home" : "خانه"}</Link><span>/</span><Link href={en ? "/en/solutions" : "/solutions"} className="transition hover:text-cyan-200">{en ? "Radman Solutions" : "راهکارهای رادمان"}</Link><span>/</span><span className="text-cyan-100/80">{content.title}</span>
+              <Link href={en ? "/en/" : "/"} className="transition hover:text-cyan-200">{en ? "Home" : "خانه"}</Link><span>/</span><Link href={en ? "/en/solutions" : "/solutions"} className="transition hover:text-cyan-200">{en ? "Radman Solutions" : "راهکارهای رادمان"}</Link><span>/</span><span className="text-[#c8f7f1]">{content.title}</span>
             </div>
 
             <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_.98fr] lg:gap-16">
