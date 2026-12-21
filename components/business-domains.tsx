@@ -127,78 +127,67 @@ export default async function BusinessDomains() {
     const fallback = domains.find((domain) => domain.slug === item.slug) || domains[index % domains.length];
     return { ...fallback, number: String(item.sort_order || index + 1).padStart(2, "0"), slug: item.slug, code: item.english_title || fallback.code, title: english ? (item.title_en || (({ "network-infrastructure":"Network & Infrastructure","security-surveillance":"Security & Smart Surveillance","software-web-development":"Software & Web Development","artificial-intelligence-data":"Artificial Intelligence & Data","servers-datacenter":"Servers & Data Centers","enterprise-it-consulting":"Enterprise IT Consulting","it-support-maintenance":"Managed IT Support" } as Record<string,string>)[item.slug] || item.title)) : item.title, description: english ? (item.description_en || (({ "network-infrastructure":"Design and delivery of resilient communications infrastructure, enterprise networks and secure architectures for uninterrupted information flow.","security-surveillance":"Integrated physical and digital protection — from video surveillance to access control and intelligent monitoring.","software-web-development":"Digital experiences and custom platforms designed around real business processes.","artificial-intelligence-data":"Turn data into actionable insight through analytics, intelligent automation and data-driven solutions.","servers-datacenter":"Deployment, maintenance and optimization of mission-critical services, servers and enterprise storage.","enterprise-it-consulting":"Technology decision support, from assessment and roadmaps to solution selection, delivery and ongoing support.","it-support-maintenance":"Specialist, proactive support that keeps equipment and services reliable through troubleshooting, preventive maintenance and infrastructure monitoring." } as Record<string,string>)[item.slug] || item.description)) : item.description, services: english ? (({ "network-infrastructure":["Network design","Infrastructure security","Enterprise support"],"security-surveillance":["CCTV","Access control","Monitoring"],"software-web-development":["Web design","Custom platforms","API development"],"artificial-intelligence-data":["Data analytics","AI solutions","Automation"],"servers-datacenter":["Virtualization","Storage","Service monitoring"],"enterprise-it-consulting":["IT consulting","Technology roadmap","Project management"],"it-support-maintenance":["Help desk","Preventive maintenance","Monitoring & support"] } as Record<string,string[]>)[item.slug] || fallback.services) : (item.features?.length ? item.features.slice(0, 4) : fallback.services) };
   }) : domains;
+  const featured = visibleDomains[0];
+  const supporting = visibleDomains.slice(1);
   return (
-    <section id="services" aria-labelledby="business-domains-title" className="business-domains bd-section relative isolate overflow-hidden border-y border-white/[.06] bg-[#091321]">
+    <section id="services" dir={english ? "ltr" : "rtl"} aria-labelledby="business-domains-title" className="business-domains relative isolate overflow-hidden border-y border-[#cbd5df]/15 bg-[#0b1725] text-white">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -right-40 top-0 h-[34rem] w-[34rem] rounded-full bg-cyan-400/[.09] blur-[120px]" />
-        <div className="absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-violet-400/[.075] blur-[120px]" />
-        <div className="absolute right-[18%] top-[42%] h-64 w-64 rounded-full bg-amber-300/[.025] blur-[100px]" />
-        <div className="absolute inset-0 opacity-[.13]" style={{ backgroundImage: "linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "linear-gradient(to bottom, transparent, black 18%, black 82%, transparent)" }} />
+        <div className="absolute -right-48 -top-40 h-[42rem] w-[42rem] rounded-full bg-cyan-400/[.09] blur-[140px]" />
+        <div className="absolute -left-48 bottom-0 h-[34rem] w-[34rem] rounded-full bg-indigo-500/[.08] blur-[130px]" />
+        <div className="absolute inset-0 opacity-[.12]" style={{backgroundImage:"linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px)",backgroundSize:"76px 76px",maskImage:"linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent)"}} />
       </div>
-
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
-        <div className="mb-14 grid gap-8 lg:mb-16 lg:grid-cols-[1fr_auto] lg:items-end">
-          <div className="max-w-3xl">
-            <div className="bd-kicker mb-5 flex items-center gap-3">
-              <span className="h-px w-9 bg-[#D4AF37]" />
-              <p dir="ltr" className="text-[10px] font-bold tracking-[.34em] text-[#D4AF37]">RADMAN BUSINESS DOMAINS</p>
-            </div>
-            <h2 id="business-domains-title" className="bd-heading text-3xl font-bold leading-[1.65] tracking-tight text-white sm:text-4xl lg:text-[2.8rem]">
-              {english ? "Our expertise," : "تخصص‌های ما،"} <span className="bd-heading-muted">{english ? "building your future." : "زیرساخت آینده شما"}</span>
+      <div className="mx-auto max-w-[1380px] px-5 py-24 sm:px-8 lg:px-12 lg:py-32">
+        <div className="mb-16 flex flex-col justify-between gap-8 lg:mb-20 lg:flex-row lg:items-end">
+          <div className="max-w-4xl">
+            <div className="mb-6 flex items-center gap-3 text-[10px] font-bold tracking-[.34em] text-[#D4AF37]"><span className="h-px w-10 bg-current" /><span dir="ltr">RADMAN / CAPABILITIES</span></div>
+            <h2 id="business-domains-title" className="max-w-4xl text-4xl font-black leading-[1.55] tracking-tight sm:text-5xl lg:text-[4.15rem]">
+              {english ? <>Technology, <span className="bg-gradient-to-r from-cyan-300 via-[#D4AF37] to-cyan-100 bg-clip-text text-transparent">engineered around you.</span></> : <>فناوری، <span className="bg-gradient-to-l from-cyan-300 via-[#D4AF37] to-cyan-100 bg-clip-text text-transparent">متناسب با مأموریت شما.</span></>}
             </h2>
-            <p className="bd-intro mt-5 max-w-2xl text-sm leading-9 text-white/50 sm:text-[15px]">
-              {english ? "Seven areas of expertise, one connected vision. We turn technology into a dependable foundation for organizational growth and transformation." : "هفت حوزه تخصصی، یک نگاه یکپارچه؛ رادمان فناوری را به راهکاری قابل اتکا برای رشد و تحول سازمان‌ها تبدیل می‌کند."}
-            </p>
+            <p className="mt-6 max-w-2xl text-sm leading-[2.25] text-slate-300/65 sm:text-base">{english ? "Seven connected disciplines. One accountable partner to design, deliver and sustain the technology your organization depends on." : "هفت حوزه تخصصی در کنار یکدیگر؛ یک همراه مسئولیت‌پذیر برای طراحی، اجرا و پایداری فناوری‌ای که سازمان شما به آن متکی است."}</p>
           </div>
-          <div className="bd-count flex items-center gap-4 border-t border-white/10 pt-5 lg:border-r lg:border-t-0 lg:pr-7 lg:pt-0">
-            <span dir="ltr" className="bd-count-number text-5xl font-light tracking-[-.08em] text-white/90">07</span>
-            <div>
-              <p className="bd-count-label text-xs font-semibold text-white/75">{english ? "Areas of expertise" : "حوزه تخصصی"}</p>
-              <p dir="ltr" className="bd-count-note mt-1 text-[9px] tracking-[.2em] text-white/30">ONE CONNECTED VISION</p>
+          <div className="flex items-center gap-5 border-t border-white/15 pt-5 lg:border-r lg:border-t-0 lg:pr-8 lg:pt-0">
+            <span dir="ltr" className="text-6xl font-extralight leading-none tracking-[-.09em] text-white">07</span>
+            <div><p className="text-xs font-bold text-white/80">{english ? "Areas of expertise" : "حوزه تخصصی"}</p><p dir="ltr" className="mt-2 text-[9px] tracking-[.24em] text-cyan-200/50">ONE CONNECTED VISION</p></div>
+          </div>
+        </div>
+
+        <div className="grid items-stretch gap-12 lg:grid-cols-[1.02fr_.98fr] lg:gap-20">
+          <div className="relative flex min-h-[440px] flex-col justify-between overflow-hidden border-y border-white/15 py-9 sm:py-12">
+            <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-20 h-[27rem] w-[27rem] rounded-full border border-cyan-200/10 shadow-[0_0_0_34px_rgba(0,212,255,.025),0_0_0_84px_rgba(64,85,223,.025)]" />
+            <div className="relative flex items-center justify-between gap-4">
+              <span dir="ltr" className="text-[10px] font-semibold tracking-[.25em] text-cyan-200/65">01 / FEATURED DISCIPLINE</span>
+              <span className="grid h-12 w-12 place-items-center rounded-full border border-cyan-200/25 bg-cyan-200/[.06] text-cyan-100"><DomainIcon name={featured.icon} /></span>
+            </div>
+            <div className="relative mt-20">
+              <p dir="ltr" className="mb-4 text-[9px] font-semibold tracking-[.25em] text-[#D4AF37]">{featured.code}</p>
+              <h3 className="max-w-xl text-3xl font-black leading-[1.7] sm:text-4xl lg:text-[2.8rem]">{featured.title}</h3>
+              <p className="mt-5 max-w-xl text-sm leading-[2.25] text-slate-300/65">{featured.description}</p>
+              <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-[10px] text-cyan-100/65">{featured.services.map((service)=><span key={service} className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-[#D4AF37]" />{service}</span>)}</div>
+            </div>
+            <Link href={`${english ? "/en" : ""}/services/${featured.slug}`} className="group relative mt-10 inline-flex w-fit items-center gap-5 border-b border-cyan-200/35 pb-3 text-xs font-bold text-cyan-100 transition hover:border-[#D4AF37] hover:text-[#D4AF37]">
+              {english ? "Explore this capability" : "آشنایی با این تخصص"} <span className="text-lg transition-transform group-hover:-translate-x-1">←</span>
+            </Link>
+            <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 -translate-y-1/4 text-[12rem] font-black leading-none tracking-[-.12em] text-white/[.025]" dir="ltr">01</span>
+          </div>
+
+          <div className="flex flex-col">
+            <div className="mb-3 flex items-center justify-between text-[9px] font-semibold tracking-[.22em] text-white/35"><span>{english ? "THE FULL SPECTRUM" : "طیف کامل توانمندی‌ها"}</span><span dir="ltr">02 — 07</span></div>
+            {supporting.map((domain,index)=>(
+              <Link href={`${english ? "/en" : ""}/services/${domain.slug}`} key={domain.slug} className="group relative grid grid-cols-[3.5rem_minmax(0,1fr)_2.5rem] items-start gap-4 border-t border-white/10 py-6 transition-colors hover:border-cyan-200/35 sm:grid-cols-[4.5rem_minmax(0,1fr)_2.75rem] sm:py-7">
+                <span dir="ltr" className="pt-1 text-2xl font-extralight tracking-[-.08em] text-white/25 transition-colors group-hover:text-[#D4AF37]">{domain.number}</span>
+                <span className="min-w-0">
+                  <span dir="ltr" className="block text-[8px] font-semibold tracking-[.2em] text-cyan-100/45">{domain.code}</span>
+                  <span className="mt-2 block text-base font-bold leading-7 text-white/90 transition-colors group-hover:text-cyan-100 sm:text-lg">{domain.title}</span>
+                  <span className="mt-2 block max-w-xl text-xs leading-7 text-slate-400/75">{domain.description}</span>
+                  <span className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[9px] text-white/35">{domain.services.map(service=><span key={service}>{service}</span>)}</span>
+                </span>
+                <span className="mt-1 grid h-9 w-9 place-items-center rounded-full border border-white/10 text-sm text-white/40 transition duration-500 group-hover:-translate-x-1 group-hover:border-cyan-200/35 group-hover:text-cyan-100">↗</span>
+              </Link>
+            ))}
+            <div className="mt-auto border-t border-white/10 pt-6">
+              <Link href={english ? "/en/services" : "/services"} className="inline-flex items-center gap-3 text-xs font-bold text-[#D4AF37] transition hover:gap-5">{english ? "View all services" : "مشاهده همه خدمات رادمان"} <span>←</span></Link>
             </div>
           </div>
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-12">
-          {visibleDomains.map((domain: Domain) => (
-            <Link
-              href={`${english ? "/en" : ""}/services/${domain.slug}`}
-              key={domain.number}
-              className={`domain-card bd-card group relative flex min-h-[285px] flex-col overflow-hidden rounded-[1.35rem] border border-white/[.085] bg-gradient-to-br from-white/[.045] via-white/[.02] to-transparent p-6 shadow-[0_12px_40px_rgba(0,0,0,.10)] transition duration-500 ease-out hover:-translate-y-1 ${accentStyles[domain.accent]} hover:shadow-[0_20px_55px_rgba(0,0,0,.28)] sm:p-7 ${"featured" in domain && domain.featured ? "xl:col-span-6 xl:min-h-[310px]" : domain.number === "06" || domain.number === "07" ? "xl:col-span-6" : "xl:col-span-4"}` }
-            >
-              <div aria-hidden="true" className="bd-card-glow pointer-events-none absolute -left-10 -top-12 h-52 w-52 rounded-full transition duration-700 group-hover:scale-125" />
-              <span aria-hidden="true" className="bd-watermark pointer-events-none absolute bottom-12 left-6 select-none text-[5.5rem] font-black leading-none tracking-[-.1em]">{domain.number}</span>
-              <div aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
-              <div aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
-              <div className="relative flex items-start justify-between">
-                <div className={`bd-icon grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[.035] transition duration-500 group-hover:shadow-[0_0_34px_rgba(255,255,255,.09)] ${accentIconStyles[domain.accent]}`}>
-                  <DomainIcon name={domain.icon} />
-                </div>
-                <div className="text-left">
-                  <span dir="ltr" className="mt-2 block text-[8px] font-medium tracking-[.18em] text-white/25">{domain.code}</span>
-                </div>
-              </div>
-
-              <div className="relative mt-8">
-                <h3 className="bd-card-title text-xl font-bold tracking-tight text-white sm:text-[1.35rem]">{domain.title}</h3>
-                <p className="bd-card-copy mt-3 max-w-2xl text-[12px] leading-8 text-white/45 sm:text-[13px]">{domain.description}</p>
-              </div>
-
-              <div className="relative mt-auto flex flex-wrap gap-2 pt-6">
-                {domain.services.map((service: string) => (
-                  <span key={service} className="bd-chip rounded-full border border-white/[.09] bg-white/[.025] px-3 py-1.5 text-[9px] text-white/45 transition group-hover:border-white/20 group-hover:bg-white/[.07] group-hover:text-white/75">{service}</span>
-                ))}
-              </div>
-              <div aria-hidden="true" className="absolute bottom-0 right-7 h-[2px] w-10 bg-white/25 transition-all duration-500 group-hover:w-24 group-hover:bg-white/80" />
-            </Link>
-          ))}
-        </div>
-
-        <div className="bd-cta mt-9 flex flex-col gap-5 rounded-2xl border border-white/[.07] bg-white/[.018] px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p className="bd-cta-copy text-xs leading-7 text-white/45 sm:text-sm">{english ? "A solution for every challenge — from initial consultation through delivery and ongoing support." : "برای هر چالش، یک راهکار متناسب؛ از مشاوره اولیه تا اجرا و پشتیبانی در کنار شما هستیم."}</p>
-          <Link href="#contact" className="bd-cta-link inline-flex w-fit shrink-0 items-center gap-3 text-xs font-bold text-[#D4AF37] transition hover:gap-5 hover:text-[#E8CD78]">
-            {english ? "Discuss your organization’s needs" : "گفتگو درباره نیاز سازمان شما"} <span aria-hidden="true" className="text-lg">←</span>
-          </Link>
         </div>
       </div>
     </section>
