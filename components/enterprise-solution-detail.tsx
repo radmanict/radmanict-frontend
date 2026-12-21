@@ -85,7 +85,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
               <div className="relative z-10 max-w-[690px]">
                 <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-cyan-200/15 bg-cyan-200/[.055] px-4 py-2.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-[#00c6b7] shadow-[0_0_12px_rgba(0,198,183,.8)]" />
-                  <span dir="ltr" className="text-[9px] font-extrabold tracking-[.2em] text-cyan-100/80">{content.code}</span>
+                  <span dir="ltr" className="text-[9px] font-extrabold tracking-[.2em] text-[#c8f7f1]">{content.code}</span>
                   <span dir="ltr" className="text-[10px] text-white/30">/{content.number}</span>
                 </div>
                 <h1 className="max-w-[680px] text-[2.25rem] font-black leading-[1.48] tracking-tight text-white sm:text-[2.8rem] lg:text-[3.55rem] lg:leading-[1.38]">
