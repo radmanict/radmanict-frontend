@@ -5997,3 +5997,93 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-cta-secti
     padding-block: 3.5rem !important;
   }
 }
+
+
+/* Service detail: unify the five closing sections as full-bleed, continuous surfaces. */
+.radman-service-page > section.radman-service-process-section,
+.radman-service-page > section.radman-service-deliverables-section,
+.radman-service-page > section.radman-service-industries-section,
+.radman-service-page > section.radman-service-faq-section,
+.radman-service-page > section.radman-service-cta-section,
+.radman-service-page > section.radman-service-related-section {
+  display: flow-root;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  padding: clamp(3.75rem, 6vw, 5.75rem) clamp(1.25rem, 4vw, 3rem) !important;
+  border-block: 1px solid rgba(157,208,226,.13) !important;
+  background-color: #0a1c2b !important;
+}
+.radman-service-page .radman-service-section-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.radman-service-page > section.radman-service-process-section {
+  background-image: radial-gradient(ellipse at 88% 12%,rgba(0,169,157,.10),transparent 34rem),linear-gradient(112deg,#0b2030 0%,#0a1a29 58%,#0c2030 100%) !important;
+}
+.radman-service-page > section.radman-service-deliverables-section {
+  background-image: radial-gradient(ellipse at 8% 12%,rgba(64,85,223,.10),transparent 32rem),linear-gradient(112deg,#0d2233 0%,#0a1c2b 100%) !important;
+}
+.radman-service-page > section.radman-service-industries-section {
+  background-image: radial-gradient(ellipse at 90% 50%,rgba(0,169,157,.10),transparent 30rem),linear-gradient(112deg,#0a1c2b 0%,#102638 100%) !important;
+}
+.radman-service-page > section.radman-service-faq-section {
+  background-image: radial-gradient(ellipse at 50% 0%,rgba(64,85,223,.11),transparent 36rem),linear-gradient(112deg,#0b1d2c 0%,#091a29 100%) !important;
+}
+.radman-service-page > section.radman-service-cta-section {
+  background-image: radial-gradient(ellipse at 12% 50%,rgba(64,85,223,.12),transparent 30rem),radial-gradient(ellipse at 88% 50%,rgba(0,169,157,.13),transparent 30rem),linear-gradient(112deg,#0c2131 0%,#10283a 50%,#0b1c2b 100%) !important;
+}
+.radman-service-page > section.radman-service-related-section {
+  background-image: radial-gradient(ellipse at 82% 0%,rgba(0,169,157,.09),transparent 30rem),linear-gradient(112deg,#091a29 0%,#0d2131 100%) !important;
+}
+.radman-service-page > section.radman-service-faq-section > div {
+  width: 100%;
+  max-width: 60rem;
+  margin-inline: auto;
+}
+.radman-service-page > section.radman-service-faq-section > div + div {
+  margin-top: 2rem;
+}
+html[data-theme="light"] .radman-service-page > section.radman-service-process-section,
+html[data-theme="light"] .radman-service-page > section.radman-service-deliverables-section,
+html[data-theme="light"] .radman-service-page > section.radman-service-industries-section,
+html[data-theme="light"] .radman-service-page > section.radman-service-faq-section,
+html[data-theme="light"] .radman-service-page > section.radman-service-cta-section,
+html[data-theme="light"] .radman-service-page > section.radman-service-related-section {
+  border-color: rgba(45,82,113,.13) !important;
+}
+html[data-theme="light"] .radman-service-page > section.radman-service-process-section {
+  background-image: radial-gradient(ellipse at 88% 12%,rgba(0,169,157,.07),transparent 34rem),linear-gradient(112deg,#f7fbfd 0%,#edf4f8 100%) !important;
+}
+html[data-theme="light"] .radman-service-page > section.radman-service-deliverables-section {
+  background-image: radial-gradient(ellipse at 8% 12%,rgba(64,85,223,.06),transparent 32rem),linear-gradient(112deg,#edf4f8 0%,#f8fbfc 100%) !important;
+}
+html[data-theme="light"] .radman-service-page > section.radman-service-industries-section {
+  background-image: radial-gradient(ellipse at 90% 50%,rgba(0,169,157,.07),transparent 30rem),linear-gradient(112deg,#f8fbfc 0%,#eaf3f7 100%) !important;
+}
+html[data-theme="light"] .radman-service-page > section.radman-service-faq-section {
+  background-image: radial-gradient(ellipse at 50% 0%,rgba(64,85,223,.07),transparent 36rem),linear-gradient(112deg,#f2f7fa 0%,#fbfcfd 100%) !important;
+}
+html[data-theme="light"] .radman-service-page > section.radman-service-cta-section {
+  background-image: radial-gradient(ellipse at 12% 50%,rgba(64,85,223,.07),transparent 30rem),radial-gradient(ellipse at 88% 50%,rgba(0,169,157,.08),transparent 30rem),linear-gradient(112deg,#eaf3f7 0%,#f7fafb 50%,#edf4f8 100%) !important;
+}
+html[data-theme="light"] .radman-service-page > section.radman-service-related-section {
+  background-image: radial-gradient(ellipse at 82% 0%,rgba(0,169,157,.06),transparent 30rem),linear-gradient(112deg,#f9fbfc 0%,#edf4f8 100%) !important;
+}
+@media (max-width: 639px) {
+  .radman-service-page > section.radman-service-process-section,
+  .radman-service-page > section.radman-service-deliverables-section,
+  .radman-service-page > section.radman-service-industries-section,
+  .radman-service-page > section.radman-service-faq-section,
+  .radman-service-page > section.radman-service-cta-section,
+  .radman-service-page > section.radman-service-related-section {
+    padding-block: 3.25rem !important;
+  }
+}
