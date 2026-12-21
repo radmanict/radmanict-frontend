@@ -65,7 +65,7 @@ export default async function AcademySection() {
           <div className="max-w-4xl">
             <div className="mb-6 flex items-center gap-3 text-[10px] font-bold tracking-[.28em] text-[#D4AF37]"><span className="h-px w-10 bg-current"/><span dir="ltr">RADMAN ACADEMY / LEARN & GROW</span></div>
             <h2 className="text-4xl font-black leading-[1.55] tracking-tight text-white sm:text-5xl lg:text-[3.8rem]">{english ? <>Knowledge becomes <span className="text-cyan-300">capability.</span></> : <>دانش، وقتی ارزشمند است که به <span className="text-cyan-300">توانمندی تبدیل شود.</span></>}</h2>
-            <p className="mt-6 max-w-2xl text-sm leading-[2.2] text-white/60 sm:text-base">{english ? "A practical learning environment for people and teams who want to build, teach and move forward." : "محیطی برای یادگیری کاربردی، انتقال تجربه و رشد افرادی که می‌خواهند مهارت را به نتیجه واقعی تبدیل کنند."}</p>
+            <p className="academy-home-intro mt-6 max-w-2xl text-sm leading-[2.2] text-white/60 sm:text-base">{english ? "A practical learning environment for people and teams who want to build, teach and move forward." : "محیطی برای یادگیری کاربردی، انتقال تجربه و رشد افرادی که می‌خواهند مهارت را به نتیجه واقعی تبدیل کنند."}</p>
           </div>
           <Link href={english ? "/en/academy" : "/academy"} className="academy-home-enter group inline-flex w-fit items-center gap-4 border-b px-1 pb-3 text-xs font-bold">{english ? "Enter the Academy" : "ورود به آکادمی"} <span className="text-lg transition-transform group-hover:-translate-x-1">←</span></Link>
         </div>
@@ -77,8 +77,8 @@ export default async function AcademySection() {
             <div className="relative mt-24">
               <p className="text-[9px] font-bold tracking-[.24em] text-[#D4AF37]">{english ? "BUILD SKILLS THAT MATTER" : "مهارت‌هایی برای دنیای واقعی"}</p>
               <h3 className="mt-4 max-w-xl text-3xl font-black leading-[1.65] text-white sm:text-4xl">{english ? "Learn deeply. Build confidently." : "عمیق یاد بگیر؛ با اطمینان بساز."}</h3>
-              <p className="mt-5 max-w-xl text-sm leading-[2.2] text-white/60">{english ? "Explore specialist courses in software, AI, networking and management — designed around practical projects and professional growth." : "دوره‌های تخصصی برنامه‌نویسی، هوش مصنوعی، شبکه و مدیریت را با تمرکز بر پروژه‌های عملی و رشد حرفه‌ای دنبال کن."}</p>
-              <Link href={english ? "/en/academy/courses" : "/academy/courses"} className="mt-8 inline-flex items-center gap-4 border-b border-cyan-200/45 pb-3 text-xs font-bold text-cyan-100 transition hover:gap-6 hover:border-[#D4AF37] hover:text-[#D4AF37]">{english ? "Explore specialist courses" : "مشاهده دوره‌های تخصصی"} <span className="text-lg">←</span></Link>
+              <p className="academy-home-feature-copy mt-5 max-w-xl text-sm leading-[2.2] text-white/60">{english ? "Explore specialist courses in software, AI, networking and management — designed around practical projects and professional growth." : "دوره‌های تخصصی برنامه‌نویسی، هوش مصنوعی، شبکه و مدیریت را با تمرکز بر پروژه‌های عملی و رشد حرفه‌ای دنبال کن."}</p>
+              <Link href={english ? "/en/academy/courses" : "/academy/courses"} className="academy-home-feature-link mt-8 inline-flex items-center gap-4 border-b border-cyan-200/45 pb-3 text-xs font-bold text-cyan-100 transition hover:gap-6 hover:border-[#D4AF37] hover:text-[#D4AF37]">{english ? "Explore specialist courses" : "مشاهده دوره‌های تخصصی"} <span className="text-lg">←</span></Link>
             </div>
             <span aria-hidden="true" className="pointer-events-none absolute bottom-0 left-0 text-[11rem] font-black leading-none tracking-[-.12em] text-white/[.025]" dir="ltr">R/A</span>
           </div>
@@ -87,16 +87,16 @@ export default async function AcademySection() {
             <div className="mb-5 text-[9px] font-bold tracking-[.24em] text-white/35" dir="ltr">{english ? "MORE WAYS TO GROW" : "مسیرهای دیگر یادگیری و همکاری"}</div>
             {programs.slice(1).map((item,index)=>(
               <Link key={item.number} href={english ? "/en"+item.href : item.href} className="group grid grid-cols-[3.5rem_minmax(0,1fr)_2.5rem] items-start gap-4 border-t border-white/15 py-7 transition-colors hover:border-cyan-200/40 sm:grid-cols-[4.5rem_minmax(0,1fr)_2.75rem] sm:py-8">
-                <span dir="ltr" className="pt-1 text-2xl font-extralight text-white/25 transition-colors group-hover:text-[#D4AF37]">{item.number}</span>
+                <span dir="ltr" className="academy-home-row-number pt-1 text-2xl font-extralight text-white/25 transition-colors group-hover:text-[#D4AF37]">{item.number}</span>
                 <span className="min-w-0">
                   <span dir="ltr" className="block text-[9px] font-semibold tracking-[.2em] text-cyan-200/50">{item.eyebrow}</span>
-                  <span className="mt-2 block text-lg font-bold text-white transition-colors group-hover:text-cyan-100">{english ? englishPrograms[index+1].title : item.title}</span>
-                  <span className="mt-2 block text-xs leading-7 text-white/50">{english ? englishPrograms[index+1].description : item.description}</span>
+                  <span className="academy-home-row-title mt-2 block text-lg font-bold text-white transition-colors group-hover:text-cyan-100">{english ? englishPrograms[index+1].title : item.title}</span>
+                  <span className="academy-home-row-copy mt-2 block text-xs leading-7 text-white/50">{english ? englishPrograms[index+1].description : item.description}</span>
                 </span>
                 <span className="grid h-9 w-9 place-items-center rounded-full border border-white/10 text-white/45 transition group-hover:-translate-x-1 group-hover:border-cyan-100/35 group-hover:text-cyan-100">↗</span>
               </Link>
             ))}
-            <div className="border-t border-white/15 pt-6 text-[10px] leading-7 text-white/35">{english ? "Video learning / Live sessions / Instructor network / Corporate programs" : "آموزش ویدیویی / کلاس زنده / شبکه مدرسان / برنامه‌های سازمانی"}</div>
+            <div className="academy-home-footnote border-t border-white/15 pt-6 text-[10px] leading-7 text-white/35">{english ? "Video learning / Live sessions / Instructor network / Corporate programs" : "آموزش ویدیویی / کلاس زنده / شبکه مدرسان / برنامه‌های سازمانی"}</div>
           </div>
         </div>
       </div>
@@ -115,6 +115,13 @@ export default async function AcademySection() {
         html[data-theme="light"] .academy-home-feature p,html[data-theme="light"] .academy-home a:not(.academy-home-enter) { color:#536579; }
         html[data-theme="light"] .academy-home a:hover { color:#087f91; }
         html[data-theme="light"] .academy-home-enter { color:#087f91;border-color:rgba(8,127,145,.35); }
+        html[data-theme="light"] .academy-home .academy-home-intro,html[data-theme="light"] .academy-home .academy-home-feature-copy,html[data-theme="light"] .academy-home .academy-home-row-copy { color:#536579 !important; }
+        html[data-theme="light"] .academy-home .academy-home-row-title { color:#172b3e !important; }
+        html[data-theme="light"] .academy-home .academy-home-row-title:hover { color:#087f91 !important; }
+        html[data-theme="light"] .academy-home .academy-home-row-number { color:rgba(23,43,62,.42) !important; }
+        html[data-theme="light"] .academy-home .academy-home-footnote { color:#607286 !important; border-color:rgba(30,55,78,.14); }
+        html[data-theme="light"] .academy-home .academy-home-feature-link { color:#087f91 !important; border-color:rgba(8,127,145,.35); }
+        html[data-theme="light"] .academy-home .academy-home-feature-link:hover { color:#987321 !important; border-color:#987321; }
         @media(prefers-reduced-motion:reduce){.academy-home *,.academy-home *::before,.academy-home *::after{transition-duration:.01ms!important;}}
       `}</style>
     </section>
