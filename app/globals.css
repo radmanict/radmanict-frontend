@@ -5600,3 +5600,123 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-output-in
   .radman-enterprise-solutions .radman-solution-output-card { min-height:84px; border-radius:15px; }
   .radman-enterprise-solutions .radman-solution-output-index { width:42px; height:42px; border-radius:12px; }
 }
+
+
+/* Premium project-deliverables dossier — editorial, readable and structured. */
+.radman-enterprise-solutions .radman-deliverables-section {
+  color:#142d40;
+  background:
+    radial-gradient(ellipse at 92% 4%,rgba(0,169,157,.10),transparent 30%),
+    radial-gradient(ellipse at 4% 92%,rgba(64,85,223,.075),transparent 32%),
+    linear-gradient(145deg,#f7f9f7 0%,#eef3f1 52%,#f7f8f5 100%);
+  border-block:1px solid rgba(17,48,67,.10);
+}
+.radman-enterprise-solutions .radman-deliverables-atmosphere {
+  opacity:.22;
+  background-image:linear-gradient(rgba(28,74,89,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(28,74,89,.07) 1px,transparent 1px);
+  background-size:46px 46px;
+  mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 82%,transparent);
+}
+.radman-enterprise-solutions .radman-deliverables-heading { border-color:rgba(20,54,73,.14); }
+.radman-enterprise-solutions .radman-deliverables-eyebrow { color:#087f83; }
+.radman-enterprise-solutions .radman-deliverables-eyebrow-en { color:#7b8d95;font-size:9px;letter-spacing:.16em; }
+.radman-enterprise-solutions .radman-deliverables-title {
+  color:#132f43;
+  font-size:clamp(1.8rem,3.15vw,2.85rem);
+  line-height:1.75;
+  letter-spacing:-.045em;
+  text-wrap:pretty;
+}
+.radman-enterprise-solutions .radman-deliverables-intro {
+  color:#607481;
+  font-size:clamp(13px,1.05vw,15px);
+  line-height:2.25;
+}
+.radman-enterprise-solutions .radman-deliverables-total {
+  padding:15px 0 5px;
+  border-top:1px solid rgba(8,127,145,.28);
+}
+.radman-enterprise-solutions .radman-deliverables-total-number {
+  color:#087f91;
+  font-size:clamp(3.2rem,5vw,4.6rem);
+  font-weight:300;
+  line-height:.95;
+  letter-spacing:-.08em;
+}
+.radman-enterprise-solutions .radman-deliverables-total strong {
+  display:block;color:#19394c;font-size:13px;font-weight:900;line-height:1.8;
+}
+.radman-enterprise-solutions .radman-deliverables-total small {
+  display:block;color:#80919a;font-size:10px;font-weight:650;line-height:1.8;
+}
+.radman-enterprise-solutions .radman-deliverables-stage {
+  position:relative;min-width:0;overflow:hidden;padding:22px 23px 18px;
+  border:1px solid rgba(23,62,79,.12);border-radius:17px;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(247,250,248,.91));
+  box-shadow:0 10px 28px rgba(19,48,64,.055),inset 0 1px 0 rgba(255,255,255,.9);
+  transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s,box-shadow .35s;
+}
+.radman-enterprise-solutions .radman-deliverables-stage::before {
+  content:"";position:absolute;inset:0 auto 0 0;width:3px;
+  background:linear-gradient(180deg,#00a99d,#4055df 68%,#d6a64c);
+  opacity:.8;
+}
+.radman-enterprise-solutions .radman-deliverables-stage:hover {
+  transform:translateY(-3px);border-color:rgba(8,127,145,.30);
+  box-shadow:0 17px 38px rgba(19,48,64,.095),inset 0 1px 0 #fff;
+}
+.radman-enterprise-solutions .radman-deliverables-stage-head {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:15px;border-bottom:1px solid rgba(23,62,79,.10);
+}
+.radman-enterprise-solutions .radman-deliverables-stage-index {
+  display:grid;width:43px;height:43px;flex:none;place-items:center;
+  border:1px solid rgba(8,127,145,.2);border-radius:12px;
+  background:linear-gradient(145deg,#e8f6f2,#edf0fc);
+  color:#087f91;font-size:13px;font-weight:900;
+}
+.radman-enterprise-solutions .radman-deliverables-stage-tag {
+  display:block;margin-bottom:4px;color:#0b8b88;font-size:8px;
+  font-weight:900;letter-spacing:.16em;
+}
+.radman-enterprise-solutions .radman-deliverables-stage-head h3 {
+  margin:0;color:#17384b;font-size:clamp(16px,1.35vw,19px);
+  font-weight:900;line-height:1.8;white-space:normal;
+}
+.radman-enterprise-solutions .radman-deliverables-stage-count {
+  color:#a0afb4;font-size:12px;font-weight:800;
+}
+.radman-enterprise-solutions .radman-deliverables-stage-note {
+  margin:13px 0 11px;color:#70828b;font-size:11px;font-weight:550;line-height:2.15;
+}
+.radman-enterprise-solutions .radman-deliverables-items { margin:0;padding:0;list-style:none; }
+.radman-enterprise-solutions .radman-deliverables-items li {
+  display:grid;grid-template-columns:30px minmax(0,1fr) 18px;align-items:start;gap:10px;
+  padding:11px 0;border-top:1px solid rgba(23,62,79,.075);
+}
+.radman-enterprise-solutions .radman-deliverables-item-number {
+  padding-top:2px;color:#0a9690;font-size:10px;font-weight:900;letter-spacing:.02em;
+}
+.radman-enterprise-solutions .radman-deliverables-item-text {
+  color:#29485a;font-size:clamp(13px,.98vw,14px);font-weight:750;
+  line-height:2.05;overflow-wrap:anywhere;
+}
+.radman-enterprise-solutions .radman-deliverables-item-mark {
+  padding-top:1px;color:#9aaeb4;font-size:13px;transition:color .25s,transform .25s;
+}
+.radman-enterprise-solutions .radman-deliverables-items li:hover .radman-deliverables-item-text { color:#087f83; }
+.radman-enterprise-solutions .radman-deliverables-items li:hover .radman-deliverables-item-mark { color:#087f91;transform:translate(-2px,-2px); }
+.radman-enterprise-solutions .radman-deliverables-footnote {
+  padding:14px 2px 0;border-top:1px solid rgba(20,54,73,.13);
+  color:#71838c;font-size:10px;line-height:2;
+}
+.radman-enterprise-solutions .radman-deliverables-footnote-mark {
+  color:#8c9da3;font-size:8px;font-weight:900;letter-spacing:.16em;
+}
+@media(max-width:640px) {
+  .radman-enterprise-solutions .radman-deliverables-section { padding-block:58px; }
+  .radman-enterprise-solutions .radman-deliverables-stage { padding:17px 15px 14px;border-radius:14px; }
+  .radman-enterprise-solutions .radman-deliverables-stage-head h3 { font-size:16px; }
+  .radman-enterprise-solutions .radman-deliverables-item-text { font-size:13px;line-height:2; }
+  .radman-enterprise-solutions .radman-deliverables-total { justify-content:flex-start; }
+}
