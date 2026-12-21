@@ -5238,7 +5238,6 @@ html[data-theme="light"] .radman-enterprise-solutions [class*="text-[#91a9ba]"] 
   border-color:rgba(125,220,220,.2) !important;
   box-shadow:none !important;
 }
-.radman-enterprise-solutions .radman-solution-hero::after { content:""; position:absolute; pointer-events:none; inset:auto 0 0; height:180px; background:linear-gradient(to top,rgba(0,169,157,.055),transparent); }
 .radman-enterprise-solutions .radman-solution-challenge-card { min-height:220px; background:linear-gradient(145deg,rgba(20,43,61,.9),rgba(11,28,44,.96)) !important; box-shadow:0 18px 42px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.055) !important; }
 .radman-enterprise-solutions .radman-solution-challenge-card::before,
 .radman-enterprise-solutions .radman-solution-process-card::before,
@@ -5327,43 +5326,12 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-proof-ite
 }
 
 
-/* Enterprise hero refinement: compact system panel and the service-hero upper-right ring. */
-.radman-enterprise-solutions .radman-solution-hero {
-  isolation: isolate;
-}
-.radman-enterprise-solutions .radman-solution-hero::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  width: clamp(300px, 42vw, 560px);
-  aspect-ratio: 1;
-  top: -34%;
-  right: -9%;
-  border-radius: 9999px;
-  border: 1px solid rgba(126,224,220,.16);
-  background:
-    radial-gradient(circle at center, rgba(0,169,157,.075) 0%, rgba(0,169,157,.025) 38%, transparent 68%);
-  box-shadow: inset 0 0 0 34px rgba(110,215,215,.018), inset 0 0 0 35px rgba(110,215,215,.075);
-}
 .radman-enterprise-solutions .radman-solution-system-view {
   max-width: 455px;
   width: 100%;
 }
 .radman-enterprise-solutions .radman-solution-system-view > div {
   backdrop-filter: blur(18px);
-}
-html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero::before {
-  border-color: rgba(0,137,153,.16);
-  background: radial-gradient(circle at center, rgba(0,169,157,.075) 0%, rgba(0,169,157,.025) 38%, transparent 68%);
-  box-shadow: inset 0 0 0 34px rgba(0,137,153,.018), inset 0 0 0 35px rgba(0,137,153,.07);
-}
-@media (max-width: 1023px) {
-  .radman-enterprise-solutions .radman-solution-hero::before {
-    width: 360px;
-    top: -12%;
-    right: -22%;
-  }
 }
 
 
@@ -5759,4 +5727,13 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-proof-str
     linear-gradient(rgba(48,83,111,.035) 1px,transparent 1px),
     linear-gradient(90deg,rgba(48,83,111,.035) 1px,transparent 1px) !important;
   opacity: .38 !important;
+}
+
+
+/* Solution hero now mirrors the service detail canvas; preserve readable breadcrumb and eyebrow in both themes. */
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero .text-\\[\\#c8f7f1\\] {
+  color: #087f91 !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero .text-white\\/40 {
+  color: rgba(41,68,93,.62) !important;
 }
