@@ -17,36 +17,53 @@ export default async function HomeEnterpriseSolutions() {
     {title:"Infrastructure Projects",text:"From feasibility and architecture to delivery, integration and long-term maintenance.",tags:["Engineering design","Delivery","Maintenance"]}
   ];
   return (
-    <section id="enterprise-solutions" dir={english ? "ltr" : "rtl"} aria-labelledby="enterprise-solutions-title" className="home-enterprise-section relative isolate overflow-hidden border-y border-white/[.08] py-24 sm:py-28 lg:py-36">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10"><div className="absolute -left-48 top-0 h-[36rem] w-[36rem] rounded-full bg-cyan-400/[.055] blur-[140px]"/><div className="absolute -right-48 bottom-0 h-[34rem] w-[34rem] rounded-full bg-[#D4AF37]/[.045] blur-[140px]"/></div>
-      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        <div className="mb-16 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end lg:mb-20">
-          <div className="max-w-4xl">
-            <div className="mb-6 flex items-center gap-3 text-[10px] font-bold tracking-[.32em] text-[#D4AF37]"><span className="h-px w-10 bg-current"/><span dir="ltr">RADMAN / INDUSTRIES</span></div>
-            <h2 id="enterprise-solutions-title" className="home-enterprise-editorial-title text-4xl font-black leading-[1.55] tracking-tight text-white sm:text-5xl lg:text-[3.8rem]">{english ? <>Solutions shaped by <span className="text-cyan-200">your world.</span></> : <>راهکارهایی متناسب با <span className="text-cyan-200">دنیای شما.</span></>}</h2>
-            <p className="home-enterprise-editorial-intro mt-6 max-w-2xl text-sm leading-[2.2] text-slate-300/60 sm:text-base">{english ? "Different environments demand different thinking. We align infrastructure, security and digital capabilities with the way your organization works." : "هر محیط، الزامات و پیچیدگی‌های خودش را دارد. ما زیرساخت، امنیت و توانمندی‌های دیجیتال را با واقعیت کاری سازمان شما هماهنگ می‌کنیم."}</p>
+    <section id="enterprise-solutions" aria-labelledby="enterprise-solutions-title" className="home-enterprise-section relative isolate overflow-hidden border-y py-16 sm:py-20 lg:py-24">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute -left-40 top-0 h-[34rem] w-[34rem] rounded-full bg-cyan-400/[.07] blur-[130px]" />
+        <div className="absolute -right-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-[#D4AF37]/[.055] blur-[130px]" />
+      </div>
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+        <div className="home-enterprise-heading mb-10 flex flex-col justify-between gap-6 lg:mb-12 lg:flex-row lg:items-end">
+          <div className="max-w-3xl">
+            <div className="home-enterprise-eyebrow mb-4 flex items-center gap-3"><span className="home-enterprise-rule h-px w-9" /><span dir="ltr" className="home-enterprise-kicker text-[10px] font-bold tracking-[.32em]">ENTERPRISE SOLUTIONS</span></div>
+            <h2 id="enterprise-solutions-title" className="home-enterprise-title text-3xl font-bold leading-[1.65] tracking-tight sm:text-4xl lg:text-[2.65rem]">{english ? "Solutions for" : "راهکارهایی برای"} <span className="home-enterprise-accent">{english ? "your organization’s scale and complexity" : "مقیاس و پیچیدگی سازمان شما"}</span></h2>
+            <p className="home-enterprise-intro mt-4 max-w-2xl text-sm leading-8 sm:text-[15px]">{english ? "Every organization has distinct challenges, priorities and ambitions. Radman takes an integrated view of technology and starts with your real needs — never a one-size-fits-all template." : "هر سازمان مسئله، اولویت و مسیر متفاوتی دارد. رادمان با نگاه یکپارچه به فناوری، راهکار را از نیاز واقعی شما آغاز می‌کند؛ نه از یک نسخه آماده."}</p>
           </div>
-          <Link href={english ? "/en/solutions" : "/solutions"} className="group inline-flex w-fit items-center gap-4 border-b border-[#D4AF37]/50 pb-3 text-xs font-bold text-[#D4AF37] transition hover:gap-6 hover:border-cyan-200 hover:text-cyan-100">{english ? "Explore all solutions" : "بررسی همه راهکارها"} <span className="text-lg">←</span></Link>
+          <Link href={english ? "/en/solutions" : "/solutions"} className="home-enterprise-more group inline-flex w-fit shrink-0 items-center gap-4 rounded-full px-5 py-3.5 text-xs font-semibold transition">{english ? "Explore enterprise solutions" : "مشاهده راهکارهای سازمانی"} <span className="home-enterprise-arrow text-base transition-transform group-hover:-translate-x-1">←</span></Link>
         </div>
 
-        <div className="relative">
-          <div aria-hidden="true" className="absolute bottom-8 top-8 start-[1.8rem] hidden w-px bg-gradient-to-b from-transparent via-cyan-200/25 to-transparent lg:block"/>
-          {solutions.map((item,index)=>(
-            <Link href={english ? "/en"+item.href : item.href} key={item.n} className="group relative grid gap-5 border-t border-white/10 py-8 transition-colors hover:border-cyan-200/35 sm:py-10 lg:grid-cols-[5.5rem_minmax(0,1fr)_minmax(15rem,.65fr)_3rem] lg:items-center lg:gap-8 lg:py-11">
-              <span dir="ltr" className="home-enterprise-editorial-number text-3xl font-extralight tracking-[-.09em] text-white/25 transition-colors group-hover:text-[#D4AF37]">{item.n}</span>
-              <span className="min-w-0">
-                <span dir="ltr" className="home-enterprise-editorial-meta block text-[9px] font-semibold tracking-[.22em] text-cyan-100/45">{item.en}</span>
-                <span className="home-enterprise-editorial-row-title mt-2 block text-xl font-bold leading-[1.8] text-white transition-colors group-hover:text-cyan-100 sm:text-2xl">{english ? englishSolutions[index].title : item.title}</span>
-              </span>
-              <span className="min-w-0">
-                <span className="home-enterprise-editorial-row-copy block max-w-xl text-xs leading-8 text-slate-400/75 sm:text-sm">{english ? englishSolutions[index].text : item.text}</span>
-                <span className="home-enterprise-editorial-tags mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[9px] text-white/35">{(english ? englishSolutions[index].tags : item.tags).map(tag=><span key={tag}>{tag}</span>)}</span>
-              </span>
-              <span className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-white/45 transition duration-500 group-hover:-translate-x-1 group-hover:border-cyan-200/40 group-hover:bg-cyan-200/[.07] group-hover:text-cyan-100">↗</span>
+        <Link href="/solutions" className="home-enterprise-feature group relative mb-5 grid overflow-hidden rounded-[26px] border p-6 transition duration-500 hover:-translate-y-1 sm:p-8 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:items-center lg:gap-8 lg:px-10">
+          <div aria-hidden="true" className="home-enterprise-orbit absolute -left-20 -top-24 h-72 w-72 rounded-full border transition duration-700 group-hover:scale-110" />
+          <div className="relative flex items-center gap-4">
+            <span className="home-enterprise-feature-icon grid h-14 w-14 shrink-0 place-items-center rounded-2xl border text-2xl">⌘</span>
+            <div><span dir="ltr" className="home-enterprise-overline block text-[9px] tracking-[.22em]">RADMAN / 01</span><span dir="ltr" className="home-enterprise-feature-kicker mt-1 block text-[9px] font-semibold tracking-[.18em]">ONE PARTNER. CONNECTED SOLUTIONS.</span></div>
+          </div>
+          <div className="relative mt-5 lg:mt-0">
+            <h3 className="home-enterprise-feature-title text-xl font-black leading-[1.8] sm:text-2xl">{english ? "Enterprise technology — from infrastructure to operations" : "فناوری سازمانی؛ از زیرساخت تا بهره‌برداری"}</h3>
+            <p className="home-enterprise-feature-copy mt-2 max-w-3xl text-sm leading-8">{english ? "A connected approach to networking, security, software and support — built for reliable, scalable operations." : "نگاه کل‌نگر به شبکه، امنیت، نرم‌افزار و پشتیبانی؛ برای عملکردی پایدار و قابل توسعه."}</p>
+          </div>
+          <span className="home-enterprise-feature-link relative mt-5 grid h-11 w-11 shrink-0 place-items-center rounded-full border text-lg transition group-hover:-translate-x-1 lg:mt-0">←</span>
+        </Link>
+
+        <div className="home-enterprise-grid grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {solutions.map((item) => (
+            <Link href={english ? "/en" + item.href : item.href} key={item.n} className="home-enterprise-card group relative flex min-w-0 flex-col overflow-hidden rounded-[22px] border p-5 transition duration-300 hover:-translate-y-1 sm:p-6">
+              <span aria-hidden="true" className="pointer-events-none absolute -left-10 -top-12 h-44 w-44 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125 group-hover:border-[#D4AF37]/10" />
+              <span aria-hidden="true" className="pointer-events-none absolute -left-5 -top-5 h-28 w-28 rounded-full border border-white/[.035] transition duration-700 group-hover:scale-125" />
+              <div className="flex items-center justify-between gap-3">
+                <span className="home-enterprise-card-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl border text-lg transition">{item.icon}</span>
+              </div>
+              <div className="mt-5 flex-1">
+                <span dir="ltr" className="home-enterprise-card-en block text-[8px] font-semibold tracking-[.16em]">{item.en}</span>
+                <h3 className="home-enterprise-card-title mt-2 text-base font-bold leading-7">{english ? englishSolutions[Number(item.n)-1].title : item.title}</h3>
+                <p className="home-enterprise-card-copy mt-3 text-xs leading-7">{english ? englishSolutions[Number(item.n)-1].text : item.text}</p>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">{(english ? englishSolutions[Number(item.n)-1].tags : item.tags).map(tag=><span key={tag} className="home-enterprise-tag rounded-full border px-2.5 py-1 text-[9px]">{tag}</span>)}</div>
+              <span className="home-enterprise-card-bottom mt-5 flex items-center justify-between border-t pt-4 text-[10px] font-semibold"><span>{english ? "Explore solution" : "مشاهده راهکار"}</span><span className="transition group-hover:-translate-x-1">←</span></span>
             </Link>
           ))}
-          <div className="home-enterprise-editorial-footnote border-t border-white/10 pt-6 text-[10px] text-white/35">{english ? "A connected delivery model — from discovery to long-term operations." : "مدلی یکپارچه برای تحویل؛ از شناخت مسئله تا بهره‌برداری بلندمدت."}</div>
         </div>
+        <div className="home-enterprise-bottom mt-8 flex flex-col justify-between gap-3 border-t pt-6 sm:flex-row sm:items-center"><p className="home-enterprise-bottom-copy text-xs leading-7">{english ? "One accountable journey — from discovery and design to delivery and ongoing support." : "از شناخت نیاز تا طراحی، اجرا و پشتیبانی؛ یک مسیر روشن و مسئولانه."}</p><Link href="/solutions" className="home-enterprise-bottom-link inline-flex items-center gap-2 text-xs font-semibold transition hover:gap-3">{english ? "Discover Radman’s delivery approach" : "با رویکرد اجرایی رادمان آشنا شوید"} <span>←</span></Link></div>
       </div>
     </section>
   );
