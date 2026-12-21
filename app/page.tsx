@@ -137,53 +137,30 @@ export default async function Home() {
                 <Link href="/blog" className="radman-blog-all">{english ? "Explore all articles" : "مشاهده همه مطالب"} <span>←</span></Link>
               </div>
             </div>
-            {latestBlogPosts.length ? (
-              <div className="grid gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
-                {(() => {
-                  const post = latestBlogPosts[0];
-                  const category = post.categories?.[0];
-                  const authorName = post.author?.name || (english ? "Radman Editorial Team" : "تیم تحریریه رادمان");
-                  const readingTime = english ? `${Math.max(1,post.reading_minutes||1)} min read` : `${Math.max(1,post.reading_minutes||1)} دقیقه مطالعه`;
-                  const coverImage = post.cover_image ? (post.cover_image.startsWith("/") ? blogApiUrl + post.cover_image : post.cover_image) : null;
-                  return <article className="group min-w-0">
-                    <Link className="relative block aspect-[16/10] overflow-hidden bg-[#12263a]" href={`/blog?article=${encodeURIComponent(post.slug)}`} aria-label={post.title}>
-                      {coverImage ? <img className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]" src={coverImage} alt={post.cover_alt||post.title} loading="lazy"/> : <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_25%,rgba(0,212,255,.2),transparent_45%),linear-gradient(135deg,#18334b,#0b1725)]"/>}
-                      <span className="absolute bottom-4 right-4 bg-[#0b1725]/85 px-3 py-2 text-[9px] font-bold tracking-[.2em] text-cyan-100" dir="ltr">{english?"EDITOR'S PICK":"پیشنهاد تحریریه"}</span>
+            <div className="radman-blog-grid">
+              {latestBlogPosts.length ? latestBlogPosts.map((post) => {
+                const category = post.categories?.[0];
+                const authorName = post.author?.name || (english ? "Radman Editorial Team" : "تیم تحریریه رادمان");
+                const readingTime = english ? `${Math.max(1, post.reading_minutes || 1)} min read` : `${Math.max(1, post.reading_minutes || 1)} دقیقه`;
+                const coverImage = post.cover_image ? (post.cover_image.startsWith("/") ? blogApiUrl + post.cover_image : post.cover_image) : null;
+                return (
+                  <article className="radman-blog-card" key={post.id}>
+                    <Link className="radman-blog-cover" href={`/blog?article=${encodeURIComponent(post.slug)}`} aria-label={post.title}>
+                      {coverImage ? <img src={coverImage} alt={post.cover_alt || post.title} loading="lazy" /> : <span className="radman-blog-cover-placeholder" aria-hidden="true" /> }
                     </Link>
-                    <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] text-white/40">
-                      {category ? <Link className="text-[#D4AF37] transition hover:text-cyan-200" href={`/blog?category=${encodeURIComponent(category.slug)}`}>{category.name}</Link> : null}
-                      <span>{formatBlogDate(post.published_at||post.created_at,locale)}</span><span>{readingTime}</span>
-                    </div>
-                    <h3 className="mt-4 max-w-2xl text-2xl font-black leading-[1.75] text-white transition-colors group-hover:text-cyan-100 sm:text-3xl"><Link href={`/blog?article=${encodeURIComponent(post.slug)}`}>{post.title}</Link></h3>
-                    <p className="mt-4 max-w-2xl text-sm leading-8 text-white/55">{post.excerpt}</p>
-                    <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
-                      <span className="text-xs text-white/60">{authorName}</span>
-                      <AcademyBlogActions articleUrl={`/blog?article=${encodeURIComponent(post.slug)}`} initialComments={0} initialLikes={0} readingTime={readingTime}/>
-                    </div>
-                  </article>;
-                })()}
-                <div className="flex flex-col">
-                  <div className="mb-3 text-[9px] font-bold tracking-[.22em] text-white/35" dir="ltr">{english?"LATEST STORIES":"تازه‌ترین نوشته‌ها"}</div>
-                  {latestBlogPosts.slice(1).map((post,index)=>{
-                    const category=post.categories?.[0];
-                    const authorName=post.author?.name||(english?"Radman Editorial Team":"تیم تحریریه رادمان");
-                    const readingTime=english?`${Math.max(1,post.reading_minutes||1)} min read`:`${Math.max(1,post.reading_minutes||1)} دقیقه`;
-                    const coverImage=post.cover_image?(post.cover_image.startsWith("/")?blogApiUrl+post.cover_image:post.cover_image):null;
-                    return <article className="group grid grid-cols-[6.25rem_minmax(0,1fr)] gap-4 border-t border-white/15 py-5 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-5" key={post.id}>
-                      <Link href={`/blog?article=${encodeURIComponent(post.slug)}`} className="aspect-square overflow-hidden bg-[#12263a]">
-                        {coverImage?<img src={coverImage} alt={post.cover_alt||post.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105"/>:<span className="block h-full w-full bg-[radial-gradient(ellipse_at_70%_25%,rgba(0,212,255,.18),transparent_45%),linear-gradient(135deg,#18334b,#0b1725)]"/>}
-                      </Link>
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[9px] text-white/35">{category?<Link href={`/blog?category=${encodeURIComponent(category.slug)}`} className="text-[#D4AF37]">{category.name}</Link>:null}<span>{formatBlogDate(post.published_at||post.created_at,locale)}</span></div>
-                        <h3 className="mt-2 text-sm font-bold leading-7 text-white transition-colors group-hover:text-cyan-100"><Link href={`/blog?article=${encodeURIComponent(post.slug)}`}>{post.title}</Link></h3>
-                        <p className="mt-1 line-clamp-2 text-[11px] leading-6 text-white/45">{post.excerpt}</p>
-                        <span className="mt-2 block text-[9px] text-white/30">{authorName} <span className="mx-1 text-[#D4AF37]">/</span> {readingTime}</span>
+                    <div className="radman-blog-card-body">
+                      <div className="radman-blog-title-wrap"><h3><Link href={`/blog?article=${encodeURIComponent(post.slug)}`}>{post.title}</Link></h3></div>
+                      <div className="radman-blog-author-row">
+                        <div className="radman-blog-author"><span className="radman-blog-author-initial" aria-hidden="true">{authorName.trim().charAt(0)}</span><span>{authorName}</span></div>
+                        {category ? <Link className="radman-blog-category" href={`/blog?category=${encodeURIComponent(category.slug)}`}><span>{category.name}</span></Link> : null}
+                        <span className="radman-blog-date">{formatBlogDate(post.published_at || post.created_at, locale)}</span>
                       </div>
-                    </article>;
-                  })}
-                </div>
-              </div>
-            ) : <p className="py-12 text-sm text-white/45">{english ? "No articles have been published yet." : "هنوز مقاله‌ای برای نمایش منتشر نشده است."}</p>}
+                      <AcademyBlogActions articleUrl={`/blog?article=${encodeURIComponent(post.slug)}`} initialComments={0} initialLikes={0} readingTime={readingTime} />
+                    </div>
+                  </article>
+                );
+              }) : <p className="radman-blog-empty">{english ? "No articles have been published yet." : "هنوز مقاله‌ای برای نمایش منتشر نشده است."}</p>}
+            </div>
           </div>
         </div>
       </section>
@@ -232,10 +209,11 @@ export default async function Home() {
             <p className="mt-7 max-w-2xl text-sm leading-[2.35] text-slate-300/75 sm:text-base">
               {english ? homepageSections.about.description_en : homepageSections.about.description_fa}
             </p>
-            <div className="mt-10 border-t border-white/[.09]">
-              {homepageSections.about.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index)=><article key={item.id} className="group grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 border-b border-white/[.09] py-5 transition-colors hover:border-cyan-200/30 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:py-6">
-                <span dir="ltr" className="pt-1 text-xl font-extralight tracking-[-.08em] text-[#D4AF37]/60 transition-colors group-hover:text-cyan-200">{String(index+1).padStart(2,"0")}</span>
-                <div><h3 className="text-sm font-bold text-white transition-colors group-hover:text-cyan-100 sm:text-base">{english?item.title_en:item.title_fa}</h3><p className="mt-2 max-w-xl text-xs leading-7 text-slate-400 sm:text-sm">{english?item.description_en:item.description_fa}</p></div>
+            <div className="mt-9 grid gap-3 sm:grid-cols-2">
+              {homepageSections.about.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index) => <article key={item.id} className="radman-about-step group relative overflow-hidden rounded-2xl border border-white/[.09] bg-gradient-to-br from-[#14263a]/65 via-white/[.025] to-[#0b1220]/35 p-5 transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-2 hover:border-cyan-200/35 hover:bg-[#14263a]/65">
+                <span aria-hidden="true" className="radman-card-orbits"><i/><i/></span>
+                <div className="mb-5 flex items-center justify-between"><span className="text-[10px] font-bold tracking-[.2em] text-[#D4AF37]" dir="ltr">{String(index+1).padStart(2,"0")} / {String(homepageSections.about.items.filter(item=>item.enabled).length).padStart(2,"0")}</span><span className="text-lg text-cyan-700/70">{item.icon}</span></div>
+                <h3 className="text-sm font-bold text-white">{english?item.title_en:item.title_fa}</h3><p className="mt-2 text-xs leading-7 text-slate-400">{english?item.description_en:item.description_fa}</p>
               </article>)}
             </div>
             <div className="mt-9 flex flex-wrap items-center gap-6">
@@ -258,16 +236,19 @@ export default async function Home() {
             </div>
             <p className="max-w-sm text-sm leading-8 text-slate-300/60 lg:pb-2">{english ? homepageSections.process.description_en : homepageSections.process.description_fa}</p>
           </div>
-          <div className="relative grid gap-x-8 lg:grid-cols-4">
-            <div aria-hidden="true" className="absolute left-[8%] right-[8%] top-5 hidden h-px bg-gradient-to-r from-[#00D4FF]/0 via-[#00D4FF]/35 to-[#D4AF37]/0 lg:block"/>
-            {homepageSections.process.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index)=><article key={item.id} className="group relative border-t border-white/[.12] py-7 lg:border-t-0 lg:pt-0">
-              <div className="relative z-10 flex items-center justify-between lg:justify-start lg:gap-5">
-                <span dir="ltr" className="text-[11px] font-bold tracking-[.2em] text-[#D4AF37]">0{index+1} / 04</span>
-                <span className="grid h-10 w-10 place-items-center rounded-full border border-cyan-200/30 bg-[#102338] text-cyan-100 transition duration-500 group-hover:rotate-45 group-hover:border-[#D4AF37]/60 group-hover:text-[#D4AF37]">{item.icon}</span>
+          <div className="relative grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            <div aria-hidden="true" className="pointer-events-none absolute left-[8%] right-[8%] top-[2.15rem] hidden h-px bg-gradient-to-r from-[#00D4FF]/0 via-[#00D4FF]/35 to-[#D4AF37]/0 xl:block"/>
+            {homepageSections.process.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index) => <article key={item.id} className="radman-process-card group relative min-h-[285px] overflow-hidden rounded-[1.6rem] border border-white/[.09] bg-gradient-to-br from-[#14263a]/70 via-white/[.025] to-[#0b1220]/35 p-6 shadow-[0_20px_65px_rgba(0,0,0,.14)] transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-3 hover:border-cyan-200/40 hover:shadow-[0_30px_85px_rgba(0,0,0,.4)] sm:p-7">
+              <span aria-hidden="true" className="radman-card-orbits"><i/><i/></span>
+              
+              <div className="radman-process-card-top relative z-40 flex items-center justify-between">
+                <span className="text-[10px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">STEP / {String(index+1).padStart(2,"0")}</span>
+                <span className="radman-process-icon relative z-50 isolate grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cyan-300/35 bg-[#102338] text-cyan-100 shadow-[0_0_0_5px_#102338,0_8px_24px_rgba(0,0,0,.28)] transition duration-700 group-hover:rotate-[135deg] group-hover:scale-110 group-hover:border-cyan-200/60 group-hover:bg-[#16334b]">{item.icon}</span>
               </div>
-              <p className="mt-7 text-[9px] font-semibold tracking-[.2em] text-cyan-100/45" dir="ltr">{english?item.tag_en:item.tag_fa}</p>
-              <h3 className="mt-3 text-lg font-bold text-white transition-colors group-hover:text-cyan-100">{english?item.title_en:item.title_fa}</h3>
-              <p className="mt-3 max-w-xs text-xs leading-7 text-slate-300/55">{english?item.description_en:item.description_fa}</p>
+              <div className="relative z-10 mt-10 flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-[#00D4FF] to-[#D4AF37] transition-all duration-500 group-hover:w-14"/><span className="text-[9px] font-semibold tracking-[.22em] text-white/30" dir="ltr">{english?item.tag_en:item.tag_fa}</span></div>
+              <h3 className="relative z-10 mt-5 text-xl font-extrabold text-white transition-colors duration-300 group-hover:text-cyan-100">{english?item.title_en:item.title_fa}</h3>
+              <p className="relative z-10 mt-3 max-w-[19rem] text-xs leading-[2.2] text-slate-300/55 transition-colors duration-300 group-hover:text-slate-200/75 sm:text-sm">{english?item.description_en:item.description_fa}</p>
+              <div className="absolute bottom-0 left-0 right-0 h-[2px] origin-right scale-x-0 bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F80C1A] transition-transform duration-700 group-hover:scale-x-100"/>
             </article>)}
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[.08] pt-6">
