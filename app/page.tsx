@@ -209,11 +209,10 @@ export default async function Home() {
             <p className="mt-7 max-w-2xl text-sm leading-[2.35] text-slate-300/75 sm:text-base">
               {english ? homepageSections.about.description_en : homepageSections.about.description_fa}
             </p>
-            <div className="mt-9 grid gap-3 sm:grid-cols-2">
-              {homepageSections.about.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index) => <article key={item.id} className="radman-about-step group relative overflow-hidden rounded-2xl border border-white/[.09] bg-gradient-to-br from-[#14263a]/65 via-white/[.025] to-[#0b1220]/35 p-5 transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-2 hover:border-cyan-200/35 hover:bg-[#14263a]/65">
-                <span aria-hidden="true" className="radman-card-orbits"><i/><i/></span>
-                <div className="mb-5 flex items-center justify-between"><span className="text-[10px] font-bold tracking-[.2em] text-[#D4AF37]" dir="ltr">{String(index+1).padStart(2,"0")} / {String(homepageSections.about.items.filter(item=>item.enabled).length).padStart(2,"0")}</span><span className="text-lg text-cyan-700/70">{item.icon}</span></div>
-                <h3 className="text-sm font-bold text-white">{english?item.title_en:item.title_fa}</h3><p className="mt-2 text-xs leading-7 text-slate-400">{english?item.description_en:item.description_fa}</p>
+            <div className="mt-10 border-t border-white/[.09]">
+              {homepageSections.about.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index)=><article key={item.id} className="group grid grid-cols-[3.5rem_minmax(0,1fr)] gap-4 border-b border-white/[.09] py-5 transition-colors hover:border-cyan-200/30 sm:grid-cols-[4.5rem_minmax(0,1fr)] sm:py-6">
+                <span dir="ltr" className="pt-1 text-xl font-extralight tracking-[-.08em] text-[#D4AF37]/60 transition-colors group-hover:text-cyan-200">{String(index+1).padStart(2,"0")}</span>
+                <div><h3 className="text-sm font-bold text-white transition-colors group-hover:text-cyan-100 sm:text-base">{english?item.title_en:item.title_fa}</h3><p className="mt-2 max-w-xl text-xs leading-7 text-slate-400 sm:text-sm">{english?item.description_en:item.description_fa}</p></div>
               </article>)}
             </div>
             <div className="mt-9 flex flex-wrap items-center gap-6">
@@ -236,19 +235,16 @@ export default async function Home() {
             </div>
             <p className="max-w-sm text-sm leading-8 text-slate-300/60 lg:pb-2">{english ? homepageSections.process.description_en : homepageSections.process.description_fa}</p>
           </div>
-          <div className="relative grid gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <div aria-hidden="true" className="pointer-events-none absolute left-[8%] right-[8%] top-[2.15rem] hidden h-px bg-gradient-to-r from-[#00D4FF]/0 via-[#00D4FF]/35 to-[#D4AF37]/0 xl:block"/>
-            {homepageSections.process.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index) => <article key={item.id} className="radman-process-card group relative min-h-[285px] overflow-hidden rounded-[1.6rem] border border-white/[.09] bg-gradient-to-br from-[#14263a]/70 via-white/[.025] to-[#0b1220]/35 p-6 shadow-[0_20px_65px_rgba(0,0,0,.14)] transition-all duration-700 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-3 hover:border-cyan-200/40 hover:shadow-[0_30px_85px_rgba(0,0,0,.4)] sm:p-7">
-              <span aria-hidden="true" className="radman-card-orbits"><i/><i/></span>
-              
-              <div className="radman-process-card-top relative z-40 flex items-center justify-between">
-                <span className="text-[10px] font-bold tracking-[.24em] text-[#D4AF37]" dir="ltr">STEP / {String(index+1).padStart(2,"0")}</span>
-                <span className="radman-process-icon relative z-50 isolate grid h-11 w-11 shrink-0 place-items-center rounded-full border border-cyan-300/35 bg-[#102338] text-cyan-100 shadow-[0_0_0_5px_#102338,0_8px_24px_rgba(0,0,0,.28)] transition duration-700 group-hover:rotate-[135deg] group-hover:scale-110 group-hover:border-cyan-200/60 group-hover:bg-[#16334b]">{item.icon}</span>
+          <div className="relative grid gap-x-8 lg:grid-cols-4">
+            <div aria-hidden="true" className="absolute left-[8%] right-[8%] top-5 hidden h-px bg-gradient-to-r from-[#00D4FF]/0 via-[#00D4FF]/35 to-[#D4AF37]/0 lg:block"/>
+            {homepageSections.process.items.filter(item=>item.enabled).sort((a,b)=>a.sort_order-b.sort_order).map((item,index)=><article key={item.id} className="group relative border-t border-white/[.12] py-7 lg:border-t-0 lg:pt-0">
+              <div className="relative z-10 flex items-center justify-between lg:justify-start lg:gap-5">
+                <span dir="ltr" className="text-[11px] font-bold tracking-[.2em] text-[#D4AF37]">0{index+1} / 04</span>
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-cyan-200/30 bg-[#102338] text-cyan-100 transition duration-500 group-hover:rotate-45 group-hover:border-[#D4AF37]/60 group-hover:text-[#D4AF37]">{item.icon}</span>
               </div>
-              <div className="relative z-10 mt-10 flex items-center gap-3"><span className="h-px w-8 bg-gradient-to-r from-[#00D4FF] to-[#D4AF37] transition-all duration-500 group-hover:w-14"/><span className="text-[9px] font-semibold tracking-[.22em] text-white/30" dir="ltr">{english?item.tag_en:item.tag_fa}</span></div>
-              <h3 className="relative z-10 mt-5 text-xl font-extrabold text-white transition-colors duration-300 group-hover:text-cyan-100">{english?item.title_en:item.title_fa}</h3>
-              <p className="relative z-10 mt-3 max-w-[19rem] text-xs leading-[2.2] text-slate-300/55 transition-colors duration-300 group-hover:text-slate-200/75 sm:text-sm">{english?item.description_en:item.description_fa}</p>
-              <div className="absolute bottom-0 left-0 right-0 h-[2px] origin-right scale-x-0 bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F80C1A] transition-transform duration-700 group-hover:scale-x-100"/>
+              <p className="mt-7 text-[9px] font-semibold tracking-[.2em] text-cyan-100/45" dir="ltr">{english?item.tag_en:item.tag_fa}</p>
+              <h3 className="mt-3 text-lg font-bold text-white transition-colors group-hover:text-cyan-100">{english?item.title_en:item.title_fa}</h3>
+              <p className="mt-3 max-w-xs text-xs leading-7 text-slate-300/55">{english?item.description_en:item.description_fa}</p>
             </article>)}
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[.08] pt-6">
