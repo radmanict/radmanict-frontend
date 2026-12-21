@@ -5074,10 +5074,10 @@ html[data-theme="light"] .radman-service-page article:hover h4 { color: #007f83 
 .radman-enterprise-solutions section {
   border-color: var(--solution-line) !important;
 }
-.radman-enterprise-solutions section:not(.radman-solution-hero):nth-of-type(odd) {
+.radman-enterprise-solutions section:not(.radman-solution-hero):not(.radman-solution-proof-strip):nth-of-type(odd) {
   background: linear-gradient(115deg,rgba(13,37,57,.56),rgba(8,25,42,.44)) !important;
 }
-.radman-enterprise-solutions section:not(.radman-solution-hero):nth-of-type(even) {
+.radman-enterprise-solutions section:not(.radman-solution-hero):not(.radman-solution-proof-strip):nth-of-type(even) {
   background: linear-gradient(115deg,rgba(17,45,65,.72),rgba(9,29,47,.70)) !important;
 }
 .radman-enterprise-solutions > div > section:first-child {
@@ -5137,10 +5137,10 @@ html[data-theme="light"] .radman-enterprise-solutions::after {
 html[data-theme="light"] .radman-enterprise-solutions section {
   border-color: rgba(48,83,111,.14) !important;
 }
-html[data-theme="light"] .radman-enterprise-solutions section:not(.radman-solution-hero):nth-of-type(odd) {
+html[data-theme="light"] .radman-enterprise-solutions section:not(.radman-solution-hero):not(.radman-solution-proof-strip):nth-of-type(odd) {
   background: linear-gradient(115deg,rgba(255,255,255,.72),rgba(239,246,250,.80)) !important;
 }
-html[data-theme="light"] .radman-enterprise-solutions section:not(.radman-solution-hero):nth-of-type(even) {
+html[data-theme="light"] .radman-enterprise-solutions section:not(.radman-solution-hero):not(.radman-solution-proof-strip):nth-of-type(even) {
   background: linear-gradient(115deg,rgba(226,239,246,.86),rgba(247,250,252,.92)) !important;
 }
 html[data-theme="light"] .radman-enterprise-solutions > div > section:first-child {
