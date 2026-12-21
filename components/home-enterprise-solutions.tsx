@@ -30,7 +30,7 @@ export default async function HomeEnterpriseSolutions() {
         </div>
 
         <div className="relative">
-          <div aria-hidden="true" className="absolute bottom-8 top-8 right-[1.8rem] hidden w-px bg-gradient-to-b from-transparent via-cyan-200/25 to-transparent lg:block"/>
+          <div aria-hidden="true" className="absolute bottom-8 top-8 start-[1.8rem] hidden w-px bg-gradient-to-b from-transparent via-cyan-200/25 to-transparent lg:block"/>
           {solutions.map((item,index)=>(
             <Link href={english ? "/en"+item.href : item.href} key={item.n} className="group relative grid gap-5 border-t border-white/10 py-8 transition-colors hover:border-cyan-200/35 sm:py-10 lg:grid-cols-[5.5rem_minmax(0,1fr)_minmax(15rem,.65fr)_3rem] lg:items-center lg:gap-8 lg:py-11">
               <span dir="ltr" className="home-enterprise-editorial-number text-3xl font-extralight tracking-[-.09em] text-white/25 transition-colors group-hover:text-[#D4AF37]">{item.n}</span>
