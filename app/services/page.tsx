@@ -31,17 +31,70 @@ export default function ServicesPage() {
 
   return <main dir={english ? "ltr" : "rtl"} className="min-h-screen bg-[#0B1220] text-[#E5E7EB]">
     <SiteHeader />
-    <section className="mx-auto max-w-7xl px-5 pb-16 pt-16 sm:px-8">
-      <p className="mb-5 text-xs tracking-[.3em] text-[#D4AF37]" dir="ltr">OUR SERVICES / 2026</p>
-      <h1 className="max-w-3xl text-4xl font-black leading-[1.6] sm:text-6xl">{english ? "Technology services," : "خدمات فناوری،"}<br/><span className="text-[#D4AF37]">{english ? "built around your real needs." : "متناسب با نیاز واقعی شما."}</span></h1>
-      <p className="mt-7 max-w-2xl text-sm leading-9 text-white/55 sm:text-base">{english ? "From infrastructure design to digital product development, Radman helps organizations make technology more secure, resilient and effective." : "از طراحی زیرساخت تا توسعه راهکارهای دیجیتال؛ رادمان در کنار سازمان‌هاست تا فناوری را امن‌تر، پایدارتر و اثربخش‌تر به کار بگیرند."}</p>
+    <section className="services-index-hero relative isolate overflow-hidden border-b border-white/10">
+      <div aria-hidden="true" className="services-index-orbit" />
+      <div aria-hidden="true" className="services-index-grid" />
+      <div className="relative mx-auto grid max-w-[1380px] gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pb-24 sm:pt-24 lg:grid-cols-[1.12fr_.88fr] lg:items-end lg:gap-16 lg:px-12">
+        <div>
+          <div className="services-index-kicker mb-7 inline-flex items-center gap-3 text-[10px] font-bold tracking-[.28em]" dir="ltr"><span className="h-px w-10 bg-current" /> RADMAN / TECHNOLOGY SERVICES</div>
+          <h1 className="services-index-title max-w-4xl text-[2.5rem] font-black leading-[1.45] tracking-tight sm:text-5xl lg:text-[4.25rem]">
+            {english ? "Technology services" : "مهندسی فناوری،"}
+            <span className="services-index-accent block">{english ? "engineered for what matters." : "برای آنچه واقعاً اهمیت دارد."}</span>
+          </h1>
+          <p className="services-index-intro mt-7 max-w-2xl text-sm leading-9 sm:text-base sm:leading-10">
+            {english ? "From resilient infrastructure and intelligent security to custom digital products, we design and deliver technology around the way your organization works." : "از زیرساخت پایدار و امنیت هوشمند تا محصولات دیجیتال اختصاصی؛ راهکارها را بر اساس شیوه کار، اولویت‌ها و مسیر رشد سازمان شما طراحی و اجرا می‌کنیم."}
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-3">
+            <a href="/#contact" className="services-index-primary inline-flex items-center gap-3 rounded-full px-7 py-4 text-sm font-bold transition hover:-translate-y-1">{english ? "Plan a consultation" : "درخواست جلسه تخصصی"} <span aria-hidden="true">↖</span></a>
+            <span className="services-index-secondary text-xs">{english ? "DISCOVER · ENGINEER · SUPPORT" : "شناخت دقیق · مهندسی · پشتیبانی"}</span>
+          </div>
+        </div>
+        <div className="services-index-manifesto relative">
+          <div className="services-index-manifesto-top flex items-center justify-between border-b pb-5">
+            <span className="text-[9px] font-bold tracking-[.22em]" dir="ltr">THE RADMAN SERVICE MODEL</span>
+            <span className="text-[9px]" dir="ltr">2026 / 01—07</span>
+          </div>
+          <div className="flex items-end justify-between gap-5 py-7">
+            <div><strong className="services-index-count block text-7xl font-extralight tracking-[-.08em] sm:text-8xl">{String(items.length).padStart(2,"0")}</strong><span className="services-index-count-label mt-2 block text-[10px] font-bold tracking-[.18em]">{english ? "SPECIALIST DOMAINS" : "حوزه تخصصی مهندسی"}</span></div>
+            <p className="services-index-manifesto-copy max-w-[210px] text-xs leading-8">{english ? "One accountable technology partner, connected across the full service lifecycle." : "یک شریک فنی پاسخ‌گو؛ از شناخت و طراحی تا اجرا، بهره‌برداری و پشتیبانی."}</p>
+          </div>
+          <div className="services-index-manifesto-foot flex items-center justify-between border-t pt-4 text-[9px] font-semibold tracking-[.14em]" dir="ltr"><span>INFRASTRUCTURE</span><span>SOFTWARE</span><span>INTELLIGENCE</span></div>
+        </div>
+      </div>
     </section>
-    <section className="mx-auto grid max-w-7xl gap-4 px-5 pb-24 sm:grid-cols-2 sm:px-8 lg:grid-cols-3">
-      {items.map((item, index) => <article key={item.id || item.slug} className="group rounded-2xl border border-white/10 bg-white/[.025] p-7 transition hover:-translate-y-1 hover:border-[#D4AF37]/40">
-        <div className="flex items-center justify-between"><span className="text-3xl font-light text-[#D4AF37]">{String(index + 1).padStart(2, "0")}</span><span className="text-xl text-[#D4AF37]">{item.icon}</span><span className="text-[9px] tracking-[.18em] text-white/30" dir="ltr">{item.english_title}</span></div>
-        <h2 className="mt-12 text-xl font-bold">{english ? (item.title_en || ({ "network-infrastructure":"Network & Infrastructure", "information-security":"Information Security", "cctv-surveillance":"CCTV & Video Surveillance", "web-software":"Web & Software Development", "it-support":"IT Support & Service Management", "organizational-solutions":"Enterprise Consulting & Solutions" }[item.slug] || item.english_title) ) : item.title}</h2><p className="mt-4 text-sm leading-8 text-white/50">{english ? (item.description_en || ({ "network-infrastructure":"Design and delivery of LAN/WAN networks, structured cabling, active and passive equipment, servers and enterprise storage.", "information-security":"Risk assessment, infrastructure hardening, access control, backup strategy and data protection solutions.", "cctv-surveillance":"Design, installation and support of video surveillance systems, recording, image retention and access control.", "web-software":"Custom websites, enterprise portals and web applications designed around real business processes.", "it-support":"Proactive monitoring, maintenance, troubleshooting and optimization of IT equipment and services.", "organizational-solutions":"Needs assessment, technology roadmaps, documentation and solution selection aligned with organizational goals." }[item.slug] || "Technology solutions designed around your organization’s needs.")) : item.description}</p>
-        <a href="/#contact" className="mt-8 inline-flex items-center gap-2 text-sm text-[#D4AF37]">{english ? "Request a consultation" : "درخواست مشاوره"} <span>←</span></a>
-      </article>)}
+    <section id="service-catalogue" className="services-index-catalogue relative py-20 sm:py-28">
+      <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
+        <div className="mb-12 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div><p className="services-index-kicker text-[10px] font-bold tracking-[.26em]" dir="ltr">{english ? "OUR EXPERTISE / 01—07" : "دامنه تخصص / ۰۱—۰۷"}</p><h2 className="services-index-section-title mt-4 text-3xl font-black leading-[1.5] sm:text-4xl">{english ? "A connected portfolio of" : "هفت حوزه تخصصی،"} <span className="services-index-accent">{english ? "specialist capabilities." : "یک نگاه یکپارچه."}</span></h2></div>
+          <p className="services-index-intro max-w-lg text-sm leading-8">{english ? "Each service is scoped to your environment, risk profile and operating priorities — not delivered as a one-size-fits-all package." : "هر خدمت بر اساس محیط عملیاتی، سطح ریسک و اولویت‌های سازمان تعریف می‌شود؛ نه بر مبنای یک نسخه یکسان برای همه."}</p>
+        </div>
+        {items.length > 0 && <div className="services-index-featured mb-5">
+          {(() => { const item = items[0]; return <a href={"/services/"+item.slug} className="services-index-feature group grid gap-7 p-7 transition sm:p-9 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-12">
+            <div className="services-index-feature-mark relative flex min-h-[190px] items-center justify-center overflow-hidden rounded-[22px]">
+              <span className="services-index-feature-halo" aria-hidden="true" />
+              <span className="relative text-[7rem] font-extralight leading-none tracking-[-.1em]">{String(1).padStart(2,"0")}</span>
+              <span className="services-index-feature-code absolute bottom-5 left-5 text-[9px] font-bold tracking-[.18em]" dir="ltr">{item.english_title || "CORE INFRASTRUCTURE"}</span>
+            </div>
+            <div>
+              <div className="flex flex-wrap items-center gap-3"><span className="services-index-kicker text-[9px] font-bold tracking-[.2em]" dir="ltr">{english ? "FEATURED SERVICE / 01" : "خدمت محوری / ۰۱"}</span><span className="services-index-feature-line h-px w-12" /></div>
+              <h3 className="services-index-feature-title mt-5 text-2xl font-black leading-[1.55] sm:text-3xl">{english ? (item.title_en || item.english_title) : item.title}</h3>
+              <p className="services-index-feature-copy mt-4 max-w-2xl text-sm leading-8">{english ? (item.description_en || item.description) : item.description}</p>
+              <span className="services-index-feature-link mt-7 inline-flex items-center gap-3 text-xs font-bold">{english ? "Explore this service" : "بررسی تخصص و جزئیات خدمت"} <span className="text-lg transition-transform group-hover:-translate-x-1">↖</span></span>
+            </div>
+          </a>; })()}
+        </div>}
+        <div className="services-index-list">
+          {items.slice(1).map((item,index)=><a href={"/services/"+item.slug} key={item.id || item.slug} className="services-index-row group grid items-start gap-4 px-2 py-7 transition sm:grid-cols-[4.5rem_minmax(0,1fr)_auto] sm:gap-6 sm:px-4 sm:py-8">
+            <span className="services-index-row-number pt-1 text-2xl font-extralight" dir="ltr">{String(index+2).padStart(2,"0")}</span>
+            <span className="min-w-0">
+              <span className="services-index-row-code block text-[9px] font-bold tracking-[.2em]" dir="ltr">{item.english_title}</span>
+              <span className="services-index-row-title mt-2 block text-lg font-extrabold sm:text-xl">{english ? (item.title_en || item.english_title) : item.title}</span>
+              <span className="services-index-row-copy mt-2 block max-w-3xl text-xs leading-8">{english ? (item.description_en || item.description) : item.description}</span>
+            </span>
+            <span className="services-index-row-arrow mt-1 grid h-10 w-10 place-items-center rounded-full transition" aria-hidden="true">↖</span>
+          </a>)}
+        </div>
+      </div>
     </section>
     <PublicFooter site="main" />
   </main>;
