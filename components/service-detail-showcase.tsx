@@ -348,7 +348,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
               <h2 className="max-w-2xl text-[2rem] font-black leading-[1.65] text-white sm:text-[2.7rem] sm:leading-[1.55]">قدم بعدی سازمان شما،<span className="block bg-gradient-to-l from-[#55e0d0] via-[#8db8ff] to-[#ffc857] bg-clip-text text-transparent">با یک تصمیم هوشمندانه</span>آغاز می‌شود.</h2>
               <p className="mt-6 max-w-xl text-sm leading-8 text-slate-300/75 sm:text-[15px]">چالش‌ها و اهداف خود را با ما مطرح کنید؛ با نگاهی تخصصی، مسیر اجرایی متناسب با نیاز و ظرفیت سازمانتان را طراحی می‌کنیم.</p>
               <div className="mt-9 flex flex-wrap items-center gap-4">
-                <Link href="/#contact" className="group inline-flex items-center gap-4 rounded-full bg-gradient-to-l from-[#00a99d] to-[#4055df] px-7 py-4 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(0,169,157,.22)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(0,169,157,.32)]">شروع گفت‌وگو <span className="text-lg transition-transform group-hover:-translate-x-1">←</span></Link>
+                <Link href="/#contact" className="radman-service-cta-button group relative z-10 inline-flex min-h-[58px] items-center justify-center gap-4 rounded-full px-9 py-4 text-sm font-black text-white transition duration-300 hover:-translate-y-1">شروع گفت‌وگو <span className="text-lg transition-transform group-hover:-translate-x-1">←</span></Link>
                 <span className="text-[11px] font-medium text-slate-400">از شناخت مسئله تا طراحی راهکار</span>
               </div>
             </div>
