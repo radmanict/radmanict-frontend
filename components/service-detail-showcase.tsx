@@ -266,20 +266,30 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
           </article>)}
         </div>
 
-        <div className="mt-20 grid gap-8 border-t border-white/10 pt-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-14">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">{canonicalSlug === "network-infrastructure" ? "OUR NETWORK DESIGN METHOD" : "OUR WEB DESIGN METHOD"}</p>
-            <h3 className="mt-4 text-2xl font-black leading-[1.8] text-white">{canonicalSlug === "network-infrastructure" ? `${new Intl.NumberFormat("fa-IR").format(webDesign.stages.length)} مرحله برای طراحی و استقرار زیرساخت شبکه سازمانی` : `${new Intl.NumberFormat("fa-IR").format(webDesign.stages.length)} مرحله برای ساخت یک حضور دیجیتال حرفه‌ای`}</h3>
-            <p className="mt-4 text-sm leading-9 text-slate-300/65">{canonicalSlug === "network-infrastructure" ? "مسیر کار از شناخت دقیق وضع موجود آغاز می‌شود و تا طراحی، پیاده‌سازی، آزمون و تحویل مستند ادامه پیدا می‌کند؛ هر مرحله خروجی روشن و معیار کنترل کیفیت دارد." : "فرایند طراحی و توسعه، از شناخت اهداف و کاربران تا معماری، تجربه و رابط کاربری، پیاده‌سازی، آزمون و بهبود پس از راه‌اندازی را پوشش می‌دهد. تعداد مراحل با برنامه واقعی پروژه هماهنگ است."}</p>
-            <div className="mt-7 hidden h-1 w-24 rounded-full bg-gradient-to-l from-[#00a99d] via-[#4055df] to-[#ffc857] lg:block"/>
-          </div>
-          <div className="grid items-stretch gap-3 sm:grid-cols-2">
-            {webDesign.stages.map((item, i) => <article key={item.title} className="group relative flex h-full min-h-[190px] flex-col overflow-hidden rounded-[22px] border border-white/[.09] bg-[#071a2a]/65 p-6 transition-all duration-500 hover:-translate-y-1 hover:border-cyan-200/25 hover:bg-cyan-200/[.045]">
-              <div className="flex items-center justify-between"><span className="text-xs font-extrabold text-cyan-200">مرحله {new Intl.NumberFormat("fa-IR").format(i+1)}</span><span dir="ltr" className="text-2xl font-extralight text-white/15">0{i+1}</span></div>
-              <h4 className="mt-5 text-sm font-extrabold leading-7 text-white">{item.title}</h4>
-              <p className="mt-3 flex-1 text-xs leading-8 text-slate-400">{item.body}</p>
-              <div className="mt-5 h-px w-10 bg-cyan-200/50 transition-all duration-500 group-hover:w-full"/>
-            </article>)}
+        <div className="radman-web-method mt-20 border-t border-white/10 pt-12 lg:pt-14">
+          <div className="grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:gap-14">
+            <div className="radman-web-method-intro lg:sticky lg:top-28 lg:self-start">
+              <p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">{canonicalSlug === "network-infrastructure" ? "OUR NETWORK DESIGN METHOD" : "OUR WEB DESIGN METHOD"}</p>
+              <h3 className="mt-4 text-2xl font-black leading-[1.8] text-white">{canonicalSlug === "network-infrastructure" ? `${new Intl.NumberFormat("fa-IR").format(webDesign.stages.length)} گام مهندسی برای زیرساختی پایدار` : `${new Intl.NumberFormat("fa-IR").format(webDesign.stages.length)} گام تا خلق تجربه‌ای دیجیتال و متمایز`}</h3>
+              <p className="mt-4 text-sm leading-9 text-slate-300/65">{canonicalSlug === "network-infrastructure" ? "از شناخت وضع موجود تا طراحی، استقرار و تحویل؛ هر تصمیم بر پایه داده، نیاز عملیاتی و معیار روشن کیفیت گرفته می‌شود." : "هر وب‌سایت موفق با شناخت درست آغاز می‌شود؛ سپس استراتژی، تجربه کاربری، طراحی بصری و توسعه فنی در یک مسیر منسجم به هم می‌رسند."}</p>
+              <div className="radman-method-stamp mt-8 inline-flex items-center gap-3 rounded-full border border-cyan-200/15 bg-cyan-200/[.045] px-4 py-2.5">
+                <span className="h-2 w-2 rounded-full bg-[#00c5b5] shadow-[0_0_12px_rgba(0,197,181,.8)]"/>
+                <span dir="ltr" className="text-[9px] font-bold tracking-[.18em] text-cyan-100/75">A CLEAR, MEASURABLE PROCESS</span>
+              </div>
+            </div>
+            <div className="radman-method-steps">
+              {webDesign.stages.map((item, i) => <article key={item.title} className="radman-method-step group">
+                <div className="radman-method-step-index"><span dir="ltr">{String(i+1).padStart(2,"0")}</span><i aria-hidden="true"/></div>
+                <div className="radman-method-step-card">
+                  <div className="flex items-start justify-between gap-4">
+                    <div><p dir="ltr" className="text-[8px] font-bold tracking-[.22em] text-cyan-200/55">PHASE / {String(i+1).padStart(2,"0")}</p><h4 className="mt-3 text-base font-extrabold leading-8 text-white">{item.title}</h4></div>
+                    <span className="radman-method-step-arrow" aria-hidden="true">↗</span>
+                  </div>
+                  <p className="mt-3 text-xs leading-8 text-slate-300/65">{item.body}</p>
+                  <div className="radman-method-step-rule"/>
+                </div>
+              </article>)}
+            </div>
           </div>
         </div>
 
@@ -300,13 +310,18 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
       </div>
     </section>}
     <section className="radman-service-process-section">
-      <div className="radman-service-section-inner grid gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
-        <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">HOW WE WORK</p><h2 className="mt-5 text-3xl font-black leading-[1.7]">مسیر همکاری با رادمان</h2><p className="mt-5 text-sm leading-9 text-white/50">فرایند شفاف، از شناخت مسئله تا تحویل و پشتیبانی؛ با خروجی مشخص در هر مرحله.</p></div>
-        <div className="relative space-y-4">
-          <div aria-hidden="true" className="absolute right-[19px] top-8 bottom-8 w-px bg-gradient-to-b from-cyan-300/50 via-blue-400/25 to-transparent"/>
-          {detail.process.map((item, i) => <article key={item.title} className="radman-service-row relative flex gap-5 rounded-[24px] border border-white/[.08] bg-[linear-gradient(110deg,rgba(255,255,255,.045),rgba(255,255,255,.015))] p-5 shadow-[0_12px_35px_rgba(0,0,0,.08)] transition-all duration-300 hover:border-cyan-200/20 hover:bg-cyan-200/[.025] sm:gap-7 sm:p-7">
-            <span className="relative z-10 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-200/20 bg-[#0b1a2a] text-xs font-black text-cyan-200">{String(i+1).padStart(2,"0")}</span>
-            <div><h3 className="text-base font-extrabold text-white">{item.title}</h3><p className="mt-3 text-xs leading-8 text-slate-400">{item.body}</p></div>
+      <div className="radman-service-section-inner radman-process-layout">
+        <div className="radman-process-heading">
+          <p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-[#00c5b5]">HOW WE WORK</p>
+          <h2 className="mt-5 text-3xl font-black leading-[1.7] text-white">همکاری با رادمان،<span className="block text-cyan-200">شفاف و مرحله‌به‌مرحله</span></h2>
+          <p className="mt-5 text-sm leading-9 text-slate-300/60">از نخستین گفت‌وگو تا تحویل و پشتیبانی؛ در هر گام می‌دانید چه کاری انجام می‌شود، چه کسی مسئول است و چه نتیجه‌ای دریافت می‌کنید.</p>
+          <div className="radman-process-note mt-8"><span dir="ltr">RADMAN DELIVERY FRAMEWORK</span><strong>{String(detail.process.length).padStart(2,"0")} <small>STEPS</small></strong></div>
+        </div>
+        <div className="radman-process-list">
+          {detail.process.map((item, i) => <article key={item.title} className="radman-process-card group">
+            <div className="radman-process-card-number" dir="ltr">{String(i+1).padStart(2,"0")}</div>
+            <div className="min-w-0 flex-1"><p dir="ltr" className="text-[8px] font-bold tracking-[.2em] text-cyan-200/50">STEP {String(i+1).padStart(2,"0")}</p><h3 className="mt-2 text-base font-extrabold text-white">{item.title}</h3><p className="mt-3 text-xs leading-8 text-slate-300/60">{item.body}</p></div>
+            <span className="radman-process-card-mark" aria-hidden="true">↗</span>
           </article>)}
         </div>
       </div>
@@ -322,9 +337,25 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
     </section>
 
     <section className="radman-service-industries-section">
-      <div className="radman-service-section-inner flex flex-col gap-7 rounded-[28px] border border-white/[.08] bg-gradient-to-l from-[#142b3c] via-[#102235] to-[#0d1b2b] p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
-        <div><p dir="ltr" className="text-[9px] font-extrabold tracking-[.25em] text-cyan-300">INDUSTRIES & ORGANIZATIONS</p><h2 className="mt-4 text-xl font-black">این راهکار برای چه مجموعه‌هایی طراحی می‌شود؟</h2><div className="mt-6 flex flex-wrap gap-2">{detail.sectors.map(item => <span key={item} className="rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-[11px] text-white/65">{item}</span>)}</div></div>
-        <div className="shrink-0 rounded-2xl border border-cyan-200/15 bg-cyan-200/[.055] p-5 lg:max-w-[230px]"><p className="text-xs font-bold text-cyan-100">راهکار متناسب با سازمان شما</p><p className="mt-2 text-[11px] leading-7 text-white/50">ابعاد پروژه، محدودیت‌ها و اولویت‌ها در جلسه شناخت بررسی می‌شوند.</p></div>
+      <div className="radman-service-section-inner radman-industries-layout">
+        <div className="radman-industries-heading">
+          <p dir="ltr" className="text-[9px] font-extrabold tracking-[.28em] text-cyan-200">INDUSTRIES & ORGANIZATIONS</p>
+          <h2 className="mt-5 text-3xl font-black leading-[1.7] text-white">فناوری متناسب با <span className="text-cyan-200">دنیای واقعی سازمان‌ها</span></h2>
+          <p className="mt-5 max-w-xl text-sm leading-9 text-slate-300/60">هر صنعت، اولویت‌ها و پیچیدگی‌های خودش را دارد. راهکارهای رادمان با درک محیط عملیاتی، مقیاس و الزامات هر مجموعه شکل می‌گیرند.</p>
+          <div className="radman-industries-signature mt-8"><span className="radman-industries-signature-line"/><span dir="ltr">BUILT AROUND YOUR ORGANIZATION</span></div>
+        </div>
+        <div className="radman-industries-grid">
+          {detail.sectors.map((item, i) => <article key={item} className="radman-industry-card group">
+            <span className="radman-industry-index" dir="ltr">{String(i+1).padStart(2,"0")}</span>
+            <h3>{item}</h3>
+            <span className="radman-industry-arrow" aria-hidden="true">↗</span>
+          </article>)}
+          <div className="radman-industries-callout">
+            <span dir="ltr">YOUR CONTEXT. OUR EXPERTISE.</span>
+            <p>ابعاد پروژه، محدودیت‌ها و اولویت‌های شما در جلسه شناخت بررسی می‌شوند تا راهکار، دقیقاً متناسب با نیاز سازمان طراحی شود.</p>
+            <Link href="/#contact" className="inline-flex items-center gap-2 text-xs font-bold text-cyan-100 transition hover:text-white">گفت‌وگو درباره نیاز سازمان <span aria-hidden="true">←</span></Link>
+          </div>
+        </div>
       </div>
     </section>
 
