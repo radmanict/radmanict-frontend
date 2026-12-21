@@ -6109,3 +6109,62 @@ html[data-theme="light"] .radman-service-page .radman-service-cta-button:hover {
   background: linear-gradient(110deg,#069b91 0%,#087fba 52%,#344bd0 100%) !important;
   box-shadow: 0 17px 38px rgba(0,125,151,.42), inset 0 1px 0 rgba(255,255,255,.3) !important;
 }
+
+
+
+/* Signature redesign: service industries, design method and delivery process */
+.radman-service-page .radman-industries-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(2rem,5vw,5.5rem);align-items:center}
+.radman-service-page .radman-industries-heading h2{max-width:620px}
+.radman-industries-signature{display:flex;align-items:center;gap:12px;color:rgba(171,224,231,.48);font-size:8px;font-weight:800;letter-spacing:.2em}
+.radman-industries-signature-line{display:block;width:42px;height:1px;background:linear-gradient(90deg,#4055df,#00a99d,#ffc857)}
+.radman-industries-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.radman-industry-card{position:relative;display:flex;min-height:132px;flex-direction:column;justify-content:space-between;overflow:hidden;border:1px solid rgba(173,220,231,.12);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));padding:20px 22px;transition:transform .35s,border-color .35s,background .35s,box-shadow .35s}
+.radman-industry-card::after{position:absolute;inset:auto -25% -70% auto;width:170px;height:170px;border:1px solid rgba(0,197,181,.13);border-radius:50%;content:"";transition:transform .5s}
+.radman-industry-card:hover{transform:translateY(-4px);border-color:rgba(0,197,181,.38);background:linear-gradient(145deg,rgba(0,169,157,.12),rgba(255,255,255,.025));box-shadow:0 18px 45px rgba(0,0,0,.18)}
+.radman-industry-card:hover::after{transform:scale(1.25)}
+.radman-industry-index{color:rgba(127,225,222,.48);font-size:11px;font-weight:800;letter-spacing:.16em}
+.radman-industry-card h3{position:relative;z-index:1;margin-top:18px;color:#edf7fa;font-size:13px;font-weight:800;line-height:2}
+.radman-industry-arrow{position:absolute;left:18px;top:17px;color:rgba(153,220,224,.35);font-size:17px;transition:transform .3s,color .3s}
+.radman-industry-card:hover .radman-industry-arrow{transform:translate(3px,-3px);color:#70e1d3}
+.radman-industries-callout{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 24px;border:1px solid rgba(0,197,181,.18);border-radius:20px;background:linear-gradient(105deg,rgba(0,169,157,.10),rgba(64,85,223,.08));padding:20px 24px}
+.radman-industries-callout>span{grid-column:1/-1;color:rgba(133,222,216,.7);font-size:8px;font-weight:800;letter-spacing:.2em}
+.radman-industries-callout p{color:rgba(226,238,244,.68);font-size:11px;line-height:2.1}
+.radman-service-page .radman-process-layout{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(2rem,5vw,5rem);align-items:start}
+.radman-process-heading{position:sticky;top:7rem}
+.radman-process-heading h2{max-width:470px}
+.radman-process-note{display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:310px;border-top:1px solid rgba(255,255,255,.12);padding-top:18px;color:rgba(161,213,220,.5);font-size:8px;font-weight:800;letter-spacing:.16em}
+.radman-process-note strong{color:#8de2d8;font-size:25px;font-weight:300;letter-spacing:-.06em}
+.radman-process-note small{font-size:8px;letter-spacing:.15em}
+.radman-process-list{position:relative;display:grid;gap:12px}
+.radman-process-list::before{position:absolute;right:35px;top:35px;bottom:35px;width:1px;background:linear-gradient(180deg,rgba(0,197,181,.55),rgba(64,85,223,.25),transparent);content:""}
+.radman-process-card{position:relative;display:flex;align-items:flex-start;gap:20px;border:1px solid rgba(173,220,231,.11);border-radius:22px;background:linear-gradient(110deg,rgba(255,255,255,.045),rgba(255,255,255,.012));padding:23px 24px;transition:transform .3s,border-color .3s,background .3s}
+.radman-process-card:hover{transform:translateX(-4px);border-color:rgba(0,197,181,.3);background:linear-gradient(110deg,rgba(0,169,157,.09),rgba(255,255,255,.018))}
+.radman-process-card-number{position:relative;z-index:1;display:grid;width:48px;height:48px;flex:0 0 48px;place-items:center;border:1px solid rgba(0,197,181,.28);border-radius:15px;background:#0b1c2b;color:#8ce4dc;font-size:13px;font-weight:700;box-shadow:0 0 0 6px #0a1c2b}
+.radman-process-card-mark{color:rgba(147,220,221,.35);font-size:19px;transition:transform .3s,color .3s}
+.radman-process-card:hover .radman-process-card-mark{transform:translate(3px,-3px);color:#7be0d5}
+.radman-web-method-intro h3{max-width:520px}
+.radman-method-steps{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.radman-method-step{position:relative;display:flex;gap:13px;min-width:0}
+.radman-method-step-index{position:relative;display:flex;flex:0 0 36px;flex-direction:column;align-items:center;gap:8px;padding-top:5px}
+.radman-method-step-index span{color:#78ddd3;font-size:12px;font-weight:800;letter-spacing:.08em}
+.radman-method-step-index i{width:1px;flex:1;min-height:25px;background:linear-gradient(180deg,rgba(0,197,181,.45),rgba(64,85,223,.08))}
+.radman-method-step-card{position:relative;flex:1;min-width:0;overflow:hidden;border:1px solid rgba(173,220,231,.12);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));padding:20px 21px 18px;transition:transform .35s,border-color .35s,background .35s}
+.radman-method-step-card:hover{transform:translateY(-4px);border-color:rgba(0,197,181,.32);background:linear-gradient(145deg,rgba(0,169,157,.10),rgba(255,255,255,.018))}
+.radman-method-step-arrow{display:grid;width:31px;height:31px;flex:0 0 31px;place-items:center;border:1px solid rgba(0,197,181,.18);border-radius:50%;color:rgba(131,223,215,.6);transition:transform .3s,background .3s}
+.radman-method-step-card:hover .radman-method-step-arrow{transform:translate(2px,-2px);background:rgba(0,197,181,.1)}
+.radman-method-step-rule{height:1px;width:32px;margin-top:18px;background:linear-gradient(90deg,#4055df,#00a99d,#ffc857);transition:width .35s}
+.radman-method-step-card:hover .radman-method-step-rule{width:100%}
+html[data-theme="light"] .radman-industries-heading h2,html[data-theme="light"] .radman-process-heading h2{color:#142b3c!important}
+html[data-theme="light"] .radman-industries-heading p:not([dir="ltr"]),html[data-theme="light"] .radman-process-heading>p:not([dir="ltr"]){color:#536b7d!important}
+html[data-theme="light"] .radman-industry-card,html[data-theme="light"] .radman-process-card,html[data-theme="light"] .radman-method-step-card{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(237,246,249,.88));border-color:rgba(45,82,113,.16)}
+html[data-theme="light"] .radman-industry-card h3,html[data-theme="light"] .radman-process-card h3,html[data-theme="light"] .radman-method-step-card h4{color:#18364b!important}
+html[data-theme="light"] .radman-industry-card:hover,html[data-theme="light"] .radman-process-card:hover,html[data-theme="light"] .radman-method-step-card:hover{background:linear-gradient(145deg,#fff,#eaf8f7);border-color:rgba(0,145,145,.35)}
+html[data-theme="light"] .radman-industries-callout{background:linear-gradient(105deg,rgba(0,169,157,.09),rgba(64,85,223,.06));border-color:rgba(0,145,145,.2)}
+html[data-theme="light"] .radman-industries-callout p,html[data-theme="light"] .radman-process-card p,html[data-theme="light"] .radman-method-step-card p{color:#536b7d!important}
+html[data-theme="light"] .radman-process-card-number{background:#fff;box-shadow:0 0 0 6px #f1f7fa;color:#087f83}
+html[data-theme="light"] .radman-process-list::before{background:linear-gradient(180deg,rgba(0,145,145,.45),rgba(64,85,223,.2),transparent)}
+html[data-theme="light"] .radman-process-note{border-color:rgba(45,82,113,.16);color:#647b8a}
+html[data-theme="light"] .radman-process-note strong{color:#087f83}
+html[data-theme="light"] .radman-method-step-index span{color:#087f83}
+@media(max-width:900px){.radman-service-page .radman-industries-layout,.radman-service-page .radman-process-layout{grid-template-columns:1fr}.radman-process-heading{position:relative;top:auto}.radman-industries-grid{max-width:760px}.radman-process-list::before{right:35px}}
+@media(max-width:600px){.radman-industries-grid,.radman-method-steps{grid-template-columns:1fr}.radman-industries-callout{grid-template-columns:1fr}.radman-industries-callout>span{grid-column:auto}.radman-process-card{gap:14px;padding:18px}.radman-process-card-number{width:42px;height:42px;flex-basis:42px}.radman-process-list::before{right:30px}.radman-method-step{gap:9px}.radman-method-step-card{padding:18px}}
