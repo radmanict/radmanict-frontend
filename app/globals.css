@@ -5860,3 +5860,42 @@ html[data-theme="light"] .solutions-sector-feature-link{color:#087f91}
 html[data-theme="light"] .solutions-sector-secondary{border-color:rgba(32,66,91,.14);background:linear-gradient(145deg,#fff,#f3f7fa)}
 html[data-theme="light"] .solutions-sector-secondary:hover{border-color:rgba(8,127,145,.28);background:linear-gradient(145deg,#fff,#edf8f8);box-shadow:0 18px 42px rgba(32,66,91,.1)}
 html[data-theme="light"] .solutions-sector-secondary .solutions-sector-mark{background:rgba(0,169,157,.06);border-color:rgba(8,127,145,.18);color:#087f91}
+
+
+/* Network project deliverables: enforce one consistent 2×2 stage layout and equal panel widths. */
+.radman-enterprise-solutions .radman-deliverables-stage-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-rows: minmax(0, 1fr);
+  align-items: stretch !important;
+  justify-items: stretch !important;
+  width: 100%;
+  max-width: none;
+}
+.radman-enterprise-solutions .radman-deliverables-stage-grid > .radman-deliverables-stage {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-self: stretch;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #ffffff 0%, #f5f9f8 100%);
+}
+.radman-enterprise-solutions .radman-deliverables-stage-grid > .radman-deliverables-stage .radman-deliverables-items {
+  flex: 1 1 auto;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-deliverables-stage-grid > .radman-deliverables-stage {
+  background: linear-gradient(145deg, #ffffff 0%, #f2f7f8 100%) !important;
+}
+@media (max-width: 767px) {
+  .radman-enterprise-solutions .radman-deliverables-stage-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-rows: auto;
+  }
+  .radman-enterprise-solutions .radman-deliverables-stage-grid > .radman-deliverables-stage {
+    height: auto;
+  }
+}
