@@ -5720,3 +5720,27 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-output-in
   .radman-enterprise-solutions .radman-deliverables-item-text { font-size:13px;line-height:2; }
   .radman-enterprise-solutions .radman-deliverables-total { justify-content:flex-start; }
 }
+
+
+
+/* Solution trust section — use the same alternating page-surface treatment as the other sections. */
+.radman-enterprise-solutions .radman-solution-proof-strip {
+  background: linear-gradient(115deg,rgba(17,45,65,.72),rgba(9,29,47,.70)) !important;
+  border-color: var(--solution-line) !important;
+}
+.radman-enterprise-solutions .radman-solution-proof-strip > [aria-hidden="true"] {
+  background-image:
+    linear-gradient(rgba(133,194,214,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(133,194,214,.035) 1px,transparent 1px) !important;
+  opacity: .42 !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-proof-strip {
+  background: linear-gradient(115deg,rgba(226,239,246,.86),rgba(247,250,252,.92)) !important;
+  border-color: rgba(48,83,111,.14) !important;
+}
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-proof-strip > [aria-hidden="true"] {
+  background-image:
+    linear-gradient(rgba(48,83,111,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(48,83,111,.035) 1px,transparent 1px) !important;
+  opacity: .38 !important;
+}
