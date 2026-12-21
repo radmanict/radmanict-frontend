@@ -2997,3 +2997,17 @@
   background:var(--af-gold);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--af-gold) 13%,transparent);
 }
+
+
+/* Full course titles and search-result titles; descriptions may remain compact. */
+.academy-root .academy-latest-title-link { height:auto; min-height:58px; overflow:visible; }
+.academy-root .academy-latest-title-link h3 {
+  display:block !important; height:auto; min-height:0; overflow:visible !important;
+  white-space:normal !important; text-overflow:clip !important;
+  -webkit-line-clamp:unset !important; line-clamp:unset !important;
+  -webkit-box-orient:initial !important;
+}
+.academy-root .academy-search-result strong {
+  display:block; min-width:0; white-space:normal !important;
+  overflow:visible !important; text-overflow:clip !important;
+}
