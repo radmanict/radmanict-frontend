@@ -2980,20 +2980,57 @@ html[data-theme="light"] .home-enterprise-tag { color:#526579; border-color:rgba
 }
 
 
-/* Consistent one-line hierarchy for section and card headings site-wide. */
+/* Responsive heading hierarchy: allow complete titles to wrap instead of truncating. */
 main h2:not(.keep-heading-layout), main h3:not(.keep-heading-layout) {
   font-size: clamp(.95rem, 1.55vw, 1.45rem);
-  line-height: 1.55;
+  line-height: 1.7;
   font-weight: 750;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
   letter-spacing: -.025em;
 }
 main h3:not(.keep-heading-layout) { font-size: clamp(.9rem, 1.15vw, 1.12rem); }
 @media (max-width: 640px) {
   main h2:not(.keep-heading-layout) { font-size: 1rem; }
   main h3:not(.keep-heading-layout) { font-size: .9rem; }
+}
+
+/* Site-wide title safety: headings and title labels must remain fully readable. */
+main :is(h1,h2,h3,h4,h5,h6),
+main [class*="title"],
+main [class*="Title"],
+main .academy-search-result strong {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  -webkit-box-orient: initial !important;
+  max-height: none !important;
+}
+main [class*="title-wrap"],
+main [class*="titleWrap"] {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  flex-basis: auto !important;
+  overflow: visible !important;
+}
+main .radman-journal .journal-latest-card h3,
+main .radman-journal .journal-latest-card-title,
+main .radman-journal .radman-blog-card h3,
+main .radman-journal .radman-featured-card h3,
+main .radman-journal .journal-news-copy > b,
+main .radman-journal .journal-saved-copy > b,
+main .academy-root .academy-latest-title-link h3,
+main .academy-root .academy-search-result strong {
+  display: block !important;
+  min-height: 0;
+  height: auto;
+  -webkit-line-clamp: unset !important;
+  line-clamp: unset !important;
+  -webkit-box-orient: initial !important;
 }
 
 
