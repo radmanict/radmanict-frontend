@@ -5731,9 +5731,9 @@ html[data-theme="light"] .radman-enterprise-solutions .radman-solution-proof-str
 
 
 /* Solution hero now mirrors the service detail canvas; preserve readable breadcrumb and eyebrow in both themes. */
-html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero .text-\\[\\#c8f7f1\\] {
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero [class~="text-[#c8f7f1]"] {
   color: #087f91 !important;
 }
-html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero .text-white\\/40 {
+html[data-theme="light"] .radman-enterprise-solutions .radman-solution-hero [class~="text-white/40"] {
   color: rgba(41,68,93,.62) !important;
 }
