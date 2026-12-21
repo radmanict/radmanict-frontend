@@ -73,22 +73,21 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
       <div className="absolute inset-x-0 top-0 z-[60] h-0"><SiteHeader /></div>
       <div className="relative isolate">
         <section className="radman-solution-hero relative isolate overflow-hidden border-b border-white/[.08]">
-          <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 z-0 opacity-30" />
-          <div aria-hidden="true" className="pointer-events-none absolute -right-36 -top-32 z-0 h-[560px] w-[560px] rounded-full border border-[#75d9d5]/10 shadow-[0_0_0_42px_rgba(117,217,213,.018),0_0_0_84px_rgba(117,217,213,.012)]" />
-          <div className="relative z-10 mx-auto max-w-[1380px] px-5 pb-16 pt-[215px] sm:px-8 sm:pb-20 sm:pt-[235px] lg:px-12 lg:pb-24 lg:pt-[250px]">
-            <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
-              <Link href="/solutions" className="inline-flex items-center gap-2 text-xs font-bold text-[#9bdedc] transition hover:text-white">
-                <span aria-hidden="true">{en ? "←" : "→"}</span>{text.all}
-              </Link>
-              <span className="rounded-full border border-white/15 bg-white/[.045] px-4 py-2 text-[9px] font-extrabold tracking-[.18em] text-[#9bb7c5]" dir="ltr">{content.code}</span>
+          <div aria-hidden="true" className="site-grid pointer-events-none absolute inset-0 z-0 opacity-50" />
+          <div aria-hidden="true" className="pointer-events-none absolute -right-40 top-0 z-0 h-[520px] w-[520px] rounded-full bg-cyan-400/[.09] blur-[140px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute -left-40 bottom-0 z-0 h-[420px] w-[420px] rounded-full bg-indigo-500/[.10] blur-[130px]" />
+          <div className="relative z-10 mx-auto max-w-7xl px-5 pb-20 pt-[270px] sm:px-8 sm:pb-28 sm:pt-[220px] lg:pb-32">
+            <div className="mb-12 flex flex-wrap items-center gap-2 text-[11px] text-white/40">
+              <Link href={en ? "/en/" : "/"} className="transition hover:text-cyan-200">{en ? "Home" : "خانه"}</Link><span>/</span><Link href={en ? "/en/solutions" : "/solutions"} className="transition hover:text-cyan-200">{en ? "Radman Solutions" : "راهکارهای رادمان"}</Link><span>/</span><span className="text-cyan-100/80">{content.title}</span>
             </div>
 
-            <div className="grid items-center gap-12 lg:grid-cols-[1fr_.88fr] lg:gap-20">
+            <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_.98fr] lg:gap-16">
               <div className="relative z-10 max-w-[690px]">
-                <p className="mb-5 inline-flex items-center gap-2 text-[11px] font-extrabold text-[#73ddd5]">
-                  <span className="h-px w-8 bg-[#45c9c1]" />
-                  {en ? "A PRACTICAL ENTERPRISE SOLUTION" : "راهکار سازمانی، با تمرکز بر نتیجه"}
-                </p>
+                <div className="mb-7 inline-flex items-center gap-3 rounded-full border border-cyan-200/15 bg-cyan-200/[.055] px-4 py-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#00c6b7] shadow-[0_0_12px_rgba(0,198,183,.8)]" />
+                  <span dir="ltr" className="text-[9px] font-extrabold tracking-[.2em] text-cyan-100/80">{content.code}</span>
+                  <span dir="ltr" className="text-[10px] text-white/30">/{content.number}</span>
+                </div>
                 <h1 className="max-w-[680px] text-[2.25rem] font-black leading-[1.48] tracking-tight text-white sm:text-[2.8rem] lg:text-[3.55rem] lg:leading-[1.38]">
                   {content.title}
                 </h1>
@@ -147,6 +146,7 @@ export default function EnterpriseSolutionDetail({ content, locale, customSectio
               </div>
             </div>
           </div>
+          <div aria-hidden="true" className="absolute bottom-0 right-0 h-px w-2/3 bg-gradient-to-l from-[#00a99d]/70 via-[#4055df]/40 to-transparent" />
         </section>
 
         <section className="radman-solution-proof-strip relative isolate overflow-hidden border-y border-white/[.08] bg-[radial-gradient(ellipse_at_50%_0%,rgba(0,169,157,.16),transparent_58%),linear-gradient(180deg,#102b3d_0%,#0a1d30_100%)] py-12 sm:py-14">
