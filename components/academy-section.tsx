@@ -71,7 +71,7 @@ export default async function AcademySection() {
         </div>
 
         <div className="grid gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-20">
-          <div className="academy-home-feature relative flex min-h-[420px] flex-col justify-between overflow-hidden p-7 sm:p-10 lg:min-h-[510px] lg:p-12">
+          <div className="academy-home-feature relative flex min-h-[420px] flex-col justify-between overflow-hidden border-e p-7 sm:p-10 lg:min-h-[510px] lg:p-12">
             <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-[30rem] w-[30rem] rounded-full border border-cyan-100/15 shadow-[0_0_0_36px_rgba(0,212,255,.025),0_0_0_90px_rgba(64,85,223,.025)]"/>
             <div className="relative flex items-center justify-between gap-4"><span dir="ltr" className="text-[9px] font-bold tracking-[.25em] text-cyan-200/70">01 / LEARNING PATHS</span><span className="grid h-12 w-12 place-items-center rounded-full border border-cyan-100/25 text-cyan-100"><ProgramIcon type="courses"/></span></div>
             <div className="relative mt-24">
