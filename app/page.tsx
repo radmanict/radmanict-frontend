@@ -137,30 +137,53 @@ export default async function Home() {
                 <Link href="/blog" className="radman-blog-all">{english ? "Explore all articles" : "مشاهده همه مطالب"} <span>←</span></Link>
               </div>
             </div>
-            <div className="radman-blog-grid">
-              {latestBlogPosts.length ? latestBlogPosts.map((post) => {
-                const category = post.categories?.[0];
-                const authorName = post.author?.name || (english ? "Radman Editorial Team" : "تیم تحریریه رادمان");
-                const readingTime = english ? `${Math.max(1, post.reading_minutes || 1)} min read` : `${Math.max(1, post.reading_minutes || 1)} دقیقه`;
-                const coverImage = post.cover_image ? (post.cover_image.startsWith("/") ? blogApiUrl + post.cover_image : post.cover_image) : null;
-                return (
-                  <article className="radman-blog-card" key={post.id}>
-                    <Link className="radman-blog-cover" href={`/blog?article=${encodeURIComponent(post.slug)}`} aria-label={post.title}>
-                      {coverImage ? <img src={coverImage} alt={post.cover_alt || post.title} loading="lazy" /> : <span className="radman-blog-cover-placeholder" aria-hidden="true" /> }
+            {latestBlogPosts.length ? (
+              <div className="grid gap-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16">
+                {(() => {
+                  const post = latestBlogPosts[0];
+                  const category = post.categories?.[0];
+                  const authorName = post.author?.name || (english ? "Radman Editorial Team" : "تیم تحریریه رادمان");
+                  const readingTime = english ? `${Math.max(1,post.reading_minutes||1)} min read` : `${Math.max(1,post.reading_minutes||1)} دقیقه مطالعه`;
+                  const coverImage = post.cover_image ? (post.cover_image.startsWith("/") ? blogApiUrl + post.cover_image : post.cover_image) : null;
+                  return <article className="group min-w-0">
+                    <Link className="relative block aspect-[16/10] overflow-hidden bg-[#12263a]" href={`/blog?article=${encodeURIComponent(post.slug)}`} aria-label={post.title}>
+                      {coverImage ? <img className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]" src={coverImage} alt={post.cover_alt||post.title} loading="lazy"/> : <span className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_25%,rgba(0,212,255,.2),transparent_45%),linear-gradient(135deg,#18334b,#0b1725)]"/>}
+                      <span className="absolute bottom-4 right-4 bg-[#0b1725]/85 px-3 py-2 text-[9px] font-bold tracking-[.2em] text-cyan-100" dir="ltr">{english?"EDITOR'S PICK":"پیشنهاد تحریریه"}</span>
                     </Link>
-                    <div className="radman-blog-card-body">
-                      <div className="radman-blog-title-wrap"><h3><Link href={`/blog?article=${encodeURIComponent(post.slug)}`}>{post.title}</Link></h3></div>
-                      <div className="radman-blog-author-row">
-                        <div className="radman-blog-author"><span className="radman-blog-author-initial" aria-hidden="true">{authorName.trim().charAt(0)}</span><span>{authorName}</span></div>
-                        {category ? <Link className="radman-blog-category" href={`/blog?category=${encodeURIComponent(category.slug)}`}><span>{category.name}</span></Link> : null}
-                        <span className="radman-blog-date">{formatBlogDate(post.published_at || post.created_at, locale)}</span>
-                      </div>
-                      <AcademyBlogActions articleUrl={`/blog?article=${encodeURIComponent(post.slug)}`} initialComments={0} initialLikes={0} readingTime={readingTime} />
+                    <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] text-white/40">
+                      {category ? <Link className="text-[#D4AF37] transition hover:text-cyan-200" href={`/blog?category=${encodeURIComponent(category.slug)}`}>{category.name}</Link> : null}
+                      <span>{formatBlogDate(post.published_at||post.created_at,locale)}</span><span>{readingTime}</span>
                     </div>
-                  </article>
-                );
-              }) : <p className="radman-blog-empty">{english ? "No articles have been published yet." : "هنوز مقاله‌ای برای نمایش منتشر نشده است."}</p>}
-            </div>
+                    <h3 className="mt-4 max-w-2xl text-2xl font-black leading-[1.75] text-white transition-colors group-hover:text-cyan-100 sm:text-3xl"><Link href={`/blog?article=${encodeURIComponent(post.slug)}`}>{post.title}</Link></h3>
+                    <p className="mt-4 max-w-2xl text-sm leading-8 text-white/55">{post.excerpt}</p>
+                    <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-5">
+                      <span className="text-xs text-white/60">{authorName}</span>
+                      <AcademyBlogActions articleUrl={`/blog?article=${encodeURIComponent(post.slug)}`} initialComments={0} initialLikes={0} readingTime={readingTime}/>
+                    </div>
+                  </article>;
+                })()}
+                <div className="flex flex-col">
+                  <div className="mb-3 text-[9px] font-bold tracking-[.22em] text-white/35" dir="ltr">{english?"LATEST STORIES":"تازه‌ترین نوشته‌ها"}</div>
+                  {latestBlogPosts.slice(1).map((post,index)=>{
+                    const category=post.categories?.[0];
+                    const authorName=post.author?.name||(english?"Radman Editorial Team":"تیم تحریریه رادمان");
+                    const readingTime=english?`${Math.max(1,post.reading_minutes||1)} min read`:`${Math.max(1,post.reading_minutes||1)} دقیقه`;
+                    const coverImage=post.cover_image?(post.cover_image.startsWith("/")?blogApiUrl+post.cover_image:post.cover_image):null;
+                    return <article className="group grid grid-cols-[6.25rem_minmax(0,1fr)] gap-4 border-t border-white/15 py-5 sm:grid-cols-[7.5rem_minmax(0,1fr)] sm:gap-5" key={post.id}>
+                      <Link href={`/blog?article=${encodeURIComponent(post.slug)}`} className="aspect-square overflow-hidden bg-[#12263a]">
+                        {coverImage?<img src={coverImage} alt={post.cover_alt||post.title} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105"/>:<span className="block h-full w-full bg-[radial-gradient(ellipse_at_70%_25%,rgba(0,212,255,.18),transparent_45%),linear-gradient(135deg,#18334b,#0b1725)]"/>}
+                      </Link>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap gap-x-3 gap-y-1 text-[9px] text-white/35">{category?<Link href={`/blog?category=${encodeURIComponent(category.slug)}`} className="text-[#D4AF37]">{category.name}</Link>:null}<span>{formatBlogDate(post.published_at||post.created_at,locale)}</span></div>
+                        <h3 className="mt-2 text-sm font-bold leading-7 text-white transition-colors group-hover:text-cyan-100"><Link href={`/blog?article=${encodeURIComponent(post.slug)}`}>{post.title}</Link></h3>
+                        <p className="mt-1 line-clamp-2 text-[11px] leading-6 text-white/45">{post.excerpt}</p>
+                        <span className="mt-2 block text-[9px] text-white/30">{authorName} <span className="mx-1 text-[#D4AF37]">/</span> {readingTime}</span>
+                      </div>
+                    </article>;
+                  })}
+                </div>
+              </div>
+            ) : <p className="py-12 text-sm text-white/45">{english ? "No articles have been published yet." : "هنوز مقاله‌ای برای نمایش منتشر نشده است."}</p>}
           </div>
         </div>
       </section>
