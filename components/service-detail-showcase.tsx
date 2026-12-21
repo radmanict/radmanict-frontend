@@ -346,9 +346,14 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
         </div>
         <div className="radman-industries-grid">
           {detail.sectors.map((item, i) => <article key={item} className="radman-industry-card group">
-            <span className="radman-industry-index" dir="ltr">{String(i+1).padStart(2,"0")}</span>
-            <h3>{item}</h3>
-            <span className="radman-industry-arrow" aria-hidden="true">↗</span>
+            <div className="radman-industry-card-top">
+              <span className="radman-industry-icon" aria-hidden="true"><span>✳</span></span>
+              <span className="radman-industry-index" dir="ltr">{String(i+1).padStart(2,"0")}</span>
+            </div>
+            <div className="radman-industry-card-bottom">
+              <h3>{item}</h3>
+              <span className="radman-industry-arrow" aria-hidden="true">↗</span>
+            </div>
           </article>)}
           <div className="radman-industries-callout">
             <span dir="ltr">YOUR CONTEXT. OUR EXPERTISE.</span>
