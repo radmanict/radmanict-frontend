@@ -74,7 +74,7 @@ export default function AcademyCourseCatalog({ courses, locale }: Props) {
         const lessons = Number(record.lesson_count || 0).toLocaleString(en ? "en-US" : "fa-IR") + (en ? " lessons" : " جلسه");
         const duration = Math.floor(Number(record.duration_minutes || 0) / 60).toLocaleString(en ? "en-US" : "fa-IR") + (en ? " hours" : " ساعت");
         const card: AcademyHomeCourse = {
-          locale, slug: course.slug || String(course.id || index), title: name, category: cat, categorySlug: course.category?.slug, teacher, instructorSlug: course.instructor?.slug, instructorAvatar: course.instructor?.avatar ? resolveAcademyMediaUrl(course.instructor.avatar) : undefined,
+          locale, slug: course.slug || String(course.id || index), title: name, category: cat, categorySlug: course.category?.slug, categoryIcon: course.category?.icon, teacher, instructorSlug: course.instructor?.slug, instructorAvatar: course.instructor?.avatar ? resolveAcademyMediaUrl(course.instructor.avatar) : undefined,
           level: text(course.level, en ? "All levels" : "همه سطوح"), lessons, duration, price, oldPrice: "",
           rating: "—", students: "0", badge: course.type === "online" ? (en ? "LIVE CLASS" : "کلاس آنلاین") : (en ? "COURSE" : "دوره آموزشی"),
           production: status, productionKey: course.production_status || "completed", access, accessKey,
