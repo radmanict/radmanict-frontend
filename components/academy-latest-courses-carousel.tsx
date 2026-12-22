@@ -4,14 +4,14 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import AcademyCourseActions from "@/components/academy-course-actions";
 
-type Course = {
+export type AcademyHomeCourse = {
   locale?: "fa" | "en"; slug: string; title: string; category: string; teacher: string; level: string;
   lessons: string; duration: string; price: string; oldPrice: string; rating: string;
   students: string; badge: string; production: string; productionKey: string;
   access: string; accessKey: string; image: string; imageUrl?: string; initials: string; avatar: string;
 };
 
-function CourseCard({ course, index, duplicate = false }: { course: Course; index: number; duplicate?: boolean }) {
+export function AcademyHomeCourseCard({ course, index, duplicate = false }: { course: AcademyHomeCourse; index: number; duplicate?: boolean }) {
   const en = course.locale === "en";
   return (
     <article className="academy-latest-card group" aria-hidden={duplicate || undefined}>
@@ -32,7 +32,7 @@ function CourseCard({ course, index, duplicate = false }: { course: Course; inde
   );
 }
 
-export default function AcademyLatestCoursesCarousel({ courses }: { courses: Course[] }) {
+export default function AcademyLatestCoursesCarousel({ courses }: { courses: AcademyHomeCourse[] }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef({ active: false, moved: false, pointerId: -1, x: 0, scrollLeft: 0 });
   const [dragging, setDragging] = useState(false);
@@ -67,8 +67,8 @@ export default function AcademyLatestCoursesCarousel({ courses }: { courses: Cou
       onLostPointerCapture={() => { dragRef.current.active = false; setDragging(false); }}
       role="region" aria-label={courses[0]?.locale === "en" ? "Latest courses carousel" : "اسلایدر آخرین دوره‌های آموزشی"} tabIndex={0}>
       <div className="academy-latest-track">
-        {courses.map((course, index) => <CourseCard key={course.slug} course={course} index={index}/>)}
-        {courses.map((course, index) => <CourseCard key={`duplicate-${course.slug}`} course={course} index={index} duplicate/>)}
+        {courses.map((course, index) => <AcademyHomeCourseCard key={course.slug} course={course} index={index}/>)}
+        {courses.map((course, index) => <AcademyHomeCourseCard key={`duplicate-${course.slug}`} course={course} index={index} duplicate/>)}
       </div>
     </div>
   );
