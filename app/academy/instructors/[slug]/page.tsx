@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublicLocale } from "@/lib/server-locale";
-import { resolveAcademyMediaUrl } from "@/lib/academy-media";
 
 export const instant = false;
 
