@@ -6302,3 +6302,167 @@
  .academy-root .academy-application-submit-row button{justify-content:center}
  .academy-root .academy-application-form{padding:20px 16px}
 }
+
+
+/* Teach page refinement: viewport-fit hero, richer section surfaces, and application layout fixes. */
+.academy-root .academy-teach-hero {
+  min-height:calc(100svh - 78px);
+  min-height:calc(100vh - 78px);
+}
+@supports (height: 100svh) {
+  .academy-root .academy-teach-hero {min-height:calc(100svh - 78px)}
+}
+.academy-root .academy-teach-hero-inner {
+  padding:clamp(28px,4.2vh,48px) 34px clamp(34px,5vh,56px);
+  gap:clamp(30px,5vw,76px);
+}
+.academy-root .academy-teach-copy h1 {
+  max-width:700px;
+  margin-top:20px;
+  font-size:clamp(36px,4.25vw,56px);
+  line-height:1.28;
+  letter-spacing:-.04em;
+}
+.academy-root .academy-teach-lead {margin-top:18px;font-size:13px;line-height:2.15}
+.academy-root .academy-teach-actions {margin-top:25px}
+.academy-root .academy-teach-metrics {margin-top:32px;padding-top:17px}
+.academy-root .academy-teach-visual {min-height:410px}
+.academy-root .academy-teach-visual-card {height:390px}
+.academy-root .academy-teach-orbit-one {width:450px;height:450px}
+.academy-root .academy-teach-orbit-two {width:530px;height:530px}
+
+/* WHY RADMAN ACADEMY — layered editorial backdrop with luminous accents. */
+.academy-root .academy-teach-principles {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(64,85,223,.13),transparent 30%),
+    radial-gradient(ellipse at 88% 88%,rgba(0,169,157,.15),transparent 34%),
+    linear-gradient(135deg,#f5f8fc 0%,#edf5f4 52%,#f8f3e9 100%);
+}
+.academy-root .academy-teach-principles:before {
+  position:absolute;inset:0;z-index:-1;content:"";
+  background-image:linear-gradient(rgba(31,73,91,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(31,73,91,.045) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(125deg,#000 0%,transparent 72%);
+}
+.academy-root .academy-teach-principles:after {
+  position:absolute;z-index:-1;top:-190px;right:-130px;width:430px;height:430px;
+  border:1px solid rgba(7,143,136,.18);border-radius:50%;content:"";
+  box-shadow:0 0 0 28px rgba(7,143,136,.035),0 0 0 58px rgba(7,143,136,.025);
+}
+.academy-root .academy-teach-section-head,.academy-root .academy-teach-principle-grid {position:relative;z-index:1}
+.academy-root .academy-teach-principle-grid article {
+  min-height:255px;
+  border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(241,248,247,.78));
+  box-shadow:0 16px 42px rgba(31,68,88,.065),inset 0 1px rgba(255,255,255,.9);
+  backdrop-filter:blur(12px);
+}
+.academy-root .academy-teach-principle-grid article:after {
+  position:absolute;right:0;top:22px;bottom:22px;width:3px;border-radius:4px;
+  background:linear-gradient(180deg,#4055df,#00a99d);content:"";
+  opacity:.8;
+}
+.academy-root .academy-teach-principle-grid article>span {
+  display:grid;width:38px;height:38px;place-items:center;
+  border:1px solid rgba(7,143,136,.16);border-radius:12px;
+  background:linear-gradient(145deg,#e4f5f1,#edf0ff);
+}
+
+/* THE COLLABORATION JOURNEY — atmospheric dark panel and clear timeline. */
+.academy-root .academy-teach-process {
+  position:relative;isolation:isolate;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(64,85,223,.28),transparent 34%),
+    radial-gradient(ellipse at 92% 92%,rgba(0,169,157,.22),transparent 36%),
+    linear-gradient(118deg,#101f36 0%,#153b4b 58%,#123b40 100%);
+}
+.academy-root .academy-teach-process:before {
+  position:absolute;inset:0;z-index:-1;content:"";
+  background-image:linear-gradient(#c6e8e510 1px,transparent 1px),linear-gradient(90deg,#c6e8e510 1px,transparent 1px);
+  background-size:48px 48px;mask-image:linear-gradient(100deg,#000,transparent 85%);
+}
+.academy-root .academy-teach-process:after {
+  position:absolute;z-index:-1;left:-170px;bottom:-300px;width:520px;height:520px;
+  border:1px solid #79d9d033;border-radius:50%;content:"";
+  box-shadow:0 0 0 32px #79d9d00b,0 0 0 68px #79d9d008;
+}
+.academy-root .academy-teach-process>div,.academy-root .academy-teach-process>ol {position:relative;z-index:1}
+.academy-root .academy-teach-process>div {align-self:start}
+.academy-root .academy-teach-process .academy-teach-eyebrow {color:#80ded4}
+.academy-root .academy-teach-process li {position:relative;grid-template-columns:48px minmax(0,1fr);padding:21px 0}
+.academy-root .academy-teach-process li>b {background:rgba(117,218,208,.07);box-shadow:0 0 0 6px rgba(117,218,208,.035)}
+.academy-root .academy-teach-process li strong {font-size:14px;line-height:1.8}
+.academy-root .academy-teach-process li p {max-width:560px;font-size:11px;line-height:2.15}
+
+/* YOUR NEXT CHAPTER — correct grid sizing, readable hierarchy, and stable form column. */
+.academy-root .academy-teach-application {
+  position:relative;isolation:isolate;overflow:hidden;
+  grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);
+  gap:clamp(28px,5vw,68px);
+  padding:clamp(68px,8vw,100px) max(24px,calc((100% - 1240px)/2));
+  background:
+    radial-gradient(ellipse at 4% 12%,rgba(64,85,223,.14),transparent 30%),
+    radial-gradient(ellipse at 92% 92%,rgba(0,169,157,.13),transparent 32%),
+    linear-gradient(135deg,#f1f6fb 0%,#eaf4f2 62%,#f8f2e8 100%);
+}
+.academy-root .academy-teach-application:before {
+  position:absolute;inset:0;z-index:-1;content:"";
+  background-image:radial-gradient(rgba(30,75,94,.16) .8px,transparent .8px);
+  background-size:19px 19px;opacity:.2;
+  mask-image:linear-gradient(120deg,#000,transparent 70%);
+}
+.academy-root .academy-teach-application-intro,
+.academy-root .academy-teach-form-wrap {position:relative;z-index:1;min-width:0}
+.academy-root .academy-teach-application-intro {
+  position:sticky;top:34px;
+  padding:clamp(22px,3vw,34px);
+  border:1px solid rgba(255,255,255,.85);border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(246,251,250,.56));
+  box-shadow:0 20px 55px rgba(31,68,88,.07);
+  backdrop-filter:blur(14px);
+}
+.academy-root .academy-teach-application-intro h2 {
+  margin-top:18px;font-size:clamp(27px,3vw,41px);line-height:1.48;
+  overflow-wrap:anywhere;
+}
+.academy-root .academy-teach-application-intro>p:not(.academy-teach-eyebrow) {
+  margin-top:14px;font-size:12px;line-height:2.15;
+}
+.academy-root .academy-teach-contact-note {
+  align-items:flex-start;margin-top:24px;padding:14px;
+  background:rgba(255,255,255,.72);
+}
+.academy-root .academy-teach-contact-note b {font-size:11px;line-height:1.8}
+.academy-root .academy-teach-contact-note small {font-size:10px;line-height:2}
+.academy-root .academy-teach-form-wrap {width:100%;max-width:100%}
+.academy-root .academy-application-form {width:100%;min-width:0}
+.academy-root[data-academy-theme="dark"] .academy-teach-principles {
+  background:radial-gradient(ellipse at 10% 10%,#4055df2b,transparent 32%),radial-gradient(ellipse at 90% 90%,#00a99d20,transparent 34%),linear-gradient(135deg,#0d1c30,#122e3d 58%,#142d38);
+}
+.academy-root[data-academy-theme="dark"] .academy-teach-principles:before {background-image:linear-gradient(#c6e8e510 1px,transparent 1px),linear-gradient(90deg,#c6e8e510 1px,transparent 1px)}
+.academy-root[data-academy-theme="dark"] .academy-teach-principle-grid article {border-color:#a9d4df25;background:linear-gradient(145deg,#1b3448dd,#172d3bdd);box-shadow:0 16px 42px #0003}
+.academy-root[data-academy-theme="dark"] .academy-teach-application-intro {border-color:#8bded32b;background:linear-gradient(145deg,#173348dd,#142b3cdd);box-shadow:0 20px 55px #0003}
+.academy-root[data-academy-theme="dark"] .academy-teach-application-intro h2 {color:#eef5f8}
+.academy-root[data-academy-theme="dark"] .academy-teach-contact-note {border-color:#8bded32b;background:#1b3b4b}
+@media(max-width:980px) {
+  .academy-root .academy-teach-hero {min-height:0}
+  .academy-root .academy-teach-hero-inner {padding:55px 28px 65px;gap:24px}
+  .academy-root .academy-teach-copy h1 {font-size:clamp(34px,4.5vw,48px)}
+  .academy-root .academy-teach-visual {min-height:360px}
+  .academy-root .academy-teach-visual-card {height:340px}
+  .academy-root .academy-teach-application {grid-template-columns:minmax(0,1fr);padding:68px 28px}
+  .academy-root .academy-teach-application-intro {position:relative;top:auto;max-width:760px}
+}
+@media(max-width:720px) {
+  .academy-root .academy-teach-hero-inner {padding:48px 20px 58px}
+  .academy-root .academy-teach-copy h1 {font-size:clamp(32px,8.4vw,43px);line-height:1.35}
+  .academy-root .academy-teach-metrics {gap:22px;margin-top:26px}
+  .academy-root .academy-teach-principles:after {right:-270px}
+  .academy-root .academy-teach-process:after {left:-330px}
+  .academy-root .academy-teach-application {padding:58px 16px}
+  .academy-root .academy-teach-application-intro {padding:22px 18px}
+  .academy-root .academy-teach-application-intro h2 {font-size:clamp(27px,7.5vw,35px)}
+}
