@@ -4715,3 +4715,131 @@
 @media(max-width:767px){
   .academy-root .academy-taxonomy-hero-inner{width:calc(100% - 32px)}
 }
+
+
+/* Radman Academy taxonomy — editorial learning architecture */
+.academy-root .radman-taxonomy-page{--rt-ink:#172b43;--rt-muted:#718394;--rt-blue:#4055df;--rt-teal:#00a99d;--rt-gold:#ffc857;background:#f7f9fb;color:var(--rt-ink);overflow:hidden}
+.academy-root .radman-taxonomy-hero{position:relative;isolation:isolate;display:flex;min-height:100svh;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 78% 46%,rgba(0,169,157,.16),transparent 32%),radial-gradient(ellipse at 12% 80%,rgba(64,85,223,.13),transparent 36%),linear-gradient(125deg,#f9fbff 0%,#edf5f6 54%,#f8f5ed 100%)}
+.academy-root .radman-taxonomy-hero:after{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 49.9%,rgba(64,85,223,.045) 50%,transparent 50.1%),linear-gradient(rgba(64,85,223,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(64,85,223,.035) 1px,transparent 1px);background-size:auto,54px 54px,54px 54px;mask-image:linear-gradient(115deg,#000,transparent 85%);content:"";pointer-events:none}
+.academy-root .radman-taxonomy-hero-inner{position:relative;z-index:1;display:grid;width:min(1320px,calc(100% - 64px));min-height:100svh;grid-template-columns:minmax(0,1.05fr) minmax(390px,.95fr);align-items:center;gap:clamp(35px,6vw,100px);margin:auto;padding:150px 0 92px}
+.academy-root .radman-taxonomy-copy{max-width:680px}
+.academy-root .radman-taxonomy-breadcrumb{display:flex;align-items:center;gap:12px;margin-bottom:38px;color:#80909d;font-size:11px}
+.academy-root .radman-taxonomy-breadcrumb a{color:#405b72;font-weight:800}.academy-root .radman-taxonomy-breadcrumb b{color:#172b43}
+.academy-root .radman-taxonomy-eyebrow{display:flex;align-items:center;gap:11px;color:#087f7b;font-size:9px;font-weight:950;letter-spacing:.17em}
+.academy-root .radman-taxonomy-eyebrow i{width:7px;height:7px;border-radius:50%;background:#00a99d;box-shadow:0 0 0 5px #00a99d19}
+.academy-root .radman-taxonomy-copy h1{margin-top:25px;color:#172b43;font-size:clamp(42px,5.2vw,76px);font-weight:950;line-height:1.28;letter-spacing:-.055em}
+.academy-root .radman-taxonomy-copy h1 em{background:linear-gradient(95deg,#4055df,#00a99d 68%,#b47b27);background-clip:text;-webkit-background-clip:text;color:transparent;font-style:normal}
+.academy-root .radman-taxonomy-copy>p{max-width:590px;margin-top:22px;color:#697d8d;font-size:14px;line-height:2.35}
+.academy-root .radman-taxonomy-actions{display:flex;align-items:center;gap:25px;margin-top:32px}
+.academy-root .radman-taxonomy-actions a{display:inline-flex;align-items:center;gap:18px;font-size:11px;font-weight:900;transition:transform .25s,color .25s}
+.academy-root .radman-taxonomy-actions a:first-child{border-radius:9px;background:#172f4d;padding:15px 19px;color:#fff;box-shadow:0 12px 28px #172f4d22}
+.academy-root .radman-taxonomy-actions a:first-child:hover{transform:translateY(-3px);background:#4055df}
+.academy-root .radman-taxonomy-actions a:last-child{color:#087f7b}.academy-root .radman-taxonomy-actions a:last-child:hover{color:#4055df;transform:translateX(-3px)}
+.academy-root .radman-taxonomy-stats{display:flex;align-items:center;gap:24px;margin-top:54px;padding-top:22px;border-top:1px solid #172f4d18}
+.academy-root .radman-taxonomy-stats>div{display:flex;flex-direction:column;gap:5px}
+.academy-root .radman-taxonomy-stats b{color:#172f4d;font-size:27px;font-weight:950;line-height:1}
+.academy-root .radman-taxonomy-stats span{color:#82919c;font-size:8px;font-weight:850;letter-spacing:.1em}
+.academy-root .radman-taxonomy-stats>i{width:1px;height:32px;background:#172f4d20}
+.academy-root .radman-taxonomy-stat-brand b{background:linear-gradient(120deg,#4055df,#00a99d);background-clip:text;-webkit-background-clip:text;color:transparent;font-size:30px}
+.academy-root .radman-taxonomy-art{position:relative;display:grid;min-height:560px;place-items:center;isolation:isolate}
+.academy-root .radman-taxonomy-art-glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#00a99d20,transparent 68%);filter:blur(10px)}
+.academy-root .radman-taxonomy-ring{position:absolute;aspect-ratio:1;border:1px solid #087f7b28;border-radius:50%;transform:rotate(-25deg)}
+.academy-root .radman-taxonomy-ring:before,.academy-root .radman-taxonomy-ring:after{position:absolute;width:9px;height:9px;border:2px solid #fff;border-radius:50%;background:#00a99d;box-shadow:0 0 0 5px #00a99d20;content:""}
+.academy-root .radman-taxonomy-ring:before{top:17%;left:14%}.academy-root .radman-taxonomy-ring:after{right:9%;bottom:25%;background:#4055df;box-shadow:0 0 0 5px #4055df20}
+.academy-root .radman-taxonomy-ring.ring-one{width:88%;border-style:dashed;animation:radman-taxonomy-spin 48s linear infinite}
+.academy-root .radman-taxonomy-ring.ring-two{width:70%;border-color:#4055df35;transform:rotate(42deg)}
+.academy-root .radman-taxonomy-ring.ring-three{width:52%;border-color:#ffc85775;border-style:dotted}
+.academy-root .radman-taxonomy-art-center{position:relative;display:flex;width:220px;aspect-ratio:1;flex-direction:column;align-items:center;justify-content:center;border:1px solid #ffffffdc;border-radius:50%;background:linear-gradient(145deg,#ffffffd9,#f3fbfaad);box-shadow:0 28px 90px #172f4d18,inset 0 0 0 10px #ffffff70;backdrop-filter:blur(12px)}
+.academy-root .radman-taxonomy-art-center small{color:#718394;font-size:9px;font-weight:950;letter-spacing:.25em}
+.academy-root .radman-taxonomy-art-center>b{margin-top:-7px;background:linear-gradient(135deg,#4055df,#00a99d);background-clip:text;-webkit-background-clip:text;color:transparent;font-size:112px;font-weight:950;line-height:1.2;letter-spacing:-.1em}
+.academy-root .radman-taxonomy-art-center>b span{color:#ffc857}
+.academy-root .radman-taxonomy-art-center>i{color:#087f7b;font-size:7px;font-style:normal;font-weight:900;letter-spacing:.17em}
+.academy-root .radman-taxonomy-art-label{position:absolute;color:#718394;font-size:8px;font-weight:900;letter-spacing:.16em}
+.academy-root .radman-taxonomy-art-label.label-top{top:10%;right:3%}.academy-root .radman-taxonomy-art-label.label-bottom{bottom:9%;left:4%;color:#087f7b}
+.academy-root .radman-taxonomy-art-cross{position:absolute;color:#4055df;font-size:28px;font-weight:300}.academy-root .radman-taxonomy-art-cross.cross-one{top:23%;left:5%}.academy-root .radman-taxonomy-art-cross.cross-two{right:4%;bottom:22%;color:#00a99d}
+.academy-root .radman-taxonomy-scroll{position:absolute;right:50%;bottom:22px;display:flex;align-items:center;gap:12px;transform:translateX(50%);color:#81919d;font-size:8px;font-weight:900;letter-spacing:.18em}
+.academy-root .radman-taxonomy-scroll span{width:28px;height:1px;background:#00a99d}
+.academy-root .radman-taxonomy-content{width:min(1240px,calc(100% - 64px));margin:0 auto;padding:104px 0 112px}
+.academy-root .radman-taxonomy-section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:35px}
+.academy-root .radman-taxonomy-overline{color:#07877f;font-size:9px;font-weight:950;letter-spacing:.18em}
+.academy-root .radman-taxonomy-section-head h2{margin-top:12px;color:#172f4d;font-size:clamp(28px,3.5vw,43px);font-weight:950;letter-spacing:-.045em}
+.academy-root .radman-taxonomy-section-head p{margin-top:9px;color:#7a8994;font-size:12px;line-height:2}
+.academy-root .radman-taxonomy-count{display:flex;align-items:center;gap:12px;color:#82919c}.academy-root .radman-taxonomy-count b{color:#00a99d;font-size:38px;font-weight:950;line-height:1}.academy-root .radman-taxonomy-count span{font-size:8px;font-weight:900;line-height:1.8;letter-spacing:.12em}
+.academy-root .radman-taxonomy-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.academy-root .radman-taxonomy-card{position:relative;display:flex;min-height:270px;flex-direction:column;overflow:hidden;border:1px solid #e2e9ed;border-radius:17px;background:linear-gradient(145deg,#fff,#f8fbfc);padding:23px;box-shadow:0 8px 24px #172f4d07;transition:transform .35s,border-color .35s,box-shadow .35s}
+.academy-root .radman-taxonomy-card:before{position:absolute;top:0;right:22px;left:22px;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#4055df,#00a99d,#ffc857);content:"";transform:scaleX(.12);transform-origin:right;opacity:0;transition:transform .35s,opacity .35s}
+.academy-root .radman-taxonomy-card:hover{transform:translateY(-6px);border-color:#9bcfca;box-shadow:0 22px 48px #172f4d12}
+.academy-root .radman-taxonomy-card:hover:before{transform:scaleX(1);opacity:1}
+.academy-root .radman-taxonomy-card-head,.academy-root .radman-taxonomy-card-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+.academy-root .radman-taxonomy-card-icon{display:grid;width:48px;height:48px;place-items:center;border:1px solid #00a99d25;border-radius:13px;background:#eaf8f6;color:#087f7b;font-size:23px}
+.academy-root .radman-taxonomy-card-index{color:#9aa8b2;font-size:8px;font-weight:900;letter-spacing:.13em}
+.academy-root .radman-taxonomy-card-copy{position:relative;z-index:1;margin-top:24px}
+.academy-root .radman-taxonomy-card-copy h3{color:#1b3551;font-size:19px;font-weight:950;line-height:1.8}
+.academy-root .radman-taxonomy-card-copy p{display:-webkit-box;overflow:hidden;margin-top:7px;color:#788894;font-size:10px;line-height:2.1;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.academy-root .radman-taxonomy-card-foot{margin-top:auto;padding-top:17px;border-top:1px solid #e9eef0;color:#8a98a2;font-size:9px}
+.academy-root .radman-taxonomy-card-foot b{color:#087f7b;font-size:13px;font-weight:950}
+.academy-root .radman-taxonomy-card-foot i{display:grid;width:29px;height:29px;place-items:center;border-radius:50%;background:#172f4d;color:#fff;font-size:13px;font-style:normal;transition:transform .3s,background .3s}
+.academy-root .radman-taxonomy-card:hover .radman-taxonomy-card-foot i{transform:rotate(45deg);background:#00a99d}
+.academy-root .radman-taxonomy-card-watermark{position:absolute;right:18px;bottom:35px;color:#00a99d08;font-size:145px;font-weight:950;line-height:1;pointer-events:none}
+.academy-root .radman-taxonomy-empty{display:flex;min-height:280px;flex-direction:column;align-items:center;justify-content:center;border:1px dashed #cbd9df;border-radius:18px;background:#fff;text-align:center}
+.academy-root .radman-taxonomy-empty>span{color:#00a99d;font-size:34px}.academy-root .radman-taxonomy-empty h3{margin-top:12px;color:#1b3551;font-size:19px;font-weight:900}.academy-root .radman-taxonomy-empty p{margin-top:7px;color:#81909b;font-size:11px}.academy-root .radman-taxonomy-empty a{margin-top:18px;color:#087f7b;font-size:10px;font-weight:900}
+.academy-root .radman-taxonomy-cta{display:flex;width:min(1240px,calc(100% - 64px));align-items:center;gap:24px;margin:0 auto 88px;border:1px solid #d8e8e7;border-radius:18px;background:linear-gradient(105deg,#eaf0ff,#e7f8f3 65%,#fff8e8);padding:28px 32px}
+.academy-root .radman-taxonomy-cta-mark{display:grid;width:62px;height:62px;flex:none;place-items:center;border:1px solid #00a99d40;border-radius:16px;background:#ffffffa8;color:#00a99d;font-size:31px;font-weight:950}
+.academy-root .radman-taxonomy-cta>div:nth-child(2){flex:1}.academy-root .radman-taxonomy-cta>div:nth-child(2)>span{color:#07877f;font-size:8px;font-weight:950;letter-spacing:.16em}
+.academy-root .radman-taxonomy-cta h2{margin-top:6px;color:#172f4d;font-size:20px;font-weight:950}.academy-root .radman-taxonomy-cta p{margin-top:4px;color:#71828b;font-size:10px}
+.academy-root .radman-taxonomy-cta>a{display:inline-flex;align-items:center;gap:18px;flex:none;border-radius:8px;background:#172f4d;padding:14px 18px;color:#fff;font-size:10px;font-weight:900;transition:transform .25s,background .25s}
+.academy-root .radman-taxonomy-cta>a:hover{transform:translateY(-3px);background:#4055df}
+.academy-root[data-academy-theme="dark"] .radman-taxonomy-page{background:#0d1929;color:#eaf2f8}
+.academy-root[data-academy-theme="dark"] .radman-taxonomy-hero{background:radial-gradient(ellipse at 78% 46%,#00a99d2b,transparent 32%),radial-gradient(ellipse at 12% 80%,#4055df30,transparent 36%),linear-gradient(125deg,#101b31,#142b39 54%,#202b37)}
+.academy-root[data-academy-theme="dark"] .radman-taxonomy-breadcrumb b,.academy-root[data-academy-theme="dark"] .radman-taxonomy-copy h1,.academy-root[data-academy-theme="dark"] .radman-taxonomy-stats b,.academy-root[data-academy-theme="dark"] .radman-taxonomy-section-head h2{color:#eff6fc}
+.academy-root[data-academy-theme="dark"] .radman-taxonomy-copy>p,.academy-root[data-academy-theme="dark"] .radman-taxonomy-section-head p{color:#a9bbc9}
+.academy-root[data-academy-theme="dark"] .radman-taxonomy-card{border-color:#ffffff1c;background:linear-gradient(145deg,#182b43,#14283b 75%,#15343a);box-shadow:0 12px 30px #0003}
+.academy-root[data-academy-theme="dark"] .radman-taxonomy-card-copy h3,.academy-root[data-academy-theme="dark"] .radman-taxonomy-cta h2{color:#edf5fc}
+.academy-root[data-academy-theme="dark"] .radman-taxonomy-card-copy p,.academy-root[data-academy-theme="dark"] .radman-taxonomy-card-foot{color:#a9bac7}
+.academy-root[data-academy-theme="dark"] .radman-taxonomy-card-foot{border-color:#ffffff1a}
+.academy-root[data-academy-theme="dark"] .radman-taxonomy-cta{border-color:#31534f;background:linear-gradient(110deg,#182b48,#153c3b)}
+.academy-root[data-academy-theme="dark"] .radman-taxonomy-cta p{color:#b5c4d5}
+@keyframes radman-taxonomy-spin{to{transform:rotate(335deg)}}
+@media(max-width:1050px){.academy-root .radman-taxonomy-hero-inner{grid-template-columns:minmax(0,1fr) minmax(300px,.8fr);gap:25px}.academy-root .radman-taxonomy-art{min-height:450px}.academy-root .radman-taxonomy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:767px){
+ .academy-root .radman-taxonomy-hero{min-height:auto}
+ .academy-root .radman-taxonomy-hero-inner{width:calc(100% - 34px);min-height:auto;grid-template-columns:1fr;gap:18px;padding:132px 0 58px}
+ .academy-root .radman-taxonomy-breadcrumb{margin-bottom:27px}
+ .academy-root .radman-taxonomy-copy h1{font-size:clamp(37px,10vw,52px);line-height:1.35}
+ .academy-root .radman-taxonomy-copy>p{font-size:12px;line-height:2.2}
+ .academy-root .radman-taxonomy-actions{gap:17px;flex-wrap:wrap}
+ .academy-root .radman-taxonomy-stats{gap:14px;margin-top:36px}
+ .academy-root .radman-taxonomy-stats b{font-size:22px}
+ .academy-root .radman-taxonomy-stats span{font-size:7px}
+ .academy-root .radman-taxonomy-art{min-height:330px}
+ .academy-root .radman-taxonomy-art-center{width:155px}
+ .academy-root .radman-taxonomy-art-center>b{font-size:82px}
+ .academy-root .radman-taxonomy-art-label.label-top{top:5%;right:0}
+ .academy-root .radman-taxonomy-art-label.label-bottom{bottom:3%;left:0}
+ .academy-root .radman-taxonomy-scroll{display:none}
+ .academy-root .radman-taxonomy-content{width:calc(100% - 34px);padding:66px 0 70px}
+ .academy-root .radman-taxonomy-section-head{align-items:flex-start;margin-bottom:24px}
+ .academy-root .radman-taxonomy-section-head h2{font-size:29px}
+ .academy-root .radman-taxonomy-count{display:none}
+ .academy-root .radman-taxonomy-grid{grid-template-columns:1fr;gap:12px}
+ .academy-root .radman-taxonomy-card{min-height:240px;padding:20px}
+ .academy-root .radman-taxonomy-cta{width:calc(100% - 34px);align-items:flex-start;flex-wrap:wrap;margin-bottom:48px;padding:22px}
+ .academy-root .radman-taxonomy-cta-mark{width:48px;height:48px;font-size:25px}
+ .academy-root .radman-taxonomy-cta>div:nth-child(2){flex-basis:calc(100% - 75px)}
+ .academy-root .radman-taxonomy-cta h2{font-size:17px;line-height:1.8}
+ .academy-root .radman-taxonomy-cta>a{margin-inline-start:72px}
+}
+@media(prefers-reduced-motion:reduce){.academy-root .radman-taxonomy-ring.ring-one{animation:none}}
+/* Course facts stay grouped together; engagement actions anchor to the opposite edge. */
+.academy-root .academy-latest-card .academy-latest-facts{
+ display:flex!important;width:100%;flex-direction:row!important;direction:ltr!important;
+ align-items:center!important;justify-content:flex-start!important;gap:8px!important;
+}
+.academy-root .academy-latest-card .academy-latest-facts>span{
+ direction:rtl;display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;
+}
+.academy-root .academy-latest-card .academy-latest-facts .academy-course-actions{
+ display:inline-flex!important;align-items:center;flex:0 0 auto!important;
+ margin-inline-start:auto!important;margin-inline-end:0!important;gap:5px!important;
+}
+.academy-root .academy-latest-card .academy-latest-facts .academy-course-actions>button{flex:0 0 28px}
