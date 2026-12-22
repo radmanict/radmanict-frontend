@@ -6025,3 +6025,100 @@
 @media(max-width:760px){
   .academy-root .academy-instructor-section{padding:24px 16px!important}
 }
+
+
+/* FINAL HOME ACADEMY REFINEMENT — spacing, complete action hover, clean categories and compact faculty. */
+
+/* Hero copy spacing requested for the homepage Academy hero. */
+.academy-root .academy-home-hero > .relative.z-10 {
+  padding-top: clamp(120px, 8vh, 96px) !important;
+}
+
+/* The like hover surface must cover the complete heart + count control. */
+.academy-root .academy-home-courses-section .academy-latest-card .academy-course-actions > .academy-like-button {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 auto!important;gap:7px!important;min-width:72px!important;min-height:34px!important;
+  padding:6px 11px!important;border:1px solid transparent!important;border-radius:999px!important;
+  background:transparent!important;white-space:nowrap!important;overflow:visible!important;
+  transition:background .2s ease,border-color .2s ease,color .2s ease,box-shadow .2s ease!important;
+}
+.academy-root .academy-home-courses-section .academy-latest-card .academy-course-actions > .academy-like-button:hover {
+  background:rgba(225,29,72,.09)!important;border-color:rgba(225,29,72,.22)!important;
+  color:#e11d48!important;box-shadow:0 4px 12px rgba(225,29,72,.09)!important;
+}
+.academy-root .academy-home-courses-section .academy-latest-card .academy-course-actions > .academy-like-button .academy-like-count {
+  display:inline-block!important;min-width:1.5em!important;text-align:center!important;
+  line-height:1.4!important;font-size:11px!important;font-weight:750!important;
+}
+.academy-root .academy-home-courses-section .academy-latest-card .academy-course-actions > .academy-like-button svg {
+  display:block!important;flex:none!important;width:17px!important;height:17px!important;overflow:visible!important;
+}
+.academy-root .academy-home-courses-section .academy-latest-card .academy-course-actions > .academy-like-button[aria-pressed="true"] {
+  background:#fff0f3!important;border-color:#e11d4838!important;color:#e11d48!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-home-courses-section .academy-latest-card .academy-course-actions > .academy-like-button:hover {
+  background:#fb71851c!important;border-color:#fb71855c!important;color:#ff9bad!important;
+}
+
+/* Remove the oversized colored semicircle/circle that appeared on category hover. */
+.academy-root .academy-home-categories-section .academy-category-card:after,
+.academy-root .academy-home-categories-section .academy-category-card:hover:after {
+  content:none!important;display:none!important;opacity:0!important;box-shadow:none!important;transform:none!important;
+}
+.academy-root .academy-home-categories-section .academy-category-card:hover {
+  transform:translateY(-3px)!important;border-color:rgba(0,169,157,.24)!important;
+  box-shadow:0 12px 28px rgba(23,47,77,.075)!important;
+}
+.academy-root .academy-home-categories-section .academy-category-card:hover .academy-category-icon {
+  transform:translateY(-1px)!important;box-shadow:0 5px 12px rgba(0,169,157,.09)!important;
+}
+
+/* Persian footer phrase: correct inherited font, direction, weight and rhythm. */
+.academy-root .academy-why-foot > span {
+  direction:rtl!important;text-align:right!important;font-family:inherit!important;
+  font-size:12px!important;font-weight:800!important;line-height:2!important;
+  letter-spacing:0!important;word-spacing:normal!important;font-feature-settings:"kern" 1!important;
+}
+.academy-root .academy-why-foot > span i {flex:none!important}
+
+/* Compact, editorial faculty cards: less bulk, cleaner hierarchy, stronger portrait focus. */
+.academy-root .academy-instructors-viewport {padding:12px 3px 20px!important}
+.academy-root .academy-instructors-track {gap:14px!important}
+.academy-root .academy-instructor-card {
+  flex:0 0 clamp(236px,22vw,278px)!important;min-height:344px!important;max-height:344px!important;
+  padding:8px!important;border-radius:17px!important;gap:0!important;
+  border-color:rgba(35,66,88,.1)!important;
+  background:linear-gradient(155deg,#fff 0%,#f8fbfa 100%)!important;
+  box-shadow:0 9px 25px rgba(23,47,77,.055)!important;
+}
+.academy-root .academy-instructor-card:hover {
+  transform:translateY(-4px)!important;box-shadow:0 16px 34px rgba(23,47,77,.11)!important;
+}
+.academy-root .academy-instructor-photo {
+  height:158px!important;min-height:158px!important;border-radius:12px!important;
+}
+.academy-root .academy-instructor-photo:after {inset:6px!important;border-radius:8px!important}
+.academy-root .academy-instructor-photo-index {top:12px!important;right:12px!important;font-size:7px!important}
+.academy-root .academy-instructor-photo-open {top:10px!important;left:10px!important;width:26px!important;height:26px!important}
+.academy-root .academy-instructor-info {padding:13px 10px 7px!important}
+.academy-root .academy-instructor-role {font-size:7px!important;letter-spacing:.08em!important}
+.academy-root .academy-instructor-info h3 {margin-top:5px!important;font-size:16px!important;line-height:1.5!important}
+.academy-root .academy-instructor-info>p {margin-top:3px!important;font-size:9px!important;line-height:1.75!important}
+.academy-root .academy-instructor-tags {gap:5px!important;margin-top:8px!important}
+.academy-root .academy-instructor-tags span {padding:4px 7px!important;font-size:7px!important;border-radius:6px!important}
+.academy-root .academy-instructor-profile {padding:9px 0 2px!important;font-size:8px!important}
+.academy-root .academy-instructor-profile>span {width:23px!important;height:23px!important}
+.academy-root[data-academy-theme="dark"] .academy-instructor-card {
+  background:linear-gradient(155deg,#1b3045,#172b3a)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.24)!important;
+}
+.academy-root[data-academy-theme="dark"] .academy-instructor-card:hover {
+  background:linear-gradient(155deg,#20394d,#193a41)!important;
+}
+@media(max-width:760px) {
+  .academy-root .academy-instructor-card {flex-basis:min(76vw,278px)!important;min-height:330px!important;max-height:330px!important}
+  .academy-root .academy-instructor-photo {height:148px!important;min-height:148px!important}
+}
+@media(max-width:420px) {
+  .academy-root .academy-instructor-card {flex-basis:78vw!important}
+}
