@@ -4084,3 +4084,10 @@
  .radman-faculty-grid{grid-template-columns:1fr}
  .radman-faculty-photo{aspect-ratio:16/9}
 }
+
+/* Keep the layered portrait ornament above the hero canvas and below the portrait */
+.radman-instructor-photo-frame{isolation:isolate}
+.radman-instructor-photo-frame:before,.radman-instructor-photo-frame:after{z-index:0}
+.radman-instructor-photo{z-index:1}
+.radman-instructor-photo-caption{z-index:2}
+.radman-instructor-photo-corner{z-index:2}
