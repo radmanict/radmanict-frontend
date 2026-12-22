@@ -39,6 +39,8 @@ export default function AcademyLatestCoursesCarousel({ courses }: { courses: Aca
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    /* Buttons and links inside a course card must keep their own pointer/click lifecycle. */
+    if ((event.target as HTMLElement).closest("a,button,input,textarea,select,[role='button']")) return;
     const viewport = viewportRef.current;
     if (!viewport) return;
     dragRef.current = { active: true, moved: false, pointerId: event.pointerId, x: event.clientX, scrollLeft: viewport.scrollLeft };
