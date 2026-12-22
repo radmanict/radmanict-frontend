@@ -6,6 +6,7 @@ export const instant = false;
 import AcademyCourseActions from "@/components/academy-course-actions";
 import AcademyProtectedCurriculum from "@/components/academy-protected-curriculum";
 import AcademyCourseEnrollment from "@/components/academy-course-enrollment";
+import { resolveAcademyMediaUrl } from "@/lib/academy-media";
 
 const courses = {
   "laravel-from-zero-to-product": {
@@ -50,7 +51,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
     title: en ? (apiCourse.title_en || "Professional learning course") : faText(apiCourse.title, fallbackCourse?.title || "دوره تخصصی آکادمی رادمان"),
     category: en ? (apiCourse.category?.name_en || "Radman Academy") : faText(apiCourse.category?.name, "آکادمی رادمان"),
     teacher: en ? (apiCourse.instructor?.name_en || "Radman Academy Team") : faText(apiCourse.instructor?.name, "تیم آموزشی رادمان"),
-    teacherAvatar: apiCourse.instructor?.avatar || null,
+    teacherAvatar: apiCourse.instructor?.avatar ? resolveAcademyMediaUrl(apiCourse.instructor.avatar, academyApi) : null,
     teacherTitle: en ? (apiCourse.instructor?.title_en || "Instructor / Education team") : faText(apiCourse.instructor?.title, "مدرس / تیم آموزشی"),
     level: en ? (apiCourse.level_en || "Professional") : faText(apiCourse.level, "تخصصی"),
     lessons: `${Number(apiCourse.lesson_count || 0).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "lessons" : "جلسه"}`,
@@ -63,7 +64,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
     access: apiCourse.access_type === "free" ? (en ? "Free" : "رایگان") : apiCourse.access_type === "premium" ? (en ? "Premium" : "ویژه") : apiCourse.access_type === "purchase" ? (en ? "Purchase" : "خرید مستقیم") : (en ? "Premium or purchase" : "ویژه یا خرید مستقیم"),
     accessKey: apiCourse.access_type,
     cover: "cover-custom",
-    coverImage: apiCourse.cover_image || "",
+    coverImage: apiCourse.cover_image ? resolveAcademyMediaUrl(apiCourse.cover_image, academyApi) : "",
     intro: en ? ((apiCourse.excerpt_en || apiCourse.description_en || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim() || "A structured, practice-oriented learning path designed to build applicable skills and connect core concepts with real project work.") : faText(apiCourse.excerpt, faText((apiCourse.description || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim(), "این دوره با رویکردی مرحله‌به‌مرحله، مفاهیم اصلی را به تمرین‌های کاربردی و نمونه‌های نزدیک به محیط واقعی کار پیوند می‌دهد.")),
     outcomes: (en ? (apiCourse.learning_outcomes_en || []) : (apiCourse.learning_outcomes || []).filter((item: any) => typeof item === "string" && /[\u0600-\u06FF]/.test(item))).filter((item: any) => typeof item === "string" && item.trim()).length ? (en ? (apiCourse.learning_outcomes_en || []).filter((item: any) => typeof item === "string" && item.trim()) : (apiCourse.learning_outcomes || []).filter((item: any) => typeof item === "string" && /[\u0600-\u06FF]/.test(item) && item.trim())) : (en ? ["Understand the core concepts and terminology", "Apply the learning through guided practical exercises", "Recognize common implementation challenges", "Build a foundation for a practical project"] : ["شناخت مفاهیم و اصطلاحات اصلی موضوع دوره", "به‌کارگیری آموخته‌ها در تمرین‌های مرحله‌ای", "آشنایی با چالش‌های رایج و روش حل آن‌ها", "ایجاد آمادگی برای اجرای یک پروژه کاربردی"]),
     chapters: (apiCourse.chapters?.length ? apiCourse.chapters : (en ? ["Foundations and key concepts", "Tools, workflow and practical methods", "Guided exercises and applied scenarios", "Practical project and review"] : ["مبانی و مفاهیم کلیدی", "ابزارها، گردش کار و روش‌های عملی", "تمرین‌های هدایت‌شده و سناریوهای کاربردی", "پروژه عملی و جمع‌بندی"])).map((chapter: any) => typeof chapter === "string" ? chapter : ({...chapter, lessons: chapter.lessons || []})),
