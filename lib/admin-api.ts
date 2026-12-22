@@ -349,7 +349,7 @@ export async function restoreBlogPost(id:string) {
 }
 
 
-export type AcademyCategory = {id:number;name:string;slug:string;icon:string|null;description:string|null;is_active:boolean;sort_order:number;courses_count?:number};
+export type AcademyCategory = {id:number;parent_id:number|null;name:string;slug:string;icon:string|null;description:string|null;is_active:boolean;sort_order:number;courses_count?:number;children?:AcademyCategory[]};
 export type AcademyInstructor = {id:number;name:string;slug:string;title:string|null;avatar:string|null;bio:string|null;expertise:string[]|null;website:string|null;linkedin:string|null;is_active:boolean;sort_order:number;approval_status:"pending"|"approved"|"rejected";application_notes:string|null;courses_count?:number};
 export type AcademyLesson = {id?:number;title:string;description?:string;video_url?:string;duration_seconds?:number;is_preview?:boolean;is_published?:boolean;sort_order?:number};
 export type AcademyChapter = {id?:number;title:string;description?:string;sort_order?:number;is_preview?:boolean;lessons:AcademyLesson[]};
@@ -494,3 +494,12 @@ export async function uploadCmsMedia(
   }
   return result.data as { url: string; path: string; mime: string; size: number; name: string };
 }
+
+export type AcademyLearningPath = {id:number;title:string;slug:string;subtitle:string|null;description:string|null;cover_image:string|null;icon:string|null;course_ids:number[]|string;outcomes:string[]|string;is_active:boolean;sort_order:number;seo_title:string|null;seo_description:string|null};
+export type AcademyInstructorApplication = {id:number;first_name:string;last_name:string;email:string;phone:string;city:string|null;linkedin:string|null;expertise:string;teaching_experience:string|null;website:string|null;course_title:string|null;bio:string;additional_notes:string|null;resume_original_name:string;teaching_sample_original_name:string|null;status:"pending"|"reviewing"|"approved"|"rejected";admin_notes:string|null;created_at:string;updated_at:string};
+export async function getAcademyLearningPaths(){return request<{data:AcademyLearningPath[]}>("/api/v1/admin/academy/learning-paths");}
+export async function saveAcademyLearningPath(data:Partial<AcademyLearningPath>,id?:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string;data:AcademyLearningPath}>(id? `/api/v1/admin/academy/learning-paths/${id}`:"/api/v1/admin/academy/learning-paths",{method:id?"PUT":"POST",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(data)});}
+export async function deleteAcademyLearningPath(id:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string}>(`/api/v1/admin/academy/learning-paths/${id}`,{method:"DELETE",headers:token?{"X-XSRF-TOKEN":token}:{}});}
+export async function getAcademyInstructorApplications(status="all"){const query=status==="all"?"":`?status=${encodeURIComponent(status)}`;return request<{data:AcademyInstructorApplication[];meta:{current_page:number;last_page:number;total:number}}>("/api/v1/admin/academy/instructor-applications"+query);}
+export async function updateAcademyInstructorApplication(id:number,data:{status:AcademyInstructorApplication["status"];admin_notes?:string}){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string}>(`/api/v1/admin/academy/instructor-applications/${id}`,{method:"PUT",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(data)});}
+export function academyApplicationFileUrl(id:number,kind:"resume"|"sample"){return API_URL+`/api/v1/admin/academy/instructor-applications/${id}/${kind}`;}
