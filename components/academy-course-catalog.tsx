@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { filterAcademyCourses } from "@/lib/academy-catalog";
 import { resolveAcademyMediaUrl } from "@/lib/academy-media";
 import { AcademyHomeCourseCard, type AcademyHomeCourse } from "@/components/academy-latest-courses-carousel";
@@ -13,8 +13,8 @@ const text = (value: unknown, fallback: string) => typeof value === "string" && 
 
 export default function AcademyCourseCatalog({ courses, locale }: Props) {
   const en = locale === "en";
-  const [query, setQuery] = useState("");
-  useEffect(() => { const params = new URLSearchParams(window.location.search); const search = params.get("search"); if (search) setQuery(search); }, []);
+  const searchParams = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get("search") ?? "");
   const [category, setCategory] = useState("all");
   const [price, setPrice] = useState("all");
   const [level, setLevel] = useState("all");
