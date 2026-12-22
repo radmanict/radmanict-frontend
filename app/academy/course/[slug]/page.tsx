@@ -53,7 +53,6 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
     teacher: en ? (apiCourse.instructor?.name_en || "Radman Academy Team") : faText(apiCourse.instructor?.name, "تیم آموزشی رادمان"),
     teacherAvatar: apiCourse.instructor?.avatar ? resolveAcademyMediaUrl(apiCourse.instructor.avatar, academyApi) : null,
     teacherSlug: apiCourse.instructor?.slug || "", categorySlug: apiCourse.category?.slug || "",
-    teacherSlug: apiCourse.instructor?.slug || "", categorySlug: apiCourse.category?.slug || "",
     teacherTitle: en ? (apiCourse.instructor?.title_en || "Instructor / Education team") : faText(apiCourse.instructor?.title, "مدرس / تیم آموزشی"),
     level: en ? (apiCourse.level_en || "Professional") : faText(apiCourse.level, "تخصصی"),
     lessons: `${Number(apiCourse.lesson_count || 0).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "lessons" : "جلسه"}`,
