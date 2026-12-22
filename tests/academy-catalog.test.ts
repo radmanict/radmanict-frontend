@@ -15,5 +15,6 @@ test("catalog filters by category and free access",()=>assert.deepEqual(filterAc
 test("catalog filters online format and production status",()=>assert.deepEqual(filterAcademyCourses(courses,{...base,format:"online",status:"recording"},"fa").map(x=>x.id),[2]));
 test("catalog parses formatted prices for ascending sort",()=>assert.deepEqual(filterAcademyCourses(courses,{...base,sort:"price-low"},"fa").map(x=>x.id),[2,3,1]));
 test("catalog searches instructor and title case-insensitively",()=>assert.deepEqual(filterAcademyCourses(courses,{...base,query:"مینا"},"fa").map(x=>x.id),[2]));
-test("media URL resolves relative storage paths against API origin",()=>assert.equal(resolveAcademyMediaUrl("/storage/academy/avatar.webp","http://localhost:8000"),"http://localhost:8000/storage/academy/avatar.webp"));
+test("media URL rewrites legacy storage paths to the API media endpoint",()=>assert.equal(resolveAcademyMediaUrl("/storage/academy/avatar.webp","http://localhost:8000"),"http://localhost:8000/api/v1/academy-media/academy/avatar.webp"));
+test("media URL rewrites absolute legacy localhost uploads to the configured API origin",()=>assert.equal(resolveAcademyMediaUrl("http://localhost/storage/academy/avatar.webp","http://127.0.0.1:8000"),"http://127.0.0.1:8000/api/v1/academy-media/academy/avatar.webp"));
 test("media URL preserves absolute CDN URLs",()=>assert.equal(resolveAcademyMediaUrl("https://cdn.example.test/avatar.webp","http://localhost:8000"),"https://cdn.example.test/avatar.webp"));
