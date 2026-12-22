@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { getPublicLocale } from "@/lib/server-locale";
+import { AcademyHomeCourseCard, type AcademyHomeCourse } from "@/components/academy-latest-courses-carousel";
+import { resolveAcademyMediaUrl } from "@/lib/academy-media";
 
 type Props = { type?: "online" | "video"; category?: string; title?: string; description?: string };
 const API = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
@@ -55,48 +57,31 @@ export default async function AcademyPublicCourseList({ type, category, title, d
             <p className="mt-2 text-xs text-slate-500">{en ? "There are no published courses in this section yet." : "هنوز دوره منتشرشده‌ای در این بخش قرار نگرفته است."}</p>
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {courses.map((course: any) => {
-              const courseTitle = en
-                ? (course.title_en || "Course title coming soon")
-                : faText(course.title, "عنوان دوره");
-              const courseExcerpt = en
-                ? (course.excerpt_en || "A practical, career-focused course from Radman Academy.")
-                : faText(course.excerpt, "دوره‌ای تخصصی با رویکرد کاربردی از آکادمی رادمان.");
-              const categoryName = en
-                ? (course.category?.name_en || "Radman Academy")
-                : faText(course.category?.name, "آکادمی رادمان");
-              const instructor = en
-                ? (course.instructor?.name_en || "Radman Academy Team")
-                : faText(course.instructor?.name, "تیم آموزشی رادمان");
-              const status = course.production_status === "recording"
-                ? (en ? "Recording" : "در حال ضبط")
-                : course.production_status === "preregistration"
-                  ? (en ? "Pre-registration" : "پیش‌ثبت‌نام")
-                  : (en ? "Production completed" : "تکمیل ضبط");
-              const price = course.access_type === "free"
-                ? (en ? "Free" : "رایگان")
-                : course.access_type === "premium"
-                  ? (en ? "Premium access" : "با اشتراک ویژه")
-                  : `${Number(course.price || 0).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "Toman" : "تومان"}`;
-              const level = getLevelLabel(course.level, en);
-              return (
-                <article key={course.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_8px_28px_rgba(20,40,61,.05)] transition hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(20,40,61,.10)]">
-                  <Link href={`/academy/course/${course.slug}`} className="relative block h-52 overflow-hidden bg-[#172d43]">
-                    {course.cover_image ? <img src={course.cover_image} alt={course.cover_alt || courseTitle} className="h-full w-full object-cover transition duration-500 hover:scale-105" /> : <div className="grid h-full place-items-center text-3xl font-black tracking-widest text-[#d9c17b]">RADMAN</div>}
-                    <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1.5 text-[10px] font-bold text-[#1c2d40]">{status}</span>
-                    <span className="absolute bottom-4 right-4 rounded-full bg-[#0c263b]/90 px-3 py-1.5 text-[10px] font-bold text-white">{course.type === "online" ? (en ? "Live class" : "کلاس آنلاین") : (en ? "Video course" : "دوره ویدیویی")}</span>
-                  </Link>
-                  <div className="p-5">
-                    <p className="text-[10px] font-bold text-[#087f91]">{categoryName} · {level}</p>
-                    <Link href={`/academy/course/${course.slug}`}><h2 className="mt-3 min-h-[56px] text-sm font-extrabold leading-7 text-[#1c2d40]">{courseTitle}</h2></Link>
-                    <p className="mt-2 line-clamp-2 min-h-[42px] text-[11px] leading-6 text-slate-500">{courseExcerpt}</p>
-                    <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-4"><span className="text-[10px] text-slate-500">{instructor}</span><strong className="text-xs text-[#087f91]">{price}</strong></div>
-                    <Link href={`/academy/course/${course.slug}`} className="mt-4 block rounded-xl bg-[#087f91] py-3 text-center text-xs font-bold text-white transition hover:bg-[#066879]">{en ? "View course details →" : "مشاهده جزئیات دوره ←"}</Link>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="academy-course-section academy-directory-course-shelf">
+            <div className="academy-latest-grid">
+              {courses.map((course: any, index: number) => {
+                const courseTitle = en ? (course.title_en || "Course title coming soon") : faText(course.title, "عنوان دوره");
+                const categoryName = en ? (course.category?.name_en || "Radman Academy") : faText(course.category?.name, "آکادمی رادمان");
+                const instructor = en ? (course.instructor?.name_en || "Radman Academy Team") : faText(course.instructor?.name, "تیم آموزشی رادمان");
+                const productionKey = course.production_status || "completed";
+                const production = productionKey === "recording" ? (en ? "In production" : "در حال ضبط") : productionKey === "preregistration" ? (en ? "Pre-registration" : "پیش‌ثبت‌نام") : (en ? "Production completed" : "تکمیل ضبط");
+                const accessKey = course.access_type === "free" ? "free" : course.access_type === "premium" ? "premium" : "purchase";
+                const access = accessKey === "free" ? (en ? "FREE" : "رایگان") : accessKey === "premium" ? (en ? "PREMIUM" : "ویژه") : (en ? "PURCHASE" : "خرید مستقیم");
+                const price = accessKey === "free" ? (en ? "Free" : "رایگان") : Number(course.price || 0).toLocaleString(en ? "en-US" : "fa-IR");
+                const level = getLevelLabel(course.level, en);
+                const card: AcademyHomeCourse = {
+                  locale, slug: course.slug, title: courseTitle, category: categoryName, teacher: instructor, level,
+                  lessons: `${Number(course.lesson_count || 0).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "lessons" : "جلسه"}`,
+                  duration: `${Math.floor(Number(course.duration_minutes || 0) / 60).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "hours" : "ساعت"}`,
+                  price, oldPrice: "", rating: "—", students: "0",
+                  badge: type === "online" ? (en ? "LIVE CLASS" : "کلاس آنلاین") : (en ? "VIDEO COURSE" : "دوره ویدیویی"),
+                  production, productionKey, access, accessKey, image: "custom",
+                  imageUrl: course.cover_image ? resolveAcademyMediaUrl(course.cover_image, API) : undefined,
+                  initials: "RADMAN", avatar: instructor.slice(0, 1)
+                };
+                return <AcademyHomeCourseCard key={course.id || course.slug} course={card} index={index}/>;
+              })}
+            </div>
           </div>
         )}
       </div>
