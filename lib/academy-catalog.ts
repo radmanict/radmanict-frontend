@@ -14,7 +14,7 @@ export type AcademyCatalogCourse = {
   production_status?: string;
   published_at?: string | null;
   created_at?: string | null;
-  category?: { slug?: string; name?: string; name_en?: string | null } | null;
+  category?: { slug?: string; name?: string; name_en?: string | null; icon?: string | null } | null;
   instructor?: { slug?: string; name?: string; name_en?: string | null; avatar?: string | null } | null;
 };
 
