@@ -5069,3 +5069,33 @@
   .academy-root .radman-taxonomy-page .radman-taxonomy-art,
   .academy-root .academy-category-detail .academy-category-emblem{min-height:245px}
 }
+
+
+/* Header-to-hero spacing correction: the header is in normal document flow. */
+.academy-root .academy-header{margin-top:8px!important}
+.academy-root .radman-taxonomy-page .radman-taxonomy-hero,
+.academy-root .academy-category-detail .academy-category-hero{
+  min-height:calc(100vh - 92px)!important;
+  min-height:calc(100svh - 92px)!important;
+}
+.academy-root .radman-taxonomy-page .radman-taxonomy-hero-inner,
+.academy-root .academy-category-detail .academy-category-hero-inner{
+  min-height:calc(100vh - 92px)!important;
+  min-height:calc(100svh - 92px)!important;
+  padding-top:clamp(24px,4vh,42px)!important;
+  padding-bottom:clamp(24px,4vh,42px)!important;
+}
+@media(max-width:767px){
+  .academy-root .radman-taxonomy-page .radman-taxonomy-hero,
+  .academy-root .academy-category-detail .academy-category-hero{
+    min-height:calc(100vh - 92px)!important;
+    min-height:calc(100svh - 92px)!important;
+  }
+  .academy-root .radman-taxonomy-page .radman-taxonomy-hero-inner,
+  .academy-root .academy-category-detail .academy-category-hero-inner{
+    min-height:calc(100vh - 92px)!important;
+    min-height:calc(100svh - 92px)!important;
+    padding-top:24px!important;
+    padding-bottom:24px!important;
+  }
+}
