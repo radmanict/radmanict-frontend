@@ -56,7 +56,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
     level: en ? (apiCourse.level_en || "Professional") : faText(apiCourse.level, "تخصصی"),
     lessons: `${Number(apiCourse.lesson_count || 0).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "lessons" : "جلسه"}`,
     duration: `${Math.floor((apiCourse.duration_minutes || 0) / 60).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "hours" : "ساعت"}`,
-    price: apiCourse.access_type === "free" ? (en ? "Free" : "رایگان") : apiCourse.access_type === "premium" ? (en ? "Premium access" : "با اشتراک ویژه") : Number(apiCourse.price || 0).toLocaleString(en ? "en-US" : "fa-IR"),
+    price: apiCourse.access_type === "free" ? (en ? "Free" : "رایگان") : Number(apiCourse.price || 0).toLocaleString(en ? "en-US" : "fa-IR"),
     oldPrice: apiCourse.old_price ? Number(apiCourse.old_price).toLocaleString(en ? "en-US" : "fa-IR") : "",
     rating: "—", students: Number(apiCourse.students_count || 0).toLocaleString(en ? "en-US" : "fa-IR"), badge: apiCourse.is_featured ? (en ? "Featured" : "منتخب") : (en ? "Course" : "آموزشی"),
     production: apiCourse.production_status === "recording" ? (en ? "Recording" : "در حال ضبط") : apiCourse.production_status === "preregistration" ? (en ? "Pre-registration" : "پیش‌ثبت‌نام") : (en ? "Completed" : "تکمیل ضبط"),
@@ -149,7 +149,7 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                   <span className="course-sidebar-eyebrow">{en ? "Course access fee" : "هزینه دسترسی به دوره"}</span>
                   <div className="course-sidebar-price-values">
                     {course.oldPrice && <del><span className="course-sidebar-price-old-label">{en?"List price":"قیمت اصلی"}</span>{course.oldPrice}<span>{en?"Toman":"تومان"}</span></del>}
-                    <p>{course.accessKey === "free" ? (en?"Free":"رایگان") : course.accessKey === "premium" ? (en?"Premium access":"با اشتراک ویژه") : <>{course.price}<span>{en?"Toman":"تومان"}</span></>}</p>
+                    <p>{course.accessKey === "free" ? (en?"Free":"رایگان") : <>{course.price}<span>{en?"Toman":"تومان"}</span></>}</p>
                   </div>
                 </div>
                 <div className="mt-5"><AcademyCourseEnrollment slug={slug} accessType={course.accessKey} price={apiCourse?.price ?? toNumber(course.price)} locale={locale}/></div>
