@@ -388,7 +388,7 @@ export async function deleteAcademyCategory(id:number){await csrfCookie();const 
 export async function getAcademyInstructors(){return request<{data:AcademyInstructor[]}>("/api/v1/admin/academy/instructors");}
 export async function saveAcademyInstructor(data:Partial<AcademyInstructor>,id?:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string;data:AcademyInstructor}>(id?`/api/v1/admin/academy/instructors/${id}`:"/api/v1/admin/academy/instructors",{method:id?"PUT":"POST",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(data)});}
 export async function deleteAcademyInstructor(id:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string}>(`/api/v1/admin/academy/instructors/${id}`,{method:"DELETE",headers:token?{"X-XSRF-TOKEN":token}:{}});}
-import { resolveAcademyMediaUrl } from "@/lib/academy-media";
+import { resolveAcademyMediaUrl } from "./academy-media";
 
 export async function uploadAcademyImage(file:File){
  await csrfCookie();const token=readCookie("XSRF-TOKEN");const form=new FormData();form.append("image",file);
