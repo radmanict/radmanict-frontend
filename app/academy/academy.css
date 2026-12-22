@@ -4567,12 +4567,30 @@
 
 
 /* Academy UX refinements — action alignment, full-viewport taxonomy hero and compact sticky rails */
-.academy-root .academy-course-section .academy-latest-facts .academy-course-actions,
-.academy-root .academy-latest-facts .academy-course-actions{
-  margin:0!important;
-  margin-inline-start:0!important;
-  margin-inline-end:auto!important;
+/* Preserve the original two-edge course-card footer layout in RTL and LTR. */
+.academy-root .academy-latest-card .academy-latest-facts{
+  display:flex!important;
+  width:100%;
+  flex-direction:row!important;
+  direction:ltr!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+}
+.academy-root .academy-latest-card .academy-latest-facts>span{
+  direction:rtl;
   flex:0 0 auto;
+}
+.academy-root .academy-latest-card .academy-latest-facts .academy-course-actions{
+  display:inline-flex!important;
+  order:3;
+  flex:0 0 auto!important;
+  margin:0 0 0 auto!important;
+  margin-inline:0!important;
+  gap:5px!important;
+}
+.academy-root .academy-latest-card .academy-latest-facts .academy-course-actions>button{
+  flex:0 0 28px;
 }
 .academy-root:has(.academy-taxonomy-page)>.academy-header{
   position:absolute!important;
@@ -4636,4 +4654,64 @@
     max-height:calc(100svh - 82px);
   }
   .academy-root .academy-detail-tabs{top:58px}
+}
+
+
+/* Final sticky navigation offset: keep the course section bar close to the viewport edge. */
+.academy-root .academy-detail-tabs{
+  top:16px!important;
+  scroll-margin-top:24px;
+}
+@media(max-width:767px){
+  .academy-root .academy-detail-tabs{top:12px!important}
+}
+
+/* Learning-path hero composition: full viewport with the academy header layered above it. */
+.academy-root:has(.academy-taxonomy-page)>.academy-header{
+  position:absolute!important;
+  inset-block-start:18px!important;
+  inset-inline-start:50%!important;
+  z-index:100!important;
+}
+.academy-root .academy-taxonomy-hero{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.academy-root .academy-taxonomy-hero:before{
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 12% 18%,rgba(64,85,223,.13),transparent 28%),
+    radial-gradient(circle at 84% 72%,rgba(0,169,157,.17),transparent 30%),
+    linear-gradient(115deg,rgba(255,255,255,.22),transparent 48%,rgba(255,200,87,.12));
+  content:"";
+  pointer-events:none;
+}
+.academy-root .academy-taxonomy-hero-inner{
+  position:relative;
+  z-index:1;
+  width:min(1320px,calc(100% - 64px));
+}
+.academy-root .academy-taxonomy-copy h1 em{
+  background:linear-gradient(95deg,#4055df 0%,#00a99d 62%,#b9822b 100%);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.academy-root .academy-taxonomy-visual{
+  position:relative;
+  overflow:hidden;
+}
+.academy-root .academy-taxonomy-visual:after{
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(8,127,123,.13);
+  border-radius:inherit;
+  content:"";
+  pointer-events:none;
+}
+@media(max-width:767px){
+  .academy-root .academy-taxonomy-hero-inner{width:calc(100% - 32px)}
 }
