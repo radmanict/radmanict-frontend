@@ -4542,7 +4542,7 @@
 .academy-root .radman-instructor-stats b{font-size:clamp(24px,2.4vw,34px)}
 .academy-root .radman-instructor-stats span{font-size:8px}
 .academy-root .radman-instructor-scroll{display:none}
-.academy-root .radman-instructor-courses.academy-course-section{margin-inline:calc((min(1240px,100vw - 64px) - 100vw + 100vw - min(1240px,100vw - 64px))/2);padding:34px 0 24px;border-radius:18px}
+.academy-root .radman-instructor-courses.academy-course-section{margin-inline:calc((min(1240px,100vw - 64px) - 100vw)/2);padding:34px 0 24px;border-radius:18px}
 .academy-root .radman-instructor-courses.academy-course-section .radman-instructor-section-title{width:min(1240px,calc(100% - 64px));margin:0 auto 24px}
 .academy-root .radman-instructor-courses.academy-course-section .academy-latest-grid{width:min(1240px,calc(100% - 64px));margin:0 auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .academy-root .radman-instructor-courses.academy-course-section .academy-latest-card{height:100%}
