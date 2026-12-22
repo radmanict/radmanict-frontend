@@ -10,6 +10,7 @@ import RichTextEditor from "@/components/admin/rich-text-editor";
 import ServiceDetailEditor from "@/components/admin/service-detail-editor";
 import { servicePageDefaults, type ServiceDetail } from "@/lib/service-page-content";
 import { englishServiceCopy } from "@/lib/service-english-content";
+type BilingualServiceDetail = { fa: Partial<ServiceDetail>; en: Partial<ServiceDetail> };
 const blank={slug:"",title:"",english_title:"",description:"",lead:"",content:"",features:[] as string[],outcomes:[] as string[],seo_title:"",seo_description:"",icon:"✧",enabled:true};
 const field="w-full rounded-xl border border-white/10 bg-[#091625] px-4 py-3.5 text-sm leading-7 text-slate-100 outline-none transition placeholder:text-slate-600 hover:border-white/20 focus:border-[#D4AF37]/60 focus:ring-4 focus:ring-[#D4AF37]/[.07]";
 function Field({label,children}:{label:string;children:React.ReactNode}){return <EditorField label={label}>{children}</EditorField>;}
@@ -34,7 +35,7 @@ function mergeEditorContent<T>(defaults: T, overrides: unknown): T {
 }
 export default function ServiceEditorPage(){
  const {id}=useParams<{id:string}>(),router=useRouter(),isNew=id==="new";
- const [draft,setDraft]=useState(blank),[sections,setSections]=useState<PageSection[]>([]),[detailContent,setDetailContent]=useState<Partial<ServiceDetail>>({}),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("basic");
+ const [draft,setDraft]=useState(blank),[sections,setSections]=useState<PageSection[]>([]),[detailContent,setDetailContent]=useState<BilingualServiceDetail>({ fa: {}, en: {} }),[loading,setLoading]=useState(!isNew),[saving,setSaving]=useState(false),[error,setError]=useState(""),[tab,setTab]=useState("basic");
  useEffect(()=>{if(isNew)return;getAdminServices().then(r=>{const x=r.data.find(v=>v.id===id);if(!x)throw new Error("حوزه موردنظر پیدا نشد.");setDraft({slug:x.slug,title:x.title,english_title:x.english_title||"",description:x.description,lead:x.lead||"",content:x.content||"",features:x.features||[],outcomes:x.outcomes||[],seo_title:x.seo_title||"",seo_description:x.seo_description||"",icon:x.icon||"✧",enabled:x.enabled});setSections(x.page_sections||[]);const base = servicePageDefaults[x.slug] || {};
 const saved = x.detail_content || {};
 const savedRecord = saved as Record<string, unknown>;
