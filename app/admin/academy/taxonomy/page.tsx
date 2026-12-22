@@ -13,7 +13,14 @@ export default function AcademyTaxonomyAdmin(){
  const [category,setCategory]=useState<typeof emptyCategory>(emptyCategory),[instructor,setInstructor]=useState<typeof emptyInstructor>(emptyInstructor);
  const [categoryId,setCategoryId]=useState<number|undefined>(),[instructorId,setInstructorId]=useState<number|undefined>(),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[uploading,setUploading]=useState(false),[error,setError]=useState(""),[success,setSuccess]=useState("");
  async function load(){try{const [c,i]=await Promise.all([getAcademyCategories(),getAcademyInstructors()]);setCategories(c.data);setInstructors(i.data.map(x=>({...x,avatar:resolveAcademyMediaUrl(x.avatar)})));}catch(e){setError(e instanceof Error?e.message:"دریافت اطلاعات ناموفق بود.");}finally{setLoading(false);}}
- useEffect(()=>{void load();},[]);
+ useEffect(()=>{
+  let active=true;
+  void Promise.all([getAcademyCategories(),getAcademyInstructors()])
+   .then(([c,i])=>{if(!active)return;setCategories(c.data);setInstructors(i.data.map(x=>({...x,avatar:resolveAcademyMediaUrl(x.avatar)})));})
+   .catch(e=>{if(active)setError(e instanceof Error?e.message:"دریافت اطلاعات ناموفق بود.");})
+   .finally(()=>{if(active)setLoading(false);});
+  return ()=>{active=false;};
+ },[]);
  async function saveCat(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");setSuccess("");try{await saveAcademyCategory({...category,slug:category.slug||slug(category.name)},categoryId);setCategory(emptyCategory);setCategoryId(undefined);await load();setSuccess("دسته‌بندی ذخیره شد.");}catch(e){setError(e instanceof Error?e.message:"ذخیره دسته انجام نشد.");}finally{setBusy(false);}}
  async function saveIns(e:React.FormEvent){e.preventDefault();if(uploading){setError("لطفاً تا پایان بارگذاری تصویر صبر کنید.");return;}setBusy(true);setError("");setSuccess("");try{await saveAcademyInstructor({...instructor,slug:instructor.slug||slug(instructor.name)},instructorId);setInstructor(emptyInstructor);setInstructorId(undefined);await load();setSuccess("پروفایل مدرس ذخیره شد.");}catch(e){setError(e instanceof Error?e.message:"ذخیره مدرس انجام نشد.");}finally{setBusy(false);}}
  async function removeCat(x:AcademyCategory){if(!window.confirm(`دسته «${x.name}» حذف شود؟`))return;try{await deleteAcademyCategory(x.id);await load();}catch(e){setError(e instanceof Error?e.message:"حذف دسته انجام نشد.");}}
