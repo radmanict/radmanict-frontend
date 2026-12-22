@@ -4,7 +4,9 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { filterAcademyCourses } from "@/lib/academy-catalog";
 
-type Props = { courses: any[]; locale: "fa" | "en" };
+import type { AcademyCatalogCourse } from "@/lib/academy-catalog";
+
+type Props = { courses: AcademyCatalogCourse[]; locale: "fa" | "en" };
 const text = (value: unknown, fallback: string) => typeof value === "string" && value ? value : fallback;
 
 export default function AcademyCourseCatalog({ courses, locale }: Props) {
@@ -32,7 +34,7 @@ export default function AcademyCourseCatalog({ courses, locale }: Props) {
 
   const activeCount = [query !== "", category !== "all", price !== "all", level !== "all", format !== "all", status !== "all"].filter(Boolean).length;
   const clear = () => { setQuery(""); setCategory("all"); setPrice("all"); setLevel("all"); setFormat("all"); setStatus("all"); setSort("newest"); };
-  const money = (course: any) => course.access_type === "free" ? (en ? "FREE" : "رایگان") : course.access_type === "premium" ? (en ? "MEMBERSHIP" : "ویژه") : Number(course.price || 0).toLocaleString(en ? "en-US" : "fa-IR") + (en ? " Toman" : " تومان");
+  const money = (course: AcademyCatalogCourse) => course.access_type === "free" ? (en ? "FREE" : "رایگان") : course.access_type === "premium" ? (en ? "MEMBERSHIP" : "ویژه") : Number(course.price || 0).toLocaleString(en ? "en-US" : "fa-IR") + (en ? " Toman" : " تومان");
 
   return <div className="academy-catalog-layout" dir={en ? "ltr" : "rtl"}>
     <aside className={"academy-filter-sidebar " + (filtersOpen ? "is-open" : "")}>
