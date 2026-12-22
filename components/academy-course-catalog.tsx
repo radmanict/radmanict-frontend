@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { filterAcademyCourses } from "@/lib/academy-catalog";
 
 type Props = { courses: any[]; locale: "fa" | "en" };
 const text = (value: unknown, fallback: string) => typeof value === "string" && value ? value : fallback;
@@ -27,25 +28,7 @@ export default function AcademyCourseCatalog({ courses, locale }: Props) {
   }, [courses, en]);
 
   const levels = useMemo(() => Array.from(new Set(courses.map((course) => course.level).filter(Boolean))) as string[], [courses]);
-  const filtered = useMemo(() => {
-    const q = query.trim().toLocaleLowerCase(en ? "en-US" : "fa-IR");
-    const list = courses.filter((course) => {
-      const title = text(en ? course.title_en : course.title, course.title || "").toLocaleLowerCase();
-      const excerpt = text(en ? course.excerpt_en : course.excerpt, course.excerpt || "").toLocaleLowerCase();
-      const instructor = text(en ? course.instructor?.name_en : course.instructor?.name, "").toLocaleLowerCase();
-      const categoryName = text(en ? course.category?.name_en : course.category?.name, "").toLocaleLowerCase();
-      const searchable = [title, excerpt, instructor, categoryName].join(" ");
-      const amount = Number(course.price || 0);
-      const priceMatch = price === "all" || (price === "free" && course.access_type === "free") || (price === "paid" && course.access_type !== "free" && course.access_type !== "premium" && amount > 0) || (price === "premium" && course.access_type === "premium");
-      return (!q || searchable.includes(q)) &&
-        (category === "all" || course.category?.slug === category) &&
-        priceMatch &&
-        (level === "all" || course.level === level) &&
-        (format === "all" || (format === "online" ? course.type === "online" : course.type !== "online")) &&
-        (status === "all" || course.production_status === status);
-    });
-    return list.sort((a, b) => sort === "price-low" ? Number(a.price || 0) - Number(b.price || 0) : sort === "price-high" ? Number(b.price || 0) - Number(a.price || 0) : sort === "title" ? String(a.title || "").localeCompare(String(b.title || ""), en ? "en" : "fa") : 0);
-  }, [courses, query, category, price, level, format, status, sort, en]);
+  const filtered = useMemo(() => filterAcademyCourses(courses, { query, category, price, level, format, status, sort }, locale), [courses, query, category, price, level, format, status, sort, locale]);
 
   const activeCount = [query !== "", category !== "all", price !== "all", level !== "all", format !== "all", status !== "all"].filter(Boolean).length;
   const clear = () => { setQuery(""); setCategory("all"); setPrice("all"); setLevel("all"); setFormat("all"); setStatus("all"); setSort("newest"); };
