@@ -6188,3 +6188,16 @@ html[data-theme="light"] .radman-industry-index{background:rgba(0,145,145,.045);
 html[data-theme="light"] .radman-industry-icon{background:linear-gradient(145deg,rgba(0,169,157,.10),rgba(64,85,223,.07));border-color:rgba(0,145,145,.20);color:#087f83}
 html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18);color:#087f83}
 @media(max-width:600px){.radman-industry-card{min-height:145px;padding:17px}.radman-industry-icon{width:40px;height:40px;flex-basis:40px}}
+
+/* THE KNOWLEDGE / ENGINEERING GUIDE: independent accordion sizing and balanced final row. */
+.radman-service-page .radman-knowledge-grid {
+  align-items: start;
+}
+.radman-service-page .radman-knowledge-grid > details {
+  align-self: start;
+  height: fit-content;
+  min-width: 0;
+}
+.radman-service-page .radman-knowledge-grid > details:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
