@@ -29,7 +29,7 @@ export default async function AcademyLayout({ children }: Readonly<{ children: R
   const localizedNav = english ? [{href:"/academy",label:"Home"},{href:"/academy/courses",label:"Courses"},{href:"/academy/online",label:"Live Classes"},{href:"/academy/categories",label:"Learning Paths"},{href:"/academy/instructors",label:"Instructors"},{href:"/academy/membership",label:"Membership"}] : nav;
   return (
     <div lang={english ? "en" : "fa"} dir={english ? "ltr" : "rtl"} className="academy-root min-h-screen bg-[#F7F7F4] text-[#171918] antialiased">
-      <header className="academy-header relative z-50 mx-auto mt-5 w-[calc(100%-1.5rem)] max-w-[1320px] overflow-visible rounded-[30px] border border-slate-200/80 bg-white/85 text-slate-800 shadow-[0_24px_70px_rgba(15,23,42,.13),0_1px_0_rgba(255,255,255,.9)_inset] backdrop-blur-2xl sm:mt-7 sm:w-[calc(100%-3rem)] lg:w-[calc(100%-5rem)]">
+      <header className="academy-header relative z-50 mx-auto mt-2 w-[calc(100%-1.5rem)] max-w-[1320px] overflow-visible rounded-[30px] border border-slate-200/80 bg-white/85 text-slate-800 shadow-[0_24px_70px_rgba(15,23,42,.13),0_1px_0_rgba(255,255,255,.9)_inset] backdrop-blur-2xl sm:mt-3 sm:w-[calc(100%-3rem)] lg:w-[calc(100%-5rem)]">
         <div className="pointer-events-none absolute inset-x-10 top-0 h-px rounded-full bg-gradient-to-r from-transparent via-[#00D4FF]/70 to-transparent" />
         <div className="pointer-events-none absolute -left-16 -top-20 h-44 w-44 rounded-full bg-[#00D4FF]/[.07] blur-3xl" />
         <div className="pointer-events-none absolute -right-16 -top-20 h-44 w-44 rounded-full bg-[#D4AF37]/[.08] blur-3xl" />
