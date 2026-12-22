@@ -62,7 +62,7 @@ export default async function AcademyHomePage() {
     <>
       <section className="academy-hero academy-home-hero">
         <ParticleNetwork />
-        <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 py-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:py-16">
+        <div className="relative z-10 mx-auto grid max-w-[1320px] items-center gap-12 px-5 pt-20 pb-14 sm:px-8 lg:min-h-[590px] lg:grid-cols-[1.02fr_.98fr] lg:pt-24 lg:pb-16">
           <div className="relative z-10">
             <div className="academy-kicker"><span className="h-2 w-2 rounded-full bg-[#9B6A2D]" /> {english ? "RADMAN ACADEMY" : page.hero.eyebrow} <span className="text-[#A7AEAA]">/</span> {english ? "Learning for what’s next" : "یادگیری برای آینده"}</div>
             <h1 className="academy-hero-title mt-7 max-w-[650px] font-black text-[#171918]">{english ? "New skills. Greater opportunities." : faText(page.hero.title,defaultPageContent.hero.title)}</h1>
@@ -86,9 +86,11 @@ export default async function AcademyHomePage() {
         </div>
       </section>}
 
-      {page.sections.categories && <section className="academy-home-categories-section mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
+      {page.sections.categories && <section className="academy-home-categories-section">
+        <div className="academy-home-categories-inner mx-auto max-w-[1320px] px-5 py-20 sm:px-8 lg:py-24">
         <div className="academy-section-heading"><div><p className="academy-overline">{english ? "EXPLORE TOPICS" : "حوزه‌های آموزشی"}</p><h2>{english ? "Where will you " : "از کجا شروع "}<span>{english ? "begin?" : "می‌کنی؟"}</span></h2><p className="academy-section-subtitle">{english ? "Choose a topic that interests you and build your own learning path." : "دسته مورد علاقه‌ات را انتخاب کن و مسیر یادگیری را بساز."}</p></div><Link href={localeHref("/academy/categories")} className="academy-more-link">{english ? "All categories" : "همه دسته‌بندی‌ها"} <Arrow/></Link></div>
         <div className="mt-9 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{categories.map((c:any,i:number)=><Link href={`/academy/categories/${c.slug}`} key={c.slug} className="academy-category-card group"><span className={`academy-category-icon category-${i}`}>{c.icon}</span><div className="min-w-0 flex-1"><h3 className="text-sm font-extrabold text-[#252B29]">{c.name}</h3><p className="mt-1.5 text-[10px] text-[#858E89]">{c.detail}</p></div><div className="text-left"><span className="text-[9px] font-bold text-[#9B6A2D]">{c.count}</span><p className="mt-2 text-[#9BA29E] transition group-hover:-translate-x-1 group-hover:text-[#9B6A2D]">←</p></div></Link>)}</div>
+        </div>
       </section>}
 
       {page.sections.why_academy && <section className="academy-why-section" aria-labelledby="academy-why-title">
