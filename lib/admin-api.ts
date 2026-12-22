@@ -388,10 +388,15 @@ export async function deleteAcademyCategory(id:number){await csrfCookie();const 
 export async function getAcademyInstructors(){return request<{data:AcademyInstructor[]}>("/api/v1/admin/academy/instructors");}
 export async function saveAcademyInstructor(data:Partial<AcademyInstructor>,id?:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string;data:AcademyInstructor}>(id?`/api/v1/admin/academy/instructors/${id}`:"/api/v1/admin/academy/instructors",{method:id?"PUT":"POST",headers:token?{"X-XSRF-TOKEN":token}:{},body:JSON.stringify(data)});}
 export async function deleteAcademyInstructor(id:number){await csrfCookie();const token=readCookie("XSRF-TOKEN");return request<{message:string}>(`/api/v1/admin/academy/instructors/${id}`,{method:"DELETE",headers:token?{"X-XSRF-TOKEN":token}:{}});}
+import { resolveAcademyMediaUrl } from "@/lib/academy-media";
+
 export async function uploadAcademyImage(file:File){
  await csrfCookie();const token=readCookie("XSRF-TOKEN");const form=new FormData();form.append("image",file);
  const response=await fetch(API_URL+"/api/v1/admin/academy-upload",{method:"POST",credentials:"include",headers:{Accept:"application/json",...(token?{"X-XSRF-TOKEN":token}:{})},body:form});
- const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload?.message||"بارگذاری تصویر انجام نشد.");return payload as {data:{url:string;path:string}};
+ const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload?.message||"بارگذاری تصویر انجام نشد.");
+ if(!payload?.data?.url)throw new Error("سرور نشانی تصویر بارگذاری‌شده را برنگرداند.");
+ payload.data.url=resolveAcademyMediaUrl(payload.data.url,API_URL);
+ return payload as {data:{url:string;path:string}};
 }
 
 
