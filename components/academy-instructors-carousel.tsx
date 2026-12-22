@@ -26,7 +26,7 @@ function InstructorCard({ teacher, duplicate = false, en = false, index = 0 }: {
         <h3>{teacher.name}</h3>
         <p>{teacher.field}</p>
         <div className="academy-instructor-tags">{(teacher.tags||[]).slice(0,3).map(tag=><span key={tag}>{tag}</span>)}</div>
-        <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-profile" tabIndex={duplicate ? -1 : undefined}><span className="academy-instructor-profile-label">{en ? "Instructor profile" : "پروفایل تخصصی مدرس"}</span><span aria-hidden="true">↗</span></Link>
+        <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-profile" tabIndex={duplicate ? -1 : undefined}><strong className="academy-instructor-profile-label">{en ? "Instructor profile" : "پروفایل تخصصی مدرس"}</strong><span aria-hidden="true">↗</span></Link>
       </div>
     </article>
   );
