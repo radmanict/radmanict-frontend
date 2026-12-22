@@ -52,6 +52,8 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
     category: en ? (apiCourse.category?.name_en || "Radman Academy") : faText(apiCourse.category?.name, "آکادمی رادمان"),
     teacher: en ? (apiCourse.instructor?.name_en || "Radman Academy Team") : faText(apiCourse.instructor?.name, "تیم آموزشی رادمان"),
     teacherAvatar: apiCourse.instructor?.avatar ? resolveAcademyMediaUrl(apiCourse.instructor.avatar, academyApi) : null,
+    teacherSlug: apiCourse.instructor?.slug || "", categorySlug: apiCourse.category?.slug || "",
+    teacherSlug: apiCourse.instructor?.slug || "", categorySlug: apiCourse.category?.slug || "",
     teacherTitle: en ? (apiCourse.instructor?.title_en || "Instructor / Education team") : faText(apiCourse.instructor?.title, "مدرس / تیم آموزشی"),
     level: en ? (apiCourse.level_en || "Professional") : faText(apiCourse.level, "تخصصی"),
     lessons: `${Number(apiCourse.lesson_count || 0).toLocaleString(en ? "en-US" : "fa-IR")} ${en ? "lessons" : "جلسه"}`,
@@ -187,8 +189,8 @@ export default async function AcademyCoursePage({ params }: { params: Promise<{ 
                   {course.teacherAvatar?<img src={course.teacherAvatar} alt={course.teacher} className="course-sidebar-teacher-avatar rounded-full object-cover"/>:<span className="course-sidebar-teacher-avatar" aria-hidden="true">{course.teacher.slice(0,1)}</span>}
                   <div className="course-teacher-details">
                     <span className="course-teacher-meta"><small>{course.teacherTitle||(en?"Instructor / Education team":"مدرس / تیم آموزشی")}</small></span>
-                    <h3>{course.teacher}</h3>
-                    <span className="course-teacher-academy">{en?"Radman Academy":"آکادمی رادمان"}</span>
+                    <h3><Link href={course.teacherSlug ? `/academy/instructors/${course.teacherSlug}` : "/academy/instructors"} className="course-teacher-profile-link">{course.teacher}</Link></h3>
+                    <span className="course-teacher-academy"><Link href={course.categorySlug ? `/academy/categories/${course.categorySlug}` : "/academy/categories"}>{course.category || (en?"Radman Academy":"آکادمی رادمان")}</Link></span>
                   </div>
                 </div>
                 <p>{en?"This course is designed around practical skills and real workplace and project requirements.":"محتوای این دوره با رویکرد کاربردی و متناسب با نیازهای واقعی محیط کار و پروژه‌های اجرایی ارائه می‌شود."}</p>
