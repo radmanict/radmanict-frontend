@@ -40,8 +40,15 @@ jobs:
           app/blog/page.tsx
           'app/blog/category/[slug]/page.tsx'
           app/page.tsx
+          components/academy-course-catalog.tsx
+          components/academy-directory.tsx
+          app/admin/academy/taxonomy/page.tsx
+          lib/academy-catalog.ts
+          lib/academy-media.ts
       - name: CMS page studio unit tests
         run: npm run test:cms
+      - name: Academy catalog and media regression tests
+        run: npm run test:academy
       - name: Production build
         run: npm run build
         env:
