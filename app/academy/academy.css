@@ -3867,3 +3867,15 @@
 @media(prefers-reduced-motion:reduce){
   .academy-profile-course-card,.academy-profile-course-card *,.academy-profile-expertise-item,.academy-profile-portrait img{transition:none!important}
 }
+
+
+/* Keep the normal document-flow header on Academy routes without a hero. */
+.academy-root:not(:has(.academy-hero,.academy-directory-hero,.course-hero,.academy-profile-hero)) .academy-header{
+  position:relative!important;top:auto;left:auto;transform:none;
+  margin:20px auto 0!important;
+}
+@media(max-width:767px){
+  .academy-root:not(:has(.academy-hero,.academy-directory-hero,.course-hero,.academy-profile-hero)) .academy-header{
+    top:auto;margin:9px auto 0!important;
+  }
+}
