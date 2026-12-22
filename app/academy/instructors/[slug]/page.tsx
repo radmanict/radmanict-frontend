@@ -12,19 +12,102 @@ const instructors = {
   "nima-rahimi": { name: "نیما رحیمی", field: "شبکه و زیرساخت سازمانی", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=90", bio: "مدرس حوزه شبکه و زیرساخت با تمرکز بر طراحی، پیاده‌سازی و نگهداری راهکارهای سازمانی.", tags: ["مهندسی شبکه", "امنیت", "زیرساخت", "سرور"] },
 };
 
-function faText(value:unknown,fallback:string){return typeof value==="string"&&[...value].some(char=>{const code=char.charCodeAt(0);return code>=0x0600&&code<=0x06ff;})?value:fallback;}
+function faText(value: unknown, fallback: string) {
+  return typeof value === "string" && /[\u0600-\u06FF]/.test(value) ? value : fallback;
+}
 
-export function generateStaticParams() { return Object.keys(instructors).map(slug => ({ slug })); }
+export function generateStaticParams() {
+  return Object.keys(instructors).map((slug) => ({ slug }));
+}
 
 export default async function InstructorProfilePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const locale=await getPublicLocale(),en=locale==="en";
+  const locale = await getPublicLocale();
+  const en = locale === "en";
   const fallbackTeacher = instructors[slug as keyof typeof instructors];
-  const api=(process.env.NEXT_PUBLIC_API_URL||"http://localhost:8000").replace(/\/$/,"");
-  let remote:any=null;
-  try{const response=await fetch(api+"/api/v1/academy/instructors?locale="+locale,{cache:"no-store"});if(response.ok){const payload=await response.json();remote=(payload.data||[]).find((x:any)=>x.slug===slug)||null;}}catch{}
-  const englishFallback:Record<string,any>={"sara-ahmadi":{name:"Sara Ahmadi",field:"Artificial Intelligence & Data Science",bio:"Instructor focused on turning specialist concepts into practical skills for real-world projects.",tags:["Machine Learning","Data Analytics","Python","Artificial Intelligence"]},"mehrdad-karimi":{name:"Mehrdad Karimi",field:"Software Development",bio:"Software development and web application instructor with a project-based, skills-focused approach.",tags:["Laravel","PHP","API Design","Web Development"]},"ali-khakpour":{name:"Ali Khakpour",field:"Machine Learning & Software Development",bio:"Instructor and consultant in machine learning, data science and software development, focused on applying technical knowledge to practical problems.",tags:["Machine Learning","Data Science","Web Development","Programming"]},"nima-rahimi":{name:"Nima Rahimi",field:"Enterprise Networking & Infrastructure",bio:"Networking and infrastructure instructor focused on designing, implementing and maintaining enterprise solutions.",tags:["Network Engineering","Security","Infrastructure","Servers"]}};
-  const teacher=remote?{name:en?(remote.name_en||englishFallback[slug]?.name||"Radman Instructor"):faText(remote.name,"مدرس رادمان"),field:en?(remote.title_en||englishFallback[slug]?.field||"Professional Instructor"):faText(remote.title,"مدرس آکادمی رادمان"),image:remote.avatar?resolveAcademyMediaUrl(remote.avatar,api):"/images/ali-author.jpg",bio:en?(remote.bio_en||englishFallback[slug]?.bio||"Professional instructor at Radman Academy."):faText(remote.bio,"مدرس آکادمی رادمان با تمرکز بر آموزش تخصصی و کاربردی."),tags:en?(remote.expertise_en||englishFallback[slug]?.tags||[]):(remote.expertise||[]).filter((tag:string)=>faText(tag,"")!==""||["Laravel","PHP","Python","VLAN","Cisco"].includes(tag)),website:remote.website,linkedin:remote.linkedin}:en?{...(englishFallback[slug]||{name:"Radman Instructor",field:"Professional Learning",bio:"Instructor at Radman Academy.",tags:[]}),image:fallbackTeacher?.image||"/images/ali-author.jpg"}:fallbackTeacher;
+  const api = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
+  let remote: any = null;
+
+  try {
+    const response = await fetch(api + "/api/v1/academy/instructors?locale=" + locale, { cache: "no-store" });
+    if (response.ok) {
+      const payload = await response.json();
+      remote = (payload.data || []).find((item: any) => item.slug === slug) || null;
+    }
+  } catch {}
+
+  const englishFallback: Record<string, any> = {
+    "sara-ahmadi": { name: "Sara Ahmadi", field: "Artificial Intelligence & Data Science", bio: "Instructor focused on turning specialist concepts into practical skills for real-world projects.", tags: ["Machine Learning", "Data Analytics", "Python", "Artificial Intelligence"] },
+    "mehrdad-karimi": { name: "Mehrdad Karimi", field: "Software Development", bio: "Software development and web application instructor with a project-based, skills-focused approach.", tags: ["Laravel", "PHP", "API Design", "Web Development"] },
+    "ali-khakpour": { name: "Ali Khakpour", field: "Machine Learning & Software Development", bio: "Instructor and consultant in machine learning, data science and software development, focused on applying technical knowledge to practical problems.", tags: ["Machine Learning", "Data Science", "Web Development", "Programming"] },
+    "nima-rahimi": { name: "Nima Rahimi", field: "Enterprise Networking & Infrastructure", bio: "Networking and infrastructure instructor focused on designing, implementing and maintaining enterprise solutions.", tags: ["Network Engineering", "Security", "Infrastructure", "Servers"] },
+  };
+
+  const teacher = remote
+    ? {
+        name: en ? (remote.name_en || englishFallback[slug]?.name || "Radman Instructor") : faText(remote.name, "مدرس رادمان"),
+        field: en ? (remote.title_en || englishFallback[slug]?.field || "Professional Instructor") : faText(remote.title, "مدرس آکادمی رادمان"),
+        image: remote.avatar ? resolveAcademyMediaUrl(remote.avatar, api) : "/images/ali-author.jpg",
+        bio: en ? (remote.bio_en || englishFallback[slug]?.bio || "Professional instructor at Radman Academy.") : faText(remote.bio, "مدرس آکادمی رادمان با تمرکز بر آموزش تخصصی و کاربردی."),
+        tags: (en ? (remote.expertise_en || englishFallback[slug]?.tags || []) : (remote.expertise || []).filter((tag: string) => faText(tag, "") !== "" || ["Laravel", "PHP", "Python", "VLAN", "Cisco"].includes(tag))).slice(0, 12),
+        website: remote.website,
+        linkedin: remote.linkedin,
+      }
+    : en
+      ? { ...(englishFallback[slug] || { name: "Radman Instructor", field: "Professional Learning", bio: "Instructor at Radman Academy.", tags: [] }), image: fallbackTeacher?.image || "/images/ali-author.jpg" }
+      : fallbackTeacher;
+
   if (!teacher) notFound();
-  return <section lang={locale} dir={en?"ltr":"rtl"} className="academy-instructors-section min-h-[70vh]"><div className="academy-instructors-shell"><Link href="/academy/instructors" className="academy-instructors-all mb-8">{en?"← Back to instructors":"← بازگشت به فهرست مدرس‌ها"}</Link><div className="grid items-center gap-9 overflow-hidden rounded-[28px] border border-white/10 bg-white/80 p-5 shadow-2xl dark:bg-slate-900/70 md:grid-cols-[.8fr_1.2fr] md:p-9"><div className="overflow-hidden rounded-[22px]"><img src={teacher.image} alt={en?`Portrait of ${teacher.name}`:`تصویر ${teacher.name}`} className="aspect-[4/5] w-full object-cover" /></div><div className="py-4"><p className="academy-overline">{en?"RADMAN ACADEMY / INSTRUCTOR PROFILE":"آکادمی رادمان / پروفایل مدرس"}</p><h1 className="mt-5 text-3xl font-black text-slate-900 dark:text-white md:text-5xl">{teacher.name}</h1><p className="mt-3 text-base font-bold text-teal-700 dark:text-teal-300">{teacher.field}</p><p className="mt-7 max-w-2xl text-sm leading-9 text-slate-600 dark:text-slate-300">{teacher.bio}</p><div className="academy-instructor-tags mt-7">{teacher.tags.map((tag: string)=><span key={tag}>{tag}</span>)}</div><div className="mt-9 border-t border-slate-200 pt-6 dark:border-white/10"><span className="text-[10px] font-bold text-slate-400">{en?"RADMAN ACADEMY · FACULTY":"آکادمی رادمان · کادر آموزشی"}</span><p className="mt-2 text-[10px] text-slate-400">{en?"This profile is maintained by Radman Academy management.":"این پروفایل توسط مدیریت آکادمی رادمان به‌روزرسانی می‌شود."}</p></div></div></div></div></section>;
+
+  return (
+    <main lang={locale} dir={en ? "ltr" : "rtl"} className="academy-instructor-profile">
+      <div className="academy-profile-shell">
+        <nav className="academy-profile-breadcrumb" aria-label={en ? "Breadcrumb" : "مسیر صفحه"}>
+          <Link href="/academy">{en ? "Academy" : "آکادمی رادمان"}</Link><span>/</span>
+          <Link href="/academy/instructors">{en ? "Faculty" : "مدرس‌ها"}</Link><span>/</span>
+          <span>{teacher.name}</span>
+        </nav>
+
+        <section className="academy-profile-hero">
+          <div className="academy-profile-portrait">
+            <img src={teacher.image} alt={en ? `Portrait of ${teacher.name}` : `تصویر ${teacher.name}`} />
+            <span className="academy-profile-photo-index">RADMAN / FACULTY</span>
+          </div>
+          <div className="academy-profile-intro">
+            <p className="academy-profile-eyebrow"><i /> {en ? "MEET THE EXPERT" : "شناخت مدرس"} <span>—</span> RADMAN ACADEMY</p>
+            <h1>{teacher.name}</h1>
+            <p className="academy-profile-role">{teacher.field}</p>
+            <p className="academy-profile-bio">{teacher.bio}</p>
+            <div className="academy-profile-actions">
+              <Link href="/academy/courses" className="academy-profile-primary">{en ? "Explore courses" : "مشاهده دوره‌های آکادمی"} <span>↗</span></Link>
+              <Link href="/academy/instructors" className="academy-profile-back">{en ? "All instructors" : "همه مدرس‌ها"}</Link>
+            </div>
+            {(teacher.website || teacher.linkedin) && <div className="academy-profile-socials">
+              {teacher.website && <a href={teacher.website} target="_blank" rel="noreferrer">Website ↗</a>}
+              {teacher.linkedin && <a href={teacher.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>}
+            </div>}
+          </div>
+          <div className="academy-profile-index" aria-hidden="true"><b>R.</b><span>KNOWLEDGE<br/>IN MOTION</span></div>
+        </section>
+
+        <section className="academy-profile-content">
+          <div className="academy-profile-section-heading">
+            <div><p>{en ? "AREAS OF EXPERTISE" : "حوزه‌های تخصص"}</p><h2>{en ? "Knowledge, shaped into capability." : "دانش تخصصی، در مسیر توانمندسازی."}</h2></div>
+            <span>{String(teacher.tags.length).padStart(2, "0")} / {en ? "FOCUS AREAS" : "حوزه"}</span>
+          </div>
+          <div className="academy-profile-expertise">
+            {teacher.tags.length ? teacher.tags.map((tag: string, index: number) => (
+              <div className="academy-profile-expertise-item" key={tag}><span>{String(index + 1).padStart(2, "0")}</span><b>{tag}</b><i>↗</i></div>
+            )) : <p>{en ? "Expertise details will be updated soon." : "اطلاعات حوزه‌های تخصصی این مدرس به‌زودی تکمیل می‌شود."}</p>}
+          </div>
+        </section>
+
+        <section className="academy-profile-note">
+          <div><p>{en ? "RADMAN ACADEMY / TEACHING" : "آکادمی رادمان / آموزش"}</p><h2>{en ? "Learn with context. Build with confidence." : "یادگیری عمیق‌تر؛ با تکیه بر تجربه و تخصص."}</h2></div>
+          <p>{en ? "Explore the Academy learning library and find a course aligned with your professional goals." : "در کتابخانه آموزشی آکادمی رادمان، مسیر یادگیری متناسب با هدف حرفه‌ای خود را دنبال کنید."}</p>
+          <Link href="/academy/courses">{en ? "Discover learning paths ↗" : "کشف مسیرهای یادگیری ↗"}</Link>
+        </section>
+      </div>
+    </main>
+  );
 }
