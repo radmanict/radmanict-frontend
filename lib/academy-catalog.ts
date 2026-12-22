@@ -1,3 +1,20 @@
+export type AcademyCatalogCourse = {
+  id?: number | string;
+  title?: string;
+  title_en?: string | null;
+  excerpt?: string | null;
+  excerpt_en?: string | null;
+  price?: number | string | null;
+  access_type?: string;
+  type?: string;
+  level?: string | null;
+  production_status?: string;
+  published_at?: string | null;
+  created_at?: string | null;
+  category?: { slug?: string; name?: string; name_en?: string | null } | null;
+  instructor?: { name?: string; name_en?: string | null } | null;
+};
+
 export type AcademyCatalogFilters = {
   query: string; category: string; price: string; level: string; format: string; status: string; sort: string;
 };
@@ -9,7 +26,7 @@ const amount = (input: unknown): number => {
   return Number.isFinite(parsed) ? parsed : 0;
 };
 
-export function filterAcademyCourses(courses: any[], filters: AcademyCatalogFilters, locale: "fa" | "en") {
+export function filterAcademyCourses(courses: AcademyCatalogCourse[], filters: AcademyCatalogFilters, locale: "fa" | "en"): AcademyCatalogCourse[] {
   const query = filters.query.trim().toLocaleLowerCase(locale === "en" ? "en-US" : "fa-IR");
   const result = courses.filter((course) => {
     const title = value(locale === "en" ? course.title_en || course.title : course.title).toLocaleLowerCase();
