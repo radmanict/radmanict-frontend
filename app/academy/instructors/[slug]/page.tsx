@@ -8,7 +8,7 @@ type Course = {
   id?: number; slug: string; title?: string; title_en?: string; excerpt?: string; excerpt_en?: string;
   cover_image?: string; cover_alt?: string; type?: string; level?: string; duration_minutes?: number;
   lesson_count?: number; access_type?: string; price?: number | string; currency?: string; production_status?: string;
-  category?: { name?: string; name_en?: string } | null;
+  category?: { slug?: string; icon?: string | null; name?: string; name_en?: string } | null;
 };
 
 const fallbackInstructors: Record<string, {name:string;field:string;bio:string;tags:string[]}> = {
@@ -90,7 +90,7 @@ export default async function InstructorProfilePage({params}:{params:Promise<{sl
         {tags.length?<div className="radman-instructor-skill-grid">{tags.map((tag,index)=><div className="radman-instructor-skill" key={tag}><span>{String(index+1).padStart(2,"0")}</span><b>{tag}</b><i>↗</i></div>)}</div>:<div className="radman-instructor-empty">{en?"Expertise information has not been added yet.":"اطلاعات تخصصی این مدرس هنوز در سامانه تکمیل نشده است."}</div>}
       </section>
 
-      <section className="radman-instructor-courses" id="radman-instructor-courses">
+      <section className="radman-instructor-courses academy-course-section" id="radman-instructor-courses">
         <div className="radman-instructor-section-title"><div><span>03 / LEARNING</span><h2>{en?"Courses by this instructor":"دوره‌های آموزشی مدرس"}</h2></div><p>{String(courses.length).padStart(2,"0")} {en?"PUBLISHED COURSES":"دوره منتشرشده"}</p></div>
         {courses.length?<div className="academy-latest-grid radman-instructor-shared-course-grid">{courses.map((course,index)=>{
           const title=en?(course.title_en||course.title||"Radman Academy course"):faText(course.title,"دوره آموزشی آکادمی رادمان");
@@ -105,7 +105,7 @@ export default async function InstructorProfilePage({params}:{params:Promise<{sl
           const minutes=Number(course.duration_minutes||0),hours=Math.floor(minutes/60),remainder=minutes%60;
           const durationText=minutes?(hours?(en?`${hours}h ${remainder?remainder+"m":""}`:`${hours} ساعت ${remainder?remainder+" دقیقه":""}`):(en?`${minutes}m`:`${minutes} دقیقه`)):"";
           const card:AcademyHomeCourse={
-            locale,slug:course.slug,title,category:cat,categorySlug:course.category?.slug,teacher,instructorSlug:slug,instructorAvatar:avatar||undefined,
+            locale,slug:course.slug,title,category:cat,categorySlug:course.category?.slug,categoryIcon:course.category?.icon,teacher,instructorSlug:slug,instructorAvatar:avatar||undefined,
             level:course.level||(en?"All levels":"همه سطوح"),lessons,duration:durationText,price,oldPrice:"",
             rating:"—",students:"0",badge:course.type==="online"?(en?"LIVE CLASS":"کلاس آنلاین"):(en?"COURSE":"دوره آموزشی"),
             production:status,productionKey:course.production_status||"completed",access,accessKey,
