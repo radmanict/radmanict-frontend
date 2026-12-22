@@ -1,13 +1,13 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useCallback,useEffect,useState} from "react";
 import {deleteAcademyLearningPath,getAcademyCourses,getAcademyLearningPaths,saveAcademyLearningPath,type AcademyCourse,type AcademyLearningPath} from "@/lib/admin-api";
 const empty={title:"",slug:"",subtitle:"",description:"",cover_image:"",icon:"",course_ids:[] as number[],outcomes:[] as string[],is_active:true,sort_order:0,seo_title:"",seo_description:""};
 const field="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-700 outline-none focus:border-[#087f91]";
 const parseList=(v:unknown):string[]=>{if(Array.isArray(v))return v.map(String);if(typeof v==="string"){try{const x=JSON.parse(v);return Array.isArray(x)?x.map(String):[];}catch{return [];}}return [];};
 export default function AcademyLearningPathsPage(){
  const [items,setItems]=useState<AcademyLearningPath[]>([]),[courses,setCourses]=useState<AcademyCourse[]>([]),[form,setForm]=useState({...empty}),[editing,setEditing]=useState<number>(),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState(""),[outcomesText,setOutcomesText]=useState("");
- async function load(){setLoading(true);try{const [p,c]=await Promise.all([getAcademyLearningPaths(),getAcademyCourses({per_page:"100"})]);setItems(p.data);setCourses(c.data);}catch(e){setError(e instanceof Error?e.message:"بارگذاری اطلاعات ناموفق بود.");}finally{setLoading(false);}}
- useEffect(()=>{void load();},[]);
+ const load=useCallback(async()=>{setLoading(true);try{const [p,c]=await Promise.all([getAcademyLearningPaths(),getAcademyCourses({per_page:"100"})]);setItems(p.data);setCourses(c.data);}catch(e){setError(e instanceof Error?e.message:"بارگذاری اطلاعات ناموفق بود.");}finally{setLoading(false);}},[]);
+ useEffect(()=>{void load();},[load]);
  function edit(x:AcademyLearningPath){const ids=parseList(x.course_ids).map(Number);setForm({title:x.title,slug:x.slug,subtitle:x.subtitle||"",description:x.description||"",cover_image:x.cover_image||"",icon:x.icon||"",course_ids:ids,outcomes:parseList(x.outcomes),is_active:x.is_active,sort_order:x.sort_order,seo_title:x.seo_title||"",seo_description:x.seo_description||""});setOutcomesText(parseList(x.outcomes).join("\n"));setEditing(x.id);window.scrollTo({top:0,behavior:"smooth"});}
  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{await saveAcademyLearningPath({...form,outcomes:outcomesText.split("\n").map(x=>x.trim()).filter(Boolean)},editing);setForm({...empty});setOutcomesText("");setEditing(undefined);await load();}catch(e){setError(e instanceof Error?e.message:"ذخیره مسیر یادگیری انجام نشد.");}finally{setBusy(false);}}
  async function remove(x:AcademyLearningPath){if(!window.confirm(`مسیر «${x.title}» حذف شود؟`))return;try{await deleteAcademyLearningPath(x.id);await load();}catch(e){setError(e instanceof Error?e.message:"حذف مسیر ناموفق بود.");}}
