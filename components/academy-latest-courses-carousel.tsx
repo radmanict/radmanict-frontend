@@ -19,7 +19,7 @@ export function AcademyHomeCourseCard({ course, index, duplicate = false }: { co
         {course.imageUrl && <img src={course.imageUrl} alt={course.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover"/>}<span className="academy-latest-cover-shade"/><span className="academy-latest-index">0{index+1} <i/> RADMAN ACADEMY</span>
         <span className="academy-latest-badge">{course.badge}</span><span className="academy-latest-word">{course.initials}</span>
         <span className={`academy-latest-production production-${course.productionKey}`}><i/> {course.production}</span>
-        <span className={`academy-latest-access access-${course.accessKey}`}>{course.access}</span><span className="academy-latest-open">↗</span>
+        {(course.accessKey === "free" || course.accessKey === "premium") && <span className={`academy-latest-access access-${course.accessKey}`}>{course.access}</span>}<span className="academy-latest-open">↗</span>
       </Link>
       <div className="academy-latest-body">
         <div className="academy-latest-meta"><span>{course.category}</span><span className="academy-latest-rating">★ <b>{course.rating}</b><small>({course.students})</small></span></div>
