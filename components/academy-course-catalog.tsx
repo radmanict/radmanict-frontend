@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { filterAcademyCourses } from "@/lib/academy-catalog";
 import { resolveAcademyMediaUrl } from "@/lib/academy-media";
+import { AcademyHomeCourseCard, type AcademyHomeCourse } from "@/components/academy-latest-courses-carousel";
 
 import type { AcademyCatalogCourse } from "@/lib/academy-catalog";
 
@@ -35,7 +36,6 @@ export default function AcademyCourseCatalog({ courses, locale }: Props) {
 
   const activeCount = [query !== "", category !== "all", price !== "all", level !== "all", format !== "all", status !== "all"].filter(Boolean).length;
   const clear = () => { setQuery(""); setCategory("all"); setPrice("all"); setLevel("all"); setFormat("all"); setStatus("all"); setSort("newest"); };
-  const money = (course: AcademyCatalogCourse) => course.access_type === "free" ? (en ? "FREE" : "رایگان") : course.access_type === "premium" ? (en ? "MEMBERSHIP" : "ویژه") : Number(course.price || 0).toLocaleString(en ? "en-US" : "fa-IR") + (en ? " Toman" : " تومان");
 
   return <div className="academy-catalog-layout" dir={en ? "ltr" : "rtl"}>
     <aside className={"academy-filter-sidebar " + (filtersOpen ? "is-open" : "")}>
@@ -62,14 +62,27 @@ export default function AcademyCourseCatalog({ courses, locale }: Props) {
     <div className="academy-catalog-results">
       <div className="academy-catalog-toolbar"><button type="button" className="academy-mobile-filter-toggle" onClick={() => setFiltersOpen(!filtersOpen)}>☷ {en ? "Filters" : "فیلترها"} {activeCount > 0 && <b>{activeCount}</b>}</button><div><span>{en ? "SHOWING" : "نمایش"}</span><strong>{filtered.length.toLocaleString(en ? "en-US" : "fa-IR")}</strong><span>{en ? "COURSES" : "دوره آموزشی"}</span></div><label>{en ? "SORT BY" : "مرتب‌سازی"}<select value={sort} onChange={(e) => setSort(e.target.value)}><option value="newest">{en ? "Newest" : "جدیدترین"}</option><option value="price-low">{en ? "Price: low to high" : "قیمت: کم به زیاد"}</option><option value="price-high">{en ? "Price: high to low" : "قیمت: زیاد به کم"}</option><option value="title">{en ? "Course title" : "عنوان دوره"}</option></select></label></div>
       {activeCount > 0 && <div className="academy-active-filters"><span>{en ? "ACTIVE FILTERS" : "فیلترهای فعال"}</span>{category !== "all" && <button onClick={() => setCategory("all")}>{categories.find((x) => x.slug === category)?.name} ×</button>}{price !== "all" && <button onClick={() => setPrice("all")}>{price === "free" ? (en ? "Free" : "رایگان") : price === "paid" ? (en ? "Paid" : "پرداختی") : (en ? "Premium" : "ویژه")} ×</button>}{level !== "all" && <button onClick={() => setLevel("all")}>{level} ×</button>}{format !== "all" && <button onClick={() => setFormat("all")}>{format === "online" ? (en ? "Online" : "آنلاین") : (en ? "Video" : "ویدیویی")} ×</button>}{status !== "all" && <button onClick={() => setStatus("all")}>{status} ×</button>}{query && <button onClick={() => setQuery("")}>{query} ×</button>}</div>}
-      {filtered.length ? <div className="academy-course-grid">{filtered.map((course, index) => {
+      {filtered.length ? <div className="academy-course-section academy-directory-course-shelf"><div className="academy-latest-grid">{filtered.map((course, index) => {
         const name = text(en ? course.title_en : course.title, en ? "Radman Academy course" : "دوره آموزشی آکادمی رادمان");
-        const excerpt = text(en ? course.excerpt_en : course.excerpt, en ? "A practical learning experience from Radman Academy." : "آموزشی تخصصی با رویکرد کاربردی و پروژه‌محور.");
         const cat = text(en ? course.category?.name_en : course.category?.name, en ? "Radman Academy" : "آکادمی رادمان");
         const teacher = text(en ? course.instructor?.name_en : course.instructor?.name, en ? "Radman Academy" : "تیم آموزشی رادمان");
-        const state = course.production_status === "recording" ? (en ? "In production" : "در حال ضبط") : course.production_status === "preregistration" ? (en ? "Pre-registration" : "پیش‌ثبت‌نام") : (en ? "Production completed" : "تکمیل ضبط");
-        return <article className="academy-course-card" key={course.id || course.slug}><Link href={"/academy/course/" + course.slug} className="academy-course-cover">{course.cover_image ? <img src={resolveAcademyMediaUrl(course.cover_image)} alt={course.cover_alt || name} loading="lazy" /> : <span>R<small>RADMAN ACADEMY</small></span>}<b>{state}</b><i>{String(index + 1).padStart(2, "0")}</i><em>{course.type === "online" ? (en ? "LIVE CLASS" : "کلاس آنلاین") : (en ? "VIDEO COURSE" : "دوره ویدیویی")}</em></Link><div className="academy-course-card-body"><small>{cat} <i/> {course.level || (en ? "All levels" : "همه سطوح")}</small><Link href={"/academy/course/" + course.slug}><h3>{name}</h3></Link><p>{excerpt}</p><div className="academy-course-card-foot"><span>{teacher}</span><b>{money(course)}</b></div><Link className="academy-course-card-link" href={"/academy/course/" + course.slug}>{en ? "Explore course" : "مشاهده جزئیات دوره"} <b>↗</b></Link></div></article>;
-      })}</div> : <div className="academy-directory-empty"><span>⌕</span><h3>{en ? "No courses match these filters" : "دوره‌ای با این فیلترها پیدا نشد"}</h3><p>{en ? "Try adjusting your search or clearing one or more filters." : "فیلترها را تغییر بده یا بخشی از آن‌ها را پاک کن تا دوره‌های بیشتری نمایش داده شوند."}</p><button type="button" onClick={clear}>{en ? "Reset filters" : "حذف فیلترها"}</button></div>}
+        const status = course.production_status === "recording" ? (en ? "In production" : "در حال ضبط") : course.production_status === "preregistration" ? (en ? "Pre-registration" : "پیش‌ثبت‌نام") : (en ? "Production completed" : "تکمیل ضبط");
+        const accessKey = course.access_type === "free" ? "free" : course.access_type === "premium" ? "premium" : "purchase";
+        const access = accessKey === "free" ? (en ? "FREE" : "رایگان") : accessKey === "premium" ? (en ? "PREMIUM" : "ویژه") : (en ? "PURCHASE" : "خرید مستقیم");
+        const price = course.access_type === "free" ? (en ? "Free" : "رایگان") : Number(course.price || 0).toLocaleString(en ? "en-US" : "fa-IR");
+        const record = course as AcademyCatalogCourse & { lesson_count?: number; duration_minutes?: number };
+        const lessons = Number(record.lesson_count || 0).toLocaleString(en ? "en-US" : "fa-IR") + (en ? " lessons" : " جلسه");
+        const duration = Math.floor(Number(record.duration_minutes || 0) / 60).toLocaleString(en ? "en-US" : "fa-IR") + (en ? " hours" : " ساعت");
+        const card: AcademyHomeCourse = {
+          locale, slug: course.slug || String(course.id || index), title: name, category: cat, teacher,
+          level: text(course.level, en ? "All levels" : "همه سطوح"), lessons, duration, price, oldPrice: "",
+          rating: "—", students: "0", badge: course.type === "online" ? (en ? "LIVE CLASS" : "کلاس آنلاین") : (en ? "COURSE" : "دوره آموزشی"),
+          production: status, productionKey: course.production_status || "completed", access, accessKey,
+          image: "custom", imageUrl: course.cover_image ? resolveAcademyMediaUrl(course.cover_image) : undefined,
+          initials: "RADMAN", avatar: teacher.slice(0, 1)
+        };
+        return <AcademyHomeCourseCard key={course.id || course.slug} course={card} index={index}/>;
+      })}</div></div> : <div className="academy-directory-empty"><span>⌕</span><h3>{en ? "No courses match these filters" : "دوره‌ای با این فیلترها پیدا نشد"}</h3><p>{en ? "Try adjusting your search or clearing one or more filters." : "فیلترها را تغییر بده یا بخشی از آن‌ها را پاک کن تا دوره‌های بیشتری نمایش داده شوند."}</p><button type="button" onClick={clear}>{en ? "Reset filters" : "حذف فیلترها"}</button></div>}
     </div>
   </div>;
 }
