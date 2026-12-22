@@ -105,7 +105,7 @@ export default async function InstructorProfilePage({params}:{params:Promise<{sl
           const minutes=Number(course.duration_minutes||0),hours=Math.floor(minutes/60),remainder=minutes%60;
           const durationText=minutes?(hours?(en?`${hours}h ${remainder?remainder+"m":""}`:`${hours} ساعت ${remainder?remainder+" دقیقه":""}`):(en?`${minutes}m`:`${minutes} دقیقه`)):"";
           const card:AcademyHomeCourse={
-            locale,slug:course.slug,title,category:cat,categorySlug:course.category?.slug,categoryIcon:course.category?.icon,teacher,instructorSlug:slug,instructorAvatar:avatar||undefined,
+            locale,slug:course.slug,title,category:cat,categorySlug:course.category?.slug||undefined,categoryIcon:course.category?.icon||undefined,teacher,instructorSlug:slug,instructorAvatar:avatar||undefined,
             level:course.level||(en?"All levels":"همه سطوح"),lessons,duration:durationText,price,oldPrice:"",
             rating:"—",students:"0",badge:course.type==="online"?(en?"LIVE CLASS":"کلاس آنلاین"):(en?"COURSE":"دوره آموزشی"),
             production:status,productionKey:course.production_status||"completed",access,accessKey,
