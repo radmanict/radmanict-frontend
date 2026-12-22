@@ -7,7 +7,7 @@ const statusStyles={pending:"bg-amber-50 text-amber-700",reviewing:"bg-sky-50 te
 const filters=[["all","همه درخواست‌ها"],["pending","در انتظار بررسی"],["reviewing","در حال بررسی"],["approved","تأییدشده"],["rejected","ردشده"]] as const;
 export default function AcademyApplicationsPage(){
  const [items,setItems]=useState<AcademyInstructorApplication[]>([]),[filter,setFilter]=useState("all"),[loading,setLoading]=useState(true),[busy,setBusy]=useState<number|null>(null),[error,setError]=useState(""),[notes,setNotes]=useState<Record<number,string>>({});
- async function load(){setLoading(true);setError("");try{const r=await getAcademyInstructorApplications(filter);setItems(r.data);setNotes(Object.fromEntries(r.data.map(x=>[x.id,x.admin_notes||""])));}catch(e){setError(e instanceof Error?e.message:"دریافت درخواست‌ها ناموفق بود.");}finally{setLoading(false);}}
+ const load=useCallback(async()=>{setLoading(true);setError("");try{const r=await getAcademyInstructorApplications(filter);setItems(r.data);setNotes(Object.fromEntries(r.data.map(x=>[x.id,x.admin_notes||""])));}catch(e){setError(e instanceof Error?e.message:"دریافت درخواست‌ها ناموفق بود.");}finally{setLoading(false);}},[filter]);
  useEffect(()=>{void load();},[load]);
  async function update(item:AcademyInstructorApplication,status:AcademyInstructorApplication["status"]){setBusy(item.id);setError("");try{await updateAcademyInstructorApplication(item.id,{status,admin_notes:notes[item.id]||""});await load();}catch(e){setError(e instanceof Error?e.message:"ذخیره تغییرات انجام نشد.");}finally{setBusy(null);}}
  return <main dir="rtl" className="mx-auto max-w-7xl space-y-6">
