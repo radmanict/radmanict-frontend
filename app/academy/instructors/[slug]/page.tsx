@@ -24,8 +24,6 @@ const englishFallback: Record<string, {name:string;field:string;bio:string;tags:
   "nima-rahimi": {name:"Nima Rahimi",field:"Enterprise Networking & Infrastructure",bio:"Networking and infrastructure instructor focused on designing, implementing and maintaining enterprise solutions.",tags:["Network Engineering","Security","Infrastructure","Servers"]},
 };
 function faText(value:unknown,fallback:string){return typeof value==="string"&&/[\u0600-\u06FF]/.test(value)?value:fallback;}
-function duration(value:number|undefined,en:boolean){const m=Number(value||0);if(!m)return "";const h=Math.floor(m/60),r=m%60;return h?(en?`${h}h ${r? r+"m":""}`:`${h} ساعت ${r?r+" دقیقه":""}`):(en?`${m}m`:`${m} دقیقه`);}
-function priceLabel(course:Course,en:boolean){if(course.access_type==="free"||Number(course.price||0)===0)return en?"Free":"رایگان";const n=Number(course.price||0);return n?new Intl.NumberFormat(en?"en-US":"fa-IR").format(n)+(en?" "+(course.currency||""):" تومان"):"";}
 
 export function generateStaticParams(){return Object.keys(fallbackInstructors).map(slug=>({slug}));}
 
