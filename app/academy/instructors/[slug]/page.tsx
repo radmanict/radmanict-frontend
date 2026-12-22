@@ -87,7 +87,7 @@ export default async function InstructorProfilePage({params}:{params:Promise<{sl
 
       <section className="radman-instructor-expertise" id="radman-instructor-expertise">
         <div className="radman-instructor-section-title"><div><span>02 / EXPERTISE</span><h2>{en?"Areas of expertise":"حوزه‌های تخصصی"}</h2></div><p>{en?"KNOWLEDGE & SKILLS":"دانش و مهارت‌های حرفه‌ای مدرس"}</p></div>
-        {tags.length?<div className="radman-instructor-skill-grid">{tags.map((tag,index)=><div className="radman-instructor-skill" key={tag}><span>{String(index+1).padStart(2,"0")}</span><b>{tag}</b><i>↗</i></div>)}</div>:<div className="radman-instructor-empty">{en?"Expertise information has not been added yet.":"اطلاعات تخصصی این مدرس هنوز در سامانه تکمیل نشده است."}</div>}
+        {tags.length?<div className="radman-instructor-skill-grid">{tags.map((tag,index)=><Link href={`/academy/courses?search=${encodeURIComponent(tag)}`} className="radman-instructor-skill" key={tag} aria-label={(en?"Explore courses for ":"مشاهده دوره‌های مرتبط با ")+tag}><span>{String(index+1).padStart(2,"0")}</span><b>{tag}</b><i>↗</i></Link>)}</div>:<div className="radman-instructor-empty">{en?"Expertise information has not been added yet.":"اطلاعات تخصصی این مدرس هنوز در سامانه تکمیل نشده است."}</div>}
       </section>
 
       <section className="radman-instructor-courses academy-course-section" id="radman-instructor-courses">
