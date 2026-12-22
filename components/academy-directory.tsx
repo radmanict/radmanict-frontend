@@ -2,9 +2,10 @@ import Link from "next/link";
 import { getPublicLocale } from "@/lib/server-locale";
 import AcademyCourseCatalog from "@/components/academy-course-catalog";
 import { resolveAcademyMediaUrl } from "@/lib/academy-media";
+import type { AcademyCatalogCourse } from "@/lib/academy-catalog";
 
 type Mode = "courses" | "online" | "paths" | "faculty";
-type AcademyDirectoryRecord = {
+type AcademyDirectoryRecord = AcademyCatalogCourse & {
   id?: number | string;
   slug?: string;
   type?: string;
