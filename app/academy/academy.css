@@ -4896,3 +4896,46 @@
 @media(max-width:560px){
  .academy-root .academy-category-course-grid{grid-template-columns:1fr}
 }
+
+
+/* Definitive viewport-height rules: placed after legacy responsive rules. */
+.academy-root .academy-category-detail .academy-category-hero{
+  min-height:100svh!important;
+  min-height:100vh;
+}
+.academy-root .academy-category-detail .academy-category-hero-inner{
+  min-height:100svh!important;
+  box-sizing:border-box;
+}
+.academy-root .radman-taxonomy-page .radman-taxonomy-hero{
+  min-height:100svh!important;
+  min-height:100vh;
+  box-sizing:border-box;
+}
+.academy-root .radman-taxonomy-page .radman-taxonomy-hero-inner{
+  min-height:100svh!important;
+  box-sizing:border-box;
+}
+@media(max-width:767px){
+  .academy-root .academy-category-detail .academy-category-hero,
+  .academy-root .radman-taxonomy-page .radman-taxonomy-hero{
+    min-height:100svh!important;
+    min-height:100vh;
+  }
+  .academy-root .academy-category-detail .academy-category-hero-inner{
+    min-height:100svh!important;
+    padding-top:clamp(112px,15vh,145px);
+    padding-bottom:52px;
+  }
+  .academy-root .radman-taxonomy-page .radman-taxonomy-hero{
+    min-height:100svh!important;
+  }
+  .academy-root .radman-taxonomy-page .radman-taxonomy-hero-inner{
+    width:calc(100% - 34px);
+    min-height:100svh!important;
+    grid-template-columns:1fr;
+    align-content:center;
+    gap:18px;
+    padding:clamp(112px,15vh,140px) 0 58px;
+  }
+}
