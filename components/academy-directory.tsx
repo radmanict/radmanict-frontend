@@ -37,7 +37,7 @@ export default async function AcademyDirectory({mode,category}:{mode:Mode;catego
  const title=isPaths?(en?"A path for every ambition.":"مسیر یادگیری‌ات را آگاهانه طراحی کن."):isFaculty?(en?"Learn from people who do the work.":"از تجربه کسانی یاد بگیر که این مسیر را ساخته‌اند."):isOnline?(en?"Live classes. Real interaction.":"کلاس آنلاین؛ یادگیری زنده و تعاملی"):(en?"Courses built for real progress":"دوره‌هایی برای پیشرفت واقعی");
  const intro=isPaths?(en?"Move beyond scattered tutorials. Follow a focused learning direction and turn knowledge into professional confidence.":"از یادگیری پراکنده عبور کن؛ حوزه مورد علاقه‌ات را انتخاب کن و مهارت‌ها را مرحله‌به‌مرحله به توانمندی حرفه‌ای تبدیل کن."):isFaculty?(en?"Meet the practitioners and specialists who bring real-world insight into every learning experience.":"با متخصصانی آشنا شوید که دانش تخصصی و تجربه دنیای واقعی را به فضای آموزش می‌آورند."):isOnline?(en?"Join focused live sessions, ask questions directly and learn alongside a community of practitioners.":"در کلاس‌های زنده شرکت کن، مستقیم از مدرس سؤال بپرس و در کنار دیگر علاقه‌مندان، مهارت‌های تخصصی را توسعه بده."):(en?"Specialist, practical and structured learning experiences designed around the skills that matter.":"دانش تخصصی را به مهارت قابل استفاده تبدیل کنید؛ با دوره‌هایی ساختارمند، پروژه‌محور و متناسب با نیاز بازار.");
  return <main lang={locale} dir={en?"ltr":"rtl"} className="academy-directory-page">
-  <section className={"academy-directory-hero "+(isPaths?"is-paths":isFaculty?"is-faculty":"")}>
+  <section className={"academy-directory-hero "+(isPaths?"is-paths":isFaculty?"is-faculty":isOnline?"is-online":"is-courses")}>
    <div className="academy-directory-grid"/>
    <div className="academy-directory-hero-inner"><div className="academy-directory-copy">
     <p className="academy-directory-eyebrow"><i/> RADMAN ACADEMY <span>/</span> {isPaths?"LEARNING ARCHITECTURE":isFaculty?"FACULTY & EXPERTISE":isOnline?"LIVE LEARNING":"KNOWLEDGE LIBRARY"}</p>
@@ -59,7 +59,7 @@ export default async function AcademyDirectory({mode,category}:{mode:Mode;catego
     return <article className="radman-faculty-card" key={teacher.slug}>
       <Link href={"/academy/instructors/"+teacher.slug} className="radman-faculty-photo" aria-label={en?"View "+name+"'s profile":"مشاهده پروفایل "+name}>
         {photo?<img src={photo} alt={name} loading="lazy"/>:<span className="radman-faculty-initial">{name.slice(0,1)}</span>}
-        <span className="radman-faculty-photo-label">RADMAN <b>FACULTY</b></span><i>↗</i>
+        <i>↗</i>
       </Link>
       <div className="radman-faculty-info">
         <span className="radman-faculty-role">{role}</span><h3>{name}</h3><p>{bio}</p>
