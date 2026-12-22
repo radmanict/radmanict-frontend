@@ -1,12 +1,12 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useCallback,useEffect,useState} from "react";
 import {deleteAcademyCategory,getAcademyCategories,saveAcademyCategory,type AcademyCategory} from "@/lib/admin-api";
 const field="w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-xs text-slate-700 outline-none focus:border-[#087f91]";
 export default function AcademyCategoryManager({mode}:{mode:"parent"|"child"}){
  const [items,setItems]=useState<AcademyCategory[]>([]),[form,setForm]=useState({name:"",slug:"",description:"",icon:"",parent_id:0,is_active:true,sort_order:0}),[editing,setEditing]=useState<number>(),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const parents=items.filter(x=>!x.parent_id);
- async function load(){setLoading(true);try{const r=await getAcademyCategories();setItems(r.data);}catch(e){setError(e instanceof Error?e.message:"دریافت دسته‌بندی‌ها ناموفق بود.");}finally{setLoading(false);}}
- useEffect(()=>{void load();},[]);
+ const load=useCallback(async()=>{setLoading(true);try{const r=await getAcademyCategories();setItems(r.data);}catch(e){setError(e instanceof Error?e.message:"دریافت دسته‌بندی‌ها ناموفق بود.");}finally{setLoading(false);}},[]);
+ useEffect(()=>{void load();},[load]);
  function edit(x:AcademyCategory){setForm({name:x.name,slug:x.slug,description:x.description||"",icon:x.icon||"",parent_id:x.parent_id||0,is_active:x.is_active,sort_order:x.sort_order});setEditing(x.id);}
  async function submit(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");try{await saveAcademyCategory({...form,parent_id:mode==="child"?(form.parent_id||null):null},editing);setForm({name:"",slug:"",description:"",icon:"",parent_id:0,is_active:true,sort_order:0});setEditing(undefined);await load();}catch(e){setError(e instanceof Error?e.message:"ذخیره دسته‌بندی ناموفق بود.");}finally{setBusy(false);}}
  async function remove(x:AcademyCategory){if(!window.confirm(`«${x.name}» حذف شود؟`))return;try{await deleteAcademyCategory(x.id);await load();}catch(e){setError(e instanceof Error?e.message:"حذف انجام نشد.");}}
