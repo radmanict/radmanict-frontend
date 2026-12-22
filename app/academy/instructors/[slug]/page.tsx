@@ -2,11 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPublicLocale } from "@/lib/server-locale";
 import { resolveAcademyMediaUrl } from "@/lib/academy-media";
+import { AcademyHomeCourseCard, type AcademyHomeCourse } from "@/components/academy-latest-courses-carousel";
 
 type Course = {
   id?: number; slug: string; title?: string; title_en?: string; excerpt?: string; excerpt_en?: string;
   cover_image?: string; cover_alt?: string; type?: string; level?: string; duration_minutes?: number;
-  lesson_count?: number; access_type?: string; price?: number | string; currency?: string;
+  lesson_count?: number; access_type?: string; price?: number | string; currency?: string; production_status?: string;
   category?: { name?: string; name_en?: string } | null;
 };
 
@@ -93,16 +94,27 @@ export default async function InstructorProfilePage({params}:{params:Promise<{sl
 
       <section className="radman-instructor-courses" id="radman-instructor-courses">
         <div className="radman-instructor-section-title"><div><span>03 / LEARNING</span><h2>{en?"Courses by this instructor":"دوره‌های آموزشی مدرس"}</h2></div><p>{String(courses.length).padStart(2,"0")} {en?"PUBLISHED COURSES":"دوره منتشرشده"}</p></div>
-        {courses.length?<div className="radman-instructor-course-grid">{courses.map((course,index)=>{
+        {courses.length?<div className="academy-latest-grid radman-instructor-shared-course-grid">{courses.map((course,index)=>{
           const title=en?(course.title_en||course.title||"Radman Academy course"):faText(course.title,"دوره آموزشی آکادمی رادمان");
-          const excerpt=en?(course.excerpt_en||course.excerpt||""):faText(course.excerpt,"");
-          const cover=course.cover_image?resolveAcademyMediaUrl(course.cover_image,api):"";
-          const category=en?(course.category?.name_en||course.category?.name||"") :faText(course.category?.name,"");
-          const kind=course.type==="online"?(en?"LIVE CLASS":"کلاس آنلاین"):(en?"VIDEO COURSE":"دوره ویدیویی");
-          return <Link href={"/academy/course/"+course.slug} className="radman-instructor-course" key={course.id||course.slug}>
-            <div className="radman-instructor-course-image">{cover?<img src={cover} alt={course.cover_alt||title} loading="lazy"/>:<span>RADMAN<span>.</span></span>}<b>{String(index+1).padStart(2,"0")}</b><i>↗</i></div>
-            <div className="radman-instructor-course-content"><div className="radman-instructor-course-tags"><span>{category||kind}</span><span>{course.level|| (en?"All levels":"همه سطوح")}</span></div><h3>{title}</h3>{excerpt&&<p>{excerpt}</p>}<div className="radman-instructor-course-meta"><span>{duration(course.duration_minutes,en)}{course.lesson_count? " · "+course.lesson_count+(en?" lessons":" جلسه"):""}</span><b>{priceLabel(course,en)}</b></div><div className="radman-instructor-course-link">{en?"View course":"مشاهده جزئیات دوره"} <strong>↗</strong></div></div>
-          </Link>;
+          const cat=en?(course.category?.name_en||course.category?.name||"Radman Academy"):faText(course.category?.name,"آکادمی رادمان");
+          const teacher=name;
+          const status=course.production_status==="recording"?(en?"In production":"در حال ضبط"):course.production_status==="preregistration"?(en?"Pre-registration":"پیش‌ثبت‌نام"):(en?"Production completed":"تکمیل ضبط");
+          const accessKey=course.access_type==="free"?"free":course.access_type==="premium"?"premium":"purchase";
+          const access=accessKey==="free"?(en?"FREE":"رایگان"):accessKey==="premium"?(en?"PREMIUM":"ویژه"):"";
+          const amount=Number(course.price||0);
+          const price=accessKey==="free"?(en?"Free":"رایگان"):amount.toLocaleString(en?"en-US":"fa-IR");
+          const lessons=Number(course.lesson_count||0).toLocaleString(en?"en-US":"fa-IR")+(en?" lessons":" جلسه");
+          const minutes=Number(course.duration_minutes||0),hours=Math.floor(minutes/60),remainder=minutes%60;
+          const durationText=minutes?(hours?(en?`${hours}h ${remainder?remainder+"m":""}`:`${hours} ساعت ${remainder?remainder+" دقیقه":""}`):(en?`${minutes}m`:`${minutes} دقیقه`)):"";
+          const card:AcademyHomeCourse={
+            locale,slug:course.slug,title,category:cat,teacher,
+            level:course.level||(en?"All levels":"همه سطوح"),lessons,duration:durationText,price,oldPrice:"",
+            rating:"—",students:"0",badge:course.type==="online"?(en?"LIVE CLASS":"کلاس آنلاین"):(en?"COURSE":"دوره آموزشی"),
+            production:status,productionKey:course.production_status||"completed",access,accessKey,
+            image:"custom",imageUrl:course.cover_image?resolveAcademyMediaUrl(course.cover_image,api):undefined,
+            initials:"RADMAN",avatar:teacher.slice(0,1)
+          };
+          return <AcademyHomeCourseCard key={course.id||course.slug} course={card} index={index}/>;
         })}</div>:<div className="radman-instructor-no-courses"><span>◎</span><div><b>{en?"Courses are coming soon":"دوره‌های این مدرس به‌زودی منتشر می‌شوند"}</b><p>{en?"Published courses will be listed here as soon as they become available.":"به‌محض انتشار دوره‌های این مدرس، اطلاعات و لینک ثبت‌نام آن‌ها در این بخش قرار می‌گیرد."}</p></div></div>}
       </section>
       <section className="radman-instructor-bottom"><div><span>RADMAN ACADEMY / KEEP LEARNING</span><h2>{en?"Build your next skill with the right guide.":"مسیر یادگیری بعدی‌ات را با راهنمایی درست شروع کن."}</h2></div><p>{en?"Explore the Academy library and find a course that matches your goals.":"در میان دوره‌های آکادمی رادمان، آموزش متناسب با هدف حرفه‌ای خود را پیدا کنید."}</p><Link href="/academy/courses">{en?"Explore all courses ↗":"مشاهده همه دوره‌ها ↗"}</Link></section>
