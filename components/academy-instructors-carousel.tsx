@@ -18,15 +18,17 @@ function InstructorCard({ teacher, duplicate = false, en = false, index = 0 }: {
       <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-photo" tabIndex={duplicate ? -1 : undefined} aria-label={en ? `Profile of ${teacher.name}` : `رزومه ${teacher.name}`}>
         <img src={teacher.image} alt={teacher.alt} loading="lazy" draggable={false}/>
         <span className="academy-instructor-photo-shade"/>
-        <span className="academy-instructor-photo-index">FACULTY / 0{(index%9)+1}</span>
-        <span className="academy-instructor-photo-open">↗</span>
+        <span className="academy-instructor-photo-index">RADMAN FACULTY · 0{(index%9)+1}</span>
+        <span className="academy-instructor-photo-open" aria-hidden="true">↗</span>
       </Link>
       <div className="academy-instructor-info">
         <span className="academy-instructor-role">{teacher.role}</span>
         <h3>{teacher.name}</h3>
         <p>{teacher.field}</p>
         <div className="academy-instructor-tags">{(teacher.tags||[]).slice(0,3).map(tag=><span key={tag}>{tag}</span>)}</div>
-        <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-profile" tabIndex={duplicate ? -1 : undefined}><strong className="academy-instructor-profile-label">{en ? "Instructor profile" : "پروفایل تخصصی مدرس"}</strong><span aria-hidden="true">↗</span></Link>
+        <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-profile" tabIndex={duplicate ? -1 : undefined}>
+          <strong className="academy-instructor-profile-label">{en ? "View instructor profile" : "مشاهده پروفایل مدرس"}</strong><span aria-hidden="true">↗</span>
+        </Link>
       </div>
     </article>
   );
@@ -45,6 +47,7 @@ export default function AcademyInstructorsCarousel({ teachers = defaultInstructo
 
   const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    if ((event.target as HTMLElement).closest("a,button,input,[role='button']")) return;
     const viewport = viewportRef.current;
     if (!viewport) return;
     dragRef.current = { active:true, moved:false, pointerId:event.pointerId, x:event.clientX, scrollLeft:viewport.scrollLeft };
@@ -72,7 +75,6 @@ export default function AcademyInstructorsCarousel({ teachers = defaultInstructo
       role="region" aria-label={en ? "Radman Academy instructors carousel" : "اسلایدر اساتید رادمان"} tabIndex={0}>
       <div className="academy-instructors-track">
         {localizedTeachers.map((teacher,index)=><InstructorCard key={teacher.slug} teacher={teacher} en={en} index={index}/>)}
-        {localizedTeachers.map((teacher,index)=><InstructorCard key={`duplicate-${teacher.slug}`} teacher={teacher} duplicate en={en} index={index}/>)}
       </div>
     </div>
   );
