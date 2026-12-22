@@ -2,9 +2,9 @@ import Link from "next/link";
 import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
-const API = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\\/$/, "");
+const API = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000").replace(/\/$/, "");
 const fa = (value: unknown, fallback: string) =>
-  typeof value === "string" && /[\\u0600-\\u06FF]/.test(value) ? value : fallback;
+  typeof value === "string" && /[\u0600-\u06FF]/.test(value) ? value : fallback;
 
 async function getCategories(locale: string) {
   try {
