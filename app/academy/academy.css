@@ -4569,6 +4569,7 @@
 /* Academy UX refinements — action alignment, full-viewport taxonomy hero and compact sticky rails */
 .academy-root .academy-course-section .academy-latest-facts .academy-course-actions,
 .academy-root .academy-latest-facts .academy-course-actions{
+  margin:0!important;
   margin-inline-start:0!important;
   margin-inline-end:auto!important;
   flex:0 0 auto;
@@ -4584,8 +4585,8 @@
 }
 .academy-root .academy-taxonomy-page{margin-top:0}
 .academy-root .academy-taxonomy-hero{
-  min-height:100svh;
   min-height:100vh;
+  min-height:100svh;
   background:
     radial-gradient(ellipse at 78% 38%,rgba(0,169,157,.19),transparent 34%),
     radial-gradient(ellipse at 14% 76%,rgba(64,85,223,.14),transparent 36%),
