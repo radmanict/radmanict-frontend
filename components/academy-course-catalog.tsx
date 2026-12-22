@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { filterAcademyCourses } from "@/lib/academy-catalog";
+import { resolveAcademyMediaUrl } from "@/lib/academy-media";
 
 import type { AcademyCatalogCourse } from "@/lib/academy-catalog";
 
@@ -67,7 +68,7 @@ export default function AcademyCourseCatalog({ courses, locale }: Props) {
         const cat = text(en ? course.category?.name_en : course.category?.name, en ? "Radman Academy" : "آکادمی رادمان");
         const teacher = text(en ? course.instructor?.name_en : course.instructor?.name, en ? "Radman Academy" : "تیم آموزشی رادمان");
         const state = course.production_status === "recording" ? (en ? "In production" : "در حال ضبط") : course.production_status === "preregistration" ? (en ? "Pre-registration" : "پیش‌ثبت‌نام") : (en ? "Production completed" : "تکمیل ضبط");
-        return <article className="academy-course-card" key={course.id || course.slug}><Link href={"/academy/course/" + course.slug} className="academy-course-cover">{course.cover_image ? <img src={course.cover_image} alt={course.cover_alt || name} loading="lazy" /> : <span>R<small>RADMAN ACADEMY</small></span>}<b>{state}</b><i>{String(index + 1).padStart(2, "0")}</i><em>{course.type === "online" ? (en ? "LIVE CLASS" : "کلاس آنلاین") : (en ? "VIDEO COURSE" : "دوره ویدیویی")}</em></Link><div className="academy-course-card-body"><small>{cat} <i/> {course.level || (en ? "All levels" : "همه سطوح")}</small><Link href={"/academy/course/" + course.slug}><h3>{name}</h3></Link><p>{excerpt}</p><div className="academy-course-card-foot"><span>{teacher}</span><b>{money(course)}</b></div><Link className="academy-course-card-link" href={"/academy/course/" + course.slug}>{en ? "Explore course" : "مشاهده جزئیات دوره"} <b>↗</b></Link></div></article>;
+        return <article className="academy-course-card" key={course.id || course.slug}><Link href={"/academy/course/" + course.slug} className="academy-course-cover">{course.cover_image ? <img src={resolveAcademyMediaUrl(course.cover_image)} alt={course.cover_alt || name} loading="lazy" /> : <span>R<small>RADMAN ACADEMY</small></span>}<b>{state}</b><i>{String(index + 1).padStart(2, "0")}</i><em>{course.type === "online" ? (en ? "LIVE CLASS" : "کلاس آنلاین") : (en ? "VIDEO COURSE" : "دوره ویدیویی")}</em></Link><div className="academy-course-card-body"><small>{cat} <i/> {course.level || (en ? "All levels" : "همه سطوح")}</small><Link href={"/academy/course/" + course.slug}><h3>{name}</h3></Link><p>{excerpt}</p><div className="academy-course-card-foot"><span>{teacher}</span><b>{money(course)}</b></div><Link className="academy-course-card-link" href={"/academy/course/" + course.slug}>{en ? "Explore course" : "مشاهده جزئیات دوره"} <b>↗</b></Link></div></article>;
       })}</div> : <div className="academy-directory-empty"><span>⌕</span><h3>{en ? "No courses match these filters" : "دوره‌ای با این فیلترها پیدا نشد"}</h3><p>{en ? "Try adjusting your search or clearing one or more filters." : "فیلترها را تغییر بده یا بخشی از آن‌ها را پاک کن تا دوره‌های بیشتری نمایش داده شوند."}</p><button type="button" onClick={clear}>{en ? "Reset filters" : "حذف فیلترها"}</button></div>}
     </div>
   </div>;
