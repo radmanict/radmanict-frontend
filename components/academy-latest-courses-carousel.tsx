@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import AcademyCourseActions from "@/components/academy-course-actions";
 
 export type AcademyHomeCourse = {
-  locale?: "fa" | "en"; slug: string; title: string; category: string; teacher: string; level: string;
+  locale?: "fa" | "en"; slug: string; title: string; category: string; categorySlug?: string; teacher: string; instructorSlug?: string; instructorAvatar?: string; level: string;
   lessons: string; duration: string; price: string; oldPrice: string; rating: string;
   students: string; badge: string; production: string; productionKey: string;
   access: string; accessKey: string; image: string; imageUrl?: string; initials: string; avatar: string;
@@ -22,9 +22,9 @@ export function AcademyHomeCourseCard({ course, index, duplicate = false }: { co
         {(course.accessKey === "free" || course.accessKey === "premium") && <span className={`academy-latest-access access-${course.accessKey}`}>{course.access}</span>}<span className="academy-latest-open">↗</span>
       </Link>
       <div className="academy-latest-body">
-        <div className="academy-latest-meta"><span>{course.category}</span><span className="academy-latest-rating">★ <b>{course.rating}</b><small>({course.students})</small></span></div>
+        <div className="academy-latest-meta"><Link href={course.categorySlug ? `/academy/categories/${course.categorySlug}` : "/academy/categories"} className="academy-latest-category"><i aria-hidden="true">◈</i>{course.category}</Link><span className="academy-latest-rating">★ <b>{course.rating}</b><small>({course.students})</small></span></div>
         <Link href={`/academy/course/${course.slug}`} className="academy-latest-title-link" tabIndex={duplicate ? -1 : undefined}><h3>{course.title}</h3></Link>
-        <div className="academy-latest-teacher"><span className="academy-latest-avatar">{course.avatar}</span><span>{course.teacher}</span><span className="academy-latest-level">{course.level}</span></div>
+        <div className="academy-latest-teacher"><Link href={course.instructorSlug ? `/academy/instructors/${course.instructorSlug}` : "/academy/instructors"} className="academy-latest-teacher-link"><span className="academy-latest-avatar">{course.instructorAvatar ? <img src={course.instructorAvatar} alt="" loading="lazy"/> : course.avatar}</span><span>{course.teacher}</span></Link><span className="academy-latest-level">{course.level}</span></div>
         <div className="academy-latest-facts"><span><i>▤</i>{course.lessons}</span><span><i>◷</i>{course.duration}</span><AcademyCourseActions courseId={course.slug} initialLikes={Number(course.students.replace(/\D/g, "")) % 100 + 38} compact locale={course.locale || "fa"} /></div>
         <div className="academy-latest-footer"><div className="academy-latest-price">{course.oldPrice && <del>{course.oldPrice} {en ? "Toman" : "تومان"}</del>}<strong>{course.accessKey === "free" ? (en ? "Free" : "رایگان") : <>{course.price}<small>{en ? "Toman" : "تومان"}</small></>}</strong></div><Link href={`/academy/course/${course.slug}`} className="academy-latest-cta" tabIndex={duplicate ? -1 : undefined}>{en ? "View course" : "مشاهده دوره"} <span>←</span></Link></div>
       </div>
