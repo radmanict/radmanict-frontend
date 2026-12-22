@@ -50,7 +50,7 @@ export default async function AcademyCategoriesPage() {
             </div>
           </div>
           <div className="radman-taxonomy-art" aria-hidden="true">
-            <div className="radman-taxonomy-art-glow" />
+            <div className="radman-taxonomy-art-glow" /><div className="radman-taxonomy-art-orbit-caption"><span>R / 26</span><i>KNOWLEDGE SYSTEM</i></div><div className="radman-taxonomy-art-node node-a">01</div><div className="radman-taxonomy-art-node node-b">02</div><div className="radman-taxonomy-art-node node-c">03</div>
             <div className="radman-taxonomy-ring ring-one" /><div className="radman-taxonomy-ring ring-two" /><div className="radman-taxonomy-ring ring-three" />
             <div className="radman-taxonomy-art-center"><small>RADMAN</small><b>R<span>.</span></b><i>KNOWLEDGE IN MOTION</i></div>
             <span className="radman-taxonomy-art-label label-top">01 / DISCOVER</span>
