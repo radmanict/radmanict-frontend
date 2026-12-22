@@ -59,7 +59,7 @@ export default async function AcademyLayout({ children }: Readonly<{ children: R
         </nav>
         </div>
       </header>
-      <main>{children}</main>
+      <div className="academy-page-content">{children}</div>
       <PublicFooter site="academy" />
     </div>
   );
