@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { filterAcademyCourses } from "@/lib/academy-catalog";
 import { resolveAcademyMediaUrl } from "@/lib/academy-media";
@@ -14,6 +14,7 @@ const text = (value: unknown, fallback: string) => typeof value === "string" && 
 export default function AcademyCourseCatalog({ courses, locale }: Props) {
   const en = locale === "en";
   const [query, setQuery] = useState("");
+  useEffect(() => { const params = new URLSearchParams(window.location.search); const search = params.get("search"); if (search) setQuery(search); }, []);
   const [category, setCategory] = useState("all");
   const [price, setPrice] = useState("all");
   const [level, setLevel] = useState("all");
