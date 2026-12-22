@@ -12,18 +12,21 @@ const defaultInstructors = [
 
 type Instructor = {slug:string;name:string;role:string;field:string;tags:string[];image:string;alt:string};
 
-function InstructorCard({ teacher, duplicate = false, en = false }: { teacher: Instructor; duplicate?: boolean; en?: boolean }) {
+function InstructorCard({ teacher, duplicate = false, en = false, index = 0 }: { teacher: Instructor; duplicate?: boolean; en?: boolean; index?: number }) {
   return (
     <article className="academy-instructor-card" aria-hidden={duplicate || undefined}>
       <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-photo" tabIndex={duplicate ? -1 : undefined} aria-label={en ? `Profile of ${teacher.name}` : `رزومه ${teacher.name}`}>
         <img src={teacher.image} alt={teacher.alt} loading="lazy" draggable={false}/>
+        <span className="academy-instructor-photo-shade"/>
+        <span className="academy-instructor-photo-index">0{(index%9)+1} / RADMAN FACULTY</span>
+        <span className="academy-instructor-photo-open">↗</span>
       </Link>
       <div className="academy-instructor-info">
         <span className="academy-instructor-role">{teacher.role}</span>
         <h3>{teacher.name}</h3>
         <p>{teacher.field}</p>
-        <div className="academy-instructor-tags">{teacher.tags.map(tag=><span key={tag}>{tag}</span>)}</div>
-        <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-profile" tabIndex={duplicate ? -1 : undefined}>{en ? "View profile" : "مشاهده رزومه"} <span>←</span></Link>
+        <div className="academy-instructor-tags">{(teacher.tags||[]).slice(0,3).map(tag=><span key={tag}>{tag}</span>)}</div>
+        <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-profile" tabIndex={duplicate ? -1 : undefined}>{en ? "Explore instructor profile" : "مشاهده پروفایل مدرس"} <span>↗</span></Link>
       </div>
     </article>
   );
@@ -68,8 +71,8 @@ export default function AcademyInstructorsCarousel({ teachers = defaultInstructo
       onPointerCancel={stopDragging} onClickCapture={event=>{if(dragRef.current.moved){event.preventDefault();event.stopPropagation();dragRef.current.moved=false;}}} onLostPointerCapture={()=>{dragRef.current.active=false;setDragging(false);}}
       role="region" aria-label={en ? "Radman Academy instructors carousel" : "اسلایدر اساتید رادمان"} tabIndex={0}>
       <div className="academy-instructors-track">
-        {localizedTeachers.map(teacher=><InstructorCard key={teacher.slug} teacher={teacher} en={en}/>)}
-        {localizedTeachers.map(teacher=><InstructorCard key={`duplicate-${teacher.slug}`} teacher={teacher} duplicate en={en}/>)}
+        {localizedTeachers.map((teacher,index)=><InstructorCard key={teacher.slug} teacher={teacher} en={en} index={index}/>)}
+        {localizedTeachers.map((teacher,index)=><InstructorCard key={`duplicate-${teacher.slug}`} teacher={teacher} duplicate en={en} index={index}/>)}
       </div>
     </div>
   );
