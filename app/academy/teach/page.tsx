@@ -40,7 +40,7 @@ export default async function TeachWithRadmanPage() {
       </section>
 
       <section className="academy-teach-process">
-        <div><p className="academy-teach-eyebrow">THE COLLABORATION JOURNEY</p><h2>{english ? "Clear steps.<br/>Meaningful collaboration." : "از آشنایی تا همکاری؛<br/>شفاف و مرحله‌به‌مرحله."}</h2></div>
+        <div><p className="academy-teach-eyebrow">THE COLLABORATION JOURNEY</p><h2>{english ? <>Clear steps.<br/>Meaningful collaboration.</> : <>از آشنایی تا همکاری؛<br/>شفاف و مرحله‌به‌مرحله.</>}</h2></div>
         <ol><li><b>01</b><div><strong>{english ? "Submit your profile" : "ارسال درخواست و رزومه"}</strong><p>{english ? "Tell us about your expertise, experience and proposed teaching subject." : "اطلاعات حرفه‌ای، سوابق و موضوع آموزشی پیشنهادی خود را ثبت کنید."}</p></div></li><li><b>02</b><div><strong>{english ? "Expertise review" : "ارزیابی تخصص و سوابق"}</strong><p>{english ? "Our team reviews your background and may contact you for more details or a teaching sample." : "تیم آکادمی سوابق شما را بررسی می‌کند و در صورت نیاز برای دریافت اطلاعات یا نمونه تدریس تماس می‌گیرد."}</p></div></li><li><b>03</b><div><strong>{english ? "Design your learning experience" : "طراحی تجربه آموزشی"}</strong><p>{english ? "Approved instructors coordinate course structure, content and delivery with the Academy." : "پس از تأیید، درباره ساختار دوره، محتوا و شیوه ارائه با تیم آکادمی هماهنگ می‌شوید."}</p></div></li><li><b>04</b><div><strong>{english ? "Publish and teach" : "انتشار دوره و آغاز تدریس"}</strong><p>{english ? "Launch your course and grow alongside the Radman learning community." : "دوره خود را منتشر کنید و در کنار جامعه یادگیری رادمان به رشد حرفه‌ای ادامه دهید."}</p></div></li></ol>
       </section>
 
