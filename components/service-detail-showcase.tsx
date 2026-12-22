@@ -231,7 +231,7 @@ export default function ServiceDetailShowcase({ service }: { service: ServicePro
           </div>
         </div>
 
-        <div className="mt-5 grid gap-3 lg:grid-cols-2">
+        <div className="radman-knowledge-grid mt-5 grid items-start gap-3 lg:grid-cols-2">
           {serviceKnowledge[canonicalSlug].sections.map((section,i)=><details key={section.title} className="group overflow-hidden rounded-[22px] border border-white/[.085] bg-[linear-gradient(120deg,rgba(255,255,255,.045),rgba(255,255,255,.015))] transition-all duration-300 hover:border-cyan-200/25 open:border-cyan-200/25 open:bg-[linear-gradient(120deg,rgba(0,169,157,.09),rgba(255,255,255,.025))]">
             <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-5 marker:hidden sm:px-6 [&::-webkit-details-marker]:hidden">
               <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-cyan-100/15 bg-cyan-100/[.055] text-xs font-black text-cyan-100 transition duration-300 group-open:border-cyan-100/30 group-open:bg-cyan-100/[.12]">{new Intl.NumberFormat("fa-IR",{minimumIntegerDigits:2,useGrouping:false}).format(i+1)}</span>
