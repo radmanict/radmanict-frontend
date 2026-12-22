@@ -1,5 +1,8 @@
 export type AcademyCatalogCourse = {
   id?: number | string;
+  slug?: string;
+  cover_image?: string | null;
+  cover_alt?: string | null;
   title?: string;
   title_en?: string | null;
   excerpt?: string | null;
