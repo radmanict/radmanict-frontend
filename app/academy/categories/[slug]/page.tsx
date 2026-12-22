@@ -1,0 +1,29 @@
+import Link from "next/link";
+import {notFound} from "next/navigation";
+import {getPublicLocale} from "@/lib/server-locale";
+import {resolveAcademyMediaUrl} from "@/lib/academy-media";
+import {AcademyHomeCourseCard,type AcademyHomeCourse} from "@/components/academy-latest-courses-carousel";
+export const instant=false;
+const API=(process.env.NEXT_PUBLIC_API_URL||"http://localhost:8000").replace(/\/$/,"");
+const fa=(v:unknown,f:string)=>typeof v==="string"&&/[\u0600-\u06FF]/.test(v)?v:f;
+async function get(path:string){try{const r=await fetch(API+path,{cache:"no-store",headers:{Accept:"application/json"}});if(!r.ok)return [];const p=await r.json();return Array.isArray(p.data)?p.data:[]}catch{return []}}
+export default async function AcademyCategoryPage({params}:{params:Promise<{slug:string}>}){
+ const {slug}=await params,locale=await getPublicLocale(),en=locale==="en";
+ const [categories,allCourses]=await Promise.all([get("/api/v1/academy/categories?locale="+locale),get("/api/v1/academy?locale="+locale)]);
+ const category=categories.find((x:any)=>x.slug===slug);if(!category)notFound();
+ const name=en?(category.name_en||"Learning category"):fa(category.name,"حوزه آموزشی");
+ const description=en?(category.description_en||"Explore specialist courses and build practical skills in this learning area."):fa(category.description,"دوره‌های تخصصی این حوزه را دنبال کنید و مهارت‌های کاربردی خود را توسعه دهید.");
+ const courses=allCourses.filter((x:any)=>x.category?.slug===slug);
+ const cards:AcademyHomeCourse[]=courses.map((x:any,i:number)=>{const t=x.instructor||{},accessKey=x.access_type==="free"?"free":x.access_type==="premium"?"premium":"purchase",minutes=Number(x.duration_minutes||0),status=x.production_status==="recording"?(en?"In production":"در حال ضبط"):x.production_status==="preregistration"?(en?"Pre-registration":"پیش‌ثبت‌نام"):(en?"Production completed":"تکمیل ضبط"),teacher=en?(t.name_en||"Radman Academy"):fa(t.name,"تیم آموزشی رادمان");return {locale,slug:x.slug||String(x.id||i),title:en?(x.title_en||"Professional learning course"):fa(x.title,"دوره تخصصی آکادمی رادمان"),category:name,categorySlug:slug,teacher,instructorSlug:t.slug,instructorAvatar:t.avatar?resolveAcademyMediaUrl(t.avatar,API):undefined,level:en?(x.level_en||"Professional"):fa(x.level,"تخصصی"),lessons:Number(x.lesson_count||0).toLocaleString(en?"en-US":"fa-IR")+(en?" lessons":" جلسه"),duration:Math.floor(minutes/60).toLocaleString(en?"en-US":"fa-IR")+(en?" hours":" ساعت"),price:accessKey==="free"?(en?"Free":"رایگان"):Number(x.price||0).toLocaleString(en?"en-US":"fa-IR"),oldPrice:"",rating:"—",students:"0",badge:x.is_featured?(en?"Featured":"منتخب"):(en?"Course":"دوره آموزشی"),production:status,productionKey:x.production_status||"completed",access:accessKey==="free"?(en?"Free":"رایگان"):accessKey==="premium"?(en?"Premium":"ویژه"):"",accessKey,image:"custom",imageUrl:x.cover_image?resolveAcademyMediaUrl(x.cover_image,API):undefined,initials:"RADMAN",avatar:teacher.slice(0,1)}});
+ return <main className="academy-category-detail" lang={locale} dir={en?"ltr":"rtl"}>
+  <section className="academy-category-hero"><div className="academy-category-hero-grid"/><div className="academy-category-hero-inner">
+   <div className="academy-category-copy"><nav className="academy-category-breadcrumb"><Link href="/academy">{en?"Academy":"آکادمی رادمان"}</Link><span>/</span><Link href="/academy/categories">{en?"Categories":"دسته‌بندی‌ها"}</Link><span>/</span><b>{name}</b></nav>
+    <p className="academy-category-kicker"><i/> RADMAN ACADEMY <span>/</span> LEARNING DOMAIN</p><h1>{name}</h1><p className="academy-category-description">{description}</p>
+    <div className="academy-category-actions"><Link href="#category-courses" className="academy-category-primary">{en?"Explore courses":"مشاهده دوره‌های این حوزه"} ↗</Link><Link href="/academy/categories" className="academy-category-secondary">{en?"All categories":"همه دسته‌بندی‌ها"}</Link></div>
+    <div className="academy-category-stats"><div><b>{courses.length.toLocaleString(en?"en-US":"fa-IR")}</b><span>{en?"PUBLISHED COURSES":"دوره منتشرشده"}</span></div><div><b>{category.icon||"◈"}</b><span>{en?"LEARNING DOMAIN":"حوزه تخصصی"}</span></div><div><b>R.</b><span>RADMAN ACADEMY</span></div></div>
+   </div><div className="academy-category-emblem" aria-hidden="true"><span className="academy-category-orbit orbit-one"/><span className="academy-category-orbit orbit-two"/><div><b>{category.icon||"◈"}</b><small>RADMAN<br/>ACADEMY</small></div><i>01 / DOMAIN</i></div>
+  </div></section>
+  <section id="category-courses" className="academy-category-courses"><div className="academy-category-section-head"><div><p>THE LEARNING COLLECTION / {String(courses.length).padStart(2,"0")}</p><h2>{en?"Courses in this field":"دوره‌های این دسته‌بندی"}</h2><span>{en?"A focused collection selected for this learning domain.":"مجموعه‌ای متمرکز از آموزش‌های مرتبط با این حوزه تخصصی."}</span></div><Link href="/academy/courses">{en?"Browse all courses ↗":"مشاهده همه دوره‌ها ↗"}</Link></div>
+   {cards.length?<div className="academy-latest-grid academy-category-course-grid">{cards.map((course,index)=><AcademyHomeCourseCard key={course.slug} course={course} index={index}/>)}</div>:<div className="academy-category-empty"><b>◌</b><h3>{en?"Courses are being prepared":"دوره‌های این حوزه در حال آماده‌سازی هستند"}</h3><p>{en?"Published courses will appear here as soon as they are available.":"به‌محض انتشار دوره‌های مرتبط، در همین صفحه نمایش داده خواهند شد."}</p><Link href="/academy">{en?"Back to Academy":"بازگشت به آکادمی"} ↗</Link></div>}
+  </section></main>
+}
