@@ -6466,3 +6466,25 @@
   .academy-root .academy-teach-application-intro {padding:22px 18px}
   .academy-root .academy-teach-application-intro h2 {font-size:clamp(27px,7.5vw,35px)}
 }
+
+
+/* Keep the teach application heading as semantic text blocks, never literal HTML. */
+.academy-root .academy-teach-application-intro h2 .academy-teach-heading-line,
+.academy-root .academy-teach-application-intro h2 em {
+  display:block;
+  max-width:100%;
+  white-space:normal;
+}
+.academy-root .academy-teach-application-intro h2 .academy-teach-heading-line {
+  color:inherit;
+}
+.academy-root .academy-teach-application-intro h2 em {
+  margin-top:2px;
+  font-style:normal;
+  color:#078f88;
+  overflow-wrap:normal;
+  word-break:normal;
+}
+.academy-root[data-academy-theme="dark"] .academy-teach-application-intro h2 em {
+  color:#52c8bd;
+}
