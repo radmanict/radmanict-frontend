@@ -18,7 +18,7 @@ function InstructorCard({ teacher, duplicate = false, en = false, index = 0 }: {
       <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-photo" tabIndex={duplicate ? -1 : undefined} aria-label={en ? `Profile of ${teacher.name}` : `رزومه ${teacher.name}`}>
         <img src={teacher.image} alt={teacher.alt} loading="lazy" draggable={false}/>
         <span className="academy-instructor-photo-shade"/>
-        <span className="academy-instructor-photo-index">0{(index%9)+1} / RADMAN FACULTY</span>
+        <span className="academy-instructor-photo-index">FACULTY / 0{(index%9)+1}</span>
         <span className="academy-instructor-photo-open">↗</span>
       </Link>
       <div className="academy-instructor-info">
@@ -26,7 +26,7 @@ function InstructorCard({ teacher, duplicate = false, en = false, index = 0 }: {
         <h3>{teacher.name}</h3>
         <p>{teacher.field}</p>
         <div className="academy-instructor-tags">{(teacher.tags||[]).slice(0,3).map(tag=><span key={tag}>{tag}</span>)}</div>
-        <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-profile" tabIndex={duplicate ? -1 : undefined}>{en ? "Explore instructor profile" : "مشاهده پروفایل مدرس"} <span>↗</span></Link>
+        <Link href={`/academy/instructors/${teacher.slug}`} className="academy-instructor-profile" tabIndex={duplicate ? -1 : undefined}><span className="academy-instructor-profile-label">{en ? "Instructor profile" : "پروفایل تخصصی مدرس"}</span><span aria-hidden="true">↗</span></Link>
       </div>
     </article>
   );
