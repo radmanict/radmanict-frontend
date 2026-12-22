@@ -7,7 +7,7 @@ import type { AcademyCatalogCourse } from "@/lib/academy-catalog";
 type Mode = "courses" | "online" | "paths" | "faculty";
 type AcademyDirectoryRecord = AcademyCatalogCourse & {
   id?: number | string;
-  slug?: string;
+  slug: string;
   type?: string;
   name?: string;
   name_en?: string;
