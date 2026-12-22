@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useState} from "react";
+import {useCallback,useEffect,useState} from "react";
 import {academyApplicationFileUrl,getAcademyInstructorApplications,updateAcademyInstructorApplication,type AcademyInstructorApplication} from "@/lib/admin-api";
 
 const statusLabels={pending:"در انتظار بررسی",reviewing:"در حال بررسی",approved:"تأییدشده",rejected:"ردشده"};
@@ -8,7 +8,7 @@ const filters=[["all","همه درخواست‌ها"],["pending","در انتظ�
 export default function AcademyApplicationsPage(){
  const [items,setItems]=useState<AcademyInstructorApplication[]>([]),[filter,setFilter]=useState("all"),[loading,setLoading]=useState(true),[busy,setBusy]=useState<number|null>(null),[error,setError]=useState(""),[notes,setNotes]=useState<Record<number,string>>({});
  async function load(){setLoading(true);setError("");try{const r=await getAcademyInstructorApplications(filter);setItems(r.data);setNotes(Object.fromEntries(r.data.map(x=>[x.id,x.admin_notes||""])));}catch(e){setError(e instanceof Error?e.message:"دریافت درخواست‌ها ناموفق بود.");}finally{setLoading(false);}}
- useEffect(()=>{void load();},[filter]);
+ useEffect(()=>{void load();},[load]);
  async function update(item:AcademyInstructorApplication,status:AcademyInstructorApplication["status"]){setBusy(item.id);setError("");try{await updateAcademyInstructorApplication(item.id,{status,admin_notes:notes[item.id]||""});await load();}catch(e){setError(e instanceof Error?e.message:"ذخیره تغییرات انجام نشد.");}finally{setBusy(null);}}
  return <main dir="rtl" className="mx-auto max-w-7xl space-y-6">
   <header className="rounded-[24px] bg-gradient-to-l from-[#17334b] via-[#183b50] to-[#0d263b] p-6 text-white sm:p-8"><p dir="ltr" className="text-[10px] font-bold tracking-[.22em] text-[#e4ca7d]">RADMAN ACADEMY / TALENT DESK</p><div className="mt-3 flex flex-wrap items-end justify-between gap-4"><div><h1 className="text-2xl font-black">درخواست‌های همکاری مدرسین</h1><p className="mt-2 text-xs leading-7 text-slate-200/75">بررسی اطلاعات متقاضی، دریافت رزومه و نمونه تدریس، ثبت یادداشت و تعیین نتیجه.</p></div><button onClick={()=>void load()} className="rounded-xl border border-white/20 px-4 py-2.5 text-xs font-bold hover:bg-white/10">↻ بروزرسانی فهرست</button></div></header>
