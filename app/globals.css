@@ -6201,3 +6201,30 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
 .radman-service-page .radman-knowledge-grid > details:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }
+
+
+/* Homepage HOW WE WORK: isolate homepage cards from shared service-process card rules. */
+.radman-process-section .radman-process-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  box-sizing: border-box;
+}
+.radman-process-section .radman-process-card > .radman-process-card-top {
+  width: 100%;
+  flex: 0 0 auto;
+}
+.radman-process-section .radman-process-card > h3,
+.radman-process-section .radman-process-card > p {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 767px) {
+  .radman-process-section .radman-process-card {
+    min-height: 250px;
+  }
+}
