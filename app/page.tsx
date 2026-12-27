@@ -95,7 +95,7 @@ export default async function Home() {
           </div>
           <div className="radman-hero-art relative mx-auto flex aspect-[1.02/1] w-full max-w-[650px] items-center justify-center">
             <RadmanOrb />
-          </div>          </div>
+          </div>
         </div>
       </section>
 <Suspense fallback={<section id="services" className="business-domains bd-section relative border-y border-white/[.06] bg-[#091321]"><div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-32"><div className="mb-14 h-20 max-w-2xl animate-pulse rounded-2xl bg-white/[.04]" /><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 7 }, (_, index) => <div key={index} className="min-h-64 animate-pulse rounded-3xl border border-white/[.06] bg-white/[.025]" />)}</div></div></section>}><BusinessDomains /></Suspense>
