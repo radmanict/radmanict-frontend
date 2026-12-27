@@ -3,15 +3,6 @@
 import { useEffect, useRef } from "react";
 import styles from "./radman-orb.module.css";
 
-function Star({ className }: { className: string }) {
-  return (
-    <svg className={className} viewBox="0 0 40 40" aria-hidden="true">
-      <path d="M20 1.5 24.7 14.8 38.5 20 24.7 25.2 20 38.5 15.3 25.2 1.5 20 15.3 14.8Z" fill="url(#radman-star-fill)" />
-      <defs><linearGradient id="radman-star-fill" x1="7" y1="4" x2="32" y2="36"><stop stopColor="#C5FFFF" /><stop offset=".48" stopColor="#36E1E1" /><stop offset="1" stopColor="#78A8FF" /></linearGradient></defs>
-    </svg>
-  );
-}
-
 export default function RadmanOrb() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -142,9 +133,6 @@ export default function RadmanOrb() {
 
   return (
     <div className={styles.stage} role="img" aria-label="گوی شیشه‌ای دیجیتال رادمان با شبکه‌ای از نور و داده">
-      <Star className={styles.starOne} />
-      <Star className={styles.starTwo} />
-      <Star className={styles.starThree} />
       <div className={styles.orb}>
         <div className={styles.inner}>
           <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
