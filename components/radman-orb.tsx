@@ -24,7 +24,6 @@ export default function RadmanOrb() {
     canvas.width = size;
     canvas.height = size;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame = 0;
     let animation = 0;
 
     const draw = (timestamp: number) => {
@@ -138,7 +137,6 @@ export default function RadmanOrb() {
     animation = window.requestAnimationFrame(draw);
     return () => {
       window.cancelAnimationFrame(animation);
-      frame += 1;
     };
   }, []);
 
