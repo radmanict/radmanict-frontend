@@ -4,6 +4,7 @@ import SiteHeader from "@/components/site-header";
 import ParticleNetwork from "@/components/particle-network";
 import HomeHeroText from "@/components/home-hero-text";
 import HomeHeroCards from "@/components/home-hero-cards";
+import RadmanOrb from "@/components/radman-orb";
 import BusinessDomains from "@/components/business-domains";
 import HomeEnterpriseSolutions from "@/components/home-enterprise-solutions";
 import AcademySection from "@/components/academy-section";
@@ -93,33 +94,8 @@ export default async function Home() {
             <HomeHeroCards variant="features" />
           </div>
           <div className="radman-hero-art relative mx-auto flex aspect-[1.02/1] w-full max-w-[650px] items-center justify-center">
-            <svg viewBox="0 0 620 560" className="relative z-10 h-full w-full overflow-visible" role="img" aria-label="تصویرسازی اختصاصی رادمان از دنیای طراحی وب، علم داده و آموزش">
-              <defs>
-                <linearGradient id="foxBody" x1="120" y1="70" x2="490" y2="500" gradientUnits="userSpaceOnUse"><stop stopColor="#CAAFDC"/><stop offset=".52" stopColor="#A37FC2"/><stop offset="1" stopColor="#342855"/></linearGradient>
-                <linearGradient id="foxScreen" x1="180" y1="150" x2="430" y2="390" gradientUnits="userSpaceOnUse"><stop stopColor="#1B50B2"/><stop offset="1" stopColor="#342855"/></linearGradient>
-                <linearGradient id="foxAccent" x1="100" y1="100" x2="300" y2="450" gradientUnits="userSpaceOnUse"><stop stopColor="#F80C1A"/><stop offset="1" stopColor="#B9293A"/></linearGradient>
-                <filter id="softShadow" x="30" y="30" width="560" height="500" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="17"/></filter>
-              </defs>
-              <ellipse cx="315" cy="462" rx="190" ry="36" fill="#342855" opacity=".13" filter="url(#softShadow)"/>
-              <path d="M92 310C80 198 174 82 302 74c129-8 235 87 240 213 5 124-85 219-219 225C187 518 100 429 92 310Z" fill="#CAAFDC" opacity=".22"/>
-              <circle cx="450" cy="118" r="44" fill="#F80C1A" opacity=".10"/><circle cx="132" cy="390" r="26" fill="#1B50B2" opacity=".12"/>
-              <path d="M135 375 170 176Q176 145 210 145H421Q453 145 457 178L488 375Q493 405 461 410H166Q128 408 135 375Z" fill="url(#foxBody)" opacity=".98"/>
-              <path d="M167 181Q170 164 194 164H429Q450 164 454 186L478 354H144L167 181Z" fill="#FDFBFC"/>
-              <rect x="177" y="190" width="270" height="148" rx="20" fill="url(#foxScreen)"/>
-              <rect x="196" y="208" width="232" height="112" rx="12" fill="#FDFBFC" opacity=".08"/>
-              <circle cx="211" cy="224" r="4" fill="#F80C1A"/><circle cx="225" cy="224" r="4" fill="#CAAFDC"/><circle cx="239" cy="224" r="4" fill="#A37FC2"/>
-              <path d="M207 255H277M207 273H248M207 291H292" stroke="#CAAFDC" strokeWidth="7" strokeLinecap="round" opacity=".9"/>
-              <path d="m325 283 24-23 22 15 31-37" stroke="#F8B5C0" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/><circle cx="402" cy="238" r="6" fill="#F80C1A"/>
-              <path d="M110 379H510L478 414Q470 423 451 423H169Q150 423 140 411L110 379Z" fill="#342855"/>
-              <path d="M245 389H375L363 402H257L245 389Z" fill="#A37FC2"/>
-              <g transform="translate(255 42)"><path d="M48 0 59 31 91 39 61 53 53 86 39 56 7 47 37 34 48 0Z" fill="#F80C1A"/><circle cx="48" cy="43" r="9" fill="#FDFBFC"/></g>
-              <g transform="translate(55 155)"><rect width="104" height="86" rx="22" fill="#FDFBFC" stroke="#E8E1EF" strokeWidth="2"/><path d="M25 55 42 37 55 48 78 24" stroke="#1B50B2" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/><circle cx="78" cy="24" r="6" fill="#F80C1A"/></g>
-              <g transform="translate(458 315)"><rect width="112" height="90" rx="23" fill="#FDFBFC" stroke="#E8E1EF" strokeWidth="2"/><circle cx="56" cy="45" r="24" stroke="#A37FC2" strokeWidth="8"/><path d="M56 21A24 24 0 0 1 79 38" stroke="#F80C1A" strokeWidth="8" strokeLinecap="round"/><circle cx="56" cy="45" r="7" fill="#1B50B2"/></g>
-              <path d="M110 265 143 265M448 135 482 135M486 250 525 250" stroke="#A37FC2" strokeWidth="2" strokeDasharray="4 7" strokeLinecap="round"/>
-              <circle cx="110" cy="265" r="5" fill="#F80C1A"/><circle cx="482" cy="135" r="5" fill="#1B50B2"/><circle cx="525" cy="250" r="5" fill="#A37FC2"/>
-            </svg>
-            <HomeHeroCards variant="callouts" />
-          </div>
+            <RadmanOrb />
+          </div>          </div>
         </div>
       </section>
 <Suspense fallback={<section id="services" className="business-domains bd-section relative border-y border-white/[.06] bg-[#091321]"><div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-32"><div className="mb-14 h-20 max-w-2xl animate-pulse rounded-2xl bg-white/[.04]" /><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 7 }, (_, index) => <div key={index} className="min-h-64 animate-pulse rounded-3xl border border-white/[.06] bg-white/[.025]" />)}</div></div></section>}><BusinessDomains /></Suspense>
