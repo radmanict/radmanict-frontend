@@ -6467,3 +6467,17 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
 @keyframes rhvSynapsePulse{from{opacity:.42}to{opacity:1}}
 @media(max-width:640px){.rhv-web-display,.rhv-code-console,.rhv-ai-chip{filter:drop-shadow(0 10px 12px rgba(0,0,0,.42));}}
 @media(prefers-reduced-motion:reduce){.rhv-web-display,.rhv-code-console,.rhv-ai-chip,.rhv-ai-synapses circle{animation:none!important}}
+
+
+/* Festival-grade signature: an angular architectural portal and a restrained energy beacon. */
+.rhv-signature-frame{transform-box:fill-box;transform-origin:50% 50%;opacity:.94;animation:rhvFrameParallax 13s ease-in-out infinite}
+.rhv-signature-frame path:first-child,.rhv-signature-frame path:nth-child(4){filter:drop-shadow(0 0 12px rgba(90,224,210,.12))}
+.rhv-frame-scan{animation:rhvFrameScan 7.5s linear infinite;filter:drop-shadow(0 0 7px rgba(140,255,238,.55))}
+.rhv-core-beacon{transform-box:fill-box;transform-origin:50% 25%;animation:rhvBeaconBreath 5.2s ease-in-out infinite}
+.rhv-core-beacon path:nth-child(2){animation:rhvBeaconRay 3.8s ease-in-out infinite}
+@keyframes rhvFrameParallax{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes rhvFrameScan{to{stroke-dashoffset:-160}}
+@keyframes rhvBeaconBreath{0%,100%{opacity:.48;translate:0 0}50%{opacity:1;translate:0 -5px}}
+@keyframes rhvBeaconRay{0%,100%{opacity:.22;stroke-width:5}50%{opacity:.72;stroke-width:11}}
+@media(max-width:640px){.rhv-signature-frame{opacity:.7}.rhv-core-beacon{opacity:.72}}
+@media(prefers-reduced-motion:reduce){.rhv-signature-frame,.rhv-frame-scan,.rhv-core-beacon,.rhv-core-beacon path:nth-child(2){animation:none!important}}
