@@ -6,6 +6,15 @@
   place-items: center;
   isolation: isolate;
 }
+.orbBackdrop {
+  position: absolute;
+  z-index: 1;
+  width: min(305px, 68vw);
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background: radial-gradient(52.27% 100% at 60.66% 0%, #123e4d 0%, #0f2127 100%);
+  box-shadow: 0 30px 90px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12), 0 0 70px rgba(54,225,225,.075);
+}
 .orb {
   position: relative;
   z-index: 2;
@@ -15,8 +24,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background: radial-gradient(52.27% 100% at 60.66% 0%, #123e4d 0%, #0f2127 100%);
-  box-shadow: 0 30px 90px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12), 0 0 70px rgba(54,225,225,.075);
+  background: transparent;
+  box-shadow: none;
 }
 .inner {
   position: relative;
@@ -73,7 +82,7 @@
 }
 @media (max-width: 640px) {
   .stage { min-height: 310px; }
-  .orb { width: min(227px, 68vw); }
+  .orb, .orbBackdrop { width: min(227px, 68vw); }
   .info { right: -12px; width: 38px; height: 38px; border-radius: 13px; }
   .info svg { width: 28px; height: 28px; }
 }
