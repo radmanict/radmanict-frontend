@@ -1,72 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import styles from "./radman-orb.module.css";
 
-const NETWORK_GLOBE_ANIMATION =
-  "https://lottie.host/a9dd7309-d9a5-4a49-bd0f-611682003e92/EifgNUZKhC.json";
-
-const LOTTIE_PLAYER_SCRIPT =
-  "https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js";
+const TECHNOLOGY_ARTWORK =
+  "https://images.ctfassets.net/r1z2h4v25zaa/5tm3yiM4zrMfmJd6ADc7jz/85ed449761641b36b7031f0cadf1deee/021775601034706641eeff61d3ee2fcea48be1db3eef9078c733f_0.jpeg";
 
 export default function RadmanOrb() {
-  const animationHostRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const host = animationHostRef.current;
-    if (!host) return;
-
-    let cancelled = false;
-
-    const mountAnimation = () => {
-      if (cancelled || !host) return;
-
-      const player = document.createElement("lottie-player");
-      player.setAttribute("src", NETWORK_GLOBE_ANIMATION);
-      player.setAttribute("background", "transparent");
-      player.setAttribute("speed", "0.85");
-      player.setAttribute("loop", "");
-      player.setAttribute("autoplay", "");
-      player.setAttribute("preserveAspectRatio", "xMidYMid meet");
-      Object.assign(player.style, {
-        display: "block",
-        width: "100%",
-        height: "100%",
-      });
-
-      host.replaceChildren(player);
-    };
-
-    if (customElements.get("lottie-player")) {
-      mountAnimation();
-    } else {
-      let script = document.querySelector<HTMLScriptElement>(
-        'script[data-radman-lottie-player="true"]',
-      );
-
-      if (!script) {
-        script = document.createElement("script");
-        script.src = LOTTIE_PLAYER_SCRIPT;
-        script.async = true;
-        script.dataset.radmanLottiePlayer = "true";
-        script.addEventListener("load", mountAnimation, { once: true });
-        document.head.appendChild(script);
-      } else {
-        script.addEventListener("load", mountAnimation, { once: true });
-      }
-    }
-
-    return () => {
-      cancelled = true;
-      host.replaceChildren();
-    };
-  }, []);
-
   return (
-    <div className={styles.stage} role="img" aria-label="گوی دیجیتال متحرک با شبکه‌ای از ارتباطات جهانی">
+    <div className={styles.stage} role="img" aria-label="هولوگرام مغز دیجیتال و شبکه هوشمند">
       <div className={styles.orb}>
         <div className={styles.inner}>
-          <div ref={animationHostRef} className={styles.canvas} aria-hidden="true" />
+          <img
+            className={styles.artwork}
+            src={TECHNOLOGY_ARTWORK}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+          />
         </div>
         <span className={styles.shine} aria-hidden="true" />
         <button className={styles.info} type="button" aria-label="درباره راهکارهای رادمان" title="راهکارهای هوشمند رادمان">
