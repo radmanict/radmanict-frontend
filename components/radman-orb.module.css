@@ -85,9 +85,10 @@
 }
 
 
-/* Minimal capability labels orbit the existing processor without altering it. */
+/* Minimal expertise constellation: visible beside, never behind, the processor. */
 .domains {
   position: absolute;
+  z-index: 60;
   inset: 0;
   display: flex;
   align-items: center;
@@ -99,59 +100,74 @@
 .domainRailRight {
   display: flex;
   flex-direction: column;
-  gap: 27px;
-  width: 154px;
+  gap: 30px;
+  width: 174px;
   pointer-events: auto;
 }
 .domainRailLeft { align-items: flex-end; }
 .domainRailRight { align-items: flex-start; }
 .domain {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  color: rgba(224, 242, 244, .72);
-  font-size: 11px;
+  gap: 9px;
+  min-height: 22px;
+  color: rgba(224, 242, 244, .88);
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.8;
   white-space: nowrap;
   text-decoration: none;
+  text-shadow: 0 2px 12px rgba(0,0,0,.65);
   transition: color .22s ease, transform .22s ease;
 }
-.domain:hover { color: #a8fff5; transform: translateY(-1px); }
+.domain:hover { color: #a8fff5; transform: translateY(-2px); }
 .domainRailLeft .domain { flex-direction: row-reverse; }
 .domainDot {
-  width: 4px;
-  height: 4px;
-  flex: 0 0 4px;
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
   border-radius: 50%;
   background: #75e9e2;
-  box-shadow: 0 0 9px rgba(89, 231, 224, .45);
+  box-shadow: 0 0 0 3px rgba(117,233,226,.08), 0 0 12px rgba(89,231,224,.7);
 }
 .domainLine {
   display: block;
-  width: 22px;
+  width: 30px;
   height: 1px;
-  flex: 0 0 22px;
-  background: linear-gradient(90deg, rgba(91,225,222,.04), rgba(91,225,222,.42));
+  flex: 0 0 30px;
+  background: linear-gradient(90deg, rgba(91,225,222,.02), rgba(91,225,222,.62));
 }
 .domainRailLeft .domainLine {
-  background: linear-gradient(90deg, rgba(91,225,222,.42), rgba(91,225,222,.04));
+  background: linear-gradient(90deg, rgba(91,225,222,.62), rgba(91,225,222,.02));
 }
+.domainRailLeft .domain:nth-child(2) { transform: translateX(12px); }
+.domainRailRight .domain:nth-child(2) { transform: translateX(-10px); }
+.domainRailRight .domain:nth-child(3) { transform: translateX(-4px); }
 @media (max-width: 639px) {
-  .stage { min-height: 430px; display: flex; flex-direction: column; justify-content: flex-start; gap: 18px; padding: 8px 0 12px; }
-  .domains { position: static; display: block; width: min(100%, 390px); }
-  .domainRailLeft, .domainRailRight {
-    display: contents;
+  .stage {
+    min-height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 0 12px;
   }
   .domains {
+    position: relative;
+    inset: auto;
+    z-index: 60;
     display: grid;
+    width: min(100%, 390px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
-    gap: 7px 12px;
+    gap: 8px 12px;
   }
+  .domainRailLeft, .domainRailRight { display: contents; }
   .domain {
     justify-content: flex-start;
-    gap: 6px;
+    gap: 7px;
     min-width: 0;
     font-size: 10px;
     white-space: normal;
@@ -159,6 +175,9 @@
   }
   .domainRailLeft .domain { flex-direction: row; }
   .domainLine { display: none; }
+  .domainRailLeft .domain:nth-child(2),
+  .domainRailRight .domain:nth-child(2),
+  .domainRailRight .domain:nth-child(3) { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .domain { transition: none; }
