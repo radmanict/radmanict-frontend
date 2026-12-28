@@ -127,6 +127,23 @@ export default function RadmanOrb() {
           <path d="M39 0v-13M31-7q8-8 16 0M25-13q14-14 28 0" stroke="#8DE9E0" strokeOpacity=".68" strokeWidth="1.5" strokeLinecap="round" fill="none" className="rhv-wifi-wave"/>
         </g>
 
+        {/* Layered fiber trunks and moving optical packets add depth and a clear network story. */}
+        <g className="rhv-fiber-network" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path className="rhv-fiber-shadow" d="M92 520 176 470 244 510 282 488 457 590 620 495 700 540 760 505" />
+          <path className="rhv-fiber-line rhv-fiber-a" d="M92 520 176 470 244 510 282 488 457 590 620 495 700 540 760 505" />
+          <path className="rhv-fiber-line rhv-fiber-b" d="M110 535 190 488 250 523 300 494 457 585 614 505 694 548" />
+          <path className="rhv-fiber-line rhv-fiber-c" d="M580 100 625 126 662 104 708 130 744 109" />
+          <path className="rhv-fiber-line rhv-fiber-d" d="M83 360 128 334 169 358 205 337 242 359" />
+          <path className="rhv-fiber-pulse" d="M92 520 176 470 244 510 282 488 457 590 620 495 700 540 760 505" />
+          <path className="rhv-fiber-pulse rhv-fiber-pulse-alt" d="M580 100 625 126 662 104 708 130 744 109" />
+        </g>
+        <g className="rhv-architecture-details" fill="none" strokeLinecap="round">
+          <path d="m250 226 18-11 0 202-18-11M671 222l17-10v194l-17 10" stroke="#C8F6F0" strokeOpacity=".22" strokeWidth="2"/>
+          <path d="m266 214 0 203M678 212v194" stroke="#E8FFF9" strokeOpacity=".18" strokeDasharray="2 7"/>
+          <path d="m205 572 252 147 264-157" stroke="#6CE7D6" strokeOpacity=".16" strokeWidth="1.5"/>
+          <path d="m226 583 231 135 241-143" stroke="#D6B86F" strokeOpacity=".2" strokeWidth="1"/>
+        </g>
+
         <g className="rhv-beams" strokeLinecap="round">
           <path d="m235 176 42-25 35 20" stroke="#8BF3E3" strokeOpacity=".5" strokeWidth="1.4"/>
           <path d="m522 98 53 31 27-16" stroke="#A6B8FF" strokeOpacity=".45" strokeWidth="1.4"/>
