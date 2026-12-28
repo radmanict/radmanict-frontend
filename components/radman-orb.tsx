@@ -68,15 +68,15 @@ export default function RadmanOrb() {
           <path d="m118 245 75 44 35-20" stroke="#E8B94F" strokeOpacity=".5" strokeWidth="1.5" strokeDasharray="2 8"/>
         </g>
 
-        <g className="rhv-modules">
+        <g className="rhv-modules" opacity=".16">
           <g transform="translate(95 286)"><path d="m0 22 42-25 43 25-42 25L0 22Z" fill="#234F68" stroke="#8CE9DD" strokeOpacity=".7"/><path d="M0 22v47l43 25V47L0 22Z" fill="#31566A" stroke="#6DD6CF" strokeOpacity=".4"/><path d="m43 47 42-25v47L43 94V47Z" fill="#1B4560" stroke="#8ABDE1" strokeOpacity=".4"/><path d="m16 24 26-15 25 15-26 15-25-15Z" fill="#00A99D" fillOpacity=".28"/></g>
           <g transform="translate(615 388)"><path d="m0 15 31-18 33 19-32 19L0 15Z" fill="#746447" stroke="#FFC857" strokeOpacity=".72"/><path d="M0 15v35l32 19V35L0 15Z" fill="#28364B"/><path d="m32 35 32-19v35L32 69V35Z" fill="#36435A"/><path d="m11 16 20-12 21 12-20 12-21-12Z" fill="url(#rhv-gold)" fillOpacity=".45"/></g>
-          <g transform="translate(150 150)" className="rhv-satellite"><path d="m0 18 27-16 29 17-28 17L0 18Z" fill="#315C70" stroke="#B1DFFF" strokeOpacity=".6"/><path d="M0 18v26l28 17V36L0 18Z" fill="#24465D"/><path d="m28 36 28-17v26L28 61V36Z" fill="#214C6B"/><path d="m10 18 17-10 18 10-17 10-18-10Z" fill="#B5FFF2" fillOpacity=".4"/></g>
+          <g transform="translate(300 44) scale(.8)" className="rhv-satellite"><path d="m0 18 27-16 29 17-28 17L0 18Z" fill="#315C70" stroke="#B1DFFF" strokeOpacity=".6"/><path d="M0 18v26l28 17V36L0 18Z" fill="#24465D"/><path d="m28 36 28-17v26L28 61V36Z" fill="#214C6B"/><path d="m10 18 17-10 18 10-17 10-18-10Z" fill="#B5FFF2" fillOpacity=".4"/></g>
         </g>
 
 
         {/* Floating CCTV bullet camera — lens, sunshield and articulated mount. */}
-        <g className="rhv-device rhv-camera" transform="translate(560 54)">
+        <g className="rhv-device rhv-camera" transform="translate(545 50) scale(.68)">
           <path d="m18 43 23-19 18 10-23 20-18-11Z" fill="#263F5E" stroke="#B8D5E9" strokeOpacity=".7"/>
           <path d="m36 54 4 22 13 7 3-25" stroke="#8CB7D2" strokeWidth="5" strokeLinecap="round"/>
           <path d="m47 78 24 13" stroke="#A8C6D9" strokeWidth="5" strokeLinecap="round"/>
@@ -93,7 +93,7 @@ export default function RadmanOrb() {
         </g>
 
         {/* Compact managed network switch with visible RJ45 port row. */}
-        <g className="rhv-device rhv-switch" transform="translate(42 472)">
+        <g className="rhv-device rhv-switch" transform="translate(20 490) scale(.68)">
           <path d="m0 22 93-54 104 59-94 55L0 22Z" fill="#9AB9C8" fillOpacity=".25" stroke="#C9F1F1" strokeOpacity=".75"/>
           <path d="m0 22 0 32 103 60V82L0 22Z" fill="#18324E" stroke="#6FAFC0" strokeOpacity=".55"/>
           <path d="m103 82 94-55v32l-94 55V82Z" fill="#10243E" stroke="#8BBBD2" strokeOpacity=".55"/>
@@ -105,7 +105,7 @@ export default function RadmanOrb() {
         </g>
 
         {/* Independent three-unit rack, separated from the glass data-centre. */}
-        <g className="rhv-device rhv-rack" transform="translate(675 252)">
+        <g className="rhv-device rhv-rack" transform="translate(690 285) scale(.68)">
           <path d="m0 15 54-31 48 28-54 32L0 15Z" fill="#A7C6D6" fillOpacity=".28" stroke="#D6F7F1" strokeOpacity=".7"/>
           <path d="M0 15v153l48 28V43L0 15Z" fill="#294A61" stroke="#82B7CA" strokeOpacity=".75" strokeWidth="1.4"/>
           <path d="m48 43 54-31v153l-54 31V43Z" fill="#0B1C34" stroke="#9BC4D9" strokeOpacity=".65" strokeWidth="1.4"/>
@@ -128,7 +128,7 @@ export default function RadmanOrb() {
         </g>
 
         {/* Web design: a dimensional desktop display showing a finished responsive website. */}
-        <g className="rhv-device rhv-web-display" transform="translate(22 156)">
+        <g className="rhv-device rhv-web-display" transform="translate(18 142) scale(.68)">
           <path d="m0 22 100-58 116 67-101 59L0 22Z" fill="#142B40" stroke="#B8F4EB" strokeOpacity=".8" strokeWidth="2"/>
           <path d="m0 22 0 124 115 67V90L0 22Z" fill="#24475D" stroke="#79DCCF" strokeOpacity=".72"/>
           <path d="m115 90 101-59v124l-101 58V90Z" fill="#0B2039" stroke="#8CB9E7" strokeOpacity=".65"/>
@@ -147,7 +147,7 @@ export default function RadmanOrb() {
         </g>
 
         {/* Programming: a floating code editor and terminal, unmistakably software tooling. */}
-        <g className="rhv-device rhv-code-console" transform="translate(84 354)">
+        <g className="rhv-device rhv-code-console" transform="translate(82 350) scale(.68)">
           <path d="m0 18 78-45 100 58-79 46L0 18Z" fill="#142B40" stroke="#9BBFFF" strokeOpacity=".82" strokeWidth="1.5"/>
           <path d="m0 18 0 68 99 58V76L0 18Z" fill="#26485D" stroke="#6FB9D0" strokeOpacity=".65"/>
           <path d="m99 76 79-45v68l-79 45V76Z" fill="#0A1B31" stroke="#A2BFE4" strokeOpacity=".55"/>
@@ -161,7 +161,7 @@ export default function RadmanOrb() {
         </g>
 
         {/* Artificial intelligence: a recognizable neural-brain core seated in a compute chip. */}
-        <g className="rhv-device rhv-ai-chip" transform="translate(632 116)">
+        <g className="rhv-device rhv-ai-chip" transform="translate(658 80) scale(.68)">
           <path d="m16 28 59-34 70 40-60 35-69-41Z" fill="#A8C8D7" fillOpacity=".2" stroke="#B7F5EB" strokeOpacity=".85" strokeWidth="1.7"/>
           <path d="m16 28 0 96 69 40V68L16 28Z" fill="#24475D" stroke="#7CE0D4" strokeOpacity=".72"/>
           <path d="m85 68 60-35v96l-60 35V68Z" fill="#0A1C33" stroke="#A4C8E8" strokeOpacity=".72"/>
