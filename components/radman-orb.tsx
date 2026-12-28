@@ -32,12 +32,11 @@ export default function RadmanOrb() {
       </div>
 
       <div className={styles.domainGrid}>
-        {DOMAINS.map((item, index) => (
+        {DOMAINS.map((item) => (
           <a
             className={styles.domain}
             href="#services"
             key={item.n}
-            style={{ "--i": index } as React.CSSProperties}
           >
             <span className={styles.domainIndex}>{item.n}</span>
             <span className={styles.domainMark} aria-hidden="true">{item.mark}</span>
