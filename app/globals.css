@@ -6437,3 +6437,20 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
 @keyframes rhvDustRise{0%{opacity:0;transform:translate3d(0,12px,0) scale(.7)}25%{opacity:.6}75%{opacity:.36}100%{opacity:0;transform:translate3d(12px,-24px,0) scale(1.25)}}
 @media(max-width:640px){.rhv-volumetric{opacity:.58}.rhv-atmospheric-points{opacity:.75}}
 @media(prefers-reduced-motion:reduce){.radman-visual-hero:before,.radman-visual-hero:after,.rhv-ribbon,.rhv-ribbon-glow,.rhv-dust{animation:none!important}}
+
+/* Web engineering + AI intelligence details for the homepage hero sculpture. */
+.rhv-web-studio{animation:rhvWebStudioFloat 9.2s ease-in-out infinite;filter:drop-shadow(0 16px 18px rgba(0,0,0,.42)) drop-shadow(0 0 12px rgba(75,220,207,.13));}
+.rhv-web-studio path{vector-effect:non-scaling-stroke}
+.rhv-ai-network{filter:drop-shadow(0 0 10px rgba(87,229,211,.28));animation:rhvAiDrift 8.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center;}
+.rhv-ai-network .rhv-ai-halo{filter:blur(8px);animation:rhvAiHalo 4.8s ease-in-out infinite;}
+.rhv-ai-nodes circle{filter:drop-shadow(0 0 5px currentColor);animation:rhvAiNode 3.6s ease-in-out infinite alternate;}
+.rhv-ai-nodes circle:nth-child(3n){animation-delay:-1.1s}
+.rhv-ai-nodes circle:nth-child(3n + 1){animation-delay:-2.2s}
+.rhv-ai-scan{animation:rhvAiScan 5.2s linear infinite;filter:drop-shadow(0 0 5px rgba(232,199,122,.8));}
+@keyframes rhvWebStudioFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:-4px -9px;rotate:-.8deg}}
+@keyframes rhvAiDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:4px -8px;rotate:1.5deg}}
+@keyframes rhvAiHalo{0%,100%{opacity:.08;stroke-width:11}50%{opacity:.28;stroke-width:19}}
+@keyframes rhvAiNode{from{opacity:.55}to{opacity:1}}
+@keyframes rhvAiScan{to{stroke-dashoffset:-90}}
+@media(max-width:640px){.rhv-web-studio{opacity:.88}.rhv-ai-network{opacity:.84}}
+@media(prefers-reduced-motion:reduce){.rhv-web-studio,.rhv-ai-network,.rhv-ai-network *{animation:none!important}}
