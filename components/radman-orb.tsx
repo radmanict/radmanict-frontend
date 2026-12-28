@@ -127,35 +127,53 @@ export default function RadmanOrb() {
           <path d="M39 0v-13M31-7q8-8 16 0M25-13q14-14 28 0" stroke="#8DE9E0" strokeOpacity=".68" strokeWidth="1.5" strokeLinecap="round" fill="none" className="rhv-wifi-wave"/>
         </g>
 
-        {/* Floating web product / software engineering interface — visual language only, no readable copy. */}
-        <g className="rhv-device rhv-web-studio" transform="translate(48 166)">
-          <path d="m0 27 88-51 108 62-89 53L0 27Z" fill="#08182D" fillOpacity=".76" stroke="#A8E9E4" strokeOpacity=".78" strokeWidth="1.5"/>
-          <path d="m0 27 0 103 107 62V91L0 27Z" fill="#102A45" stroke="#78CFCB" strokeOpacity=".62"/>
-          <path d="m107 91 89-53v103l-89 51V91Z" fill="#0B2039" stroke="#91B9E6" strokeOpacity=".58"/>
-          <path d="m0 27 88-51 108 62-89 53L0 27Z" fill="#183B59" fillOpacity=".92"/>
-          <path d="m13 29 75-43 91 52-76 44-90-53Z" fill="#071426" stroke="#9BEDE4" strokeOpacity=".5"/>
-          <path d="m25 29 0 8 77 45 0-8-77-45Z" fill="#183A56"/>
-          <circle cx="33" cy="31" r="2" fill="#E8C77A"/><circle cx="41" cy="36" r="2" fill="#67E5D4"/><circle cx="49" cy="40" r="2" fill="#91AEFF"/>
-          <path d="m28 53 24-14 17 10-24 14-17-10ZM76 81l25-14 0 26-25 14V81ZM28 69l36 21M28 80l25 15" stroke="#7EE9DB" strokeOpacity=".72" strokeWidth="2" strokeLinecap="round"/>
-          <path d="m82 17 22-13 30 17-22 13-30-17ZM119 38l28-16 28 16-28 16-28-16Z" fill="#3D79A0" fillOpacity=".48" stroke="#9BCBEE" strokeOpacity=".45"/>
-          <path d="m107 91 89-53" stroke="#D8FFF6" strokeOpacity=".62" strokeWidth="1.4"/>
-          <path d="m12 128 94 55 82-47" stroke="#4CE0CF" strokeOpacity=".65" strokeWidth="2"/>
-          <path d="m21 117 23 13M21 127l37 22M21 137l18 11" stroke="#E8C77A" strokeOpacity=".7" strokeWidth="1.4"/>
+        {/* Web design: a dimensional desktop display showing a finished responsive website. */}
+        <g className="rhv-device rhv-web-display" transform="translate(22 156)">
+          <path d="m0 22 100-58 116 67-101 59L0 22Z" fill="#071426" stroke="#B8F4EB" strokeOpacity=".8" strokeWidth="2"/>
+          <path d="m0 22 0 124 115 67V90L0 22Z" fill="#102B45" stroke="#79DCCF" strokeOpacity=".72"/>
+          <path d="m115 90 101-59v124l-101 58V90Z" fill="#0B2039" stroke="#8CB9E7" strokeOpacity=".65"/>
+          <path d="m13 24 87-50 100 58-87 51-100-59Z" fill="#07101F" stroke="#D3FFF6" strokeOpacity=".65"/>
+          <path d="m22 25 77-44 88 51-78 45-87-52Z" fill="#142D49"/>
+          <path d="m22 25 77-44 88 51-78 45-87-52Z" stroke="#B3D8ED" strokeOpacity=".35"/>
+          <path d="m31 25 0 5 8 5v-5l-8-5ZM44 18l0 5 8 5v-5l-8-5ZM57 10l0 5 8 5v-5l-8-5Z" fill="#E8C77A"/>
+          <path d="m34 45 38-22 44 26-38 22-44-26Z" fill="#247C88" fillOpacity=".85"/>
+          <path d="m42 45 29-17 30 18-29 17-30-18Z" fill="#91F0E2" fillOpacity=".58"/>
+          <path d="m119 47 43-25 23 14-43 25-23-14ZM119 66l43-25 23 14-43 25-23-14ZM119 85l31-18 12 7-31 18-12-7Z" fill="#A9C6E8" fillOpacity=".65"/>
+          <path d="m34 82 45 27M34 94l31 18M34 106l22 13" stroke="#70E5D6" strokeWidth="2.2" strokeLinecap="round"/>
+          <path d="m0 146 115 67 101-58" stroke="#B8FFF3" strokeOpacity=".75" strokeWidth="2"/>
+          <path d="m77 177 0 23 38 22v-23" fill="#183B59" stroke="#80D8D0" strokeOpacity=".65"/>
+          <path d="m58 222 77 0 21 12-78 1-20-13Z" fill="#547C91" stroke="#B7EDE7" strokeOpacity=".65"/>
+          <path d="m24 138 79 46 86-50" stroke="#E8C77A" strokeOpacity=".5" strokeWidth="1.5"/>
         </g>
 
-        {/* AI neural intelligence sculpture: an irregular connected graph, not an orbit or badge. */}
-        <g className="rhv-ai-network" transform="translate(636 104)" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path className="rhv-ai-halo" d="M17 56 34 21 70 8 101 27 121 58 105 91 70 108 36 96 17 56Z" stroke="#70EBDD" strokeWidth="15" opacity=".16"/>
-          <path d="m17 56 17-35 36-13 31 19 20 31-16 33-35 17-34-12-19-40ZM34 21l36 31 31-25M17 56l53-4 35 39M36 96l34-44 35-25M70 8l0 44 0 56M17 56l19 40 69-5" stroke="#8AF4E5" strokeOpacity=".72" strokeWidth="1.6"/>
-          <path d="m17 56 53-4 31 39M34 21l71 70M36 96l65-69" stroke="#9CB6FF" strokeOpacity=".55" strokeWidth="1.2" strokeDasharray="3 5"/>
-          <g className="rhv-ai-nodes">
-            <circle cx="17" cy="56" r="4.5" fill="#8AF4E5"/><circle cx="34" cy="21" r="3.5" fill="#AFC4FF"/>
-            <circle cx="70" cy="8" r="4" fill="#E8C77A"/><circle cx="101" cy="27" r="4.5" fill="#8AF4E5"/>
-            <circle cx="121" cy="58" r="3.8" fill="#AFC4FF"/><circle cx="105" cy="91" r="4.5" fill="#8AF4E5"/>
-            <circle cx="70" cy="108" r="3.5" fill="#E8C77A"/><circle cx="36" cy="96" r="4" fill="#AFC4FF"/>
-            <circle cx="70" cy="52" r="7" fill="#C5FFF5" stroke="#59DCCB" strokeWidth="2"/>
+        {/* Programming: a floating code editor and terminal, unmistakably software tooling. */}
+        <g className="rhv-device rhv-code-console" transform="translate(84 354)">
+          <path d="m0 18 78-45 100 58-79 46L0 18Z" fill="#071426" stroke="#9BBFFF" strokeOpacity=".82" strokeWidth="1.5"/>
+          <path d="m0 18 0 68 99 58V76L0 18Z" fill="#102943" stroke="#6FB9D0" strokeOpacity=".65"/>
+          <path d="m99 76 79-45v68l-79 45V76Z" fill="#0A1B31" stroke="#A2BFE4" strokeOpacity=".55"/>
+          <path d="m12 18 66-38 83 48-67 39-82-49Z" fill="#050F1E" stroke="#7E9FC3" strokeOpacity=".6"/>
+          <path d="m20 18 10-6 7 4-10 6-7-4ZM43 5l10-6 7 4-10 6-7-4ZM66-8l8-5 7 4-8 5-7-4Z" fill="#E8C77A"/>
+          <path d="m25 34 22-13M39 42l29-17M52 50l18-10M78 35l25-15M91 43l18-10M39 63l19-11M64 77l29-17" stroke="#75E4D6" strokeWidth="2.5" strokeLinecap="round"/>
+          <path d="m29 35 6 4-6 4M73 27l6 4-6 4" stroke="#AFC4FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="m112 85 49-28M112 96l35-20M112 107l24-14" stroke="#E8C77A" strokeOpacity=".78" strokeWidth="2" strokeLinecap="round"/>
+          <path d="m0 86 99 58 79-45" stroke="#8BEBDD" strokeOpacity=".65" strokeWidth="1.5"/>
+          <path d="m22 102 37 22M22 112l22 13" stroke="#91B8FF" strokeOpacity=".7" strokeWidth="1.6"/>
+        </g>
+
+        {/* Artificial intelligence: a recognizable neural-brain core seated in a compute chip. */}
+        <g className="rhv-device rhv-ai-chip" transform="translate(632 116)">
+          <path d="m16 28 59-34 70 40-60 35-69-41Z" fill="#A8C8D7" fillOpacity=".2" stroke="#B7F5EB" strokeOpacity=".85" strokeWidth="1.7"/>
+          <path d="m16 28 0 96 69 40V68L16 28Z" fill="#102B45" stroke="#7CE0D4" strokeOpacity=".72"/>
+          <path d="m85 68 60-35v96l-60 35V68Z" fill="#0A1C33" stroke="#A4C8E8" strokeOpacity=".72"/>
+          <path d="m29 34 46-27 56 32-47 28-55-33Z" fill="#061426" stroke="#D4FFF6" strokeOpacity=".7"/>
+          <path d="m39 35 9-12 13-2 8 8 12-3 10 8-2 12-10 6-1 10-13 5-10-7-12 1-8-10 4-10Z" fill="#1C7790" fillOpacity=".62" stroke="#8AF4E5" strokeWidth="1.7"/>
+          <path d="m49 25 7 10-7 11 8 12M69 29l-5 10 9 9-5 13M39 35l12 2 13-7 14 8 11-2M43 52l12-6 10 2 13-7" fill="none" stroke="#B8FFF3" strokeWidth="1.5" strokeLinecap="round"/>
+          <g className="rhv-ai-synapses" fill="#E8C77A">
+            <circle cx="49" cy="25" r="2.8"/><circle cx="69" cy="29" r="2.8"/><circle cx="88" cy="37" r="2.8"/><circle cx="43" cy="52" r="2.8"/><circle cx="77" cy="57" r="2.8"/>
           </g>
-          <path className="rhv-ai-scan" d="M8 75 70 52l61 10" stroke="#E8C77A" strokeWidth="1.8" strokeDasharray="2 7"/>
+          <path d="m6 22-12-7M6 39-7 32M6 57-7 50M6 75-7 68M6 93-7 86M6 111-7 104M151 38l13-8M151 56l13-8M151 74l13-8M151 92l13-8M151 110l13-8" stroke="#8BEBDD" strokeWidth="3" strokeLinecap="round"/>
+          <path d="m85 68 60-35v96l-60 35" stroke="#C8FFF5" strokeOpacity=".55" strokeWidth="1.4"/>
+          <path d="m25 131 60 35 53-31" stroke="#E8C77A" strokeOpacity=".7" strokeWidth="1.8"/>
         </g>
 
         {/* Layered fiber trunks and moving optical packets add depth and a clear network story. */}
