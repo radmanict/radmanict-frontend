@@ -153,45 +153,10 @@ export default function RadmanOrb() {
   }, []);
 
   return (
-    <div
-      className={styles.stage}
-      style={{ position: "relative", display: "grid", width: "100%", minHeight: 430, placeItems: "center", isolation: "isolate" }}
-      role="img"
-      aria-label="مدار دیجیتال رادمان با مدارهای الکترونیکی و جریان داده"
-    >
-      <div
-        className={styles.orb}
-        style={{
-          position: "relative",
-          display: "flex",
-          aspectRatio: "1 / 1",
-          alignItems: "center",
-          justifyContent: "center",
-          flex: "0 0 auto",
-          width: "min(305px, 68vw)",
-          borderRadius: "50%",
-          background: "radial-gradient(52.27% 100% at 60.66% 0%, #123e4d 0%, #0f2127 100%)",
-          boxShadow: "0 30px 90px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12), 0 0 70px rgba(54,225,225,.075)",
-        }}
-      >
-        <div
-          className={styles.inner}
-          style={{
-            position: "absolute",
-            inset: "5%",
-            overflow: "hidden",
-            border: "1px solid rgba(255,255,255,.11)",
-            borderRadius: "50%",
-            background: "radial-gradient(100% 100% at 100% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 100%)",
-            boxShadow: "inset 0 0 34px rgba(255,255,255,.035), 0 0 28px rgba(54,225,225,.055)",
-          }}
-        >
-          <canvas
-            ref={canvasRef}
-            className={styles.canvas}
-            style={{ position: "absolute", inset: 0, display: "block", width: "100%", height: "100%" }}
-            aria-hidden="true"
-          />
+    <div className={styles.stage} role="img" aria-label="مدار دیجیتال رادمان با مدارهای الکترونیکی و جریان داده">
+      <div className={styles.orb}>
+        <div className={styles.inner}>
+          <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
         </div>
         <span className={styles.shine} aria-hidden="true" />
         <button className={styles.info} type="button" aria-label="درباره راهکارهای رادمان" title="راهکارهای هوشمند رادمان">
