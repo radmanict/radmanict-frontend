@@ -3,7 +3,6 @@ import Link from "next/link";
 import SiteHeader from "@/components/site-header";
 import ParticleNetwork from "@/components/particle-network";
 import HomeHeroText from "@/components/home-hero-text";
-import HomeHeroCards from "@/components/home-hero-cards";
 import RadmanOrb from "@/components/radman-orb";
 import BusinessDomains from "@/components/business-domains";
 import HomeEnterpriseSolutions from "@/components/home-enterprise-solutions";
@@ -91,7 +90,6 @@ export default async function Home() {
         <div className="radman-hero-shell relative grid items-center gap-8 overflow-visible py-5 lg:grid-cols-[1.08fr_.92fr] lg:gap-10 lg:py-8">
           <div className="radman-hero-copy relative z-20 text-right">
             <HomeHeroText />
-            <HomeHeroCards variant="features" />
           </div>
           <div className="radman-hero-art relative mx-auto flex min-h-[430px] w-full max-w-[760px] items-center justify-center lg:min-h-[480px]">
             <RadmanOrb />
