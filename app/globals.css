@@ -6228,3 +6228,27 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
     min-height: 250px;
   }
 }
+
+/* Radman Orb layout: reserve the full side-rail footprint on wide screens. */
+@media (min-width:1280px) {
+  .radman-hero-shell {
+    grid-template-columns:minmax(0,1fr) minmax(653px,1.25fr) !important;
+  }
+  .radman-hero-art {
+    width:100% !important;
+    max-width:650px !important;
+    min-width:653px;
+  }
+}
+@media (max-width:1279px) {
+  .radman-hero-shell {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .radman-hero-art {
+    order:0 !important;
+    width:min(100%,650px) !important;
+    max-width:650px !important;
+    min-width:0 !important;
+  }
+  .radman-hero-copy { order:1 !important; }
+}
