@@ -8,9 +8,9 @@
 }
 .orb {
   position: relative;
-  z-index: 2;
+  z-index: 50;
   display: flex;
-  width: min(305px, 68vw);
+  width: 227px;
   aspect-ratio: 1;
   align-items: center;
   justify-content: center;
@@ -73,9 +73,11 @@
 }
 @media (max-width: 640px) {
   .stage { min-height: 310px; }
-  .orb { width: min(227px, 68vw); }
   .info { right: -12px; width: 38px; height: 38px; border-radius: 13px; }
   .info svg { width: 28px; height: 28px; }
+}
+@media (min-width: 768px) {
+  .orb { width: 305px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .shine, .infoShine { animation: none; }
