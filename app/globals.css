@@ -6229,15 +6229,15 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
   }
 }
 
-/* Radman Orb layout: reserve the full side-rail footprint on wide screens. */
+/* Radman Orb: reserve a consistent, non-conflicting canvas for the seven expertise links. */
 @media (min-width:1280px) {
   .radman-hero-shell {
-    grid-template-columns:minmax(0,1fr) minmax(653px,1.25fr) !important;
+    grid-template-columns:minmax(0,1fr) minmax(653px,760px) !important;
   }
   .radman-hero-art {
     width:100% !important;
-    max-width:650px !important;
-    min-width:653px;
+    max-width:760px !important;
+    min-width:653px !important;
   }
 }
 @media (max-width:1279px) {
@@ -6246,8 +6246,8 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
   }
   .radman-hero-art {
     order:0 !important;
-    width:min(100%,650px) !important;
-    max-width:650px !important;
+    width:min(100%,760px) !important;
+    max-width:760px !important;
     min-width:0 !important;
   }
   .radman-hero-copy { order:1 !important; }
