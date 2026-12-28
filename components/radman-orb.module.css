@@ -19,21 +19,18 @@
   box-shadow: 0 30px 90px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.12), 0 0 70px rgba(54,225,225,.075);
 }
 .inner {
-  position: absolute;
-  z-index: 1;
-  inset: 5%;
-  width: auto;
-  height: auto;
+  position: relative;
+  width: 90%;
+  height: 90%;
   overflow: hidden;
   border: 1px solid rgba(255,255,255,.11);
   border-radius: 50%;
   background: radial-gradient(100% 100% at 100% 0%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 100%);
   box-shadow: inset 0 0 34px rgba(255,255,255,.035), 0 0 28px rgba(54,225,225,.055);
 }
-.canvas { position: absolute; inset: 0; z-index: 1; display: block; width: 100%; height: 100%; background: transparent; }
+.canvas { display: block; width: 100%; height: 100%; }
 .shine, .infoShine {
   position: absolute;
-  z-index: 2;
   inset: 0;
   pointer-events: none;
   border-radius: inherit;
