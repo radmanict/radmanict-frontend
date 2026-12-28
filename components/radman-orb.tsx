@@ -22,25 +22,6 @@ export default function RadmanOrb() {
         <path d="M70 400 390 176 752 382 420 590 70 400Z" fill="url(#rhv-halo)"/>
         <path d="M95 470 390 300 700 478 402 632 95 470Z" fill="#0B1930" fillOpacity=".42" filter="url(#rhv-shadow)"/>
 
-        {/* Signature architecture: an asymmetric crystalline gateway framing the technology ecosystem. */}
-        <g className="rhv-signature-frame" fill="none" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none">
-          <path d="M170 472 206 222 354 112 325 238 285 492" fill="#163B58" fillOpacity=".16" stroke="#8DE9DE" strokeOpacity=".36" strokeWidth="2"/>
-          <path d="m206 222 112 65-33 205M354 112l-36 175-33 205" stroke="#C9FFF4" strokeOpacity=".34" strokeWidth="1.2"/>
-          <path d="m206 222 148-110 48 28-83 98-71 65" fill="#6CB9BD" fillOpacity=".08" stroke="#A8F5E9" strokeOpacity=".48" strokeWidth="1.4"/>
-          <path d="M526 112 694 210 718 462 650 506 661 254 526 176Z" fill="#294A73" fillOpacity=".18" stroke="#9CB8FF" strokeOpacity=".42" strokeWidth="2"/>
-          <path d="m526 112 135 142 57 208M694 210 661 254 650 506" stroke="#D3E5FF" strokeOpacity=".28" strokeWidth="1.2"/>
-          <path d="m354 112 48-30 124 30 0 64-124-36" stroke="#E8C77A" strokeOpacity=".58" strokeWidth="1.5"/>
-          <path className="rhv-frame-scan" d="M188 440 224 232 350 138M542 136l139 86 21 222" stroke="#A9FFF1" strokeOpacity=".9" strokeWidth="2.4" strokeDasharray="2 18"/>
-          <path d="m170 472 115 20M650 506l68-44" stroke="#E8C77A" strokeOpacity=".58" strokeWidth="2"/>
-        </g>
-        <g className="rhv-core-beacon" pointerEvents="none">
-          <path d="m438 80 18-28 18 28v198l-18 29-18-29V80Z" fill="#7AF0DF" fillOpacity=".055"/>
-          <path d="M456 65v250" stroke="#9EFFF0" strokeOpacity=".24" strokeWidth="8" filter="url(#rhv-glow)"/>
-          <path d="M456 65v250" stroke="#C9FFF5" strokeOpacity=".58" strokeWidth="1.5" strokeDasharray="3 13"/>
-          <path d="m447 105 9-15 9 15-9 15-9-15Z" fill="#F2D38C" fillOpacity=".85"/>
-          <circle cx="456" cy="105" r="13" fill="#55E5D2" fillOpacity=".12"/>
-        </g>
-
         <g className="rhv-plane rhv-plane-back">
           <path d="m166 300 190-111 168 96-190 112-168-97Z" fill="#173B59" fillOpacity=".3" stroke="#70C9D0" strokeOpacity=".32"/>
           <path d="m166 300 0 25 168 98 0-26-168-97Z" fill="#102640" fillOpacity=".72"/>
@@ -232,6 +213,24 @@ export default function RadmanOrb() {
         {signalPoints.map(([x,y],i)=><g key={i} className="rhv-signal" style={{animationDelay:(i*-.55)+"s"}}><path d={"M"+(x-4)+" "+y+"h8M"+x+" "+(y-4)+"v8"} stroke={i%3===0?"#E8C77A":"#8CF1E3"} strokeOpacity=".8" strokeWidth="1.2"/><circle cx={x} cy={y} r="2" fill={i%3===0?"#E8C77A":"#8CF1E3"}/></g>)}
         <path d="m280 242 205-121 177 102" stroke="#E9FFF9" strokeOpacity=".22" strokeWidth="5" filter="url(#rhv-shadow)"/>
         <path d="m220 466 238 139 222-132" stroke="#4CE0CF" strokeOpacity=".35" strokeWidth="8" filter="url(#rhv-glow)"/>
+        {/* Foreground signature frame: unmistakable monumental geometry, deliberately above the scene. */}
+        <g className="rhv-award-frame" fill="none" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none">
+          <path d="M92 404 153 212 390 67 631 151 735 365 692 486 458 606 177 486Z" fill="#0B1C32" fillOpacity=".08" stroke="#9AF4E7" strokeOpacity=".86" strokeWidth="3.2"/>
+          <path d="m92 404 61-192 237-145 241 84 104 214-43 121-234 120-281-120Z" stroke="#D8FFF7" strokeOpacity=".3" strokeWidth="1.2"/>
+          <path d="m153 212 104 61 133-81 241-41M92 404l165-131 73 226 128 107M631 151l-42 181 103 154M735 365 589 332 458 606" stroke="#8CEBDF" strokeOpacity=".35" strokeWidth="1.3"/>
+          <path d="m153 212 237-145 0 125M631 151l104 214M177 486l80-213" stroke="#F0D28E" strokeOpacity=".72" strokeWidth="2.2"/>
+          <path className="rhv-award-scan" d="M105 399 163 219 390 81 625 163 723 365 683 476 458 592 187 478" stroke="#B8FFF3" strokeWidth="4" strokeDasharray="3 20" opacity=".98"/>
+          <path d="m390 67 0-35m-12 18h24M735 365l31-18m-18 33 18-33M92 404l-27 12m34 7-34-7" stroke="#F0D28E" strokeWidth="2.5" strokeOpacity=".85"/>
+          <circle cx="390" cy="67" r="6" fill="#F0D28E" stroke="#FFF2C8" strokeWidth="1.5"/>
+          <circle cx="735" cy="365" r="5" fill="#8AF4E5"/>
+          <circle cx="92" cy="404" r="5" fill="#8AF4E5"/>
+        </g>
+        <g className="rhv-award-light" pointerEvents="none">
+          <path d="M390 34 405 8 420 34 420 116 390 134Z" fill="#8AF4E5" fillOpacity=".13" stroke="#C9FFF5" strokeOpacity=".85" strokeWidth="1.6"/>
+          <path d="M405 15v92" stroke="#E9FFF8" strokeWidth="2.2" strokeDasharray="4 9"/>
+          <path d="m393 56 12-20 12 20-12 20-12-20Z" fill="#F0D28E" stroke="#FFF4CE" strokeWidth="1.2"/>
+          <path d="M405 112 405 182" stroke="#8AF4E5" strokeWidth="13" strokeOpacity=".16" filter="url(#rhv-glow)"/>
+        </g>
       </svg>
       <span className="rhv-glint rhv-glint-a" aria-hidden="true"/>
       <span className="rhv-glint rhv-glint-b" aria-hidden="true"/>
