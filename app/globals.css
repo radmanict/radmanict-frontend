@@ -6481,3 +6481,14 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
 @keyframes rhvBeaconRay{0%,100%{opacity:.22;stroke-width:5}50%{opacity:.72;stroke-width:11}}
 @media(max-width:640px){.rhv-signature-frame{opacity:.7}.rhv-core-beacon{opacity:.72}}
 @media(prefers-reduced-motion:reduce){.rhv-signature-frame,.rhv-frame-scan,.rhv-core-beacon,.rhv-core-beacon path:nth-child(2){animation:none!important}}
+
+
+/* High-contrast award-level hero signature: visible architectural silhouette and scanning edge. */
+.rhv-award-frame{opacity:1;filter:drop-shadow(0 0 9px rgba(89,235,216,.2)) drop-shadow(0 12px 18px rgba(0,0,0,.26));animation:rhvAwardFrameFloat 8.5s ease-in-out infinite}
+.rhv-award-scan{animation:rhvAwardScan 5.2s linear infinite;filter:drop-shadow(0 0 8px rgba(154,255,239,.8))}
+.rhv-award-light{opacity:.95;filter:drop-shadow(0 0 12px rgba(104,244,221,.4));animation:rhvAwardLight 4s ease-in-out infinite}
+@keyframes rhvAwardFrameFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes rhvAwardScan{to{stroke-dashoffset:-184}}
+@keyframes rhvAwardLight{0%,100%{opacity:.62;translate:0 0}50%{opacity:1;translate:0 -7px}}
+@media(max-width:640px){.rhv-award-frame{opacity:.88}.rhv-award-scan{stroke-width:3}}
+@media(prefers-reduced-motion:reduce){.rhv-award-frame,.rhv-award-scan,.rhv-award-light{animation:none!important}}
