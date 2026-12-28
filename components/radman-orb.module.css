@@ -83,3 +83,83 @@
   .shine, .infoShine { animation: none; }
   .info { transition: none; }
 }
+
+
+/* Minimal capability labels orbit the existing processor without altering it. */
+.domains {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  direction: ltr;
+}
+.domainRailLeft,
+.domainRailRight {
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  width: 154px;
+  pointer-events: auto;
+}
+.domainRailLeft { align-items: flex-end; }
+.domainRailRight { align-items: flex-start; }
+.domain {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(224, 242, 244, .72);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.8;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .22s ease, transform .22s ease;
+}
+.domain:hover { color: #a8fff5; transform: translateY(-1px); }
+.domainRailLeft .domain { flex-direction: row-reverse; }
+.domainDot {
+  width: 4px;
+  height: 4px;
+  flex: 0 0 4px;
+  border-radius: 50%;
+  background: #75e9e2;
+  box-shadow: 0 0 9px rgba(89, 231, 224, .45);
+}
+.domainLine {
+  display: block;
+  width: 22px;
+  height: 1px;
+  flex: 0 0 22px;
+  background: linear-gradient(90deg, rgba(91,225,222,.04), rgba(91,225,222,.42));
+}
+.domainRailLeft .domainLine {
+  background: linear-gradient(90deg, rgba(91,225,222,.42), rgba(91,225,222,.04));
+}
+@media (max-width: 639px) {
+  .stage { min-height: 430px; display: flex; flex-direction: column; justify-content: flex-start; gap: 18px; padding: 8px 0 12px; }
+  .domains { position: static; display: block; width: min(100%, 390px); }
+  .domainRailLeft, .domainRailRight {
+    display: contents;
+  }
+  .domains {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 7px 12px;
+  }
+  .domain {
+    justify-content: flex-start;
+    gap: 6px;
+    min-width: 0;
+    font-size: 10px;
+    white-space: normal;
+    line-height: 1.7;
+  }
+  .domainRailLeft .domain { flex-direction: row; }
+  .domainLine { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .domain { transition: none; }
+}
