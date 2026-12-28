@@ -85,40 +85,42 @@
 }
 
 
-/* Minimal expertise constellation: visible beside, never behind, the processor. */
+/* Expertise labels are real grid columns, not absolutely layered over the orb. */
 .domains {
-  position: absolute;
-  z-index: 60;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  pointer-events: none;
-  direction: ltr;
+  display: contents;
 }
 .domainRailLeft,
 .domainRailRight {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 30px;
   width: 174px;
   pointer-events: auto;
 }
-.domainRailLeft { align-items: flex-end; }
-.domainRailRight { align-items: flex-start; }
+.domainRailLeft {
+  grid-column: 1;
+  grid-row: 1;
+  align-items: flex-end;
+}
+.domainRailRight {
+  grid-column: 3;
+  grid-row: 1;
+  align-items: flex-start;
+}
 .domain {
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 9px;
   min-height: 22px;
-  color: rgba(224, 242, 244, .88);
+  color: rgba(224, 242, 244, .94);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.8;
   white-space: nowrap;
   text-decoration: none;
-  text-shadow: 0 2px 12px rgba(0,0,0,.65);
+  text-shadow: 0 2px 12px rgba(0,0,0,.8);
   transition: color .22s ease, transform .22s ease;
 }
 .domain:hover { color: #a8fff5; transform: translateY(-2px); }
@@ -144,9 +146,27 @@
 .domainRailLeft .domain:nth-child(2) { transform: translateX(12px); }
 .domainRailRight .domain:nth-child(2) { transform: translateX(-10px); }
 .domainRailRight .domain:nth-child(3) { transform: translateX(-4px); }
-@media (max-width: 767px) {
+
+/* At desktop widths the orb keeps its original 305px diameter and gets fixed side rails. */
+@media (min-width: 1024px) {
   .stage {
+    display: grid;
+    grid-template-columns: minmax(174px, 1fr) 305px minmax(174px, 1fr);
+    grid-template-rows: 1fr;
+    align-items: center;
+    justify-items: center;
     min-height: 430px;
+  }
+  .orb {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Tablet and mobile: retain every label in a readable two-column list below the orb. */
+@media (max-width: 1023px) {
+  .stage {
+    min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -154,22 +174,24 @@
     gap: 18px;
     padding: 8px 0 12px;
   }
+  .orb { flex: 0 0 auto; }
   .domains {
-    position: relative;
-    inset: auto;
-    z-index: 60;
     display: grid;
-    width: min(100%, 390px);
+    position: static;
+    width: min(100%, 520px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
-    gap: 8px 12px;
+    gap: 8px 18px;
   }
-  .domainRailLeft, .domainRailRight { display: contents; }
+  .domainRailLeft,
+  .domainRailRight {
+    display: contents;
+  }
   .domain {
     justify-content: flex-start;
     gap: 7px;
     min-width: 0;
-    font-size: 10px;
+    font-size: 11px;
     white-space: normal;
     line-height: 1.7;
   }
