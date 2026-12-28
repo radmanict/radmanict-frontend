@@ -74,6 +74,59 @@ export default function RadmanOrb() {
           <g transform="translate(150 150)" className="rhv-satellite"><path d="m0 18 27-16 29 17-28 17L0 18Z" fill="#183B59" stroke="#B1DFFF" strokeOpacity=".6"/><path d="M0 18v26l28 17V36L0 18Z" fill="#102A46"/><path d="m28 36 28-17v26L28 61V36Z" fill="#214C6B"/><path d="m10 18 17-10 18 10-17 10-18-10Z" fill="#B5FFF2" fillOpacity=".4"/></g>
         </g>
 
+
+        {/* Floating CCTV bullet camera — lens, sunshield and articulated mount. */}
+        <g className="rhv-device rhv-camera" transform="translate(560 54)">
+          <path d="m18 43 23-19 18 10-23 20-18-11Z" fill="#263F5E" stroke="#B8D5E9" strokeOpacity=".7"/>
+          <path d="m36 54 4 22 13 7 3-25" stroke="#8CB7D2" strokeWidth="5" strokeLinecap="round"/>
+          <path d="m47 78 24 13" stroke="#A8C6D9" strokeWidth="5" strokeLinecap="round"/>
+          <path d="m8 16 72 3 19 18-7 33-74-4L0 49 8 16Z" fill="#A8C6D9" fillOpacity=".18" stroke="#D7F5F5" strokeOpacity=".85" strokeWidth="1.5"/>
+          <path d="m8 16 72 3-10 12-73-2L8 16Z" fill="#D6F4F1" fillOpacity=".42"/>
+          <path d="m0 29 75 4-5 34-73-5L0 29Z" fill="#31506D" stroke="#A7D5E4" strokeOpacity=".72"/>
+          <path d="m75 33 20 8-5 23-20 3 5-34Z" fill="#152C49" stroke="#8ABBD0" strokeOpacity=".8"/>
+          <ellipse cx="88" cy="52" rx="9" ry="13" transform="rotate(10 88 52)" fill="#07182E" stroke="#B4E7EA" strokeWidth="1.5"/>
+          <ellipse cx="90" cy="52" rx="5.5" ry="8.5" transform="rotate(10 90 52)" fill="#1C7590"/>
+          <ellipse cx="91" cy="51" rx="2.5" ry="4" fill="#8DF8E9"/>
+          <path d="m82 44 12 2" stroke="#E8FFFF" strokeOpacity=".7" strokeWidth="1.4"/>
+          <circle cx="18" cy="46" r="2" fill="#F0CB78"/>
+          <path d="M8 16 0 29" stroke="#E5FFFF" strokeOpacity=".7" strokeWidth="1.4"/>
+        </g>
+
+        {/* Compact managed network switch with visible RJ45 port row. */}
+        <g className="rhv-device rhv-switch" transform="translate(42 472)">
+          <path d="m0 22 93-54 104 59-94 55L0 22Z" fill="#9AB9C8" fillOpacity=".25" stroke="#C9F1F1" strokeOpacity=".75"/>
+          <path d="m0 22 0 32 103 60V82L0 22Z" fill="#18324E" stroke="#6FAFC0" strokeOpacity=".55"/>
+          <path d="m103 82 94-55v32l-94 55V82Z" fill="#10243E" stroke="#8BBBD2" strokeOpacity=".55"/>
+          <path d="m12 22 80-46 84 48-81 47-83-49Z" fill="#45657E" stroke="#B7E9E8" strokeOpacity=".72"/>
+          {Array.from({length:8},(_,i)=><g key={i} transform={"translate("+(24+i*9.5)+" "+(18-i*5.45)+")"}><path d="m0 0 6-3.5 7 4-6 3.5L0 0Z" fill="#07172B" stroke="#B8E5E4" strokeOpacity=".65" strokeWidth=".7"/><path d="m2 0 4-2.2 4 2.2-4 2.3L2 0Z" fill="#142D48"/><circle cx="6" cy="9" r="1.5" fill="#55E5D2"/></g>)}
+          <path d="m20 43 70 41" stroke="#A4D7DC" strokeOpacity=".55" strokeWidth="1"/>
+          <path d="m103 82 94-55" stroke="#C6F8F0" strokeOpacity=".65" strokeWidth="1.3"/>
+          <path d="m14 52 13 8" stroke="#E7C77E" strokeWidth="2" strokeLinecap="round"/>
+        </g>
+
+        {/* Independent three-unit rack, separated from the glass data-centre. */}
+        <g className="rhv-device rhv-rack" transform="translate(675 252)">
+          <path d="m0 15 54-31 48 28-54 32L0 15Z" fill="#A7C6D6" fillOpacity=".28" stroke="#D6F7F1" strokeOpacity=".7"/>
+          <path d="M0 15v153l48 28V43L0 15Z" fill="#142D49" stroke="#82B7CA" strokeOpacity=".75" strokeWidth="1.4"/>
+          <path d="m48 43 54-31v153l-54 31V43Z" fill="#0B1C34" stroke="#9BC4D9" strokeOpacity=".65" strokeWidth="1.4"/>
+          <path d="m7 29 34 20v31L7 60V29ZM7 69l34 20v31L7 100V69ZM7 109l34 20v31L7 140v-31Z" fill="#213F5D" stroke="#8BCED0" strokeOpacity=".58"/>
+          <path d="m54 51 39-22v31L54 82V51ZM54 91l39-22v31L54 122V91ZM54 131l39-22v31L54 162v-31Z" fill="#1A3552" stroke="#91B7D3" strokeOpacity=".52"/>
+          <path d="m14 39 20 12M14 79l20 12M14 119l20 12" stroke="#B8EDE5" strokeOpacity=".6" strokeWidth="1.4"/>
+          <circle cx="18" cy="59" r="2" fill="#56E4D2"/><circle cx="27" cy="64" r="2" fill="#E9C779"/>
+          <circle cx="18" cy="99" r="2" fill="#56E4D2"/><circle cx="27" cy="104" r="2" fill="#E9C779"/>
+          <circle cx="18" cy="139" r="2" fill="#56E4D2"/><circle cx="27" cy="144" r="2" fill="#E9C779"/>
+          <path d="m0 168 48 28 54-31" stroke="#D2FFF6" strokeOpacity=".75" strokeWidth="1.5"/>
+        </g>
+
+        {/* Wireless access point with a subtle radiating signal, not a circular orbit. */}
+        <g className="rhv-device rhv-access-point" transform="translate(220 76)">
+          <path d="m0 21 38-22 41 24-39 23L0 21Z" fill="#D9F3F0" fillOpacity=".2" stroke="#B9F4EB" strokeOpacity=".8"/>
+          <path d="m8 21 30-17 32 19-31 18L8 21Z" fill="#3E6980" fillOpacity=".65"/>
+          <path d="m22 22 16-9 17 10-16 10-17-11Z" fill="#9CF7E8" fillOpacity=".62"/>
+          <circle cx="39" cy="23" r="2.5" fill="#E8D18F"/>
+          <path d="M39 0v-13M31-7q8-8 16 0M25-13q14-14 28 0" stroke="#8DE9E0" strokeOpacity=".68" strokeWidth="1.5" strokeLinecap="round" fill="none" className="rhv-wifi-wave"/>
+        </g>
+
         <g className="rhv-beams" strokeLinecap="round">
           <path d="m235 176 42-25 35 20" stroke="#8BF3E3" strokeOpacity=".5" strokeWidth="1.4"/>
           <path d="m522 98 53 31 27-16" stroke="#A6B8FF" strokeOpacity=".45" strokeWidth="1.4"/>
