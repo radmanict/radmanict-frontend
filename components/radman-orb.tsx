@@ -307,6 +307,19 @@ export default function RadmanOrb() {
           <span className={styles.infoShine} aria-hidden="true" />
         </button>
       </div>
+      <div className={styles.domains} aria-label="حوزه‌های تخصصی رادمان">
+        <div className={styles.domainRailLeft}>
+          <a className={styles.domain} href="#services"><span className={styles.domainDot}/><span className={styles.domainLine}/><span>زیرساخت و شبکه</span></a>
+          <a className={styles.domain} href="#services"><span className={styles.domainDot}/><span className={styles.domainLine}/><span>امنیت و نظارت تصویری</span></a>
+          <a className={styles.domain} href="#services"><span className={styles.domainDot}/><span className={styles.domainLine}/><span>خدمات و پشتیبانی IT</span></a>
+        </div>
+        <div className={styles.domainRailRight}>
+          <a className={styles.domain} href="#services"><span className={styles.domainDot}/><span className={styles.domainLine}/><span>توسعه نرم‌افزار و وب</span></a>
+          <a className={styles.domain} href="#services"><span className={styles.domainDot}/><span className={styles.domainLine}/><span>هوش مصنوعی و داده</span></a>
+          <a className={styles.domain} href="#services"><span className={styles.domainDot}/><span className={styles.domainLine}/><span>مشاوره سازمانی</span></a>
+          <a className={styles.domain} href="#services"><span className={styles.domainDot}/><span className={styles.domainLine}/><span>آموزش و آکادمی</span></a>
+        </div>
+      </div>
     </div>
   );
 }
