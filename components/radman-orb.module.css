@@ -54,7 +54,6 @@
   transition:transform .28s ease,border-color .28s ease,background .28s ease,box-shadow .28s ease;
   opacity:0;
   animation:domainReveal .55s cubic-bezier(.2,.75,.2,1) forwards;
-  animation-delay:calc(var(--i) * 75ms + 100ms);
 }
 .domain:hover { transform:translateY(-3px); border-color:rgba(89,218,202,.42); background:linear-gradient(110deg,rgba(0,169,157,.15),rgba(255,255,255,.035)); box-shadow:0 12px 28px rgba(0,0,0,.16); }
 .domainIndex { align-self:flex-start; padding-top:2px; color:rgba(136,208,210,.48); font-size:9px; font-weight:800; letter-spacing:.08em; font-variant-numeric:tabular-nums; }
@@ -84,3 +83,11 @@
   .domain { opacity:1; animation:none; }
   .domain,.domainMark,.domainArrow,.domainSweep { transition:none; }
 }
+
+.domain:nth-child(1) { animation-delay:100ms; }
+.domain:nth-child(2) { animation-delay:175ms; }
+.domain:nth-child(3) { animation-delay:250ms; }
+.domain:nth-child(4) { animation-delay:325ms; }
+.domain:nth-child(5) { animation-delay:400ms; }
+.domain:nth-child(6) { animation-delay:475ms; }
+.domain:nth-child(7) { animation-delay:550ms; }
