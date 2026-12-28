@@ -3,139 +3,70 @@
 import { useEffect, useRef } from "react";
 import styles from "./radman-orb.module.css";
 
+const NETWORK_GLOBE_ANIMATION =
+  "https://lottie.host/a9dd7309-d9a5-4a49-bd0f-611682003e92/EifgNUZKhC.json";
+
+const LOTTIE_PLAYER_SCRIPT =
+  "https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js";
+
 export default function RadmanOrb() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const animationHostRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    const context = canvas?.getContext("2d", { alpha: true });
-    if (!canvas || !context) return;
+    const host = animationHostRef.current;
+    if (!host) return;
 
-    const size = 512;
-    canvas.width = size;
-    canvas.height = size;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let animation = 0;
+    let cancelled = false;
 
-    const draw = (timestamp: number) => {
-      const t = reducedMotion ? 0.35 : timestamp * 0.00016;
-      const ctx = context;
-      const cx = size / 2;
-      const cy = size / 2;
-      const radius = 174;
-      ctx.clearRect(0, 0, size, size);
+    const mountAnimation = () => {
+      if (cancelled || !host) return;
 
-      const halo = ctx.createRadialGradient(cx, cy, 10, cx, cy, 238);
-      halo.addColorStop(0, "rgba(54,225,225,.19)");
-      halo.addColorStop(.52, "rgba(20,126,145,.09)");
-      halo.addColorStop(1, "rgba(10,25,32,0)");
-      ctx.fillStyle = halo;
-      ctx.fillRect(0, 0, size, size);
+      const player = document.createElement("lottie-player");
+      player.setAttribute("src", NETWORK_GLOBE_ANIMATION);
+      player.setAttribute("background", "transparent");
+      player.setAttribute("speed", "0.85");
+      player.setAttribute("loop", "");
+      player.setAttribute("autoplay", "");
+      player.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      Object.assign(player.style, {
+        display: "block",
+        width: "100%",
+        height: "100%",
+      });
 
-      const sphere = ctx.createRadialGradient(cx - 65, cy - 82, 12, cx + 12, cy + 18, radius + 24);
-      sphere.addColorStop(0, "rgba(48,116,132,.34)");
-      sphere.addColorStop(.42, "rgba(15,49,60,.28)");
-      sphere.addColorStop(.82, "rgba(6,23,31,.54)");
-      sphere.addColorStop(1, "rgba(2,12,18,.08)");
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.fillStyle = sphere;
-      ctx.fill();
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius - 1, 0, Math.PI * 2);
-      ctx.clip();
-
-      const sheen = ctx.createLinearGradient(90, 85, 420, 430);
-      sheen.addColorStop(0, "rgba(172,255,255,.11)");
-      sheen.addColorStop(.38, "rgba(54,225,225,.015)");
-      sheen.addColorStop(1, "rgba(1,10,16,.22)");
-      ctx.fillStyle = sheen;
-      ctx.fillRect(0, 0, size, size);
-
-      ctx.translate(cx, cy);
-      ctx.rotate(t * .22);
-
-      for (let i = 0; i < 7; i++) {
-        const y = -132 + i * 44;
-        const width = Math.sqrt(Math.max(0, radius * radius - y * y));
-        ctx.beginPath();
-        ctx.ellipse(0, y * .72, width, 17 + i * 1.8, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(86,224,229,${i === 3 ? .23 : .105})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-
-      for (let i = 0; i < 5; i++) {
-        ctx.save();
-        ctx.rotate((Math.PI / 5) * i + t * (i % 2 ? -.16 : .16));
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 56 + i * 22, radius - 8, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(77,214,224,${.11 + i * .012})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      for (let i = 0; i < 34; i++) {
-        const angle = i * 2.399963 + t * (i % 2 ? .42 : -.28);
-        const ring = 42 + (i % 6) * 23;
-        const x = Math.cos(angle) * ring;
-        const y = Math.sin(angle) * ring * .88;
-        const depth = .35 + (Math.cos(angle + t) + 1) * .28;
-        ctx.beginPath();
-        ctx.arc(x, y, i % 7 === 0 ? 2.4 : 1.15, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(117,247,246,${depth})`;
-        ctx.shadowColor = "rgba(54,225,225,.8)";
-        ctx.shadowBlur = i % 7 === 0 ? 10 : 4;
-        ctx.fill();
-      }
-      ctx.shadowBlur = 0;
-
-      const core = ctx.createRadialGradient(-26, -36, 2, 0, 0, 88);
-      core.addColorStop(0, "rgba(137,255,251,.24)");
-      core.addColorStop(.35, "rgba(35,178,190,.11)");
-      core.addColorStop(1, "rgba(16,65,77,0)");
-      ctx.beginPath();
-      ctx.arc(0, 0, 88, 0, Math.PI * 2);
-      ctx.fillStyle = core;
-      ctx.fill();
-
-      ctx.restore();
-
-      const rim = ctx.createLinearGradient(90, 110, 420, 400);
-      rim.addColorStop(0, "rgba(202,255,255,.48)");
-      rim.addColorStop(.45, "rgba(54,225,225,.16)");
-      rim.addColorStop(1, "rgba(54,225,225,.38)");
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-      ctx.strokeStyle = rim;
-      ctx.lineWidth = 1.2;
-      ctx.stroke();
-
-      const glintX = cx + Math.cos(t * .7) * 116;
-      const glintY = cy + Math.sin(t * .7) * 116;
-      const glint = ctx.createRadialGradient(glintX, glintY, 0, glintX, glintY, 22);
-      glint.addColorStop(0, "rgba(183,255,255,.9)");
-      glint.addColorStop(1, "rgba(54,225,225,0)");
-      ctx.fillStyle = glint;
-      ctx.fillRect(glintX - 22, glintY - 22, 44, 44);
-
-      if (!reducedMotion) animation = window.requestAnimationFrame(draw);
+      host.replaceChildren(player);
     };
 
-    animation = window.requestAnimationFrame(draw);
+    if (customElements.get("lottie-player")) {
+      mountAnimation();
+    } else {
+      let script = document.querySelector<HTMLScriptElement>(
+        'script[data-radman-lottie-player="true"]',
+      );
+
+      if (!script) {
+        script = document.createElement("script");
+        script.src = LOTTIE_PLAYER_SCRIPT;
+        script.async = true;
+        script.dataset.radmanLottiePlayer = "true";
+        script.addEventListener("load", mountAnimation, { once: true });
+        document.head.appendChild(script);
+      } else {
+        script.addEventListener("load", mountAnimation, { once: true });
+      }
+    }
+
     return () => {
-      window.cancelAnimationFrame(animation);
+      cancelled = true;
+      host.replaceChildren();
     };
   }, []);
 
   return (
-    <div className={styles.stage} role="img" aria-label="گوی شیشه‌ای دیجیتال رادمان با شبکه‌ای از نور و داده">
+    <div className={styles.stage} role="img" aria-label="گوی دیجیتال متحرک با شبکه‌ای از ارتباطات جهانی">
       <div className={styles.orb}>
         <div className={styles.inner}>
-          <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+          <div ref={animationHostRef} className={styles.canvas} aria-hidden="true" />
         </div>
         <span className={styles.shine} aria-hidden="true" />
         <button className={styles.info} type="button" aria-label="درباره راهکارهای رادمان" title="راهکارهای هوشمند رادمان">
