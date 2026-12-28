@@ -6416,3 +6416,24 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
 @keyframes rhvEdgeSheen{0%,100%{stroke-opacity:.16}50%{stroke-opacity:.52}}
 @media(max-width:640px){.rhv-fiber-network{opacity:.82}.rhv-architecture-details{opacity:.65}}
 @media(prefers-reduced-motion:reduce){.rhv-fiber-line,.rhv-fiber-pulse,.rhv-architecture-details path:first-child{animation:none!important}}
+
+
+/* Softer cinematic motion: flowing light ribbons, atmospheric depth and living particles. */
+.radman-visual-hero:before{inset:2% -2%;background:radial-gradient(ellipse at 42% 42%,rgba(41,210,190,.16),transparent 38%),radial-gradient(ellipse at 76% 32%,rgba(91,126,255,.13),transparent 34%),radial-gradient(ellipse at 46% 82%,rgba(231,190,103,.09),transparent 34%);filter:blur(30px);animation:rhvSceneBreath 10s ease-in-out infinite alternate;}
+.radman-visual-hero:after{opacity:.3;background-size:27px 27px;animation:rhvDustDrift 38s linear infinite;}
+.rhv-volumetric{pointer-events:none;mix-blend-mode:screen;opacity:.8;filter:drop-shadow(0 0 7px rgba(104,239,220,.2));}
+.rhv-ribbon{stroke-width:1.6;stroke-dasharray:2 13;opacity:.62;animation:rhvRibbonFlow 12s linear infinite;}
+.rhv-ribbon-teal{stroke:#8AF4E5;stroke-width:2;animation-duration:9s;}
+.rhv-ribbon-blue{stroke:#9CB6FF;opacity:.48;animation-duration:14s;animation-direction:reverse;}
+.rhv-ribbon-gold{stroke:#E8C77A;opacity:.48;animation-duration:11s;}
+.rhv-ribbon-glow{stroke:#65EAD9;stroke-width:13;stroke-dasharray:20 70;opacity:.13;filter:blur(7px);animation:rhvRibbonGlow 8s ease-in-out infinite;}
+.rhv-ribbon-low{stroke:#8EA9FF;animation-delay:-3s;}
+.rhv-atmospheric-points{pointer-events:none;}
+.rhv-dust{opacity:0;filter:drop-shadow(0 0 4px currentColor);animation:rhvDustRise 7s ease-in-out infinite;}
+@keyframes rhvSceneBreath{from{transform:scale(.96);opacity:.72}to{transform:scale(1.06);opacity:1}}
+@keyframes rhvDustDrift{from{background-position:0 0}to{background-position:80px -55px}}
+@keyframes rhvRibbonFlow{to{stroke-dashoffset:-180}}
+@keyframes rhvRibbonGlow{0%,100%{stroke-dashoffset:0;opacity:.07}50%{stroke-dashoffset:-110;opacity:.24}}
+@keyframes rhvDustRise{0%{opacity:0;transform:translate3d(0,12px,0) scale(.7)}25%{opacity:.6}75%{opacity:.36}100%{opacity:0;transform:translate3d(12px,-24px,0) scale(1.25)}}
+@media(max-width:640px){.rhv-volumetric{opacity:.58}.rhv-atmospheric-points{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.radman-visual-hero:before,.radman-visual-hero:after,.rhv-ribbon,.rhv-ribbon-glow,.rhv-dust{animation:none!important}}
