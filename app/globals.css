@@ -6379,18 +6379,18 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
 @media(prefers-reduced-motion:reduce){.radman-visual-hero .rhv-atmosphere,.rhv-building,.rhv-plane-back,.rhv-foundation,.rhv-modules,.rhv-routes path,.rhv-signal,.rhv-server-lights circle,.rhv-satellite,.rhv-glint{animation:none!important}}
 
 
-/* Floating, recognizable field equipment: CCTV, managed switch, rack and access point. */
-.rhv-device{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 13px 15px rgba(0,0,0,.3))}
+/* Floating, recognizable field equipment: preserve each SVG translate() while animating. */
+.rhv-device{transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 13px 15px rgba(0,0,0,.38));will-change:translate,rotate}
 .rhv-camera{animation:rhvCameraDrift 8.5s ease-in-out infinite}
 .rhv-switch{animation:rhvSwitchDrift 9.5s ease-in-out infinite}
 .rhv-rack{animation:rhvRackDrift 10.5s ease-in-out infinite}
 .rhv-access-point{animation:rhvAccessDrift 7.8s ease-in-out infinite}
 .rhv-wifi-wave{animation:rhvWifiPulse 2.6s ease-in-out infinite;transform-origin:39px 0}
 .rhv-camera ellipse:nth-of-type(2){animation:rhvLens 4s ease-in-out infinite}
-@keyframes rhvCameraDrift{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(7px,-13px,0) rotate(2deg)}}
-@keyframes rhvSwitchDrift{0%,100%{transform:translate3d(0,0,0) rotate(0deg)}50%{transform:translate3d(-5px,-8px,0) rotate(-1.2deg)}}
-@keyframes rhvRackDrift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-10px,0)}}
-@keyframes rhvAccessDrift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(5px,-8px,0)}}
+@keyframes rhvCameraDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:7px -13px;rotate:2deg}}
+@keyframes rhvSwitchDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:-5px -8px;rotate:-1.2deg}}
+@keyframes rhvRackDrift{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes rhvAccessDrift{0%,100%{translate:0 0}50%{translate:5px -8px}}
 @keyframes rhvWifiPulse{0%,100%{opacity:.35;stroke-width:1}50%{opacity:1;stroke-width:2.2}}
 @keyframes rhvLens{0%,100%{fill:#1C7590}50%{fill:#7CF4E4}}
-@media(prefers-reduced-motion:reduce){.rhv-device,.rhv-wifi-wave,.rhv-camera ellipse:nth-of-type(2){animation:none!important}}
+@media(prefers-reduced-motion:reduce){.rhv-device,.rhv-wifi-wave,.rhv-camera ellipse:nth-of-type(2){animation:none!important;will-change:auto}}
