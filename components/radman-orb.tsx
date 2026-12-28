@@ -64,87 +64,225 @@ export default function RadmanOrb() {
       const ctx = context;
       ctx.clearRect(0, 0, size, size);
 
-      // Fine circuit paths: the existing CSS orb remains the only circular shell.
+      // Premium circuit artwork: layered traces, precision terminals and a luminous processor core.
       ctx.save();
-      // Match the original orb artwork footprint (348px of the 512px canvas).
-      // The circuit paths span 278px, so scale them by 1.25 around the canvas center.
+      // Keep the circuit artwork footprint and placement established for the original orb.
       ctx.translate(size / 2, size / 2);
       ctx.scale(1.25, 1.25);
       ctx.translate(-size / 2, -size / 2);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
-      ROUTES.forEach((points, index) => {
+      // A restrained radial field gives the processor depth without creating another sphere.
+      const coreAura = ctx.createRadialGradient(256, 256, 8, 256, 256, 154);
+      coreAura.addColorStop(0, "rgba(45,205,207,.13)");
+      coreAura.addColorStop(.48, "rgba(25,139,164,.055)");
+      coreAura.addColorStop(1, "rgba(15,70,94,0)");
+      ctx.fillStyle = coreAura;
+      ctx.fillRect(90, 90, 332, 332);
+
+      // Fine guide arcs, deliberately incomplete to keep the composition technical and light.
+      [76, 91].forEach((radius, index) => {
         ctx.beginPath();
-        points.forEach((point, pointIndex) => {
-          if (pointIndex === 0) ctx.moveTo(point.x, point.y);
-          else ctx.lineTo(point.x, point.y);
-        });
-        ctx.strokeStyle = index % 2 === 0 ? "rgba(77,226,229,.23)" : "rgba(90,166,210,.16)";
+        ctx.arc(256, 256, radius, -.22 * Math.PI, .28 * Math.PI);
+        ctx.strokeStyle = index === 0 ? "rgba(110,239,235,.16)" : "rgba(104,184,220,.10)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash(index === 0 ? [2, 7] : [1, 10]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(256, 256, radius, .78 * Math.PI, 1.28 * Math.PI);
+        ctx.stroke();
+      });
+
+      // Each route receives a soft underglow and a crisp two-tone signal trace.
+      ROUTES.forEach((points, index) => {
+        const path = () => {
+          ctx.beginPath();
+          points.forEach((point, pointIndex) => {
+            if (pointIndex === 0) ctx.moveTo(point.x, point.y);
+            else ctx.lineTo(point.x, point.y);
+          });
+        };
+        path();
+        ctx.strokeStyle = "rgba(41,204,211,.10)";
+        ctx.lineWidth = index < 4 ? 5 : 3.5;
+        ctx.shadowColor = "rgba(44,214,220,.34)";
+        ctx.shadowBlur = 10;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        path();
+        const first = points[0];
+        const last = points[points.length - 1];
+        const trace = ctx.createLinearGradient(first.x, first.y, last.x, last.y);
+        trace.addColorStop(0, "rgba(143,255,247,.58)");
+        trace.addColorStop(.52, index % 2 === 0 ? "rgba(72,218,222,.38)" : "rgba(112,190,232,.34)");
+        trace.addColorStop(1, "rgba(111,208,225,.16)");
+        ctx.strokeStyle = trace;
         ctx.lineWidth = index < 4 ? 1.35 : 1;
         ctx.stroke();
 
-        const end = points[points.length - 1];
+        // Short precision ticks near selected junctions add a designed, engineered feel.
+        if (index < 4) {
+          const junction = points[1];
+          ctx.beginPath();
+          ctx.arc(junction.x, junction.y, 4.2, 0, Math.PI * 2);
+          ctx.strokeStyle = "rgba(135,246,242,.24)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(junction.x, junction.y, 1.25, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(188,255,250,.72)";
+          ctx.fill();
+        }
+
+        // Layered endpoint contacts: outer socket, illuminated ring and center pin.
+        const terminal = last;
         ctx.beginPath();
-        ctx.arc(end.x, end.y, 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(123,246,242,.62)";
-        ctx.shadowColor = "rgba(54,225,225,.7)";
-        ctx.shadowBlur = 9;
+        ctx.arc(terminal.x, terminal.y, 5.2, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(112,232,235,.23)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(terminal.x, terminal.y, 2.65, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(87,225,225,.24)";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(terminal.x, terminal.y, 1.15, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(202,255,250,.9)";
+        ctx.shadowColor = "rgba(54,225,225,.8)";
+        ctx.shadowBlur = 7;
         ctx.fill();
         ctx.shadowBlur = 0;
       });
 
-      // Central processor: a compact square chip, not a second sphere.
-      const pulse = .5 + .5 * Math.sin(time * 1.5);
-      ctx.strokeStyle = "rgba(133,247,241,.42)";
-      ctx.lineWidth = 1;
-      ctx.strokeRect(224, 224, 64, 64);
-      ctx.strokeStyle = "rgba(133,247,241,.2)";
-      ctx.strokeRect(232, 232, 48, 48);
-      ctx.fillStyle = `rgba(46,190,194,${.07 + pulse * .08})`;
-      ctx.fillRect(236, 236, 40, 40);
-
-      for (let i = 0; i < 8; i++) {
-        const offset = 232 + i * 7;
+      // Central processor: beveled octagonal package with fine pins and a precise inner core.
+      const pulse = .5 + .5 * Math.sin(time * 1.45);
+      const octagon = (radius: number) => {
         ctx.beginPath();
-        ctx.moveTo(offset, 216);
-        ctx.lineTo(offset, 224);
-        ctx.moveTo(offset, 288);
-        ctx.lineTo(offset, 296);
-        ctx.moveTo(216, offset);
-        ctx.lineTo(224, offset);
-        ctx.moveTo(288, offset);
-        ctx.lineTo(296, offset);
-        ctx.strokeStyle = "rgba(123,246,242,.38)";
-        ctx.stroke();
+        for (let i = 0; i < 8; i++) {
+          const angle = Math.PI / 8 + (Math.PI * 2 * i) / 8;
+          const x = 256 + Math.cos(angle) * radius;
+          const y = 256 + Math.sin(angle) * radius;
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+      };
+
+      octagon(49);
+      ctx.fillStyle = "rgba(5,31,43,.54)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(126,247,241,.48)";
+      ctx.lineWidth = 1.25;
+      ctx.shadowColor = "rgba(45,215,220,.24)";
+      ctx.shadowBlur = 12;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      octagon(41);
+      ctx.strokeStyle = "rgba(112,210,226,.23)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Eight pairs of short contacts around the processor package.
+      for (let side = 0; side < 8; side++) {
+        const angle = Math.PI / 8 + (Math.PI * 2 * side) / 8;
+        const ux = Math.cos(angle);
+        const uy = Math.sin(angle);
+        for (let pin = -1; pin <= 1; pin++) {
+          const offset = pin * 7;
+          const tangentX = -uy * offset;
+          const tangentY = ux * offset;
+          const x1 = 256 + ux * 49 + tangentX;
+          const y1 = 256 + uy * 49 + tangentY;
+          const x2 = 256 + ux * 57 + tangentX;
+          const y2 = 256 + uy * 57 + tangentY;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.strokeStyle = "rgba(119,239,235,.42)";
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
       }
 
-      // Moving packets travel along the circuit paths to show information flow.
-      PACKET_ROUTES.forEach((routeIndex, index) => {
-        const progress = reducedMotion ? .42 : (time * (.055 + (index % 3) * .012) + index * .137) % 1;
-        const point = routePoint(ROUTES[routeIndex], progress);
-        const glow = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, 11);
-        glow.addColorStop(0, "rgba(192,255,249,.95)");
-        glow.addColorStop(.24, "rgba(54,225,225,.52)");
-        glow.addColorStop(1, "rgba(54,225,225,0)");
-        ctx.fillStyle = glow;
-        ctx.fillRect(point.x - 11, point.y - 11, 22, 22);
+      // Inner glass-like chip and its geometric signal mark.
+      const chip = ctx.createRadialGradient(239, 235, 2, 256, 256, 37);
+      chip.addColorStop(0, "rgba(73,208,207,.28)");
+      chip.addColorStop(.62, "rgba(17,91,108,.24)");
+      chip.addColorStop(1, "rgba(5,32,45,.64)");
+      ctx.beginPath();
+      ctx.roundRect(231, 231, 50, 50, 9);
+      ctx.fillStyle = chip;
+      ctx.fill();
+      ctx.strokeStyle = "rgba(170,255,248,.42)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(256, 256);
+      ctx.rotate(Math.PI / 4);
+      ctx.beginPath();
+      ctx.roundRect(-13, -13, 26, 26, 4);
+      ctx.strokeStyle = "rgba(164,255,248,.76)";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.roundRect(-6, -6, 12, 12, 2);
+      ctx.fillStyle = `rgba(123,255,244,${.28 + pulse * .34})`;
+      ctx.shadowColor = "rgba(80,244,232,.8)";
+      ctx.shadowBlur = 12 + pulse * 8;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.restore();
+
+      // Four tiny status lights give the processor a subtle living heartbeat.
+      [[239, 239], [273, 239], [239, 273], [273, 273]].forEach(([x, y], index) => {
         ctx.beginPath();
-        ctx.arc(point.x, point.y, 2.1, 0, Math.PI * 2);
-        ctx.fillStyle = "#c5fffb";
+        ctx.arc(x, y, 1.15, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(175,255,248,${.35 + .4 * Math.sin(time * 1.6 + index * 1.3) ** 2})`;
         ctx.fill();
       });
 
-      // Small interface markers add depth without adding decorative stars.
+      // Moving data packets carry a short luminous tail along the existing routes.
+      PACKET_ROUTES.forEach((routeIndex, index) => {
+        const progress = reducedMotion ? .42 : (time * (.055 + (index % 3) * .012) + index * .137) % 1;
+        const point = routePoint(ROUTES[routeIndex], progress);
+        const previous = routePoint(ROUTES[routeIndex], Math.max(0, progress - .045));
+        ctx.beginPath();
+        ctx.moveTo(previous.x, previous.y);
+        ctx.lineTo(point.x, point.y);
+        ctx.strokeStyle = "rgba(159,255,246,.54)";
+        ctx.lineWidth = 1.6;
+        ctx.shadowColor = "rgba(54,225,225,.85)";
+        ctx.shadowBlur = 8;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        const glow = ctx.createRadialGradient(point.x, point.y, 0, point.x, point.y, 12);
+        glow.addColorStop(0, "rgba(218,255,250,.95)");
+        glow.addColorStop(.22, "rgba(68,238,226,.66)");
+        glow.addColorStop(1, "rgba(54,225,225,0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(point.x - 12, point.y - 12, 24, 24);
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, 2, 0, Math.PI * 2);
+        ctx.fillStyle = "#d7fffb";
+        ctx.fill();
+      });
+
+      // Micro telemetry marks remain restrained and secondary to the circuit itself.
       const markers = [
         [142, 128], [292, 126], [370, 132], [388, 190],
         [116, 316], [132, 370], [220, 382], [318, 394], [372, 382],
       ];
       markers.forEach(([x, y], index) => {
-        const alpha = .34 + .22 * Math.sin(time * 1.2 + index);
+        const alpha = .3 + .2 * Math.sin(time * 1.1 + index * .8);
         ctx.beginPath();
-        ctx.arc(x, y, 1.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(190,255,250,${alpha})`;
+        ctx.arc(x, y, 1.25, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(180,255,249,${alpha})`;
         ctx.fill();
       });
 
