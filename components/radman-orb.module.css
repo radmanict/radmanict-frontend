@@ -85,28 +85,33 @@
 }
 
 
-/* Expertise labels are real grid columns, not absolutely layered over the orb. */
+/* Expertise rails are anchored to the stage, independent of grid auto-placement. */
 .domains {
-  display: contents;
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
 }
 .domainRailLeft,
 .domainRailRight {
+  position: absolute;
+  top: 50%;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 30px;
   width: 174px;
-  pointer-events: auto;
+  pointer-events: none;
 }
 .domainRailLeft {
-  grid-column: 1;
-  grid-row: 1;
+  left: 0;
   align-items: flex-end;
+  transform: translateY(-50%);
 }
 .domainRailRight {
-  grid-column: 3;
-  grid-row: 1;
+  right: 0;
   align-items: flex-start;
+  transform: translateY(-50%);
 }
 .domain {
   position: relative;
@@ -180,6 +185,7 @@
   .domains {
     display: grid;
     position: static;
+    inset: auto;
     width: min(100%, 520px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
@@ -187,7 +193,9 @@
   }
   .domainRailLeft,
   .domainRailRight {
+    position: static;
     display: contents;
+    transform: none;
   }
   .domain {
     justify-content: flex-start;
