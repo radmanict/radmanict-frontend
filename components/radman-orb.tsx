@@ -296,7 +296,7 @@ export default function RadmanOrb() {
   }, []);
 
   return (
-    <div className={styles.stage} role="img" aria-label="مدار دیجیتال رادمان با مدارهای الکترونیکی و جریان داده">
+    <div className={styles.stage} role="group" aria-label="مدار دیجیتال و حوزه‌های تخصصی رادمان">
       <div className={styles.orb}>
         <div className={styles.inner}>
           <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
