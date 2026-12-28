@@ -81,3 +81,26 @@
   .shine, .infoShine { animation: none; }
   .info { transition: none; }
 }
+
+
+/* Artwork layered inside the existing orb; outer orb geometry is untouched. */
+.artwork {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  opacity: .94;
+  transform-origin: 50% 50%;
+  animation: artworkFloat 8s ease-in-out infinite;
+}
+
+@keyframes artworkFloat {
+  0%, 100% { transform: scale(.96) translateY(0); }
+  50% { transform: scale(1.015) translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artwork { animation: none; }
+}
