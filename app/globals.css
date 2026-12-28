@@ -6483,3 +6483,66 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
 @media(prefers-reduced-motion:reduce){.rhv-signature-frame,.rhv-frame-scan,.rhv-core-beacon,.rhv-core-beacon path:nth-child(2){animation:none!important}}
 
 
+/* Radman brand-aligned hero art: calm architectural glass, teal/indigo and restrained gold. */
+.radman-visual-hero{
+  --hero-teal:#00A99D;
+  --hero-blue:#4055DF;
+  --hero-gold:#FFC857;
+  min-height:clamp(390px,42vw,560px)!important;
+}
+.radman-visual-hero:before{
+  inset:5% 3%!important;
+  border-radius:42%!important;
+  background:
+    radial-gradient(ellipse at 38% 42%,rgba(0,169,157,.12),transparent 42%),
+    radial-gradient(ellipse at 72% 34%,rgba(64,85,223,.085),transparent 38%),
+    radial-gradient(ellipse at 55% 78%,rgba(255,200,87,.075),transparent 34%)!important;
+  filter:blur(34px)!important;
+}
+.radman-visual-hero:after{
+  opacity:.14!important;
+  background-image:radial-gradient(rgba(67,112,130,.32) .65px,transparent .8px)!important;
+  background-size:25px 25px!important;
+}
+.radman-visual-hero .rhv-atmosphere{
+  inset:9% 7%!important;
+  border-radius:40%!important;
+  background:radial-gradient(ellipse at 50% 48%,rgba(0,169,157,.10),rgba(64,85,223,.045) 48%,transparent 74%)!important;
+  filter:blur(32px)!important;
+  animation:rhvAmbient 18s ease-in-out infinite alternate!important;
+}
+.radman-visual-hero .rhv-artwork{
+  width:104%!important;
+  max-width:790px!important;
+  filter:drop-shadow(0 22px 30px rgba(19,43,61,.19))!important;
+}
+.rhv-device{filter:drop-shadow(0 10px 12px rgba(20,43,60,.20))!important}
+.rhv-web-display,.rhv-code-console,.rhv-ai-chip{filter:drop-shadow(0 12px 14px rgba(20,43,60,.22))!important}
+.rhv-fiber-shadow{stroke:#17364B!important;stroke-opacity:.34!important;stroke-width:6!important}
+.rhv-fiber-line{stroke-width:1.25!important;stroke-opacity:.38!important}
+.rhv-fiber-pulse{opacity:.68!important;filter:drop-shadow(0 0 3px rgba(0,169,157,.34))!important}
+.rhv-volumetric{opacity:.48!important;filter:drop-shadow(0 0 4px rgba(0,169,157,.12))!important}
+.rhv-ribbon-glow{stroke-width:9!important;opacity:.075!important;filter:blur(6px)!important}
+.rhv-dust{filter:drop-shadow(0 0 2px rgba(0,169,157,.35))!important}
+html[data-theme="light"] .radman-visual-hero .rhv-artwork{
+  filter:drop-shadow(0 20px 28px rgba(31,64,84,.16))!important;
+}
+html[data-theme="dark"] .radman-visual-hero:before{
+  background:
+    radial-gradient(ellipse at 38% 42%,rgba(0,169,157,.16),transparent 42%),
+    radial-gradient(ellipse at 72% 34%,rgba(64,85,223,.14),transparent 38%),
+    radial-gradient(ellipse at 55% 78%,rgba(255,200,87,.055),transparent 34%)!important;
+}
+html[data-theme="dark"] .radman-visual-hero:after{
+  background-image:radial-gradient(rgba(170,208,218,.24) .65px,transparent .8px)!important;
+}
+html[data-theme="dark"] .radman-visual-hero .rhv-artwork{
+  filter:drop-shadow(0 24px 34px rgba(0,0,0,.32))!important;
+}
+@media(max-width:640px){
+  .radman-visual-hero{min-height:310px!important}
+  .radman-visual-hero .rhv-artwork{width:112%!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .radman-visual-hero .rhv-atmosphere{animation:none!important}
+}
