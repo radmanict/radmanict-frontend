@@ -1,7 +1,5 @@
 "use client";
 
-import styles from "./radman-orb.module.css";
-
 const DOMAINS = [
   { n: "01", fa: "زیرساخت و شبکه", en: "INFRASTRUCTURE", mark: "⌘" },
   { n: "02", fa: "امنیت و نظارت تصویری", en: "SECURITY SYSTEMS", mark: "◈" },
@@ -14,46 +12,46 @@ const DOMAINS = [
 
 export default function RadmanOrb() {
   return (
-    <section className={styles.expertise} aria-label="حوزه‌های تخصصی رادمان">
-      <div className={styles.header}>
-        <div className={styles.eyebrow}>
-          <span className={styles.liveDot} />
+    <section className={"radman-expertise"} aria-label="حوزه‌های تخصصی رادمان">
+      <div className={"radman-header"}>
+        <div className={"radman-eyebrow"}>
+          <span className={"radman-liveDot"} />
           <span>RADMAN CAPABILITIES</span>
-          <span className={styles.headerRule} />
-          <span className={styles.count}>07 / 07</span>
+          <span className={"radman-header"Rule} />
+          <span className={"radman-count"}>07 / 07</span>
         </div>
-        <div className={styles.headingRow}>
+        <div className={"radman-headingRow"}>
           <div>
-            <p className={styles.kicker}>یک مجموعه، هفت توانمندی تخصصی</p>
-            <h2 className={styles.heading}>فناوری، <em>یکپارچه.</em></h2>
+            <p className={"radman-kicker"}>یک مجموعه، هفت توانمندی تخصصی</p>
+            <h2 className={"radman-heading"}>فناوری، <em>یکپارچه.</em></h2>
           </div>
-          <p className={styles.description}>از زیرساخت تا هوشمندسازی؛ در کنار سازمان شما، از طراحی تا اجرا و پشتیبانی.</p>
+          <p className={"radman-description"}>از زیرساخت تا هوشمندسازی؛ در کنار سازمان شما، از طراحی تا اجرا و پشتیبانی.</p>
         </div>
       </div>
 
-      <div className={styles.domainGrid}>
+      <div className={"radman-domainGrid"}>
         {DOMAINS.map((item) => (
           <a
-            className={styles.domain}
+            className={"radman-domain"}
             href="#services"
             key={item.n}
           >
-            <span className={styles.domainIndex}>{item.n}</span>
-            <span className={styles.domainMark} aria-hidden="true">{item.mark}</span>
-            <span className={styles.domainCopy}>
+            <span className={"radman-domain"Index}>{item.n}</span>
+            <span className={"radman-domain"Mark} aria-hidden="true">{item.mark}</span>
+            <span className={"radman-domain"Copy}>
               <strong>{item.fa}</strong>
               <small>{item.en}</small>
             </span>
-            <span className={styles.domainArrow} aria-hidden="true">↗</span>
-            <span className={styles.domainSweep} aria-hidden="true" />
+            <span className={"radman-domain"Arrow} aria-hidden="true">↗</span>
+            <span className={"radman-domain"Sweep} aria-hidden="true" />
           </a>
         ))}
       </div>
 
-      <div className={styles.footer}>
-        <span className={styles.footerLine} />
+      <div className={"radman-footer"}>
+        <span className={"radman-footer"Line} />
         <span>STRATEGY · ENGINEERING · CONTINUITY</span>
-        <span className={styles.footerStatus}><i /> READY TO BUILD</span>
+        <span className={"radman-footer"Status}><i /> READY TO BUILD</span>
       </div>
     </section>
   );
