@@ -93,7 +93,7 @@ export default async function Home() {
             <HomeHeroText />
             <HomeHeroCards variant="features" />
           </div>
-          <div className="radman-hero-art relative mx-auto flex aspect-[1.02/1] w-full max-w-[650px] items-center justify-center">
+          <div className="radman-hero-art relative mx-auto flex min-h-[430px] w-full max-w-[650px] items-center justify-center lg:min-h-[470px]">
             <RadmanOrb />
           </div>
         </div>
