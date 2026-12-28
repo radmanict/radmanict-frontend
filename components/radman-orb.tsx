@@ -12,46 +12,40 @@ const DOMAINS = [
 
 export default function RadmanOrb() {
   return (
-    <section className={"radman-expertise"} aria-label="حوزه‌های تخصصی رادمان">
-      <div className={"radman-header"}>
-        <div className={"radman-eyebrow"}>
-          <span className={"radman-liveDot"} />
+    <section id="radman-expertise" className="radman-expertise" aria-label="حوزه‌های تخصصی رادمان">
+      <div className="radman-header">
+        <div className="radman-eyebrow">
+          <span className="radman-liveDot" />
           <span>RADMAN CAPABILITIES</span>
-          <span className={"radman-header"Rule} />
-          <span className={"radman-count"}>07 / 07</span>
+          <span className="radman-headerRule" />
+          <span className="radman-count">07 / 07</span>
         </div>
-        <div className={"radman-headingRow"}>
+        <div className="radman-headingRow">
           <div>
-            <p className={"radman-kicker"}>یک مجموعه، هفت توانمندی تخصصی</p>
-            <h2 className={"radman-heading"}>فناوری، <em>یکپارچه.</em></h2>
+            <p className="radman-kicker">یک مجموعه، هفت توانمندی تخصصی</p>
+            <h2 className="radman-heading">فناوری، <em>یکپارچه.</em></h2>
           </div>
-          <p className={"radman-description"}>از زیرساخت تا هوشمندسازی؛ در کنار سازمان شما، از طراحی تا اجرا و پشتیبانی.</p>
+          <p className="radman-description">از زیرساخت تا هوشمندسازی؛ در کنار سازمان شما، از طراحی تا اجرا و پشتیبانی.</p>
         </div>
       </div>
-
-      <div className={"radman-domainGrid"}>
+      <div className="radman-domainGrid">
         {DOMAINS.map((item) => (
-          <a
-            className={"radman-domain"}
-            href="#services"
-            key={item.n}
-          >
-            <span className={"radman-domain"Index}>{item.n}</span>
-            <span className={"radman-domain"Mark} aria-hidden="true">{item.mark}</span>
-            <span className={"radman-domain"Copy}>
+          <a className="radman-domain" href="#services" key={item.n}>
+            <span className="radman-domainIndex">{item.n}</span>
+            <span className="radman-domainMark" aria-hidden="true">{item.mark}</span>
+            <span className="radman-domainCopy">
               <strong>{item.fa}</strong>
               <small>{item.en}</small>
             </span>
-            <span className={"radman-domain"Arrow} aria-hidden="true">↗</span>
-            <span className={"radman-domain"Sweep} aria-hidden="true" />
+            <span className="radman-domainArrow" aria-hidden="true">↗</span>
+            <span className="radman-domainSweep" aria-hidden="true" />
           </a>
         ))}
       </div>
-
-      <div className={"radman-footer"}>
-        <span className={"radman-footer"Line} />
+      <div className="radman-footer">
+        <span className="radman-footerLine" />
         <span>STRATEGY · ENGINEERING · CONTINUITY</span>
-        <span className={"radman-footer"Status}><i /> READY TO BUILD</span>
+        <span className="radman-footerStatus"><i /> READY TO BUILD</span>
       </div>
     </section>
   );
