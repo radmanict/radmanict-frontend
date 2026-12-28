@@ -22,6 +22,25 @@ export default function RadmanOrb() {
         <path d="M70 400 390 176 752 382 420 590 70 400Z" fill="url(#rhv-halo)"/>
         <path d="M95 470 390 300 700 478 402 632 95 470Z" fill="#0B1930" fillOpacity=".42" filter="url(#rhv-shadow)"/>
 
+        {/* Signature architecture: an asymmetric crystalline gateway framing the technology ecosystem. */}
+        <g className="rhv-signature-frame" fill="none" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none">
+          <path d="M170 472 206 222 354 112 325 238 285 492" fill="#163B58" fillOpacity=".16" stroke="#8DE9DE" strokeOpacity=".36" strokeWidth="2"/>
+          <path d="m206 222 112 65-33 205M354 112l-36 175-33 205" stroke="#C9FFF4" strokeOpacity=".34" strokeWidth="1.2"/>
+          <path d="m206 222 148-110 48 28-83 98-71 65" fill="#6CB9BD" fillOpacity=".08" stroke="#A8F5E9" strokeOpacity=".48" strokeWidth="1.4"/>
+          <path d="M526 112 694 210 718 462 650 506 661 254 526 176Z" fill="#294A73" fillOpacity=".18" stroke="#9CB8FF" strokeOpacity=".42" strokeWidth="2"/>
+          <path d="m526 112 135 142 57 208M694 210 661 254 650 506" stroke="#D3E5FF" strokeOpacity=".28" strokeWidth="1.2"/>
+          <path d="m354 112 48-30 124 30 0 64-124-36" stroke="#E8C77A" strokeOpacity=".58" strokeWidth="1.5"/>
+          <path className="rhv-frame-scan" d="M188 440 224 232 350 138M542 136l139 86 21 222" stroke="#A9FFF1" strokeOpacity=".9" strokeWidth="2.4" strokeDasharray="2 18"/>
+          <path d="m170 472 115 20M650 506l68-44" stroke="#E8C77A" strokeOpacity=".58" strokeWidth="2"/>
+        </g>
+        <g className="rhv-core-beacon" pointerEvents="none">
+          <path d="m438 80 18-28 18 28v198l-18 29-18-29V80Z" fill="#7AF0DF" fillOpacity=".055"/>
+          <path d="M456 65v250" stroke="#9EFFF0" strokeOpacity=".24" strokeWidth="8" filter="url(#rhv-glow)"/>
+          <path d="M456 65v250" stroke="#C9FFF5" strokeOpacity=".58" strokeWidth="1.5" strokeDasharray="3 13"/>
+          <path d="m447 105 9-15 9 15-9 15-9-15Z" fill="#F2D38C" fillOpacity=".85"/>
+          <circle cx="456" cy="105" r="13" fill="#55E5D2" fillOpacity=".12"/>
+        </g>
+
         <g className="rhv-plane rhv-plane-back">
           <path d="m166 300 190-111 168 96-190 112-168-97Z" fill="#173B59" fillOpacity=".3" stroke="#70C9D0" strokeOpacity=".32"/>
           <path d="m166 300 0 25 168 98 0-26-168-97Z" fill="#102640" fillOpacity=".72"/>
