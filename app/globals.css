@@ -6252,3 +6252,50 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
   }
   .radman-hero-copy { order:1 !important; }
 }
+
+
+/* Homepage expertise showcase — global selectors ensure the visual layer is always applied. */
+#radman-expertise {
+  position:relative; isolation:isolate; width:100%; max-width:760px; margin-inline:auto;
+  padding:clamp(20px,2.8vw,32px); overflow:hidden; border:1px solid rgba(139,202,215,.2);
+  border-radius:28px; color:#edf8fa;
+  background:radial-gradient(ellipse at 92% 0%,rgba(0,169,157,.2),transparent 42%),radial-gradient(ellipse at 0% 100%,rgba(64,85,223,.15),transparent 48%),linear-gradient(145deg,#102b3b 0%,#091d2b 58%,#0c2532 100%);
+  box-shadow:0 30px 90px rgba(2,15,27,.28),inset 0 1px 0 rgba(255,255,255,.07);
+}
+#radman-expertise::before { content:"";position:absolute;z-index:-1;inset:0;opacity:.18;pointer-events:none;background-image:linear-gradient(rgba(178,224,230,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(178,224,230,.12) 1px,transparent 1px);background-size:34px 34px; }
+#radman-expertise .radman-header { position:relative; }
+#radman-expertise .radman-eyebrow { display:flex;align-items:center;gap:9px;color:rgba(166,220,224,.72);font-size:9px;font-weight:800;letter-spacing:.19em; }
+#radman-expertise .radman-liveDot,#radman-expertise .radman-footerStatus i { width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#50d8c8;box-shadow:0 0 0 4px rgba(80,216,200,.1),0 0 13px rgba(80,216,200,.65); }
+#radman-expertise .radman-headerRule { height:1px;flex:1;background:linear-gradient(90deg,rgba(117,205,207,.35),transparent); }
+#radman-expertise .radman-count { color:rgba(166,220,224,.55);font-variant-numeric:tabular-nums; }
+#radman-expertise .radman-headingRow { display:flex;align-items:end;justify-content:space-between;gap:20px;margin:23px 0 25px; }
+#radman-expertise .radman-kicker { margin:0 0 5px;color:#7bd7cd;font-size:11px;font-weight:700; }
+#radman-expertise .radman-heading { margin:0;color:#f3fbfc;font-size:clamp(25px,3vw,34px);font-weight:850;letter-spacing:-.045em;line-height:1.45; }
+#radman-expertise .radman-heading em { color:#73d8cb;font-style:normal; }
+#radman-expertise .radman-description { max-width:220px;margin:0 0 3px;color:rgba(205,226,231,.78);font-size:11px;line-height:2.1; }
+#radman-expertise .radman-domainGrid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }
+#radman-expertise .radman-domain {
+  position:relative;display:flex;min-width:0;min-height:78px;align-items:center;gap:11px;overflow:hidden;padding:12px 13px;
+  border:1px solid rgba(155,205,218,.2);border-radius:15px;color:inherit;text-decoration:none;
+  background:linear-gradient(110deg,rgba(255,255,255,.09),rgba(255,255,255,.035));
+  transition:transform .28s ease,border-color .28s ease,background .28s ease,box-shadow .28s ease;
+  opacity:0;animation:radmanExpertiseReveal .55s cubic-bezier(.2,.75,.2,1) forwards;
+}
+#radman-expertise .radman-domain:nth-child(1){animation-delay:100ms}#radman-expertise .radman-domain:nth-child(2){animation-delay:175ms}#radman-expertise .radman-domain:nth-child(3){animation-delay:250ms}#radman-expertise .radman-domain:nth-child(4){animation-delay:325ms}#radman-expertise .radman-domain:nth-child(5){animation-delay:400ms}#radman-expertise .radman-domain:nth-child(6){animation-delay:475ms}#radman-expertise .radman-domain:nth-child(7){animation-delay:550ms}
+#radman-expertise .radman-domain:hover { transform:translateY(-3px);border-color:rgba(89,218,202,.55);background:linear-gradient(110deg,rgba(0,169,157,.2),rgba(255,255,255,.05));box-shadow:0 12px 28px rgba(0,0,0,.2); }
+#radman-expertise .radman-domainIndex { align-self:flex-start;padding-top:2px;color:rgba(136,208,210,.7);font-size:9px;font-weight:800; }
+#radman-expertise .radman-domainMark { display:grid;width:36px;height:36px;flex:0 0 36px;place-items:center;border:1px solid rgba(104,218,205,.3);border-radius:11px;color:#83e0d4;background:linear-gradient(145deg,rgba(0,169,157,.22),rgba(64,85,223,.16));font-size:18px; }
+#radman-expertise .radman-domainCopy { display:flex;min-width:0;flex:1;flex-direction:column;gap:4px; }
+#radman-expertise .radman-domainCopy strong { overflow:hidden;color:#eaf5f7;font-size:12px;font-weight:750;line-height:1.8;text-overflow:ellipsis;white-space:nowrap; }
+#radman-expertise .radman-domainCopy small { overflow:hidden;color:rgba(155,203,211,.7);font-size:8px;font-weight:750;letter-spacing:.1em;text-overflow:ellipsis;white-space:nowrap; }
+#radman-expertise .radman-domainArrow { color:rgba(129,207,207,.7);font-size:15px;transition:transform .25s ease,color .25s ease; }
+#radman-expertise .radman-domain:hover .radman-domainArrow { transform:translate(2px,-2px);color:#8ce5d8; }
+#radman-expertise .radman-domainSweep { position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(140,244,226,.13) 50%,transparent 65%);transform:translateX(-130%); }
+#radman-expertise .radman-domain:hover .radman-domainSweep { transform:translateX(130%);transition:transform .7s ease; }
+#radman-expertise .radman-footer { display:flex;align-items:center;gap:10px;margin-top:21px;color:rgba(146,198,207,.62);font-size:8px;font-weight:800;letter-spacing:.12em; }
+#radman-expertise .radman-footerLine { height:1px;flex:1;background:linear-gradient(90deg,rgba(108,201,204,.3),transparent); }
+#radman-expertise .radman-footerStatus { display:flex;align-items:center;gap:7px;white-space:nowrap;color:rgba(141,222,210,.8); }
+#radman-expertise .radman-footerStatus i { width:5px;height:5px;flex-basis:5px; }
+@keyframes radmanExpertiseReveal { from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)} }
+@media(max-width:640px){#radman-expertise{padding:19px 15px;border-radius:22px}#radman-expertise .radman-headingRow{display:block;margin:19px 0 20px}#radman-expertise .radman-description{max-width:340px;margin-top:7px}#radman-expertise .radman-domainGrid{grid-template-columns:1fr;gap:7px}#radman-expertise .radman-domain{min-height:65px;padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){#radman-expertise .radman-domain{opacity:1;animation:none;transition:none}}
