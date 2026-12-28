@@ -85,7 +85,17 @@
 }
 
 
-/* Expertise rails are anchored to the stage, independent of grid auto-placement. */
+/* Expertise network: labels orbit the original processor without changing its artwork. */
+.stage {
+  position: relative;
+  display: grid;
+  width: 100%;
+  max-width: 760px;
+  min-height: 460px;
+  margin-inline: auto;
+  place-items: center;
+  isolation: isolate;
+}
 .domains {
   position: absolute;
   inset: 0;
@@ -100,7 +110,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 30px;
+  gap: 27px;
   width: 174px;
   pointer-events: none;
 }
@@ -119,26 +129,44 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  min-height: 22px;
+  min-height: 24px;
   color: rgba(224, 242, 244, .94);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.8;
   white-space: nowrap;
   text-decoration: none;
   pointer-events: auto;
   text-shadow: 0 2px 12px rgba(0,0,0,.8);
+  opacity: 0;
+  animation: domain-arrive .7s cubic-bezier(.2,.8,.2,1) forwards;
   transition: color .22s ease, transform .22s ease;
 }
-.domain:hover { color: #a8fff5; transform: translateY(-2px); }
 .domainRailLeft .domain { flex-direction: row-reverse; }
+.domainRailLeft .domain:nth-child(1) { animation-delay: .12s; }
+.domainRailLeft .domain:nth-child(2) { animation-delay: .24s; transform: translateX(12px); }
+.domainRailLeft .domain:nth-child(3) { animation-delay: .36s; }
+.domainRailRight .domain:nth-child(1) { animation-delay: .18s; }
+.domainRailRight .domain:nth-child(2) { animation-delay: .30s; transform: translateX(-10px); }
+.domainRailRight .domain:nth-child(3) { animation-delay: .42s; transform: translateX(-4px); }
+.domainRailRight .domain:nth-child(4) { animation-delay: .54s; }
+.domain:hover { color: #a8fff5; }
 .domainDot {
-  width: 5px;
-  height: 5px;
-  flex: 0 0 5px;
+  position: relative;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
   border-radius: 50%;
   background: #75e9e2;
   box-shadow: 0 0 0 3px rgba(117,233,226,.08), 0 0 12px rgba(89,231,224,.7);
+}
+.domainDot::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(117,233,226,.48);
+  border-radius: 50%;
+  animation: domain-pulse 2.8s ease-out infinite;
 }
 .domainLine {
   display: block;
@@ -146,41 +174,28 @@
   height: 1px;
   flex: 0 0 30px;
   background: linear-gradient(90deg, rgba(91,225,222,.02), rgba(91,225,222,.62));
+  transform-origin: center;
 }
 .domainRailLeft .domainLine {
   background: linear-gradient(90deg, rgba(91,225,222,.62), rgba(91,225,222,.02));
 }
-.domainRailLeft .domain:nth-child(2) { transform: translateX(12px); }
-.domainRailRight .domain:nth-child(2) { transform: translateX(-10px); }
-.domainRailRight .domain:nth-child(3) { transform: translateX(-4px); }
-
-/* At desktop widths the orb keeps its original 305px diameter and gets fixed side rails. */
-@media (min-width: 1024px) {
-  .stage {
-    display: grid;
-    grid-template-columns: minmax(174px, 1fr) 305px minmax(174px, 1fr);
-    grid-template-rows: 1fr;
-    align-items: center;
-    justify-items: center;
-    min-height: 430px;
-  }
-  .orb {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: center;
-    align-self: center;
-  }
+@keyframes domain-arrive {
+  from { opacity: 0; filter: blur(4px); }
+  to { opacity: 1; filter: blur(0); }
 }
-
-/* Tablet and mobile: retain every label in a readable two-column list below the orb. */
+@keyframes domain-pulse {
+  0% { transform: scale(.55); opacity: .7; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
 @media (max-width: 1023px) {
   .stage {
+    width: 100%;
     min-height: 0;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-    gap: 18px;
+    gap: 20px;
     padding: 8px 0 12px;
   }
   .orb { flex: 0 0 auto; }
@@ -188,10 +203,10 @@
     display: grid;
     position: static;
     inset: auto;
-    width: min(100%, 520px);
+    width: min(100%, 560px);
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-content: start;
-    gap: 8px 18px;
+    gap: 10px 20px;
   }
   .domainRailLeft,
   .domainRailRight {
@@ -201,7 +216,7 @@
   }
   .domain {
     justify-content: flex-start;
-    gap: 7px;
+    gap: 8px;
     min-width: 0;
     font-size: 11px;
     white-space: normal;
@@ -213,6 +228,14 @@
   .domainRailRight .domain:nth-child(2),
   .domainRailRight .domain:nth-child(3) { transform: none; }
 }
+@media (max-width: 640px) {
+  .stage { gap: 16px; }
+  .domains { gap: 9px 12px; }
+  .domain { font-size: 10px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .domain { transition: none; }
+  .shine, .infoShine, .domainDot::after { animation: none; }
+  .info, .domain { transition: none; }
+  .domain { opacity: 1; }
+  .domain { animation: none; }
 }
