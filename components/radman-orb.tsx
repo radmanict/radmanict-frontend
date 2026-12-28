@@ -66,6 +66,11 @@ export default function RadmanOrb() {
 
       // Fine circuit paths: the existing CSS orb remains the only circular shell.
       ctx.save();
+      // Match the original orb artwork footprint (348px of the 512px canvas).
+      // The circuit paths span 278px, so scale them by 1.25 around the canvas center.
+      ctx.translate(size / 2, size / 2);
+      ctx.scale(1.25, 1.25);
+      ctx.translate(-size / 2, -size / 2);
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
 
