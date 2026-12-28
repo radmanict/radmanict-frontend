@@ -6454,3 +6454,16 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
 @keyframes rhvAiScan{to{stroke-dashoffset:-90}}
 @media(max-width:640px){.rhv-web-studio{opacity:.88}.rhv-ai-network{opacity:.84}}
 @media(prefers-reduced-motion:reduce){.rhv-web-studio,.rhv-ai-network,.rhv-ai-network *{animation:none!important}}
+
+/* Distinct visual identities: web design display, programming console, AI compute chip. */
+.rhv-web-display{animation:rhvWebDisplayFloat 9s ease-in-out infinite;filter:drop-shadow(0 18px 20px rgba(0,0,0,.48)) drop-shadow(0 0 12px rgba(68,221,204,.16));}
+.rhv-code-console{animation:rhvCodeConsoleFloat 8.2s ease-in-out infinite;filter:drop-shadow(0 16px 18px rgba(0,0,0,.5)) drop-shadow(0 0 11px rgba(118,157,255,.16));}
+.rhv-ai-chip{animation:rhvAiChipFloat 7.6s ease-in-out infinite;filter:drop-shadow(0 18px 21px rgba(0,0,0,.48)) drop-shadow(0 0 17px rgba(79,222,210,.24));}
+.rhv-ai-synapses circle{animation:rhvSynapsePulse 2.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 5px rgba(232,199,122,.8));}
+.rhv-ai-synapses circle:nth-child(2n){animation-delay:-1.1s}
+@keyframes rhvWebDisplayFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:-3px -8px;rotate:.7deg}}
+@keyframes rhvCodeConsoleFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:4px -7px;rotate:-.8deg}}
+@keyframes rhvAiChipFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:3px -10px;rotate:1deg}}
+@keyframes rhvSynapsePulse{from{opacity:.42}to{opacity:1}}
+@media(max-width:640px){.rhv-web-display,.rhv-code-console,.rhv-ai-chip{filter:drop-shadow(0 10px 12px rgba(0,0,0,.42));}}
+@media(prefers-reduced-motion:reduce){.rhv-web-display,.rhv-code-console,.rhv-ai-chip,.rhv-ai-synapses circle{animation:none!important}}
