@@ -144,6 +144,17 @@ export default function RadmanOrb() {
           <path d="m226 583 231 135 241-143" stroke="#D6B86F" strokeOpacity=".2" strokeWidth="1"/>
         </g>
 
+        {/* Soft volumetric light ribbons — flowing diagonally through the scene, never forming orbits. */}
+        <g className="rhv-volumetric" fill="none" strokeLinecap="round">
+          <path className="rhv-ribbon-glow" d="M58 300 C150 205 194 188 278 218 S420 300 500 248 630 150 760 194"/>
+          <path className="rhv-ribbon rhv-ribbon-teal" d="M58 300 C150 205 194 188 278 218 S420 300 500 248 630 150 760 194"/>
+          <path className="rhv-ribbon rhv-ribbon-blue" d="M90 570 C190 492 240 476 330 520 S480 602 570 545 680 465 758 480"/>
+          <path className="rhv-ribbon rhv-ribbon-gold" d="M125 160 C195 116 238 124 290 160 S385 222 438 196 540 122 605 140"/>
+          <path className="rhv-ribbon-glow rhv-ribbon-low" d="M90 570 C190 492 240 476 330 520 S480 602 570 545 680 465 758 480"/>
+        </g>
+        <g className="rhv-atmospheric-points">
+          {Array.from({length:18},(_,i)=><circle key={i} cx={70+(i*83)%660} cy={95+(i*47)%470} r={i%4===0?2.2:1.15} fill={i%5===0?"#E8C77A":"#9AF4E7"} className="rhv-dust" style={{animationDelay:(i*-.63)+"s",animationDuration:(5.5+(i%5)*1.2)+"s"}}/>)}
+        </g>
         <g className="rhv-beams" strokeLinecap="round">
           <path d="m235 176 42-25 35 20" stroke="#8BF3E3" strokeOpacity=".5" strokeWidth="1.4"/>
           <path d="m522 98 53 31 27-16" stroke="#A6B8FF" strokeOpacity=".45" strokeWidth="1.4"/>
