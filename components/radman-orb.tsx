@@ -213,24 +213,6 @@ export default function RadmanOrb() {
         {signalPoints.map(([x,y],i)=><g key={i} className="rhv-signal" style={{animationDelay:(i*-.55)+"s"}}><path d={"M"+(x-4)+" "+y+"h8M"+x+" "+(y-4)+"v8"} stroke={i%3===0?"#E8C77A":"#8CF1E3"} strokeOpacity=".8" strokeWidth="1.2"/><circle cx={x} cy={y} r="2" fill={i%3===0?"#E8C77A":"#8CF1E3"}/></g>)}
         <path d="m280 242 205-121 177 102" stroke="#E9FFF9" strokeOpacity=".22" strokeWidth="5" filter="url(#rhv-shadow)"/>
         <path d="m220 466 238 139 222-132" stroke="#4CE0CF" strokeOpacity=".35" strokeWidth="8" filter="url(#rhv-glow)"/>
-        {/* Foreground signature frame: unmistakable monumental geometry, deliberately above the scene. */}
-        <g className="rhv-award-frame" fill="none" strokeLinecap="round" strokeLinejoin="round" pointerEvents="none">
-          <path d="M92 404 153 212 390 67 631 151 735 365 692 486 458 606 177 486Z" fill="#0B1C32" fillOpacity=".08" stroke="#9AF4E7" strokeOpacity=".86" strokeWidth="3.2"/>
-          <path d="m92 404 61-192 237-145 241 84 104 214-43 121-234 120-281-120Z" stroke="#D8FFF7" strokeOpacity=".3" strokeWidth="1.2"/>
-          <path d="m153 212 104 61 133-81 241-41M92 404l165-131 73 226 128 107M631 151l-42 181 103 154M735 365 589 332 458 606" stroke="#8CEBDF" strokeOpacity=".35" strokeWidth="1.3"/>
-          <path d="m153 212 237-145 0 125M631 151l104 214M177 486l80-213" stroke="#F0D28E" strokeOpacity=".72" strokeWidth="2.2"/>
-          <path className="rhv-award-scan" d="M105 399 163 219 390 81 625 163 723 365 683 476 458 592 187 478" stroke="#B8FFF3" strokeWidth="4" strokeDasharray="3 20" opacity=".98"/>
-          <path d="m390 67 0-35m-12 18h24M735 365l31-18m-18 33 18-33M92 404l-27 12m34 7-34-7" stroke="#F0D28E" strokeWidth="2.5" strokeOpacity=".85"/>
-          <circle cx="390" cy="67" r="6" fill="#F0D28E" stroke="#FFF2C8" strokeWidth="1.5"/>
-          <circle cx="735" cy="365" r="5" fill="#8AF4E5"/>
-          <circle cx="92" cy="404" r="5" fill="#8AF4E5"/>
-        </g>
-        <g className="rhv-award-light" pointerEvents="none">
-          <path d="M390 34 405 8 420 34 420 116 390 134Z" fill="#8AF4E5" fillOpacity=".13" stroke="#C9FFF5" strokeOpacity=".85" strokeWidth="1.6"/>
-          <path d="M405 15v92" stroke="#E9FFF8" strokeWidth="2.2" strokeDasharray="4 9"/>
-          <path d="m393 56 12-20 12 20-12 20-12-20Z" fill="#F0D28E" stroke="#FFF4CE" strokeWidth="1.2"/>
-          <path d="M405 112 405 182" stroke="#8AF4E5" strokeWidth="13" strokeOpacity=".16" filter="url(#rhv-glow)"/>
-        </g>
       </svg>
       <span className="rhv-glint rhv-glint-a" aria-hidden="true"/>
       <span className="rhv-glint rhv-glint-b" aria-hidden="true"/>
