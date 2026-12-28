@@ -154,6 +154,7 @@ export default function RadmanOrb() {
 
   return (
     <div className={styles.stage} role="img" aria-label="مدار دیجیتال رادمان با مدارهای الکترونیکی و جریان داده">
+      <div className={styles.orbBackdrop} aria-hidden="true" />
       <div className={styles.orb}>
         <div className={styles.inner}>
           <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
