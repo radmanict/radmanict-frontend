@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const socialLinks = [
   { id: "phone", label: "Phone", labelFa: "تماس تلفنی", detail: "+00 000 000 0000", href: "tel:0000000000", icon: <><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M10 17h4"/></> },
@@ -13,6 +13,8 @@ const socialLinks = [
 
 export default function RadmanContactSocialOrbit({ english }: { english: boolean }) {
   const [stacked, setStacked] = useState(false);
+  const previousRects = useRef<Map<string, DOMRect>>(new Map());
+  const stackedRef = useRef(false);
 
   useEffect(() => {
     let frame = 0;
@@ -21,11 +23,22 @@ export default function RadmanContactSocialOrbit({ english }: { english: boolean
       frame = requestAnimationFrame(() => {
         const intro = document.querySelector<HTMLElement>(".radman-contact-intro");
         if (!intro) return;
-        // Switch when the intro has travelled into the upper half of the viewport.
-        const introBottom = intro.getBoundingClientRect().bottom;
-        setStacked(introBottom <= window.innerHeight * 0.62);
+        const next = intro.getBoundingClientRect().bottom <= window.innerHeight * 0.62;
+        if (next === stackedRef.current) return;
+
+        const stage = document.querySelector<HTMLElement>(".radman-social-stage");
+        const rects = new Map<string, DOMRect>();
+        stage?.querySelectorAll<HTMLElement>(".radman-social-link").forEach((link) => {
+          const id = link.dataset.socialId;
+          const slot = link.querySelector<HTMLElement>(".radman-contact-slot");
+          if (id && slot) rects.set(id, slot.getBoundingClientRect());
+        });
+        previousRects.current = rects;
+        stackedRef.current = next;
+        setStacked(next);
       });
     };
+
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
@@ -36,14 +49,48 @@ export default function RadmanContactSocialOrbit({ english }: { english: boolean
     };
   }, []);
 
+  useEffect(() => {
+    const oldRects = previousRects.current;
+    if (!oldRects.size) return;
+    const frame = requestAnimationFrame(() => {
+      document.querySelectorAll<HTMLElement>(".radman-social-stage .radman-social-link").forEach((link) => {
+        const id = link.dataset.socialId;
+        const slot = link.querySelector<HTMLElement>(".radman-contact-slot");
+        const before = id ? oldRects.get(id) : undefined;
+        if (!slot || !before) return;
+        const after = slot.getBoundingClientRect();
+        const dx = before.left + before.width / 2 - (after.left + after.width / 2);
+        const dy = before.top + before.height / 2 - (after.top + after.height / 2);
+        if (Math.abs(dx) + Math.abs(dy) < 1) return;
+        slot.animate(
+          [{ translate: `${dx}px ${dy}px` }, { translate: "0px 0px" }],
+          { duration: 1450, easing: "cubic-bezier(.16,1,.3,1)" },
+        );
+      });
+      oldRects.clear();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [stacked]);
+
   return (
     <div className={"radman-social-stage" + (stacked ? " is-stacked" : "")}>
       <nav className="radman-social-dock" aria-label="Social media and contact links">
         {socialLinks.map((item) => (
-          <a key={item.id} className={"radman-social-link radman-contact-card radman-social-" + item.id} href={item.href} target={item.id === "phone" ? undefined : "_blank"} rel={item.id === "phone" ? undefined : "noopener noreferrer"} aria-label={item.label} title={item.label}>
-            <span className="radman-social-float-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{item.icon}</svg></span><span className="radman-contact-slot"><span className="radman-contact-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{item.icon}</svg>
-            </span></span>
+          <a
+            key={item.id}
+            data-social-id={item.id}
+            className={"radman-social-link radman-contact-card radman-social-" + item.id}
+            href={item.href}
+            target={item.id === "phone" ? undefined : "_blank"}
+            rel={item.id === "phone" ? undefined : "noopener noreferrer"}
+            aria-label={item.label}
+            title={item.label}
+          >
+            <span className="radman-contact-slot">
+              <span className="radman-contact-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{item.icon}</svg>
+              </span>
+            </span>
             <span className="radman-contact-copy"><strong>{english ? item.label : item.labelFa}</strong><bdi dir="ltr">{item.detail}</bdi></span>
             <svg className="radman-contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </a>
