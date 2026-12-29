@@ -7617,3 +7617,45 @@ html[data-theme="dark"] .radman-contact-panel::after{
   border-radius:0 !important;
   clip-path:none !important;
 }
+
+
+/* Contact section — improve dark-theme typography contrast and hierarchy. */
+html[data-theme="dark"] .radman-contact-panel{
+  color:#eef2f7;
+}
+html[data-theme="dark"] .radman-contact-intro h2,
+html[data-theme="dark"] .radman-contact-brand{
+  color:#f1f3f6;
+}
+html[data-theme="dark"] .radman-contact-type{
+  color:#d7b783;
+}
+html[data-theme="dark"] .radman-contact-type i{
+  background:#d7b783;
+}
+html[data-theme="dark"] .radman-contact-intro p{
+  color:#c3ccd7;
+  opacity:1;
+}
+html[data-theme="dark"] .radman-contact-tag{
+  color:#e4d2b2;
+  background:rgba(197,164,119,.10);
+  border-color:rgba(197,164,119,.32);
+}
+html[data-theme="dark"] .radman-contact-card{
+  color:#e9edf2;
+}
+html[data-theme="dark"] .radman-contact-copy strong{
+  color:#c5ced9;
+  opacity:1;
+}
+html[data-theme="dark"] .radman-contact-copy bdi{
+  color:#dfc397;
+}
+html[data-theme="dark"] .radman-contact-arrow{
+  color:#cbd3dd;
+  border-color:rgba(197,164,119,.28);
+}
+html[data-theme="dark"] .radman-contact-card:hover .radman-contact-arrow{
+  color:#171d26;
+}
