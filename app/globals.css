@@ -7597,3 +7597,11 @@ html[data-theme="dark"] .radman-contact-arcs i:before{
 @media(prefers-reduced-motion:reduce){
   .radman-contact-sky:before,.radman-contact-arcs{animation:none!important}
 }
+
+
+/* Contact section: keep one continuous surface; the panel owns the background. */
+.radman-contact-replica,
+html[data-theme="dark"] .radman-contact-replica{
+  padding:0 !important;
+  background:transparent !important;
+}
