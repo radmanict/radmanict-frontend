@@ -7263,9 +7263,9 @@ html[data-theme="dark"] .radman-social-stage.is-stacked .radman-social-link .rad
 
 /* Give the floating-to-card reflow a perceptible, staggered entrance. */
 @keyframes radmanSocialStackIn{
-  0%{opacity:.42;transform:translateY(22px) scale(.94);filter:blur(2px)}
+  0%{opacity:.42;translate:0 22px;scale:.94;filter:blur(2px)}
   72%{opacity:1;filter:blur(0)}
-  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+  100%{opacity:1;translate:0 0;scale:1;filter:blur(0)}
 }
 .radman-social-stage.is-stacked .radman-social-link{
   animation:radmanSocialStackIn 1.25s cubic-bezier(.2,.72,.18,1) both!important;
