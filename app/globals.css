@@ -6744,3 +6744,42 @@ html[data-theme="dark"] .radman-visual-hero .rhv-artwork{
   .rhv-building,.rhv-plane-back,.rhv-foundation,.rhv-routes path,.rhv-fiber-line,
   .rhv-fiber-pulse,.rhv-ribbon,.rhv-ribbon-glow{animation:none!important}
 }
+
+
+/* RADMAN SIGNATURE HERO — coherent enterprise technology campus */
+.radman-signature-scene{min-height:clamp(410px,45vw,600px)!important;overflow:visible!important}
+.radman-signature-scene:before{inset:1% -5%!important;border-radius:0!important;background:radial-gradient(ellipse at 48% 42%,rgba(0,169,157,.20),transparent 40%),radial-gradient(ellipse at 72% 34%,rgba(64,85,223,.15),transparent 37%),radial-gradient(ellipse at 38% 82%,rgba(255,200,87,.075),transparent 34%)!important;filter:blur(42px)!important;animation:rsAura 18s ease-in-out infinite alternate!important}
+.radman-signature-scene:after{opacity:.13!important;background-image:radial-gradient(rgba(177,225,225,.42) .65px,transparent .8px)!important;background-size:34px 34px!important;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 73%)}
+.radman-signature-scene .rhv-atmosphere{inset:4% 2%!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 50%,rgba(0,169,157,.12),rgba(64,85,223,.07) 48%,transparent 76%)!important;filter:blur(48px)!important;animation:rsAura 22s ease-in-out -7s infinite alternate!important}
+.radman-signature-scene .rhv-signature-artwork{width:112%!important;max-width:880px!important;max-height:650px!important;filter:drop-shadow(0 34px 40px rgba(5,19,36,.28)) saturate(1.12)!important}
+.rs-tower{transform-box:fill-box;transform-origin:50% 55%;animation:rsTowerFloat 10s ease-in-out infinite}
+.rs-plinth{transform-box:fill-box;transform-origin:center;animation:rsPlinthBreath 12s ease-in-out infinite}
+.rs-workstation,.rs-switch,.rs-camera,.rs-ai,.rs-rack{transform-box:fill-box;transform-origin:center}
+.rs-workstation{animation:rsObjectFloat 9s ease-in-out -2s infinite}
+.rs-switch{animation:rsObjectFloat 8.5s ease-in-out -4s infinite}
+.rs-camera{animation:rsCameraDrift 11s ease-in-out infinite}
+.rs-ai{animation:rsObjectFloat 8s ease-in-out -1s infinite}
+.rs-rack{animation:rsObjectFloat 10s ease-in-out -5s infinite}
+.rs-server-bays circle,.rs-ai-nodes circle{filter:drop-shadow(0 0 4px currentColor);animation:rsSignalPulse 2.8s ease-in-out infinite alternate}
+.rs-server-bays circle:nth-child(2n),.rs-ai-nodes circle:nth-child(2n){animation-delay:-1.3s}
+.rs-data-paths{pointer-events:none;filter:drop-shadow(0 0 8px rgba(0,169,157,.18))}
+.rs-flow{animation:rsDataFlow 7.5s linear infinite}
+.rs-flow-blue{animation-duration:10s;animation-direction:reverse}
+.rs-flow-gold{animation-duration:9s}
+.rs-particles circle{opacity:.2;filter:drop-shadow(0 0 5px currentColor);animation:rsParticleDrift 7s ease-in-out infinite}
+.rs-particles circle:nth-child(3n){animation-delay:-2.5s}
+.rs-light-architecture{pointer-events:none}
+@keyframes rsAura{0%{transform:translate3d(-1%,0,0) scale(.94);opacity:.7}100%{transform:translate3d(2%,-1%,0) scale(1.08);opacity:1}}
+@keyframes rsTowerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes rsPlinthBreath{0%,100%{opacity:.96}50%{opacity:1}}
+@keyframes rsObjectFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes rsCameraDrift{0%,100%{translate:0 0;rotate:0deg}50%{translate:2px -4px;rotate:1deg}}
+@keyframes rsSignalPulse{from{opacity:.38}to{opacity:1}}
+@keyframes rsDataFlow{to{stroke-dashoffset:-180}}
+@keyframes rsParticleDrift{0%,100%{opacity:.14;translate:0 8px}50%{opacity:.72;translate:4px -10px}}
+/* Retire the old floating-orbit visual language; the new scene owns all motion. */
+.radman-signature-scene .rhv-artwork:not(.rhv-signature-artwork){display:none!important}
+.radman-signature-scene .rhv-glint,.radman-signature-scene .rhv-device,.radman-signature-scene .rhv-volumetric,.radman-signature-scene .rhv-routes,.radman-signature-scene .rhv-fiber-network{display:none!important}
+@media(max-width:1279px){.radman-signature-scene{min-height:clamp(350px,64vw,540px)!important}.radman-signature-scene .rhv-signature-artwork{width:min(112%,880px)!important}}
+@media(max-width:640px){.radman-signature-scene{min-height:300px!important}.radman-signature-scene .rhv-signature-artwork{width:122%!important;max-width:none!important}}
+@media(prefers-reduced-motion:reduce){.radman-signature-scene:before,.radman-signature-scene .rhv-atmosphere,.rs-tower,.rs-plinth,.rs-workstation,.rs-switch,.rs-camera,.rs-ai,.rs-rack,.rs-server-bays circle,.rs-ai-nodes circle,.rs-flow,.rs-particles circle{animation:none!important;translate:none!important;rotate:none!important}}
