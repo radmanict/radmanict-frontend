@@ -2,7 +2,7 @@
 
 export default function RadmanOrb({ locale = "fa" }: { locale?: "fa" | "en" }) {
   return (
-    <div className="radman-visual-hero radman-signature-scene" role="img" aria-label="اکوسیستم یکپارچه فناوری رادمان؛ زیرساخت، شبکه، امنیت، نرم‌افزار و هوش مصنوعی">
+    <div className="radman-visual-hero radman-signature-scene">
       <div className="rhv-atmosphere" aria-hidden="true" />
       <svg className="rhv-artwork rhv-signature-artwork" viewBox="0 0 820 680" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
@@ -139,20 +139,23 @@ export default function RadmanOrb({ locale = "fa" }: { locale?: "fa" | "en" }) {
           {Array.from({length:15},(_,i)=><circle key={i} cx={70+(i*97)%680} cy={95+(i*61)%420} r={i%4===0?2:1.1} fill={i%5===0?"#C5A477":"#BFC8D1"} style={{animationDelay:(i*-.7)+"s"}}/>)}
         </g>
       </svg>
-      <div className="radman-domain-glass-layer" aria-hidden="true">
-        <div className="radman-domain-glass radman-domain-web" dir={locale === "en" ? "ltr" : "rtl"}>
-          <span className="radman-domain-icon radman-domain-icon-web"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17M7 6.8h.1M10 6.8h.1M8 13h8M8 16h5"/></svg></span>
-          <span className="radman-domain-copy"><strong>{locale === "en" ? "Web design & development" : "طراحی و توسعه سایت"}</strong><small>{locale === "en" ? "DIGITAL EXPERIENCES" : "WEB EXPERIENCE"}</small></span><i className="radman-domain-status" />
+      <div className="radman-domain-glass-layer">
+        <div className="radman-domain-glass radman-domain-software" dir={locale === "en" ? "ltr" : "rtl"}>
+          <span className="radman-domain-icon radman-domain-icon-software"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2.2"/><path d="M8 21h8M12 18v3M7 8h4M7 11h2M13 11h4M13 14h4"/></svg></span>
+          <span className="radman-domain-copy"><strong>{locale === "en" ? "Software & web development" : "توسعه نرم‌افزار و وب"}</strong><small>{locale === "en" ? "SOFTWARE • WEB • DIGITAL" : "SOFTWARE • WEB • DIGITAL"}</small></span><i className="radman-domain-status" />
         </div>
         <div className="radman-domain-glass radman-domain-ai" dir={locale === "en" ? "ltr" : "rtl"}>
-          <span className="radman-domain-icon radman-domain-icon-ai"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M5.99 5.99l2.12 2.12m7.78 7.78 2.12 2.12m0-12.02-2.12 2.12m-7.78 7.78-2.12 2.12"/><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 10h4v4h-4z"/></svg></span>
-          <span className="radman-domain-copy"><strong>{locale === "en" ? "Artificial intelligence" : "هوش مصنوعی"}</strong><small>INTELLIGENT SYSTEMS</small></span><i className="radman-domain-status" />
+          <span className="radman-domain-icon radman-domain-icon-ai"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM12 2v3M12 19v3M2 12h3M19 12h3M7 7 5.5 5.5M17 7l1.5-1.5M7 17l-1.5 1.5M17 17l1.5 1.5"/></svg></span>
+          <span className="radman-domain-copy"><strong>{locale === "en" ? "AI & data" : "هوش مصنوعی و داده"}</strong><small>{locale === "en" ? "INTELLIGENCE • ANALYTICS" : "INTELLIGENCE • ANALYTICS"}</small></span><i className="radman-domain-status" />
         </div>
-        <div className="radman-domain-glass radman-domain-infra" dir={locale === "en" ? "ltr" : "rtl"}>
-          <span className="radman-domain-icon radman-domain-icon-infra"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/><circle cx="16" cy="15" r=".8" fill="currentColor" stroke="none"/><path d="M9 20.5v-2"/></svg></span>
-          <span className="radman-domain-copy"><strong>{locale === "en" ? "Infrastructure" : "زیرساخت"}</strong><small>NETWORK • SERVER • SECURITY</small></span><i className="radman-domain-status" />
+        <div className="radman-domain-glass radman-domain-network" dir={locale === "en" ? "ltr" : "rtl"}>
+          <span className="radman-domain-icon radman-domain-icon-network"><svg viewBox="0 0 24 24" fill="none"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2.5" y="16" width="8" height="5" rx="1.3"/><rect x="13.5" y="16" width="8" height="5" rx="1.3"/><path d="M12 9v3.5M6.5 16v-3.5h11V16"/></svg></span>
+          <span className="radman-domain-copy"><strong>{locale === "en" ? "Network & infrastructure" : "شبکه و زیرساخت"}</strong><small>{locale === "en" ? "NETWORK • SERVER • CLOUD" : "NETWORK • SERVER • CLOUD"}</small></span><i className="radman-domain-status" />
         </div>
-      </div>
-    </div>
+        <div className="radman-domain-glass radman-domain-security" dir={locale === "en" ? "ltr" : "rtl"}>
+          <span className="radman-domain-icon radman-domain-icon-security"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5.2c0 4.5-2.8 7.8-7 9.8-4.2-2-7-5.3-7-9.8V6l7-3Z"/><path d="m9 12 2 2 4-4M3 8l2-1M21 8l-2-1"/></svg></span>
+          <span className="radman-domain-copy"><strong>{locale === "en" ? "Security & smart surveillance" : "امنیت و نظارت هوشمند"}</strong><small>{locale === "en" ? "SECURITY • CCTV • CONTROL" : "SECURITY • CCTV • CONTROL"}</small></span><i className="radman-domain-status" />
+        </div>
+      </div>   </div>
   );
 }
