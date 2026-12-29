@@ -9,19 +9,41 @@ export default function RadmanContactTypewriter({ english }: { english: boolean 
   useEffect(() => {
     const characters = Array.from(phrase);
     let index = 0;
+    let deleting = false;
     let timeout: ReturnType<typeof setTimeout>;
+    let active = true;
 
-    setVisibleText("");
-    const typeNext = () => {
-      index += 1;
+    const tick = () => {
+      if (!active) return;
+
+      if (!deleting) {
+        index = Math.min(index + 1, characters.length);
+        setVisibleText(characters.slice(0, index).join(""));
+        if (index === characters.length) {
+          deleting = true;
+          timeout = setTimeout(tick, 1550);
+        } else {
+          timeout = setTimeout(tick, 82);
+        }
+        return;
+      }
+
+      index = Math.max(index - 1, 0);
       setVisibleText(characters.slice(0, index).join(""));
-      if (index < characters.length) {
-        timeout = setTimeout(typeNext, 82);
+      if (index === 0) {
+        deleting = false;
+        timeout = setTimeout(tick, 420);
+      } else {
+        timeout = setTimeout(tick, 42);
       }
     };
 
-    timeout = setTimeout(typeNext, 180);
-    return () => clearTimeout(timeout);
+    setVisibleText("");
+    timeout = setTimeout(tick, 220);
+    return () => {
+      active = false;
+      clearTimeout(timeout);
+    };
   }, [phrase]);
 
   return (
