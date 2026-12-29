@@ -7543,3 +7543,26 @@ html[data-theme="dark"] .radman-contact-intro-stage .radman-social-link .radman-
 @media(prefers-reduced-motion:reduce){
  .radman-contact-intro-stage .radman-social-float-icon,.radman-contact-intro-stage .radman-social-link *,.radman-contact-intro-stage .radman-social-link:before{transition:none!important}
 }
+
+
+/* Critical duplicate-icon guard: only one icon layer may be visible per state. */
+.radman-contact-intro-stage .radman-social-stage:not(.is-stacked) .radman-social-link .radman-contact-slot{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+}
+.radman-contact-intro-stage .radman-social-stage:not(.is-stacked) .radman-social-link .radman-social-float-icon{
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-social-float-icon{
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-slot{
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
