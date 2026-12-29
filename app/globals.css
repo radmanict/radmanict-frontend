@@ -7605,3 +7605,16 @@ html[data-theme="dark"] .radman-contact-replica{
   padding:0 !important;
   background:transparent !important;
 }
+
+
+/* Contact section: remove rounded outer background corners in both themes. */
+.radman-contact-panel,
+html[data-theme="dark"] .radman-contact-panel{
+  border-radius:0 !important;
+}
+@media(max-width:640px){
+  .radman-contact-panel,
+  html[data-theme="dark"] .radman-contact-panel{
+    border-radius:0 !important;
+  }
+}
