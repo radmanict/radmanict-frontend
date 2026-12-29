@@ -6400,13 +6400,13 @@ html[data-theme="light"] .radman-industry-arrow{border-color:rgba(0,125,135,.18)
 .radman-visual-hero .rhv-artwork{filter:drop-shadow(0 34px 46px rgba(0,0,0,.38)) drop-shadow(0 0 24px rgba(50,191,183,.08));}
 .rhv-fiber-network{pointer-events:none;filter:drop-shadow(0 0 5px rgba(76,224,207,.24));}
 .rhv-fiber-shadow{stroke:#071426;stroke-width:9;stroke-opacity:.72;}
-.rhv-fiber-line{stroke:#70E8DA;stroke-width:1.35;stroke-opacity:.52;stroke-dasharray:3 7;animation:rhvFiberTravel 9s linear infinite;}
-.rhv-fiber-a{stroke:#8AF4E5;stroke-width:1.8;stroke-opacity:.72;animation-duration:7s;}
-.rhv-fiber-b{stroke:#7CA9FF;stroke-opacity:.42;animation-duration:11s;animation-direction:reverse;}
-.rhv-fiber-c{stroke:#9DBAFF;stroke-opacity:.62;animation-duration:6s;}
-.rhv-fiber-d{stroke:#E8C77A;stroke-opacity:.58;animation-duration:8s;animation-direction:reverse;}
-.rhv-fiber-pulse{stroke:#C4FFF4;stroke-width:2.6;stroke-dasharray:1 42;stroke-linecap:round;opacity:.92;animation:rhvPacketRun 4.8s linear infinite;filter:drop-shadow(0 0 5px #5CE8D7);}
-.rhv-fiber-pulse-alt{stroke:#E8D18F;stroke-dasharray:1 28;animation-duration:3.7s;animation-delay:-1.6s;}
+.rhv-fiber-line{stroke:#70E8DA;stroke-width:1.35;stroke-opacity:.52;stroke-dasharray:3 7;animation:rhvFiberTravel 12s linear infinite;}
+.rhv-fiber-a{stroke:#8AF4E5;stroke-width:1.8;stroke-opacity:.72;animation-duration:9.5s;}
+.rhv-fiber-b{stroke:#7CA9FF;stroke-opacity:.42;animation-duration:14s;animation-direction:reverse;}
+.rhv-fiber-c{stroke:#9DBAFF;stroke-opacity:.62;animation-duration:8s;}
+.rhv-fiber-d{stroke:#E8C77A;stroke-opacity:.58;animation-duration:10.5s;animation-direction:reverse;}
+.rhv-fiber-pulse{stroke:#C4FFF4;stroke-width:2.6;stroke-dasharray:1 42;stroke-linecap:round;opacity:.92;animation:rhvPacketRun 6.2s linear infinite;filter:drop-shadow(0 0 5px #5CE8D7);}
+.rhv-fiber-pulse-alt{stroke:#E8D18F;stroke-dasharray:1 28;animation-duration:4.8s;animation-delay:-1.6s;}
 .rhv-architecture-details{pointer-events:none;filter:drop-shadow(0 0 5px rgba(115,226,217,.16));}
 .rhv-architecture-details path:first-child{animation:rhvEdgeSheen 8s ease-in-out infinite;}
 .rhv-device{filter:drop-shadow(0 15px 16px rgba(0,0,0,.46)) drop-shadow(0 0 9px rgba(102,213,208,.12));}
