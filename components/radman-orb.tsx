@@ -4,7 +4,7 @@ export default function RadmanOrb() {
   return (
     <div className="radman-visual-hero radman-signature-scene" role="img" aria-label="اکوسیستم یکپارچه فناوری رادمان؛ زیرساخت، شبکه، امنیت، نرم‌افزار و هوش مصنوعی">
       <div className="rhv-atmosphere" aria-hidden="true" />
-      <svg className="rhv-artwork rhv-signature-artwork" viewBox="0 0 820 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg className="rhv-artwork rhv-signature-artwork" viewBox="0 0 820 680" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="rs-ground" x1="140" y1="410" x2="700" y2="610" gradientUnits="userSpaceOnUse"><stop stopColor="#173B50"/><stop offset=".48" stopColor="#10283E"/><stop offset="1" stopColor="#172849"/></linearGradient>
           <linearGradient id="rs-glass" x1="330" y1="130" x2="535" y2="475" gradientUnits="userSpaceOnUse"><stop stopColor="#D8FFF8" stopOpacity=".78"/><stop offset=".22" stopColor="#42CFC0" stopOpacity=".32"/><stop offset=".68" stopColor="#345D9C" stopOpacity=".64"/><stop offset="1" stopColor="#101F3A" stopOpacity=".96"/></linearGradient>
@@ -112,7 +112,7 @@ export default function RadmanOrb() {
           <path d="m692 236 55-32 48 28-55 33-48-29Z" fill="#B8D6E3" fillOpacity=".24" stroke="#DFFFF9" strokeOpacity=".72"/>
           <path d="M692 236v174l48 28V264l-48-28Z" fill="#285573" stroke="#A7E5E3" strokeOpacity=".7" strokeWidth="1.3"/>
           <path d="m740 264 55-32v174l-55 32V264Z" fill="#0C2542" stroke="#B5D6E9" strokeOpacity=".68" strokeWidth="1.3"/>
-          {Array.from({length:4},(_,i)=><g key={i} transform={"translate(0 "+(i*38)+")"}><path d="m699 "+(247+i*0)+" 34 20v29l-34-20v-29Z" fill="#173B59" stroke="#A7F3E9" strokeOpacity=".46"/><path d={"m749 "+(274+i*38)+" 38-22v29l-38 22v-29Z"} fill="#183B5A" stroke="#BBD6EE" strokeOpacity=".42"/><circle cx="710" cy={269+i*38} r="2" fill="#00C9B8"/><circle cx="720" cy={275+i*38} r="2" fill="#F4C66A"/></g>)}
+          {Array.from({length:4},(_,i)=><g key={i} transform={"translate(0 "+(i*38)+")"}><path d={"m699 "+(247+i*38)+" 34 20v29l-34-20v-29Z"} fill="#173B59" stroke="#A7F3E9" strokeOpacity=".46"/><path d={"m749 "+(274+i*38)+" 38-22v29l-38 22v-29Z"} fill="#183B5A" stroke="#BBD6EE" strokeOpacity=".42"/><circle cx="710" cy={269+i*38} r="2" fill="#00C9B8"/><circle cx="720" cy={275+i*38} r="2" fill="#F4C66A"/></g>)}
         </g>
 
         {/* Routed optical paths connect all disciplines through one physical backbone. */}
