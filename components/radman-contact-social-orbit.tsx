@@ -13,26 +13,31 @@ const socialLinks = [
 
 export default function RadmanContactSocialOrbit() {
   const [stacked, setStacked] = useState(false);
+
   useEffect(() => {
     let frame = 0;
     const update = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        const section = document.getElementById("contact");
-        if (!section) return;
-        const top = section.getBoundingClientRect().top;
-        const progress = Math.max(0, Math.min(1, (window.innerHeight * 0.62 - top) / 260));
-        setStacked(progress >= 0.34);
+        const intro = document.querySelector<HTMLElement>(".radman-contact-intro");
+        if (!intro) return;
+        // Switch when the intro has travelled into the upper half of the viewport.
+        const introBottom = intro.getBoundingClientRect().bottom;
+        setStacked(introBottom <= window.innerHeight * 0.62);
       });
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
+
   return (
     <div className={"radman-social-stage" + (stacked ? " is-stacked" : "")}>
-      <div className="radman-social-orbit" aria-hidden="true" />
       <nav className="radman-social-dock" aria-label="Social media and contact links">
         {socialLinks.map((item) => (
           <a key={item.id} className={"radman-social-link radman-social-" + item.id} href={item.href} target={item.id === "phone" ? undefined : "_blank"} rel={item.id === "phone" ? undefined : "noopener noreferrer"} aria-label={item.label} title={item.label}>
