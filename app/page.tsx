@@ -234,45 +234,34 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="contact" dir={english ? "ltr" : "rtl"} className="radman-contact-section relative isolate overflow-hidden px-5 py-20 sm:px-8 sm:py-24 lg:px-10 lg:py-28">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[.07]" style={{backgroundImage:"linear-gradient(rgba(148,163,184,.18) 1px, transparent 1px),linear-gradient(90deg, rgba(148,163,184,.18) 1px, transparent 1px)",backgroundSize:"48px 48px"}} />
-        <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[64rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1B50B2]/15 blur-[120px]" />
-        <div aria-hidden="true" className="pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full bg-[#F80C1A]/[.07] blur-[100px]" />
-        <div className="relative mx-auto max-w-7xl">
-          <div className="relative overflow-hidden rounded-[2rem] border border-white/[.11] bg-gradient-to-br from-[#14243a]/95 via-[#101d30]/95 to-[#111827]/95 p-7 shadow-[0_35px_110px_rgba(0,0,0,.32)] sm:rounded-[2.5rem] sm:p-10 lg:p-14">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-60" style={{background:"radial-gradient(ellipse at 12% 10%, rgba(0,212,255,.12), transparent 36%),radial-gradient(ellipse at 88% 90%, rgba(212,175,55,.12), transparent 34%)"}} />
-            <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-24 h-72 w-72 rounded-full border border-cyan-200/[.09] sm:-right-5 sm:-top-32 sm:h-[26rem] sm:w-[26rem]" />
-            <div aria-hidden="true" className="pointer-events-none absolute -right-1 -top-12 h-56 w-56 rounded-full border border-white/[.055] sm:right-7 sm:-top-20 sm:h-[21rem] sm:w-[21rem]" />
-            <div className="relative grid items-end gap-10 lg:grid-cols-[1fr_auto] lg:gap-16">
-              <div className="max-w-3xl">
-                <div className="mb-7 flex items-center gap-4">
-                  <span className="h-px w-10 bg-[#D4AF37]" />
-                  <p className="text-[10px] font-bold tracking-[.34em] text-[#D4AF37]" dir="ltr">LET&apos;S BUILD WHAT&apos;S NEXT</p>
-                  <span className="text-[10px] tracking-[.2em] text-white/25" dir="ltr">03 — YOUR NEXT MOVE</span>
-                </div>
-                <h2 className="text-3xl font-black leading-[1.55] tracking-tight text-white sm:text-4xl lg:text-[3.25rem]">
-                  {english ? <>{homepageSections.contact.title_en}<br/><span className="bg-gradient-to-r from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">{homepageSections.contact.highlight_en}</span></> : <>{homepageSections.contact.title_fa}<br/><span className="bg-gradient-to-l from-[#00D4FF] via-[#D4AF37] to-[#F8B5C0] bg-clip-text text-transparent">{homepageSections.contact.highlight_fa}</span></>}
-                </h2>
-                <p className="mt-6 max-w-2xl text-sm leading-[2.25] text-slate-300/65 sm:text-base">
-                  {english ? homepageSections.contact.description_en : homepageSections.contact.description_fa}
-                </p>
-                <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 text-[9px] font-semibold tracking-[.2em] text-white/35" dir="ltr">
-                  <span>STRATEGY</span><span className="h-1 w-1 rounded-full bg-[#00D4FF]" /><span>ENGINEERING</span><span className="h-1 w-1 rounded-full bg-[#D4AF37]" /><span>PARTNERSHIP</span>
-                </div>
-              </div>
-              <div className="relative flex flex-col items-start gap-5 lg:items-end">
-                <a href={`mailto:${homepageSections.contact.email}`} className="group inline-flex min-w-[210px] items-center justify-between gap-8 rounded-full bg-[#D4AF37] px-7 py-4 text-sm font-extrabold text-[#101820] shadow-[0_14px_45px_rgba(212,175,55,.18)] transition duration-500 hover:-translate-y-1 hover:bg-[#f0d477] hover:shadow-[0_18px_55px_rgba(212,175,55,.25)]">
-                  {english ? homepageSections.contact.button_en : homepageSections.contact.button_fa}
-                  <span className="text-lg transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">↗</span>
-                </a>
-                <a href="mailto:info@radmanict.ir" className="text-xs tracking-[.08em] text-white/45 transition hover:text-cyan-200" dir="ltr">{homepageSections.contact.email}</a>
-                <span className="text-[9px] tracking-[.25em] text-white/20" dir="ltr">RADMAN ICT  /  LET&apos;S MOVE FORWARD</span>
-              </div>
-            </div>
-            <div className="relative mt-10 flex items-center justify-between border-t border-white/[.09] pt-5">
-              <span className="text-[9px] tracking-[.24em] text-white/25" dir="ltr">GOOD IDEAS DESERVE GREAT EXECUTION.</span>
-              <span className="flex items-center gap-2 text-[9px] tracking-[.16em] text-cyan-100/45" dir="ltr"><span className="h-1.5 w-1.5 rounded-full bg-[#00D4FF] shadow-[0_0_12px_rgba(0,212,255,.8)]" /> OPEN TO NEW CHALLENGES</span>
-            </div>
+      <section id="contact" dir={english ? "ltr" : "rtl"} className="radman-contact-replica" data-mode="light">
+        <div className="radman-contact-panel">
+          <div className="radman-contact-sky" aria-hidden="true">
+            <div className="radman-contact-arcs"><i/><i/><i/></div>
+          </div>
+          <div className="radman-contact-intro">
+            <span className="radman-contact-tag">{english ? "CONNECT WITH RADMAN" : "راه‌های ارتباطی با"}</span>
+            <h2>
+              <span className="radman-contact-brand">{english ? "RADMAN" : "توسعه فناوری رادمان"}</span>
+              <b className="radman-contact-type">{english ? "Just one message away!" : "فقط یک پیام با شما فاصله داریم!"}<i aria-hidden="true"/></b>
+            </h2>
+            <p>{english ? homepageSections.contact.description_en : "برای مشاوره، دریافت اطلاعات بیشتر یا شروع یک همکاری حرفه‌ای، از راه‌های زیر با ما در ارتباط باشید."}</p>
+          </div>
+          <div className="radman-contact-grid">
+            <a className="radman-contact-card" href={`mailto:${homepageSections.contact.email}`} style={{"--radman-contact-brand":"#229799"} as React.CSSProperties}>
+              <span className="radman-contact-slot"><span className="radman-contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5zm1.8.1 7.2 5.7 7.2-5.7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/><path d="m4 7 6.8 5.4a2 2 0 0 0 2.4 0L20 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
+              </span></span>
+              <span className="radman-contact-copy"><strong>{english ? "Email us" : "ارتباط از طریق ایمیل"}</strong><bdi dir="ltr">{homepageSections.contact.email}</bdi></span>
+              <svg className="radman-contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </a>
+            <a className="radman-contact-card" href="https://instagram.com/radmanict.ir" target="_blank" rel="noopener noreferrer" style={{"--radman-contact-brand":"#9A5B87"} as React.CSSProperties}>
+              <span className="radman-contact-slot"><span className="radman-contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor"/></svg>
+              </span></span>
+              <span className="radman-contact-copy"><strong>{english ? "Follow us on Instagram" : "صفحه رسمی اینستاگرام"}</strong><bdi dir="ltr">@radmanict.ir</bdi></span>
+              <svg className="radman-contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </a>
           </div>
         </div>
       </section>
