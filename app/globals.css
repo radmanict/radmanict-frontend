@@ -6984,3 +6984,38 @@ html[data-theme="dark"] .radman-visual-hero .rhv-artwork{
   .radman-domain-icon { width:25px; height:25px; flex-basis:25px; }
 }
 @media (prefers-reduced-motion:reduce) { .radman-domain-glass { animation:none!important; } }
+
+
+/* Homepage hero domain links — readable in both color schemes and keyboard accessible. */
+.radman-domain-glass-layer { pointer-events:none; }
+.radman-domain-glass-layer > a.radman-domain-glass { pointer-events:auto; color:#303944; text-decoration:none; cursor:pointer; }
+.radman-domain-glass-layer > a.radman-domain-glass:focus-visible { outline:3px solid #c5a477; outline-offset:4px; }
+.radman-domain-glass-layer > a.radman-domain-glass:hover { border-color:rgba(255,255,255,.98); box-shadow:0 18px 42px rgba(5,10,18,.32),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(105,119,135,.18); }
+html[data-theme="dark"] .radman-domain-glass-layer > a.radman-domain-glass {
+  color:#f4f6f8;
+  border-color:rgba(220,228,237,.32);
+  background:linear-gradient(132deg,rgba(49,57,68,.97),rgba(35,42,52,.96) 55%,rgba(24,30,39,.97));
+  box-shadow:0 16px 40px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.24);
+}
+html[data-theme="dark"] .radman-domain-glass-layer > a.radman-domain-glass::before {
+  background:linear-gradient(112deg,rgba(255,255,255,.12),transparent 44%,rgba(255,255,255,.035));
+}
+html[data-theme="dark"] .radman-domain-glass-layer > a.radman-domain-glass::after {
+  background:linear-gradient(180deg,transparent,#c5a477,transparent);
+  opacity:.95;
+}
+html[data-theme="dark"] .radman-domain-glass-layer .radman-domain-copy strong { color:#f4f6f8; }
+html[data-theme="dark"] .radman-domain-glass-layer .radman-domain-copy small { color:#c2cbd5; }
+html[data-theme="dark"] .radman-domain-glass-layer .radman-domain-icon {
+  color:#e0e6ed;
+  border-color:rgba(220,228,237,.25);
+  background:linear-gradient(145deg,rgba(107,119,133,.48),rgba(51,61,73,.72));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 4px 12px rgba(0,0,0,.2);
+}
+html[data-theme="dark"] .radman-domain-glass-layer .radman-domain-icon-ai { color:#e2c89f; }
+html[data-theme="dark"] .radman-domain-glass-layer .radman-domain-icon-network,
+html[data-theme="dark"] .radman-domain-glass-layer .radman-domain-icon-security { color:#d5e0eb; }
+html[data-theme="dark"] .radman-domain-glass-layer > a.radman-domain-glass:hover {
+  border-color:rgba(226,205,169,.7);
+  box-shadow:0 20px 46px rgba(0,0,0,.56),0 0 0 1px rgba(197,164,119,.14),inset 0 1px 0 rgba(255,255,255,.18);
+}
