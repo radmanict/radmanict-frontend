@@ -11,6 +11,7 @@ import AcademySection from "@/components/academy-section";
 import AcademyBlogActions from "@/components/academy-blog-actions";
 import PublicFooter from "@/components/public-footer";
 import RadmanContactSocialOrbit from "@/components/radman-contact-social-orbit";
+import RadmanContactTypewriter from "@/components/radman-contact-typewriter";
 import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
@@ -245,7 +246,7 @@ export default async function Home() {
               <span className="radman-contact-tag">{english ? "CONNECT WITH RADMAN" : "راه‌های ارتباطی با"}</span>
               <h2>
                 <span className="radman-contact-brand">{english ? "RADMAN" : "توسعه فناوری رادمان"}</span>
-                <b className="radman-contact-type">{english ? "Just one message away!" : "فقط یک پیام با شما فاصله داریم!"}<i aria-hidden="true"/></b>
+                <RadmanContactTypewriter english={english} />
               </h2>
               <p>{english ? homepageSections.contact.description_en : "برای مشاوره، دریافت اطلاعات بیشتر یا شروع یک همکاری حرفه‌ای، از راه‌های زیر با ما در ارتباط باشید."}</p>
             </div>
