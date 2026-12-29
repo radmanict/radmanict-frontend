@@ -10,6 +10,7 @@ import HomeEnterpriseSolutions from "@/components/home-enterprise-solutions";
 import AcademySection from "@/components/academy-section";
 import AcademyBlogActions from "@/components/academy-blog-actions";
 import PublicFooter from "@/components/public-footer";
+import RadmanContactSocialOrbit from "@/components/radman-contact-social-orbit";
 import { getPublicLocale } from "@/lib/server-locale";
 
 export const instant = false;
@@ -247,6 +248,7 @@ export default async function Home() {
             </h2>
             <p>{english ? homepageSections.contact.description_en : "برای مشاوره، دریافت اطلاعات بیشتر یا شروع یک همکاری حرفه‌ای، از راه‌های زیر با ما در ارتباط باشید."}</p>
           </div>
+          <RadmanContactSocialOrbit />
           <div className="radman-contact-grid">
             <a className="radman-contact-card radman-contact-email" href={`mailto:${homepageSections.contact.email}`}>
               <span className="radman-contact-slot"><span className="radman-contact-icon">
@@ -255,13 +257,7 @@ export default async function Home() {
               <span className="radman-contact-copy"><strong>{english ? "Email us" : "ارتباط از طریق ایمیل"}</strong><bdi dir="ltr">{homepageSections.contact.email}</bdi></span>
               <svg className="radman-contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </a>
-            <a className="radman-contact-card radman-contact-instagram" href="https://instagram.com/radmanict.ir" target="_blank" rel="noopener noreferrer">
-              <span className="radman-contact-slot"><span className="radman-contact-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor"/></svg>
-              </span></span>
-              <span className="radman-contact-copy"><strong>{english ? "Follow us on Instagram" : "صفحه رسمی اینستاگرام"}</strong><bdi dir="ltr">@radmanict.ir</bdi></span>
-              <svg className="radman-contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
-            </a>
+
           </div>
         </div>
       </section>
