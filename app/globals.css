@@ -6751,12 +6751,12 @@ html[data-theme="dark"] .radman-visual-hero .rhv-artwork{
 .radman-signature-scene:before{inset:1% -5%!important;border-radius:0!important;background:radial-gradient(ellipse at 48% 42%,rgba(0,169,157,.20),transparent 40%),radial-gradient(ellipse at 72% 34%,rgba(64,85,223,.15),transparent 37%),radial-gradient(ellipse at 38% 82%,rgba(255,200,87,.075),transparent 34%)!important;filter:blur(42px)!important;animation:rsAura 18s ease-in-out infinite alternate!important}
 .radman-signature-scene:after{opacity:.13!important;background-image:radial-gradient(rgba(177,225,225,.42) .65px,transparent .8px)!important;background-size:34px 34px!important;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 73%)}
 .radman-signature-scene .rhv-atmosphere{inset:4% 2%!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 50%,rgba(0,169,157,.12),rgba(64,85,223,.07) 48%,transparent 76%)!important;filter:blur(48px)!important;animation:rsAura 22s ease-in-out -7s infinite alternate!important}
-.radman-signature-scene .rhv-signature-artwork{width:112%!important;max-width:880px!important;max-height:650px!important;filter:drop-shadow(0 26px 34px rgba(76,104,105,.16)) saturate(1.06) brightness(1.035)!important}
-.radman-signature-scene:before{background:radial-gradient(ellipse at 48% 42%,rgba(0,169,157,.17),transparent 42%),radial-gradient(ellipse at 72% 34%,rgba(64,85,223,.12),transparent 38%),radial-gradient(ellipse at 38% 82%,rgba(255,200,87,.13),transparent 36%)!important}
-.radman-signature-scene .rhv-atmosphere{background:radial-gradient(ellipse at 50% 50%,rgba(0,169,157,.10),rgba(64,85,223,.055) 48%,transparent 76%)!important}
+.radman-signature-scene .rhv-signature-artwork{width:112%!important;max-width:880px!important;max-height:650px!important;filter:drop-shadow(0 30px 34px rgba(38,76,78,.24)) saturate(1.18) contrast(1.045)!important}
+.radman-signature-scene:before{background:radial-gradient(ellipse at 48% 42%,rgba(0,169,157,.23),transparent 42%),radial-gradient(ellipse at 72% 34%,rgba(64,85,223,.17),transparent 38%),radial-gradient(ellipse at 38% 82%,rgba(255,200,87,.17),transparent 36%)!important}
+.radman-signature-scene .rhv-atmosphere{background:radial-gradient(ellipse at 50% 50%,rgba(0,169,157,.16),rgba(64,85,223,.09) 48%,transparent 76%)!important}
 .radman-signature-scene:after{background-image:radial-gradient(rgba(64,85,223,.18) .6px,transparent .8px)!important}
 .rs-data-paths{filter:drop-shadow(0 0 7px rgba(0,169,157,.2))}
-.rs-plinth{filter:drop-shadow(0 12px 18px rgba(76,104,105,.10))}
+.rs-plinth{filter:drop-shadow(0 12px 18px rgba(48,91,88,.18))}
 .rs-tower{transform-box:fill-box;transform-origin:50% 55%;animation:rsTowerFloat 10s ease-in-out infinite}
 .rs-plinth{transform-box:fill-box;transform-origin:center;animation:rsPlinthBreath 12s ease-in-out infinite}
 .rs-workstation,.rs-switch,.rs-camera,.rs-ai,.rs-rack{transform-box:fill-box;transform-origin:center}
