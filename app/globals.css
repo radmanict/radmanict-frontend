@@ -7019,3 +7019,12 @@ html[data-theme="dark"] .radman-domain-glass-layer > a.radman-domain-glass:hover
   border-color:rgba(226,205,169,.7);
   box-shadow:0 20px 46px rgba(0,0,0,.56),0 0 0 1px rgba(197,164,119,.14),inset 0 1px 0 rgba(255,255,255,.18);
 }
+
+/* Homepage hero: calmer, slower optical-fiber data flow. */
+.radman-visual-hero .rhv-fiber-line { animation-duration: 9.6s !important; }
+.radman-visual-hero .rhv-fiber-a { animation-duration: 11s !important; }
+.radman-visual-hero .rhv-fiber-b { animation-duration: 12.5s !important; }
+.radman-visual-hero .rhv-fiber-c { animation-duration: 8s !important; }
+.radman-visual-hero .rhv-fiber-d { animation-duration: 11s !important; }
+.radman-visual-hero .rhv-fiber-pulse { animation-duration: 5.2s !important; }
+.radman-visual-hero .rhv-fiber-pulse-alt { animation-duration: 6s !important; }
