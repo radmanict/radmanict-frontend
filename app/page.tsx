@@ -240,15 +240,17 @@ export default async function Home() {
           <div className="radman-contact-sky" aria-hidden="true">
             <div className="radman-contact-arcs"><i/><i/><i/></div>
           </div>
-          <div className="radman-contact-intro">
-            <span className="radman-contact-tag">{english ? "CONNECT WITH RADMAN" : "راه‌های ارتباطی با"}</span>
-            <h2>
-              <span className="radman-contact-brand">{english ? "RADMAN" : "توسعه فناوری رادمان"}</span>
-              <b className="radman-contact-type">{english ? "Just one message away!" : "فقط یک پیام با شما فاصله داریم!"}<i aria-hidden="true"/></b>
-            </h2>
-            <p>{english ? homepageSections.contact.description_en : "برای مشاوره، دریافت اطلاعات بیشتر یا شروع یک همکاری حرفه‌ای، از راه‌های زیر با ما در ارتباط باشید."}</p>
+          <div className="radman-contact-intro-stage">
+            <div className="radman-contact-intro">
+              <span className="radman-contact-tag">{english ? "CONNECT WITH RADMAN" : "راه‌های ارتباطی با"}</span>
+              <h2>
+                <span className="radman-contact-brand">{english ? "RADMAN" : "توسعه فناوری رادمان"}</span>
+                <b className="radman-contact-type">{english ? "Just one message away!" : "فقط یک پیام با شما فاصله داریم!"}<i aria-hidden="true"/></b>
+              </h2>
+              <p>{english ? homepageSections.contact.description_en : "برای مشاوره، دریافت اطلاعات بیشتر یا شروع یک همکاری حرفه‌ای، از راه‌های زیر با ما در ارتباط باشید."}</p>
+            </div>
+            <RadmanContactSocialOrbit />
           </div>
-          <RadmanContactSocialOrbit />
           <div className="radman-contact-grid">
             <a className="radman-contact-card radman-contact-email" href={`mailto:${homepageSections.contact.email}`}>
               <span className="radman-contact-slot"><span className="radman-contact-icon">
