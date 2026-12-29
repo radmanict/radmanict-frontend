@@ -7028,3 +7028,51 @@ html[data-theme="dark"] .radman-domain-glass-layer > a.radman-domain-glass:hover
 .radman-visual-hero .rhv-fiber-d { animation-duration: 11s !important; }
 .radman-visual-hero .rhv-fiber-pulse { animation-duration: 5.2s !important; }
 .radman-visual-hero .rhv-fiber-pulse-alt { animation-duration: 6s !important; }
+
+/* Homepage contact section — faithful Diyano-style contact panel, branded for Radman. */
+.radman-contact-replica{--rc-primary:#48CFCB;--rc-secondary:#229799;--rc-paper:255 255 255;--rc-bg:#f3fbfb;--rc-ink:#102e39;container-type:inline-size;position:relative;isolation:isolate;width:100%;padding:clamp(22px,4.5vw,64px) 20px;font-family:inherit}
+.radman-contact-replica *{box-sizing:border-box}
+.radman-contact-panel{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:clamp(26px,5cqw,68px) 5%;border-radius:0;background:var(--rc-bg);color:var(--rc-ink)}
+.radman-contact-intro{position:relative;width:min(64%,680px);margin:0 auto clamp(28px,4cqw,54px);overflow-wrap:anywhere}
+.radman-contact-tag{display:inline-flex;align-items:center;padding:4px 17px;border-radius:40px;border:1px solid #22979930;background:#effafa;color:#116869;font-size:13px;font-weight:650}
+.radman-contact-intro h2{margin:10px 0 12px;color:inherit;font-size:clamp(24px,3.2cqw,43px);font-weight:850;line-height:1.55;letter-spacing:normal;text-wrap:balance}
+.radman-contact-brand{display:block;color:inherit;font:800 clamp(21px,2.4cqw,31px)/1.5 inherit}
+.radman-contact-type{display:block;position:relative;color:var(--rc-secondary);font-size:clamp(25px,3.2cqw,42px);font-weight:900;line-height:1.55}
+.radman-contact-type i{display:inline-block;width:2px;height:.9em;margin-inline-start:5px;vertical-align:-.08em;border-radius:3px;background:var(--rc-secondary);animation:radmanContactBlink .72s ease-in-out infinite}
+.radman-contact-intro p{margin:0;color:inherit;opacity:.78;font-size:clamp(14px,1.4cqw,17px);line-height:1.95;text-wrap:balance}
+.radman-contact-grid{display:grid;width:min(76%,820px);max-width:820px;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:auto}
+.radman-contact-card{position:relative;isolation:isolate;display:flex;min-width:0;align-items:center;gap:clamp(10px,1.3cqw,18px);padding:clamp(12px,1.65cqw,22px);border-radius:22px;color:inherit;text-align:start;text-decoration:none;transition:transform .23s}
+.radman-contact-card:before{content:"";position:absolute;z-index:-1;inset:0;border:1px solid #22979930;border-radius:inherit;background:rgb(var(--rc-paper)/.82);box-shadow:0 10px 30px rgb(10 55 65/.07);transition:border-color .25s,box-shadow .25s}
+.radman-contact-card:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--radman-contact-brand) 12%,transparent));pointer-events:none;opacity:0;transition:opacity .26s}
+.radman-contact-slot,.radman-contact-icon{display:grid;flex:none;width:58px;aspect-ratio:1;place-items:center}
+.radman-contact-icon{border-radius:31%;color:var(--radman-contact-brand);background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--radman-contact-brand) 11%,white));box-shadow:0 8px 22px color-mix(in srgb,var(--radman-contact-brand) 22%,transparent),inset 0 0 0 1px #ffffffbf}
+.radman-contact-icon svg{width:54%;height:auto;fill:none;filter:drop-shadow(0 0 7px color-mix(in srgb,currentColor 25%,transparent))}
+.radman-contact-copy{position:relative;z-index:1;flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.7}
+.radman-contact-copy strong,.radman-contact-copy bdi{display:block}
+.radman-contact-copy strong{font-size:13px;font-weight:550;opacity:.78}
+.radman-contact-copy bdi{margin-top:2px;color:#106b6c;font-size:clamp(13px,1.3cqw,16px);font-weight:800}
+.radman-contact-arrow{position:relative;z-index:1;width:34px;flex:none;padding:8px;border:1px solid #99b5bb38;border-radius:50%;transition:transform .28s,background .22s,color .22s}
+.radman-contact-card:focus-visible{outline:3px solid var(--rc-secondary);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.radman-contact-card:hover{transform:translateY(-3px)}.radman-contact-card:hover:after{opacity:1}.radman-contact-card:hover:before{border-color:color-mix(in srgb,var(--radman-contact-brand) 40%,transparent);box-shadow:0 14px 34px rgb(10 55 65/.12)}.radman-contact-card:hover .radman-contact-arrow{transform:translateX(-4px);background:var(--radman-contact-brand);color:#fff}.radman-contact-card:hover .radman-contact-icon svg{animation:radmanContactLift .6s ease-in-out}}
+.radman-contact-sky{position:absolute;z-index:-1;inset:0;overflow:hidden;pointer-events:none;direction:ltr;--rc-orbit:64cqw;--rc-step:clamp(28px,4cqw,62px)}
+.radman-contact-sky:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 32% 38% at 50% 25%,var(--rc-primary),transparent),radial-gradient(ellipse 19% 34% at 16% 61%,var(--rc-primary),transparent),radial-gradient(ellipse 18% 32% at 85% 58%,var(--rc-primary),transparent);opacity:.085;animation:radmanContactMist 11s ease-in-out infinite alternate}
+.radman-contact-arcs{position:absolute;inset:39% 0 0;mask-image:linear-gradient(#000 58%,transparent 99%);animation:radmanContactSwell 9s ease-in-out infinite alternate}
+.radman-contact-arcs i{position:absolute;top:calc(var(--rc-step)*var(--rc-i));left:50%;width:calc(2*var(--rc-orbit));height:var(--rc-orbit);transform:translateX(-50%);border:1px solid color-mix(in srgb,var(--rc-secondary) 18%,transparent);border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0}
+.radman-contact-arcs i:before{content:"";position:absolute;left:50%;top:-1px;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--rc-primary);box-shadow:0 0 0 4px #48cfcb1c,0 0 12px #48cfcb99;transform-origin:50% calc(var(--rc-orbit) + 3px);animation:radmanContactOrbit var(--rc-time) linear var(--rc-delay) infinite}
+.radman-contact-arcs i:first-child{--rc-i:0;--rc-time:25s;--rc-delay:-6s;--rc-from:-52deg;--rc-to:52deg}
+.radman-contact-arcs i:nth-child(2){--rc-i:1;--rc-time:32s;--rc-delay:-4s;--rc-from:52deg;--rc-to:-52deg;opacity:.85}
+.radman-contact-arcs i:nth-child(3){--rc-i:2;--rc-time:29s;--rc-delay:-3s;--rc-from:-52deg;--rc-to:52deg;opacity:.65}
+.radman-contact-arcs i:before{transform:rotate(var(--rc-from))}
+@keyframes radmanContactOrbit{from{transform:rotate(var(--rc-from))}to{transform:rotate(var(--rc-to))}}
+@keyframes radmanContactSwell{from{transform:translateY(-5px)}to{transform:translateY(7px)}}
+@keyframes radmanContactMist{from{transform:translateX(-3%);opacity:.065}to{transform:translateX(3%);opacity:.115}}
+@keyframes radmanContactBlink{50%{opacity:.35}}
+@keyframes radmanContactLift{50%{transform:translateY(-3px)}}
+@media(max-width:800px){.radman-contact-grid{width:100%}.radman-contact-intro{width:82%}}
+@media(max-width:640px){.radman-contact-replica{padding:10px 12px}.radman-contact-panel{padding:20px 2% 16px}.radman-contact-intro{width:100%;margin:0 auto 20px;padding:35px 0 18px}.radman-contact-intro h2{margin:8px 0;font-size:clamp(21px,6cqw,30px);line-height:1.55}.radman-contact-brand{font-size:clamp(19px,5.2cqw,25px)}.radman-contact-type{font-size:clamp(21px,5.8cqw,28px)}.radman-contact-intro p{font-size:14px;line-height:1.85}.radman-contact-grid{grid-template-columns:1fr;gap:9px}.radman-contact-slot,.radman-contact-icon{width:42px}.radman-contact-card{padding:8px 10px;gap:8px}.radman-contact-copy{line-height:1.6}.radman-contact-arrow{width:26px;padding:5px}.radman-contact-arcs{top:42%;height:40%;opacity:.72}.radman-contact-arcs i:nth-child(3){display:none}.radman-contact-sky:before{background:radial-gradient(ellipse 49% 24% at 50% 24%,var(--rc-primary),transparent)}.radman-contact-icon svg{filter:none}.radman-contact-icon{box-shadow:0 3px 11px color-mix(in srgb,var(--radman-contact-brand) 15%,transparent)}}
+html[data-theme="dark"] .radman-contact-replica{--rc-bg:#101821;--rc-paper:29 38 49;--rc-ink:#f4f9ff}
+html[data-theme="dark"] .radman-contact-tag{border-color:#9cadb94f;background:#93acbd12;color:#b9e8e5}
+html[data-theme="dark"] .radman-contact-card:before{border-color:#9bb2bd22;background:linear-gradient(110deg,#ffffff06,#ffffff02),rgb(var(--rc-paper)/.82)}
+html[data-theme="dark"] .radman-contact-copy bdi{color:#8edbd7}
+html[data-theme="dark"] .radman-contact-icon{background:linear-gradient(140deg,#2c3441,#1b212c);box-shadow:inset 0 0 0 1px #ffffff0f,0 0 32px color-mix(in srgb,var(--radman-contact-brand) 22%,transparent)}
+@media(prefers-reduced-motion:reduce){.radman-contact-replica *,.radman-contact-replica *:before,.radman-contact-replica *:after{animation:none!important;transition:none!important}}
