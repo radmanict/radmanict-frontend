@@ -7080,489 +7080,170 @@ html[data-theme="dark"] .radman-contact-icon{background:linear-gradient(140deg,#
 
 
 
-/* Corrected Diyano-inspired contact constellation: three floating icons on each side,
-   then a centered two-column / three-row arrangement as the contact section scrolls in. */
-.radman-social-stage{--social-size:54px;position:relative;display:flex;align-items:center;justify-content:center;width:min(100%,760px);height:clamp(245px,29vw,320px);margin:0 auto 18px;direction:ltr;isolation:isolate}
-.radman-social-orbit{position:absolute;left:50%;top:50%;width:180px;height:180px;transform:translate(-50%,-50%);border:1px solid color-mix(in srgb,var(--rc-secondary) 17%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--rc-secondary) 2.5%,transparent),inset 0 0 34px color-mix(in srgb,var(--rc-secondary) 4%,transparent);transition:opacity .55s,transform .8s,width .8s,height .8s}
-.radman-social-orbit:before,.radman-social-orbit:after{content:"";position:absolute;inset:18%;border:1px dashed color-mix(in srgb,var(--rc-secondary) 18%,transparent);border-radius:50%}
-.radman-social-orbit:after{inset:37%;border-style:solid;opacity:.65}
-.radman-social-dock{position:relative;width:100%;height:100%;display:block;transition:width .8s,height .8s}
-.radman-social-link{position:absolute;left:var(--side-x);top:var(--side-y);display:grid;width:var(--social-size);height:var(--social-size);place-items:center;border:1px solid color-mix(in srgb,var(--social-brand) 34%,white);border-radius:19px;background:linear-gradient(145deg,#fff,#e8edf2);color:var(--social-brand);box-shadow:0 12px 28px rgba(13,25,40,.15),inset 0 1px 0 #fff;transform:translate(-50%,-50%);animation:radmanSocialFloat var(--float-time,5.8s) ease-in-out var(--float-delay,0s) infinite;transition:left .85s cubic-bezier(.2,.8,.2,1),top .85s cubic-bezier(.2,.8,.2,1),transform .75s,width .5s,height .5s,border-radius .5s,box-shadow .3s}
-.radman-social-link svg{width:25px;height:25px}
-.radman-social-phone{--social-brand:#6d7888;--side-x:calc(50% - 205px);--side-y:24%;--float-time:5.7s;--float-delay:-.4s}
-.radman-social-telegram{--social-brand:#299bd7;--side-x:calc(50% + 205px);--side-y:24%;--float-time:6.3s;--float-delay:-2.1s}
-.radman-social-instagram{--social-brand:#a34e79;--side-x:calc(50% - 205px);--side-y:50%;--float-time:5.2s;--float-delay:-1.6s}
-.radman-social-channel{--social-brand:#398dbb;--side-x:calc(50% + 205px);--side-y:50%;--float-time:6.1s;--float-delay:-3.2s}
-.radman-social-group{--social-brand:#537fa9;--side-x:calc(50% - 205px);--side-y:76%;--float-time:5.9s;--float-delay:-2.8s}
-.radman-social-whatsapp{--social-brand:#368b68;--side-x:calc(50% + 205px);--side-y:76%;--float-time:6.5s;--float-delay:-1.1s}
-@keyframes radmanSocialFloat{0%,100%{translate:0 0}50%{translate:0 -13px}}
-.radman-social-caption{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);color:var(--rc-ink);font:700 9px/1 Arial,sans-serif;letter-spacing:.22em;opacity:.48;white-space:nowrap;transition:opacity .45s}
-.radman-social-stage.is-stacked{height:clamp(245px,29vw,320px);margin-bottom:20px}
-.radman-social-stage.is-stacked .radman-social-orbit{opacity:0;transform:translate(-50%,-50%) scale(.5)}
-.radman-social-stage.is-stacked .radman-social-dock{position:absolute;left:50%;top:50%;display:grid;width:min(100%,390px);height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,56px);gap:14px 22px;transform:translate(-50%,-50%)}
-.radman-social-stage.is-stacked .radman-social-link{position:relative;left:auto;top:auto;width:100%;height:56px;border-radius:17px;transform:none;animation:none}
-.radman-social-stage.is-stacked .radman-social-caption{opacity:0}
-.radman-social-link:focus-visible{outline:3px solid var(--rc-secondary);outline-offset:4px}
-@media(hover:hover) and (pointer:fine){.radman-social-link:hover{z-index:2;transform:translate(-50%,-50%) scale(1.09);box-shadow:0 17px 34px rgba(13,25,40,.2)}.radman-social-stage.is-stacked .radman-social-link:hover{transform:translateY(-3px) scale(1.025)}}
-html[data-theme="dark"] .radman-social-link{background:linear-gradient(145deg,#3a4552,#202a36);border-color:color-mix(in srgb,var(--social-brand) 50%,#65717f);box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
-@media(max-width:800px){.radman-social-phone,.radman-social-instagram,.radman-social-group{--side-x:calc(50% - 145px)}.radman-social-telegram,.radman-social-channel,.radman-social-whatsapp{--side-x:calc(50% + 145px)}}
-@media(max-width:640px){.radman-social-stage{height:235px;margin-bottom:12px}.radman-social-link{--social-size:45px;width:45px;height:45px;border-radius:15px}.radman-social-link svg{width:21px;height:21px}.radman-social-phone,.radman-social-instagram,.radman-social-group{--side-x:calc(50% - 112px)}.radman-social-telegram,.radman-social-channel,.radman-social-whatsapp{--side-x:calc(50% + 112px)}.radman-social-stage.is-stacked{height:245px}.radman-social-stage.is-stacked .radman-social-dock{width:min(100%,320px);grid-template-rows:repeat(3,48px);gap:10px 12px}.radman-social-stage.is-stacked .radman-social-link{height:48px;border-radius:13px}}
-@media(max-width:380px){.radman-social-phone,.radman-social-instagram,.radman-social-group{--side-x:calc(50% - 94px)}.radman-social-telegram,.radman-social-channel,.radman-social-whatsapp{--side-x:calc(50% + 94px)}}
-@media(prefers-reduced-motion:reduce){.radman-social-link{animation:none!important;transition:none!important}.radman-social-stage *{transition:none!important}}
 
 
-/* Contact social icons: flank the intro first, then travel below it on scroll. */
+/* Radman contact: six single-node icons flank the intro, then smoothly dock
+   into a hidden two-column / three-row card layout below it. */
 .radman-contact-intro-stage{position:relative;isolation:isolate;width:100%;padding:22px 0 18px}
-.radman-contact-intro-stage .radman-contact-intro{z-index:2;margin:0 auto;width:min(64%,680px)}
-.radman-contact-intro-stage .radman-social-stage{position:absolute;z-index:3;inset:0 auto auto 0;width:100%;height:100%;min-height:0;margin:0;pointer-events:none}
+.radman-contact-intro-stage .radman-contact-intro{position:relative;z-index:2;margin:0 auto;width:min(64%,680px)}
+.radman-contact-intro-stage .radman-social-stage{
+  position:absolute;z-index:3;inset:0 auto auto 0;width:100%;height:100%;
+  min-height:0;margin:0;pointer-events:none;direction:ltr;isolation:isolate;
+}
 .radman-contact-intro-stage .radman-social-dock{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.radman-contact-intro-stage .radman-social-link{pointer-events:auto}
-.radman-contact-intro-stage .radman-social-caption,.radman-contact-intro-stage .radman-social-orbit{display:none}
-.radman-contact-intro-stage .radman-social-phone{--side-x:6%;--side-y:24%}
-.radman-contact-intro-stage .radman-social-instagram{--side-x:6%;--side-y:50%}
-.radman-contact-intro-stage .radman-social-group{--side-x:6%;--side-y:76%}
-.radman-contact-intro-stage .radman-social-telegram{--side-x:94%;--side-y:24%}
-.radman-contact-intro-stage .radman-social-channel{--side-x:94%;--side-y:50%}
-.radman-contact-intro-stage .radman-social-whatsapp{--side-x:94%;--side-y:76%}
-.radman-contact-intro-stage .radman-social-stage.is-stacked{position:relative;inset:auto;width:min(100%,760px);height:clamp(220px,25vw,270px);margin:24px auto 18px;pointer-events:auto}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-dock{position:absolute;inset:50% auto auto 50%;display:grid;width:min(100%,390px);height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,56px);gap:14px 22px;transform:translate(-50%,-50%);pointer-events:auto}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link{position:relative;left:auto;top:auto;width:100%;height:56px;border-radius:17px;transform:none;animation:none}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover{transform:translateY(-3px) scale(1.025)}
+.radman-contact-intro-stage .radman-social-link{
+  --card-x:25%;--card-y:16.6667%;
+  position:absolute;left:var(--side-x);top:var(--side-y);
+  display:flex;align-items:center;gap:14px;
+  width:54px;height:54px;min-width:0;padding:0;
+  overflow:visible;pointer-events:auto;
+  border:1px solid color-mix(in srgb,var(--social-brand) 36%,white);
+  border-radius:17px;color:var(--social-brand);
+  background:linear-gradient(145deg,#fff,#e8edf2);
+  box-shadow:0 12px 28px rgba(13,25,40,.16),inset 0 1px 0 #fff;
+  text-decoration:none;direction:rtl;text-align:right;
+  transform:translate(-50%,-50%);
+  transition:
+    left 1.45s cubic-bezier(.16,1,.3,1),
+    top 1.45s cubic-bezier(.16,1,.3,1),
+    width 1.25s cubic-bezier(.16,1,.3,1),
+    height 1.25s cubic-bezier(.16,1,.3,1),
+    padding .9s ease,border-radius 1s ease,
+    background .45s ease,box-shadow .45s ease,border-color .45s ease;
+}
+.radman-contact-intro-stage .radman-social-link:before{
+  content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;
+  border:1px solid color-mix(in srgb,var(--social-brand) 20%,transparent);
+  background:rgb(var(--rc-paper)/.84);
+  box-shadow:0 10px 30px rgb(10 25 40/.09);
+  opacity:0;transition:opacity .55s ease .28s,border-color .3s,box-shadow .3s;
+}
+.radman-contact-intro-stage .radman-social-link:after{
+  content:"";position:absolute;z-index:0;inset:0;border-radius:inherit;
+  background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--social-brand) 12%,transparent));
+  opacity:0;pointer-events:none;transition:opacity .3s ease .42s;
+}
+.radman-contact-intro-stage .radman-social-phone{--side-x:6%;--side-y:20%;--card-x:25%;--card-y:16.6667%}
+.radman-contact-intro-stage .radman-social-instagram{--side-x:10%;--side-y:50%;--card-x:25%;--card-y:50%}
+.radman-contact-intro-stage .radman-social-group{--side-x:6%;--side-y:80%;--card-x:25%;--card-y:83.3333%}
+.radman-contact-intro-stage .radman-social-telegram{--side-x:94%;--side-y:20%;--card-x:75%;--card-y:16.6667%}
+.radman-contact-intro-stage .radman-social-channel{--side-x:90%;--side-y:50%;--card-x:75%;--card-y:50%}
+.radman-contact-intro-stage .radman-social-whatsapp{--side-x:94%;--side-y:80%;--card-x:75%;--card-y:83.3333%}
+.radman-contact-intro-stage .radman-contact-slot{
+  position:relative;z-index:2;display:grid;flex:0 0 54px;
+  width:54px;height:54px;place-items:center;
+  translate:0 0;
+}
+.radman-contact-intro-stage .radman-contact-icon{
+  display:grid;width:54px;height:54px;place-items:center;
+  border-radius:31%;color:var(--social-brand);
+  background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--social-brand) 11%,white));
+  box-shadow:0 8px 22px color-mix(in srgb,var(--social-brand) 22%,transparent),inset 0 0 0 1px #ffffffbf;
+  animation:radmanContactIconFloat 4.8s ease-in-out infinite;
+  transition:width .8s ease,height .8s ease,box-shadow .45s ease,background .45s ease;
+}
+.radman-contact-intro-stage .radman-contact-icon svg{display:block;width:54%;height:auto;fill:none}
+@keyframes radmanContactIconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.radman-contact-intro-stage .radman-social-phone .radman-contact-icon{animation-delay:-.4s}
+.radman-contact-intro-stage .radman-social-telegram .radman-contact-icon{animation-delay:-2.1s}
+.radman-contact-intro-stage .radman-social-instagram .radman-contact-icon{animation-delay:-1.6s}
+.radman-contact-intro-stage .radman-social-channel .radman-contact-icon{animation-delay:-3.2s}
+.radman-contact-intro-stage .radman-social-group .radman-contact-icon{animation-delay:-2.8s}
+.radman-contact-intro-stage .radman-social-whatsapp .radman-contact-icon{animation-delay:-1.1s}
+.radman-contact-intro-stage .radman-contact-copy{
+  position:relative;z-index:2;display:block;flex:1;min-width:0;
+  overflow-wrap:anywhere;line-height:1.65;text-align:right;direction:rtl;
+  opacity:0;translate:10px 0;pointer-events:none;
+  transition:opacity .48s ease .5s,translate .58s cubic-bezier(.16,1,.3,1) .42s;
+}
+.radman-contact-intro-stage .radman-contact-copy strong,.radman-contact-intro-stage .radman-contact-copy bdi{display:block}
+.radman-contact-intro-stage .radman-contact-copy strong{font-size:13px;font-weight:600;opacity:.78}
+.radman-contact-intro-stage .radman-contact-copy bdi{margin-top:2px;color:#106b6c;font-size:clamp(12px,1.15cqw,15px);font-weight:800}
+.radman-contact-intro-stage .radman-contact-arrow{
+  position:relative;z-index:2;display:block;width:32px;flex:none;margin-inline-start:auto;
+  padding:7px;border:1px solid #99b5bb38;border-radius:50%;color:inherit;
+  opacity:0;translate:-8px 0;transition:opacity .42s ease .62s,translate .48s ease .56s,background .22s,color .22s;
+}
+.radman-social-caption{display:none}
+.radman-contact-intro-stage .radman-social-stage.is-stacked{
+  position:relative;inset:auto;width:min(100%,820px);
+  height:clamp(286px,31vw,330px);margin:58px auto 22px;
+  pointer-events:auto;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-dock{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:auto;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link{
+  left:var(--card-x);top:var(--card-y);
+  width:calc(50% - 10px);max-width:400px;height:84px;min-height:84px;
+  padding:12px 16px;gap:12px;border-radius:20px;overflow:hidden;
+  color:var(--rc-ink);box-shadow:none;background:transparent;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:before{opacity:1}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:after{opacity:.55}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-slot{flex-basis:54px;width:54px;height:54px}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-icon{
+  width:54px;height:54px;animation:none;
+  box-shadow:0 8px 22px color-mix(in srgb,var(--social-brand) 22%,transparent),inset 0 0 0 1px #ffffffbf;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy{opacity:1;translate:0 0}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-arrow{opacity:1;translate:0 0}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(2) .radman-contact-copy,
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(2) .radman-contact-arrow{transition-delay:.56s,.62s}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(3) .radman-contact-copy,
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(3) .radman-contact-arrow{transition-delay:.62s,.68s}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(4) .radman-contact-copy,
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(4) .radman-contact-arrow{transition-delay:.68s,.74s}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(5) .radman-contact-copy,
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(5) .radman-contact-arrow{transition-delay:.74s,.8s}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(6) .radman-contact-copy,
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(6) .radman-contact-arrow{transition-delay:.8s,.86s}
+@media(hover:hover) and (pointer:fine){
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover{transform:translate(-50%,-50%) translateY(-3px);border-color:color-mix(in srgb,var(--social-brand) 35%,transparent)}
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover:before{border-color:color-mix(in srgb,var(--social-brand) 42%,transparent);box-shadow:0 14px 34px rgb(10 55 65/.13)}
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover .radman-contact-arrow{background:var(--social-brand);color:#fff}
+}
+.radman-contact-intro-stage .radman-social-link:focus-visible{outline:3px solid var(--rc-secondary);outline-offset:4px}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-link{border-color:color-mix(in srgb,var(--social-brand) 55%,#65717f);background:linear-gradient(145deg,#3a4552,#202a36);color:#f4f9ff}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link{background:transparent}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:before{border-color:#9bb2bd30;background:linear-gradient(110deg,#ffffff06,#ffffff02),rgb(var(--rc-paper)/.88)}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-icon{background:linear-gradient(140deg,#343d49,#1e2631);box-shadow:inset 0 0 0 1px #ffffff10,0 0 28px color-mix(in srgb,var(--social-brand) 18%,transparent)}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-copy bdi{color:#a7d7d8}
 @media(max-width:800px){
  .radman-contact-intro-stage .radman-contact-intro{width:82%}
  .radman-contact-intro-stage .radman-social-phone,.radman-contact-intro-stage .radman-social-instagram,.radman-contact-intro-stage .radman-social-group{--side-x:5%}
  .radman-contact-intro-stage .radman-social-telegram,.radman-contact-intro-stage .radman-social-channel,.radman-contact-intro-stage .radman-social-whatsapp{--side-x:95%}
+ .radman-contact-intro-stage .radman-social-stage.is-stacked{height:clamp(278px,39vw,310px);margin-top:48px}
 }
 @media(max-width:640px){
  .radman-contact-intro-stage{padding:18px 0 14px}
- .radman-contact-intro-stage .radman-contact-intro{width:100%;padding:0 40px}
- .radman-contact-intro-stage .radman-social-link{--social-size:42px;width:42px;height:42px;border-radius:14px}
- .radman-contact-intro-stage .radman-social-link svg{width:20px;height:20px}
- .radman-contact-intro-stage .radman-social-phone,.radman-contact-intro-stage .radman-social-instagram,.radman-contact-intro-stage .radman-social-group{--side-x:25px}
- .radman-contact-intro-stage .radman-social-telegram,.radman-contact-intro-stage .radman-social-channel,.radman-contact-intro-stage .radman-social-whatsapp{--side-x:calc(100% - 25px)}
- .radman-contact-intro-stage .radman-social-stage.is-stacked{height:220px;margin:20px auto 14px}
- .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-dock{width:min(100%,320px);grid-template-rows:repeat(3,48px);gap:10px 12px}
- .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link{height:48px;border-radius:13px}
+ .radman-contact-intro-stage .radman-contact-intro{width:100%;padding:0 42px}
+ .radman-contact-intro-stage .radman-social-link{width:42px;height:42px;border-radius:14px}
+ .radman-contact-intro-stage .radman-contact-slot,.radman-contact-intro-stage .radman-contact-icon{width:42px;height:42px;flex-basis:42px}
+ .radman-contact-intro-stage .radman-contact-copy strong,.radman-contact-intro-stage .radman-contact-copy bdi{font-size:10px}
+ .radman-contact-intro-stage .radman-contact-arrow{width:23px;padding:4px}
+ .radman-contact-intro-stage .radman-social-stage.is-stacked{height:258px;margin:42px auto 18px}
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link{width:calc(50% - 5px);height:74px;min-height:74px;padding:8px 7px;gap:6px;border-radius:15px}
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-slot,
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-icon{width:38px;height:38px;flex-basis:38px}
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-arrow{width:20px;padding:3px}
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy strong,
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy bdi{font-size:10px;line-height:1.45}
 }
 @media(max-width:380px){
  .radman-contact-intro-stage .radman-contact-intro{padding-inline:34px}
- .radman-contact-intro-stage .radman-social-phone,.radman-contact-intro-stage .radman-social-instagram,.radman-contact-intro-stage .radman-social-group{--side-x:22px}
- .radman-contact-intro-stage .radman-social-telegram,.radman-contact-intro-stage .radman-social-channel,.radman-contact-intro-stage .radman-social-whatsapp{--side-x:calc(100% - 22px)}
-}
-@media(prefers-reduced-motion:reduce){.radman-contact-intro-stage .radman-social-link{animation:none!important;transition:none!important}}
-
-
-/* In the lower state, each social link becomes the exact contact-card composition. */
-.radman-social-link .radman-contact-slot,.radman-social-link .radman-contact-copy,.radman-social-link .radman-contact-arrow{display:none}
-.radman-social-stage.is-stacked .radman-social-dock{width:min(100%,820px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:repeat(3,minmax(76px,auto))!important;gap:16px!important}
-.radman-social-stage.is-stacked .radman-social-link{
-  display:flex!important;min-width:0!important;height:auto!important;min-height:76px!important;align-items:center!important;gap:clamp(10px,1.3cqw,18px)!important;
-  padding:clamp(12px,1.65cqw,22px)!important;border:0!important;border-radius:22px!important;background:transparent!important;
-  color:var(--rc-ink)!important;text-align:start!important;text-decoration:none!important;box-shadow:none!important;
-  transform:none!important;animation:none!important;transition:transform .23s!important
-}
-.radman-social-stage.is-stacked .radman-social-link:before{content:"";position:absolute;z-index:-1;inset:0;border:1px solid #22979930;border-radius:inherit;background:rgb(var(--rc-paper)/.82);box-shadow:0 10px 30px rgb(10 55 65/.07);transition:border-color .25s,box-shadow .25s}
-.radman-social-stage.is-stacked .radman-social-link:after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--social-brand) 12%,transparent));pointer-events:none;opacity:0;transition:opacity .26s}
-.radman-social-stage.is-stacked .radman-social-link .radman-contact-slot,.radman-social-stage.is-stacked .radman-social-link .radman-contact-copy,.radman-social-stage.is-stacked .radman-social-link .radman-contact-arrow{display:initial}
-.radman-social-stage.is-stacked .radman-social-link .radman-contact-slot{display:grid;flex:none;width:58px;aspect-ratio:1;place-items:center}
-.radman-social-stage.is-stacked .radman-social-link .radman-contact-icon{display:grid;flex:none;width:58px;aspect-ratio:1;place-items:center;border-radius:31%;color:var(--social-brand);background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--social-brand) 11%,white));box-shadow:0 8px 22px color-mix(in srgb,var(--social-brand) 22%,transparent),inset 0 0 0 1px #ffffffbf}
-.radman-social-stage.is-stacked .radman-social-link .radman-contact-icon svg{width:54%;height:auto;filter:drop-shadow(0 0 7px color-mix(in srgb,currentColor 25%,transparent))}
-.radman-social-stage.is-stacked .radman-social-link .radman-contact-copy{position:relative;z-index:1;display:block;flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.7}
-.radman-social-stage.is-stacked .radman-social-link .radman-contact-copy strong,.radman-social-stage.is-stacked .radman-social-link .radman-contact-copy bdi{display:block}
-.radman-social-stage.is-stacked .radman-social-link .radman-contact-copy strong{font-size:13px;font-weight:550;opacity:.78}
-.radman-social-stage.is-stacked .radman-social-link .radman-contact-copy bdi{margin-top:2px;color:#106b6c;font-size:clamp(13px,1.3cqw,16px);font-weight:800}
-.radman-social-stage.is-stacked .radman-social-link .radman-contact-arrow{position:relative;z-index:1;display:block;width:34px;flex:none;padding:8px;border:1px solid #99b5bb38;border-radius:50%;color:inherit;transition:transform .28s,background .22s,color .22s}
-@media(hover:hover) and (pointer:fine){
- .radman-social-stage.is-stacked .radman-social-link:hover{transform:translateY(-3px)!important}
- .radman-social-stage.is-stacked .radman-social-link:hover:after{opacity:1}
- .radman-social-stage.is-stacked .radman-social-link:hover:before{border-color:color-mix(in srgb,var(--social-brand) 40%,transparent);box-shadow:0 14px 34px rgb(10 55 65/.12)}
- .radman-social-stage.is-stacked .radman-social-link:hover .radman-contact-arrow{transform:translateX(-4px);background:var(--social-brand);color:#fff}
-}
-html[data-theme="dark"] .radman-social-stage.is-stacked .radman-social-link:before{border-color:#9bb2bd22;background:linear-gradient(110deg,#ffffff06,#ffffff02),rgb(var(--rc-paper)/.82)}
-html[data-theme="dark"] .radman-social-stage.is-stacked .radman-social-link .radman-contact-copy bdi{color:#8edbd7}
-html[data-theme="dark"] .radman-social-stage.is-stacked .radman-social-link .radman-contact-icon{background:linear-gradient(140deg,#2c3441,#1b212c);box-shadow:inset 0 0 0 1px #ffffff0f,0 0 32px color-mix(in srgb,var(--social-brand) 22%,transparent)}
-@media(max-width:640px){
- .radman-social-stage.is-stacked .radman-social-dock{width:min(100%,100%)!important;grid-template-rows:repeat(3,minmax(62px,auto))!important;gap:9px!important}
- .radman-social-stage.is-stacked .radman-social-link{min-height:62px!important;padding:8px 10px!important;gap:8px!important;border-radius:16px!important}
- .radman-social-stage.is-stacked .radman-social-link .radman-contact-slot,.radman-social-stage.is-stacked .radman-social-link .radman-contact-icon{width:42px}
- .radman-social-stage.is-stacked .radman-social-link .radman-contact-arrow{width:26px;padding:5px}
- .radman-social-stage.is-stacked .radman-social-link .radman-contact-copy{font-size:12px;line-height:1.55}
-}
-
-
-/* Contact social dock refinements: visible floating glyphs, staggered spacing,
-   slower movement and the original Diyano-inspired contact-card interaction. */
-.radman-social-link{--radman-contact-brand:var(--social-brand)}
-.radman-social-stage:not(.is-stacked) .radman-social-link .radman-contact-slot{display:grid!important}
-.radman-social-stage:not(.is-stacked) .radman-social-link .radman-contact-icon{display:grid!important}
-.radman-social-stage:not(.is-stacked) .radman-social-link .radman-contact-copy,
-.radman-social-stage:not(.is-stacked) .radman-social-link .radman-contact-arrow{display:none!important}
-.radman-social-link{
-  transition:
-    left 1.35s cubic-bezier(.22,.72,.18,1),
-    top 1.35s cubic-bezier(.22,.72,.18,1),
-    transform 1.1s cubic-bezier(.22,.72,.18,1),
-    width .9s ease,height .9s ease,border-radius .9s ease,
-    box-shadow .65s ease!important;
-}
-.radman-social-stage{transition:height 1.35s cubic-bezier(.22,.72,.18,1),margin 1.35s cubic-bezier(.22,.72,.18,1)}
-.radman-social-dock{transition:width 1.35s cubic-bezier(.22,.72,.18,1),height 1.35s cubic-bezier(.22,.72,.18,1),transform 1.35s cubic-bezier(.22,.72,.18,1)!important}
-.radman-social-phone,.radman-social-telegram{--side-y:20%}
-.radman-social-instagram,.radman-social-channel{--side-y:50%}
-.radman-social-group,.radman-social-whatsapp{--side-y:80%}
-.radman-contact-intro-stage .radman-social-phone{--side-x:6%;--side-y:20%}
-.radman-contact-intro-stage .radman-social-instagram{--side-x:10%;--side-y:50%}
-.radman-contact-intro-stage .radman-social-group{--side-x:6%;--side-y:80%}
-.radman-contact-intro-stage .radman-social-telegram{--side-x:94%;--side-y:20%}
-.radman-contact-intro-stage .radman-social-channel{--side-x:90%;--side-y:50%}
-.radman-contact-intro-stage .radman-social-whatsapp{--side-x:94%;--side-y:80%}
-.radman-social-link{--float-distance:7px}
-@keyframes radmanSocialFloat{0%,100%{translate:0 0}50%{translate:0 calc(-1 * var(--float-distance,7px))}}
-.radman-social-stage.is-stacked .radman-social-link{
-  transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease!important;
-}
-.radman-social-stage.is-stacked .radman-social-link:before{
-  border-color:color-mix(in srgb,var(--radman-contact-brand) 19%,transparent);
-  background:rgb(var(--rc-paper)/.82);
-  box-shadow:0 10px 30px rgb(10 55 65/.07);
-  transition:border-color .25s,box-shadow .25s;
-}
-.radman-social-stage.is-stacked .radman-social-link:after{
-  background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--radman-contact-brand) 12%,transparent));
-  transition:opacity .26s;
-}
-.radman-social-stage.is-stacked .radman-social-link .radman-contact-icon{
-  color:var(--radman-contact-brand);
-  background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--radman-contact-brand) 11%,white));
-  box-shadow:0 8px 22px color-mix(in srgb,var(--radman-contact-brand) 22%,transparent),inset 0 0 0 1px #ffffffbf;
-}
-@media(hover:hover) and (pointer:fine){
-  .radman-social-stage.is-stacked .radman-social-link:hover .radman-contact-icon svg{animation:radmanContactLift .6s ease-in-out}
-}
-@media(max-width:800px){
-  .radman-contact-intro-stage .radman-social-instagram{--side-x:12%}
-  .radman-contact-intro-stage .radman-social-channel{--side-x:88%}
-}
-@media(max-width:640px){
-  .radman-contact-intro-stage .radman-social-phone,.radman-contact-intro-stage .radman-social-group{--side-x:7%}
-  .radman-contact-intro-stage .radman-social-telegram,.radman-contact-intro-stage .radman-social-whatsapp{--side-x:93%}
-  .radman-contact-intro-stage .radman-social-instagram{--side-x:14%}
-  .radman-contact-intro-stage .radman-social-channel{--side-x:86%}
-  .radman-social-stage.is-stacked .radman-social-dock{transition:width 1.2s ease,transform 1.2s ease!important}
-}
-@media(max-width:380px){
-  .radman-contact-intro-stage .radman-social-phone,.radman-contact-intro-stage .radman-social-group{--side-x:20px}
-  .radman-contact-intro-stage .radman-social-telegram,.radman-contact-intro-stage .radman-social-whatsapp{--side-x:calc(100% - 20px)}
-  .radman-contact-intro-stage .radman-social-instagram{--side-x:30px}
-  .radman-contact-intro-stage .radman-social-channel{--side-x:calc(100% - 30px)}
+ .radman-contact-intro-stage .radman-social-phone,.radman-contact-intro-stage .radman-social-group{--side-x:20px}
+ .radman-contact-intro-stage .radman-social-telegram,.radman-contact-intro-stage .radman-social-whatsapp{--side-x:calc(100% - 20px)}
+ .radman-contact-intro-stage .radman-social-instagram{--side-x:30px}
+ .radman-contact-intro-stage .radman-social-channel{--side-x:calc(100% - 30px)}
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link{padding-inline:5px;gap:4px}
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy strong,
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy bdi{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){
-  .radman-social-link,.radman-social-stage,.radman-social-dock{transition:none!important}
-}
-
-
-/* Give the floating-to-card reflow a perceptible, staggered entrance. */
-@keyframes radmanSocialStackIn{
-  0%{opacity:.42;translate:0 22px;scale:.94;filter:blur(2px)}
-  72%{opacity:1;filter:blur(0)}
-  100%{opacity:1;translate:0 0;scale:1;filter:blur(0)}
-}
-.radman-social-stage.is-stacked .radman-social-link{
-  animation:radmanSocialStackIn 1.25s cubic-bezier(.2,.72,.18,1) both!important;
-}
-.radman-social-stage.is-stacked .radman-social-link:nth-child(1){animation-delay:0ms!important}
-.radman-social-stage.is-stacked .radman-social-link:nth-child(2){animation-delay:85ms!important}
-.radman-social-stage.is-stacked .radman-social-link:nth-child(3){animation-delay:170ms!important}
-.radman-social-stage.is-stacked .radman-social-link:nth-child(4){animation-delay:255ms!important}
-.radman-social-stage.is-stacked .radman-social-link:nth-child(5){animation-delay:340ms!important}
-.radman-social-stage.is-stacked .radman-social-link:nth-child(6){animation-delay:425ms!important}
-@media(prefers-reduced-motion:reduce){
-  .radman-social-stage.is-stacked .radman-social-link{animation:none!important}
-}
-
-
-/* Final contact layout polish: breathing room, RTL card content and a clean
-   icon-to-card morph that reveals the glass surface only after the icon settles. */
-.radman-contact-intro-stage .radman-social-stage.is-stacked{
-  height:clamp(286px,31vw,330px)!important;
-  margin:58px auto 22px!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-dock{
-  direction:ltr!important;
-  width:min(100%,820px)!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  grid-template-rows:repeat(3,84px)!important;
-  gap:14px 18px!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link{
-  position:relative!important;
-  direction:rtl!important;
-  justify-content:flex-start!important;
-  text-align:right!important;
-  height:84px!important;
-  min-height:84px!important;
-  padding:12px 16px!important;
-  border-radius:20px!important;
-  overflow:hidden!important;
-  background:transparent!important;
-  transition:
-    width 1.05s cubic-bezier(.2,.72,.18,1),
-    height 1.05s cubic-bezier(.2,.72,.18,1),
-    transform .32s ease,
-    box-shadow .32s ease!important;
-  animation:none!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:before{
-  inset:0!important;
-  border-radius:inherit!important;
-  opacity:0!important;
-  transform:none!important;
-  clip-path:inset(0 0 0 0 round 20px);
-  transition:opacity .48s ease .42s,border-color .3s,box-shadow .3s!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:after{
-  inset:0!important;
-  opacity:0!important;
-  transform:none!important;
-  transition:opacity .32s ease .55s!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-slot{
-  width:54px!important;
-  height:54px!important;
-  flex:0 0 54px!important;
-  opacity:1!important;
-  transform:none!important;
-  transition:transform .65s cubic-bezier(.2,.72,.18,1),opacity .3s ease!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-icon{
-  width:54px!important;
-  height:54px!important;
-  border-radius:31%!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-copy{
-  direction:rtl!important;
-  text-align:right!important;
-  opacity:0;
-  transform:translateX(10px);
-  transition:opacity .42s ease .48s,transform .52s cubic-bezier(.2,.72,.18,1) .42s!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-arrow{
-  margin-inline-start:auto!important;
-  opacity:0;
-  transform:translateX(-8px);
-  transition:opacity .35s ease .58s,transform .4s ease .52s,background .22s,color .22s!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link{
-  animation:radmanSocialCardSettle .9s cubic-bezier(.2,.72,.18,1) both!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(1){animation-delay:0ms!important}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(2){animation-delay:70ms!important}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(3){animation-delay:140ms!important}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(4){animation-delay:210ms!important}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(5){animation-delay:280ms!important}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(6){animation-delay:350ms!important}
-@keyframes radmanSocialCardSettle{
-  from{opacity:.55;translate:0 12px}
-  to{opacity:1;translate:0 0}
-}
-@keyframes radmanSocialSurfaceIn{from{opacity:0}to{opacity:1}}
-@keyframes radmanSocialCopyIn{from{opacity:0;translate:10px 0}to{opacity:1;translate:0 0}}
-@keyframes radmanSocialArrowIn{from{opacity:0;translate:-8px 0}to{opacity:1;translate:0 0}}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:before{
-  animation:radmanSocialSurfaceIn .48s ease .38s both!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:after{
-  animation:radmanSocialSurfaceIn .42s ease .5s both!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-copy{
-  animation:radmanSocialCopyIn .45s cubic-bezier(.2,.72,.18,1) .48s both!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-arrow{
-  animation:radmanSocialArrowIn .38s ease .58s both!important;
-}
-@media(hover:hover) and (pointer:fine){
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover{
-    transform:translateY(-3px)!important;
-  }
-}
-@media(max-width:800px){
-  .radman-contact-intro-stage .radman-social-stage.is-stacked{
-    height:clamp(278px,39vw,310px)!important;
-    margin-top:48px!important;
-  }
-}
-@media(max-width:640px){
-  .radman-contact-intro-stage .radman-social-stage.is-stacked{
-    height:258px!important;
-    margin:42px auto 18px!important;
-  }
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-dock{
-    width:100%!important;
-    grid-template-rows:repeat(3,74px)!important;
-    gap:10px 9px!important;
-  }
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link{
-    height:74px!important;
-    min-height:74px!important;
-    padding:8px 9px!important;
-    gap:7px!important;
-    border-radius:15px!important;
-  }
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-slot,
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-icon{
-    width:38px!important;height:38px!important;flex-basis:38px!important;
-  }
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-copy strong{font-size:11px!important}
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-copy bdi{font-size:11px!important;line-height:1.45}
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-arrow{width:23px!important;padding:4px!important}
-}
-@media(prefers-reduced-motion:reduce){
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link,
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:before,
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:after,
-  .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link *{
-    animation:none!important;transition:none!important
-  }
-}
-
-
-/* Stable contact-card dock: card geometry never changes during scroll.
-   The floating glyph layer fades away while the card's own glyph settles in. */
-.radman-contact-intro-stage .radman-social-stage{
-  height:clamp(286px,31vw,330px)!important;
-  margin:58px auto 22px!important;
-  position:relative!important;
-  transition:margin .45s ease!important;
-}
-.radman-contact-intro-stage .radman-social-dock{
-  position:absolute!important;
-  left:50%!important;top:0!important;
-  transform:translateX(-50%)!important;
-  width:min(100%,820px)!important;
-  display:grid!important;
-  direction:ltr!important;
-  grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  grid-template-rows:repeat(3,84px)!important;
-  gap:14px 18px!important;
-}
-.radman-contact-intro-stage .radman-social-link{
-  position:relative!important;inset:auto!important;
-  display:flex!important;width:auto!important;height:84px!important;min-height:84px!important;
-  align-items:center!important;justify-content:flex-start!important;gap:14px!important;
-  direction:rtl!important;text-align:right!important;
-  padding:12px 16px!important;border-radius:20px!important;overflow:hidden!important;
-  color:var(--rc-ink)!important;text-decoration:none!important;
-  background:transparent!important;box-shadow:none!important;
-  transform:none!important;animation:none!important;
-  transition:transform .28s ease!important;
-}
-.radman-contact-intro-stage .radman-social-link:before{
-  content:"";position:absolute;z-index:-1;inset:0!important;border-radius:inherit!important;
-  border:1px solid color-mix(in srgb,var(--social-brand) 20%,transparent);
-  background:rgb(var(--rc-paper)/.82);opacity:0!important;
-  box-shadow:0 10px 30px rgb(10 55 65/.07);
-  transition:opacity .42s ease,border-color .25s,box-shadow .25s!important;
-}
-.radman-contact-intro-stage .radman-social-link:after{opacity:0!important;transition:opacity .25s ease!important}
-.radman-contact-intro-stage .radman-social-float-icon{
-  position:absolute;z-index:4;left:var(--side-x);top:var(--side-y);
-  width:48px;height:48px;display:grid;place-items:center;
-  border:1px solid color-mix(in srgb,var(--social-brand) 35%,transparent);
-  border-radius:16px;color:var(--social-brand);
-  background:linear-gradient(145deg,#fff,#e9edf1);
-  box-shadow:0 12px 30px rgb(0 0 0/.16),0 0 24px color-mix(in srgb,var(--social-brand) 20%,transparent);
-  translate:-50% -50%;opacity:1;scale:1;
-  transition:opacity .32s ease,scale .48s cubic-bezier(.2,.8,.2,1),filter .32s ease;
-  pointer-events:none;
-}
-.radman-contact-intro-stage .radman-social-float-icon svg{width:24px;height:24px}
-.radman-contact-intro-stage .radman-social-link .radman-contact-slot{
-  display:grid!important;position:relative;z-index:1;flex:0 0 54px;
-  width:54px!important;height:54px!important;place-items:center;
-}
-.radman-contact-intro-stage .radman-social-link .radman-contact-icon{
-  display:grid!important;width:54px!important;height:54px!important;place-items:center;
-  border-radius:31%;color:var(--social-brand);
-  background:linear-gradient(145deg,#fff,color-mix(in srgb,var(--social-brand) 11%,white));
-  box-shadow:0 8px 22px color-mix(in srgb,var(--social-brand) 22%,transparent),inset 0 0 0 1px #ffffffbf;
-  opacity:0;scale:.35;filter:blur(4px);
-  transition:opacity .42s ease .12s,scale .62s cubic-bezier(.16,1,.3,1) .08s,filter .42s ease .08s;
-}
-.radman-contact-intro-stage .radman-social-link .radman-contact-icon svg{width:54%;height:auto}
-.radman-contact-intro-stage .radman-social-link .radman-contact-copy{
-  position:relative;z-index:1;display:block!important;flex:1;min-width:0;
-  direction:rtl;text-align:right;line-height:1.7;opacity:0;translate:8px 0;
-  transition:opacity .35s ease .2s,translate .42s ease .18s;
-}
-.radman-contact-intro-stage .radman-social-link .radman-contact-copy strong,
-.radman-contact-intro-stage .radman-social-link .radman-contact-copy bdi{display:block}
-.radman-contact-intro-stage .radman-social-link .radman-contact-copy strong{font-size:13px;font-weight:550;opacity:.78}
-.radman-contact-intro-stage .radman-social-link .radman-contact-copy bdi{margin-top:2px;color:#106b6c;font-size:clamp(13px,1.3cqw,16px);font-weight:800}
-.radman-contact-intro-stage .radman-social-link .radman-contact-arrow{
-  display:block!important;position:relative;z-index:1;width:34px;flex:none;margin-inline-start:auto;
-  padding:8px;border:1px solid #99b5bb38;border-radius:50%;color:inherit;
-  opacity:0;translate:-7px 0;transition:opacity .32s ease .28s,translate .38s ease .25s;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:before{opacity:1!important}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-float-icon{opacity:0;scale:.25;filter:blur(5px)}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-icon{opacity:1!important;scale:1!important;filter:blur(0)!important}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy{opacity:1!important;translate:0 0!important}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-arrow{opacity:1!important;translate:0 0!important}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(2) .radman-contact-icon{transition-delay:.16s}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(3) .radman-contact-icon{transition-delay:.22s}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(4) .radman-contact-icon{transition-delay:.28s}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(5) .radman-contact-icon{transition-delay:.34s}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:nth-child(6) .radman-contact-icon{transition-delay:.4s}
-@media(hover:hover) and (pointer:fine){
- .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover{transform:translateY(-3px)!important}
- .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover:before{border-color:color-mix(in srgb,var(--social-brand) 42%,transparent);box-shadow:0 14px 34px rgb(10 55 65/.13)}
-}
-html[data-theme="dark"] .radman-contact-intro-stage .radman-social-link:before{border-color:#9bb2bd25;background:linear-gradient(110deg,#ffffff06,#ffffff02),rgb(var(--rc-paper)/.82)}
-html[data-theme="dark"] .radman-contact-intro-stage .radman-social-link .radman-contact-copy bdi{color:#a7d7d8}
-html[data-theme="dark"] .radman-contact-intro-stage .radman-social-link .radman-contact-icon{background:linear-gradient(140deg,#343d49,#1e2631);box-shadow:inset 0 0 0 1px #ffffff10,0 0 28px color-mix(in srgb,var(--social-brand) 18%,transparent)}
-@media(max-width:800px){
- .radman-contact-intro-stage .radman-social-stage{height:clamp(278px,39vw,310px)!important;margin-top:48px!important}
- .radman-contact-intro-stage .radman-social-phone,.radman-contact-intro-stage .radman-social-instagram,.radman-contact-intro-stage .radman-social-group{--side-x:5%}
- .radman-contact-intro-stage .radman-social-telegram,.radman-contact-intro-stage .radman-social-channel,.radman-contact-intro-stage .radman-social-whatsapp{--side-x:95%}
-}
-@media(max-width:640px){
- .radman-contact-intro-stage .radman-social-stage{height:258px!important;margin:42px auto 18px!important}
- .radman-contact-intro-stage .radman-social-dock{width:100%!important;grid-template-rows:repeat(3,74px)!important;gap:10px 9px!important}
- .radman-contact-intro-stage .radman-social-link{height:74px!important;min-height:74px!important;padding:8px 9px!important;gap:7px!important;border-radius:15px!important}
- .radman-contact-intro-stage .radman-social-link .radman-contact-slot,.radman-contact-intro-stage .radman-social-link .radman-contact-icon{width:38px!important;height:38px!important;flex-basis:38px!important}
- .radman-contact-intro-stage .radman-social-link .radman-contact-copy strong,.radman-contact-intro-stage .radman-social-link .radman-contact-copy bdi{font-size:11px!important}
- .radman-contact-intro-stage .radman-social-link .radman-contact-arrow{width:23px;padding:4px}
- .radman-contact-intro-stage .radman-social-float-icon{width:40px;height:40px;border-radius:13px}
- .radman-contact-intro-stage .radman-social-float-icon svg{width:20px;height:20px}
-}
-@media(max-width:380px){
- .radman-contact-intro-stage .radman-social-dock{gap:8px 6px!important}
- .radman-contact-intro-stage .radman-social-link{padding-inline:6px!important;gap:5px!important}
- .radman-contact-intro-stage .radman-social-link .radman-contact-copy strong,.radman-contact-intro-stage .radman-social-link .radman-contact-copy bdi{font-size:10px!important}
-}
-@media(prefers-reduced-motion:reduce){
- .radman-contact-intro-stage .radman-social-float-icon,.radman-contact-intro-stage .radman-social-link *,.radman-contact-intro-stage .radman-social-link:before{transition:none!important}
-}
-
-
-/* Critical duplicate-icon guard: only one icon layer may be visible per state. */
-.radman-contact-intro-stage .radman-social-stage:not(.is-stacked) .radman-social-link .radman-contact-slot{
-  display:none!important;
-  visibility:hidden!important;
-  opacity:0!important;
-}
-.radman-contact-intro-stage .radman-social-stage:not(.is-stacked) .radman-social-link .radman-social-float-icon{
-  display:grid!important;
-  visibility:visible!important;
-  opacity:1!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-social-float-icon{
-  visibility:hidden!important;
-  opacity:0!important;
-  pointer-events:none!important;
-}
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-slot{
-  display:grid!important;
-  visibility:visible!important;
-  opacity:1!important;
+ .radman-contact-intro-stage .radman-contact-icon{animation:none}
+ .radman-contact-intro-stage .radman-social-link,
+ .radman-contact-intro-stage .radman-social-link *,
+ .radman-contact-intro-stage .radman-social-link:before,
+ .radman-contact-intro-stage .radman-social-link:after{transition:none!important}
 }
