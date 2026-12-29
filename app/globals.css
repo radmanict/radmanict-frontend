@@ -7607,14 +7607,13 @@ html[data-theme="dark"] .radman-contact-replica{
 }
 
 
-/* Contact section: remove rounded outer background corners in both themes. */
+/* Contact panel: keep the panel and its decorative layers square in every theme and breakpoint. */
 .radman-contact-panel,
-html[data-theme="dark"] .radman-contact-panel{
+html[data-theme="dark"] .radman-contact-panel,
+.radman-contact-panel::before,
+.radman-contact-panel::after,
+html[data-theme="dark"] .radman-contact-panel::before,
+html[data-theme="dark"] .radman-contact-panel::after{
   border-radius:0 !important;
-}
-@media(max-width:640px){
-  .radman-contact-panel,
-  html[data-theme="dark"] .radman-contact-panel{
-    border-radius:0 !important;
-  }
+  clip-path:none !important;
 }
