@@ -7659,3 +7659,48 @@ html[data-theme="dark"] .radman-contact-arrow{
 html[data-theme="dark"] .radman-contact-card:hover .radman-contact-arrow{
   color:#171d26;
 }
+
+
+/* Dark contact typography: crisp white text and centered alignment throughout. */
+html[data-theme="dark"] .radman-contact-panel,
+html[data-theme="dark"] .radman-contact-intro-stage,
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-intro{
+  text-align:center !important;
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-intro h2{
+  align-items:center !important;
+  justify-content:center !important;
+  text-align:center !important;
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-brand,
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-type,
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-type i,
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-intro p,
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-tag{
+  color:#fff !important;
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-type i{
+  background:#fff !important;
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-intro p{
+  opacity:1 !important;
+  text-align:center !important;
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-tag{
+  border-color:rgba(255,255,255,.28) !important;
+  background:rgba(255,255,255,.07) !important;
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy{
+  text-align:center !important;
+  direction:rtl !important;
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy strong,
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy bdi{
+  color:#fff !important;
+  opacity:1 !important;
+  text-align:center !important;
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-arrow{
+  color:#fff !important;
+  border-color:rgba(255,255,255,.32) !important;
+}
