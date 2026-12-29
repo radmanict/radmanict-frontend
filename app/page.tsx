@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import SiteHeader from "@/components/site-header";
 import ParticleNetwork from "@/components/particle-network";
 import HomeHeroText from "@/components/home-hero-text";
@@ -245,7 +246,10 @@ export default async function Home() {
             <div className="radman-contact-intro">
               <span className="radman-contact-tag">{english ? "CONNECT WITH RADMAN" : "راه‌های ارتباطی با"}</span>
               <h2>
-                <span className="radman-contact-brand">{english ? "RADMAN" : "توسعه فناوری رادمان"}</span>
+                <span className="radman-contact-brand">
+                  <Image src="/brand/radman-mark.svg" alt="" width={38} height={42} priority className="radman-contact-brand-logo" />
+                  <span>{english ? "RADMAN" : "توسعه فناوری رادمان"}</span>
+                </span>
                 <RadmanContactTypewriter english={english} />
               </h2>
               <p>{english ? homepageSections.contact.description_en : "برای مشاوره، دریافت اطلاعات بیشتر یا شروع یک همکاری حرفه‌ای، از راه‌های زیر با ما در ارتباط باشید."}</p>
