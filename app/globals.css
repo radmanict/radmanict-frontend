@@ -7393,3 +7393,45 @@ html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stac
   .radman-contact-intro-stage .radman-contact-tag{font-size:9px!important}
   .radman-contact-intro-stage .radman-contact-intro p{font-size:12px!important;line-height:2.1!important;margin-top:14px}
 }
+
+
+/* Contact brand lockup and stronger typewriter hierarchy. */
+.radman-contact-intro-stage .radman-contact-intro h2{
+  gap:13px;
+}
+.radman-contact-intro-stage .radman-contact-brand{
+  display:inline-flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  font-size:clamp(17px,1.55vw,20px)!important;
+  line-height:1.55!important;
+  white-space:nowrap;
+}
+.radman-contact-intro-stage .radman-contact-brand-logo{
+  display:block;
+  flex:0 0 auto;
+  width:34px;
+  height:37px;
+  object-fit:contain;
+}
+.radman-contact-intro-stage .radman-contact-type{
+  font-size:clamp(25px,2.25vw,30px)!important;
+  line-height:1.85!important;
+}
+@media(max-width:640px){
+  .radman-contact-intro-stage .radman-contact-intro h2{gap:11px}
+  .radman-contact-intro-stage .radman-contact-brand{
+    gap:8px;
+    font-size:16px!important;
+  }
+  .radman-contact-intro-stage .radman-contact-brand-logo{
+    width:29px;
+    height:32px;
+  }
+  .radman-contact-intro-stage .radman-contact-type{
+    font-size:22px!important;
+    line-height:1.9!important;
+  }
+}
