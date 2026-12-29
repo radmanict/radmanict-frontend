@@ -7076,3 +7076,26 @@ html[data-theme="dark"] .radman-contact-card:before{border-color:#9bb2bd22;backg
 html[data-theme="dark"] .radman-contact-copy bdi{color:#8edbd7}
 html[data-theme="dark"] .radman-contact-icon{background:linear-gradient(140deg,#2c3441,#1b212c);box-shadow:inset 0 0 0 1px #ffffff0f,0 0 32px color-mix(in srgb,var(--radman-contact-brand) 22%,transparent)}
 @media(prefers-reduced-motion:reduce){.radman-contact-replica *,.radman-contact-replica *:before,.radman-contact-replica *:after{animation:none!important;transition:none!important}}
+
+
+/* Contact social constellation: orbit first, then settle into a vertical dock on scroll. */
+.radman-social-stage{--social-size:52px;position:relative;display:flex;align-items:center;justify-content:center;width:min(100%,560px);height:clamp(205px,27vw,285px);margin:0 auto 18px;direction:ltr;isolation:isolate}
+.radman-social-orbit{position:absolute;width:clamp(150px,19vw,210px);aspect-ratio:1;border:1px solid color-mix(in srgb,var(--rc-secondary) 24%,transparent);border-radius:50%;box-shadow:0 0 0 13px color-mix(in srgb,var(--rc-secondary) 3%,transparent),inset 0 0 34px color-mix(in srgb,var(--rc-secondary) 5%,transparent);transition:width .8s cubic-bezier(.2,.8,.2,1),height .8s,opacity .55s,transform .8s}
+.radman-social-orbit:before,.radman-social-orbit:after{content:"";position:absolute;inset:15%;border:1px dashed color-mix(in srgb,var(--rc-secondary) 19%,transparent);border-radius:50%}
+.radman-social-orbit:after{inset:34%;border-style:solid;opacity:.65}
+.radman-social-dock{position:relative;width:clamp(150px,19vw,210px);aspect-ratio:1;display:block;animation:radmanSocialSpin 26s linear infinite;transition:width .8s,height .8s,transform .8s}
+.radman-social-link{position:absolute;left:50%;top:50%;display:grid;width:var(--social-size);height:var(--social-size);place-items:center;border:1px solid color-mix(in srgb,var(--social-brand) 36%,white);border-radius:18px;background:linear-gradient(145deg,#fff,#e9edf1);color:var(--social-brand);box-shadow:0 10px 24px rgba(13,25,40,.14),inset 0 1px 0 #fff;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(clamp(75px,9.5vw,105px)*-1)) rotate(calc(var(--angle)*-1));transition:left .8s cubic-bezier(.2,.8,.2,1),top .8s,transform .8s,width .35s,height .35s,opacity .4s}
+.radman-social-link svg{width:24px;height:24px}
+.radman-social-instagram{--social-brand:#a34e79;--angle:0deg}.radman-social-telegram{--social-brand:#299bd7;--angle:90deg}.radman-social-linkedin{--social-brand:#2867a5;--angle:180deg}.radman-social-whatsapp{--social-brand:#368b68;--angle:270deg}
+.radman-social-caption{position:absolute;bottom:2px;color:var(--rc-ink);font:700 9px/1 Arial,sans-serif;letter-spacing:.24em;opacity:.5;transition:transform .7s,opacity .4s}
+@keyframes radmanSocialSpin{to{transform:rotate(360deg)}}
+.radman-social-stage.is-stacked{height:clamp(235px,29vw,300px);margin-bottom:20px}
+.radman-social-stage.is-stacked .radman-social-orbit{width:0;opacity:0;transform:translateY(38px) scale(.5)}
+.radman-social-stage.is-stacked .radman-social-dock{width:var(--social-size);height:calc(var(--social-size)*4 + 22px);aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;justify-content:space-between;animation:none}
+.radman-social-stage.is-stacked .radman-social-link{position:relative;left:auto;top:auto;transform:none;width:46px;height:46px;border-radius:15px}
+.radman-social-stage.is-stacked .radman-social-caption{transform:translateY(8px);opacity:.38}
+.radman-social-link:focus-visible{outline:3px solid var(--rc-secondary);outline-offset:4px}
+@media(hover:hover) and (pointer:fine){.radman-social-link:hover{z-index:2;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(calc(clamp(75px,9.5vw,105px)*-1)) rotate(calc(var(--angle)*-1)) scale(1.12);box-shadow:0 14px 30px rgba(13,25,40,.2)}.radman-social-stage.is-stacked .radman-social-link:hover{transform:translateY(-3px) scale(1.06)}}
+html[data-theme="dark"] .radman-social-link{background:linear-gradient(145deg,#3a4552,#202a36);border-color:color-mix(in srgb,var(--social-brand) 50%,#65717f);box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+@media(max-width:640px){.radman-social-stage{height:205px;margin-bottom:12px}.radman-social-dock,.radman-social-orbit{width:158px}.radman-social-link{--social-size:46px;width:46px;height:46px;transform:translate(-50%,-50%) rotate(var(--angle)) translateY(-78px) rotate(calc(var(--angle)*-1))}.radman-social-stage.is-stacked{height:225px}.radman-social-stage.is-stacked .radman-social-dock{width:46px;height:calc(46px*4 + 18px)}.radman-social-stage.is-stacked .radman-social-link{width:42px;height:42px}.radman-social-stage.is-stacked .radman-social-link svg{width:20px;height:20px}}
+@media(prefers-reduced-motion:reduce){.radman-social-dock{animation:none!important}.radman-social-stage *{transition:none!important}}
