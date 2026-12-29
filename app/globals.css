@@ -6548,3 +6548,96 @@ html[data-theme="dark"] .radman-visual-hero .rhv-artwork{
 }
 
 
+
+
+/* RADMAN HERO — cinematic brand color and motion pass (2026-12-29) */
+.radman-visual-hero{
+  --rhv-ink:#10263B;
+  --rhv-teal:#00B8A9;
+  --rhv-mint:#8AF4E5;
+  --rhv-indigo:#526BFA;
+  --rhv-blue:#91B7FF;
+  --rhv-gold:#F4C66A;
+}
+.radman-visual-hero:before{
+  inset:0 -4%!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 42% 42%,rgba(0,184,169,.20),transparent 39%),
+    radial-gradient(ellipse at 76% 30%,rgba(82,107,250,.16),transparent 36%),
+    radial-gradient(ellipse at 52% 82%,rgba(244,198,106,.10),transparent 32%)!important;
+  filter:blur(42px)!important;
+  animation:rhvCinematicAura 17s ease-in-out infinite alternate!important;
+}
+.radman-visual-hero:after{
+  opacity:.22!important;
+  background-image:radial-gradient(rgba(107,157,179,.34) .65px,transparent .85px)!important;
+  background-size:31px 31px!important;
+  animation:rhvCinematicDust 48s linear infinite!important;
+}
+.radman-visual-hero .rhv-atmosphere{
+  inset:2% -1%!important;
+  border-radius:0!important;
+  background:
+    radial-gradient(ellipse at 48% 48%,rgba(0,184,169,.15),transparent 42%),
+    radial-gradient(ellipse at 72% 54%,rgba(82,107,250,.10),transparent 43%),
+    radial-gradient(ellipse at 30% 72%,rgba(244,198,106,.055),transparent 35%)!important;
+  filter:blur(46px)!important;
+  animation:rhvCinematicAura 21s ease-in-out -7s infinite alternate!important;
+}
+.radman-visual-hero .rhv-artwork{
+  filter:drop-shadow(0 28px 34px rgba(13,35,54,.24)) drop-shadow(0 0 22px rgba(0,184,169,.10))!important;
+}
+.rhv-building>path:nth-of-type(2){stroke:#E7FFF9!important;stroke-opacity:.86!important}
+.rhv-building>path:nth-of-type(3){stroke:#9AF5E8!important;stroke-opacity:.68!important}
+.rhv-building>path:nth-of-type(4){stroke:#AFC5FF!important;stroke-opacity:.62!important}
+.rhv-building>path:nth-of-type(8),
+.rhv-building>path:nth-of-type(9){stroke:#B8FFF3!important;stroke-opacity:.34!important}
+.rhv-routes path{stroke:#5DE7D5!important;stroke-opacity:.78!important;stroke-width:2!important;stroke-dasharray:2 10!important;animation:rhvChromaticRoute 8s linear infinite!important}
+.rhv-routes path:nth-child(2){stroke:#91B2FF!important;animation-duration:10s!important;animation-direction:reverse!important}
+.rhv-routes path:nth-child(3){stroke:#F4C66A!important;animation-duration:12s!important}
+.rhv-routes path:nth-child(4){stroke:#65D9CF!important;animation-duration:11s!important}
+.rhv-routes path:nth-child(5){stroke:#A9BCFF!important;animation-duration:13s!important}
+.rhv-routes path:nth-child(6){stroke:#F4C66A!important;animation-duration:9s!important}
+.rhv-fiber-network{filter:drop-shadow(0 0 7px rgba(0,184,169,.22))!important}
+.rhv-fiber-shadow{stroke:#17334A!important;stroke-opacity:.45!important;stroke-width:7!important}
+.rhv-fiber-line{stroke:#6DEBDD!important;stroke-width:1.55!important;stroke-opacity:.66!important}
+.rhv-fiber-b{stroke:#91B2FF!important;stroke-opacity:.56!important}
+.rhv-fiber-c{stroke:#B1C2FF!important;stroke-opacity:.68!important}
+.rhv-fiber-d{stroke:#F4C66A!important;stroke-opacity:.64!important}
+.rhv-fiber-pulse{stroke:#D5FFF8!important;stroke-width:3!important;opacity:1!important;filter:drop-shadow(0 0 7px rgba(65,235,215,.9))!important}
+.rhv-fiber-pulse-alt{stroke:#FFE1A0!important;filter:drop-shadow(0 0 6px rgba(244,198,106,.75))!important}
+.rhv-device{
+  filter:drop-shadow(0 13px 15px rgba(10,28,47,.30)) drop-shadow(0 0 10px rgba(80,220,207,.15))!important;
+}
+.rhv-web-display{filter:drop-shadow(0 15px 17px rgba(10,28,47,.32)) drop-shadow(0 0 14px rgba(0,184,169,.22))!important}
+.rhv-code-console{filter:drop-shadow(0 15px 17px rgba(10,28,47,.32)) drop-shadow(0 0 14px rgba(82,107,250,.22))!important}
+.rhv-ai-chip{filter:drop-shadow(0 15px 18px rgba(10,28,47,.32)) drop-shadow(0 0 16px rgba(0,184,169,.25))!important}
+.rhv-server-lights circle{filter:drop-shadow(0 0 3px currentColor);animation-duration:2.1s!important}
+.rhv-ai-synapses circle{fill:#F4C66A!important;filter:drop-shadow(0 0 6px rgba(244,198,106,.9))!important}
+.rhv-wifi-wave{stroke:#76EDE0!important;stroke-opacity:.9!important}
+.rhv-glint,.rhv-light{filter:drop-shadow(0 0 7px currentColor)}
+@keyframes rhvCinematicAura{0%{transform:scale(.94) translate3d(-1%,0,0);opacity:.68}50%{opacity:1}100%{transform:scale(1.08) translate3d(1%,1%,0);opacity:.82}}
+@keyframes rhvCinematicDust{to{background-position:92px -64px}}
+@keyframes rhvChromaticRoute{to{stroke-dashoffset:-144}}
+html[data-theme="light"] .radman-visual-hero .rhv-artwork{
+  filter:drop-shadow(0 25px 32px rgba(20,49,68,.22)) drop-shadow(0 0 18px rgba(0,169,157,.12))!important;
+}
+html[data-theme="light"] .radman-visual-hero:before{
+  background:
+    radial-gradient(ellipse at 42% 42%,rgba(0,169,157,.18),transparent 39%),
+    radial-gradient(ellipse at 76% 30%,rgba(64,85,223,.12),transparent 36%),
+    radial-gradient(ellipse at 52% 82%,rgba(214,157,48,.09),transparent 32%)!important;
+}
+html[data-theme="dark"] .radman-visual-hero .rhv-artwork{
+  filter:drop-shadow(0 32px 42px rgba(0,0,0,.42)) drop-shadow(0 0 26px rgba(0,184,169,.13))!important;
+}
+html[data-theme="dark"] .radman-visual-hero:before{
+  background:
+    radial-gradient(ellipse at 42% 42%,rgba(0,184,169,.22),transparent 39%),
+    radial-gradient(ellipse at 76% 30%,rgba(82,107,250,.20),transparent 36%),
+    radial-gradient(ellipse at 52% 82%,rgba(244,198,106,.07),transparent 32%)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .radman-visual-hero:before,.radman-visual-hero:after,.radman-visual-hero .rhv-atmosphere,.rhv-routes path{animation:none!important}
+}
