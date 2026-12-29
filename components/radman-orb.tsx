@@ -1,223 +1,138 @@
 "use client";
 
-const signalPoints = [[82,360],[142,414],[210,458],[590,430],[668,354],[618,205],[534,142],[268,116],[174,206],[730,280]];
-
 export default function RadmanOrb() {
   return (
-    <div className="radman-visual-hero" role="img" aria-label="چشم‌انداز سه‌بعدی زیرساخت هوشمند، مراکز داده و شبکه‌های متصل">
+    <div className="radman-visual-hero radman-signature-scene" role="img" aria-label="اکوسیستم یکپارچه فناوری رادمان؛ زیرساخت، شبکه، امنیت، نرم‌افزار و هوش مصنوعی">
       <div className="rhv-atmosphere" aria-hidden="true" />
-      <svg className="rhv-artwork" viewBox="0 0 800 640" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <svg className="rhv-artwork rhv-signature-artwork" viewBox="0 0 820 620" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
-          <linearGradient id="rhv-glass-front" x1="280" y1="220" x2="510" y2="520" gradientUnits="userSpaceOnUse"><stop stopColor="#D7FFF8" stopOpacity=".78"/><stop offset=".38" stopColor="#00C9B8" stopOpacity=".36"/><stop offset="1" stopColor="#536BFF" stopOpacity=".88"/></linearGradient>
-          <linearGradient id="rhv-glass-side" x1="490" y1="230" x2="640" y2="490" gradientUnits="userSpaceOnUse"><stop stopColor="#B8C8FF" stopOpacity=".62"/><stop offset=".5" stopColor="#536BFF" stopOpacity=".76"/><stop offset="1" stopColor="#183B55"/></linearGradient>
-          <linearGradient id="rhv-roof" x1="270" y1="170" x2="560" y2="340" gradientUnits="userSpaceOnUse"><stop stopColor="#E3F2EF" stopOpacity=".82"/><stop offset=".45" stopColor="#5E9EBD" stopOpacity=".62"/><stop offset="1" stopColor="#243D72"/></linearGradient>
-          <linearGradient id="rhv-metal" x1="190" y1="390" x2="610" y2="570" gradientUnits="userSpaceOnUse"><stop stopColor="#557FA0"/><stop offset=".48" stopColor="#102A49"/><stop offset="1" stopColor="#123C52"/></linearGradient>
-          <linearGradient id="rhv-gold" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFF4D8"/><stop offset=".5" stopColor="#F5C96B"/><stop offset="1" stopColor="#A77A36"/></linearGradient>
-          <radialGradient id="rhv-halo" cx="0" cy="0" r="1" gradientTransform="matrix(0 240 -320 0 410 310)" gradientUnits="userSpaceOnUse"><stop stopColor="#00B9AA" stopOpacity=".27"/><stop offset=".55" stopColor="#536BFF" stopOpacity=".12"/><stop offset="1" stopColor="#10243B" stopOpacity="0"/></radialGradient>
-          <filter id="rhv-shadow" x="80" y="90" width="650" height="540" colorInterpolationFilters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="22"/></filter>
-          <filter id="rhv-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8"/></filter>
-          <pattern id="rhv-grid" width="34" height="20" patternUnits="userSpaceOnUse"><path d="M34 0H0V20" stroke="#8AC6D7" strokeOpacity=".22" strokeWidth=".7"/></pattern>
-          <linearGradient id="rhv-prismatic-edge" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#DFFFF9"/><stop offset=".42" stopColor="#00C9B8"/><stop offset=".78" stopColor="#536BFF"/><stop offset="1" stopColor="#F5C96B"/></linearGradient>
+          <linearGradient id="rs-ground" x1="140" y1="410" x2="700" y2="610" gradientUnits="userSpaceOnUse"><stop stopColor="#173B50"/><stop offset=".48" stopColor="#10283E"/><stop offset="1" stopColor="#172849"/></linearGradient>
+          <linearGradient id="rs-glass" x1="330" y1="130" x2="535" y2="475" gradientUnits="userSpaceOnUse"><stop stopColor="#D8FFF8" stopOpacity=".78"/><stop offset=".22" stopColor="#42CFC0" stopOpacity=".32"/><stop offset=".68" stopColor="#345D9C" stopOpacity=".64"/><stop offset="1" stopColor="#101F3A" stopOpacity=".96"/></linearGradient>
+          <linearGradient id="rs-glass-side" x1="520" y1="170" x2="650" y2="480" gradientUnits="userSpaceOnUse"><stop stopColor="#AFC9FF" stopOpacity=".72"/><stop offset=".55" stopColor="#334F83" stopOpacity=".8"/><stop offset="1" stopColor="#0B1D36"/></linearGradient>
+          <linearGradient id="rs-roof" x1="300" y1="100" x2="590" y2="240" gradientUnits="userSpaceOnUse"><stop stopColor="#F0FFF9" stopOpacity=".9"/><stop offset=".4" stopColor="#76B9C9" stopOpacity=".55"/><stop offset="1" stopColor="#415C92" stopOpacity=".82"/></linearGradient>
+          <linearGradient id="rs-metal" x1="80" y1="420" x2="740" y2="610" gradientUnits="userSpaceOnUse"><stop stopColor="#477C91"/><stop offset=".4" stopColor="#18364F"/><stop offset="1" stopColor="#111F39"/></linearGradient>
+          <linearGradient id="rs-screen" x1="95" y1="260" x2="255" y2="390" gradientUnits="userSpaceOnUse"><stop stopColor="#153B59"/><stop offset=".55" stopColor="#102A48"/><stop offset="1" stopColor="#09182E"/></linearGradient>
+          <linearGradient id="rs-gold" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#FFF1C9"/><stop offset=".5" stopColor="#F4C66A"/><stop offset="1" stopColor="#B47A35"/></linearGradient>
+          <radialGradient id="rs-aura" cx="0" cy="0" r="1" gradientTransform="matrix(0 280 -370 0 430 310)" gradientUnits="userSpaceOnUse"><stop stopColor="#00B8A9" stopOpacity=".2"/><stop offset=".56" stopColor="#526BFA" stopOpacity=".09"/><stop offset="1" stopColor="#0B1628" stopOpacity="0"/></radialGradient>
+          <filter id="rs-shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+          <filter id="rs-softglow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+          <filter id="rs-objectshadow" x="-50%" y="-50%" width="200%" height="220%"><feGaussianBlur in="SourceAlpha" stdDeviation="8"/><feOffset dy="9"/><feComponentTransfer><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <pattern id="rs-facade-grid" width="27" height="23" patternUnits="userSpaceOnUse"><path d="M27 0H0V23" stroke="#C9FFF6" strokeOpacity=".22" strokeWidth=".8"/></pattern>
+          <pattern id="rs-circuit-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" stroke="#8CB9D4" strokeOpacity=".12" strokeWidth=".6"/></pattern>
         </defs>
 
-        <path d="M70 400 390 176 752 382 420 590 70 400Z" fill="url(#rhv-halo)"/>
-        <path d="M95 470 390 300 700 478 402 632 95 470Z" fill="#1A3549" fillOpacity=".42" filter="url(#rhv-shadow)"/>
+        <path d="M35 360 408 125 785 354 410 590 35 360Z" fill="url(#rs-aura)"/>
+        <ellipse cx="419" cy="514" rx="322" ry="66" fill="#061426" opacity=".38" filter="url(#rs-shadow)"/>
 
-        <g className="rhv-plane rhv-plane-back">
-          <path d="m166 300 190-111 168 96-190 112-168-97Z" fill="#31596D" fillOpacity=".3" stroke="#6EE9DC" strokeOpacity=".32"/>
-          <path d="m166 300 0 25 168 98 0-26-168-97Z" fill="#21465D" fillOpacity=".72"/>
-          <path d="m334 397 190-112v-25L334 371v26Z" fill="#426F86" fillOpacity=".65"/>
-          <path d="m195 299 161-94 139 80-161 95-139-81Z" stroke="#B9FFF5" strokeOpacity=".28" strokeDasharray="3 8"/>
+        {/* One continuous architectural plinth anchors every technology discipline. */}
+        <g className="rs-plinth">
+          <path d="m75 432 332-194 340 197-333 197L75 432Z" fill="url(#rs-ground)" stroke="#8EDDD5" strokeOpacity=".42" strokeWidth="1.5"/>
+          <path d="m75 432 0 27 339 200v-27L75 432Z" fill="#10263D"/>
+          <path d="m414 659 333-197v-27L414 632v27Z" fill="#172A48"/>
+          <path d="m108 433 299-174 306 177-300 178-305-181Z" stroke="#B6FFF3" strokeOpacity=".22" strokeDasharray="2 8"/>
+          <path d="m125 447 289 169 288-171" stroke="#00C9B8" strokeOpacity=".55" strokeWidth="2"/>
+          <path d="m159 466 255 149 254-151" stroke="#F4C66A" strokeOpacity=".24" strokeWidth="1"/>
+          <path d="m75 432 339 200 333-197" stroke="#E7FFF8" strokeOpacity=".25" strokeWidth="1.2"/>
         </g>
 
-        <g className="rhv-building rhv-color-hero">
-          <path d="m254 265 230-135 194 112-231 137-193-114Z" fill="#132D45" fillOpacity=".65" filter="url(#rhv-shadow)"/>
-          <path d="m282 242 205-121 177 102-207 123-175-104Z" fill="url(#rhv-roof)" stroke="#E8FFF9" strokeOpacity=".7" strokeWidth="1.5"/>
-          <path d="m282 242 0 198 175 103V346L282 242Z" fill="url(#rhv-glass-front)" stroke="#C7FFF6" strokeOpacity=".55" strokeWidth="1.2"/>
-          <path d="m457 346 207-123v197L457 543V346Z" fill="url(#rhv-glass-side)" stroke="#B6C8FF" strokeOpacity=".48" strokeWidth="1.2"/>
-          <path d="m306 244 181-106 151 87-182 108-150-89Z" fill="#E3F2EF" fillOpacity=".12" stroke="#E8FFF9" strokeOpacity=".34"/>
-          <path d="m326 240 162-95 110 64-164 96-108-65Z" fill="#24465B" fillOpacity=".62" stroke="#B5F8EC" strokeOpacity=".25"/>
-          <path d="m457 346 207-123v197L457 543V346Z" fill="url(#rhv-grid)" opacity=".55"/>
-          <path d="M312 260v169M344 279v169M376 298v169M408 317v169M440 336v169" stroke="#E0FFF8" strokeOpacity=".38" strokeWidth="1.2"/>
-          <path d="m480 333 0 190M513 314v190M546 294v190M579 275v190M612 255v190" stroke="#D2DEFF" strokeOpacity=".32" strokeWidth="1.1"/>
-          <path d="m282 286 175 103 207-123M282 331l175 103 207-123M282 377l175 103 207-123" stroke="#C9FFF6" strokeOpacity=".18"/>
-          <path d="m294 441 163 96 207-123" stroke="#00D5C2" strokeOpacity=".8" strokeWidth="2"/>
-          <path d="m282 242 175 104 207-123" stroke="#F0FFF8" strokeOpacity=".75" strokeWidth="2"/>
-          <path d="m282 242 0 198 175 103 207-123V223" stroke="#A8E8E7" strokeOpacity=".42" strokeWidth="1.4"/>
-          <g className="rhv-server-lights">
-            {Array.from({length:5},(_,i)=><g key={i} transform={"translate("+(310+i*31)+" "+(294+i*18)+")"}><path d="M0 0 19 11v91L0 91V0Z" fill="#1B3448" fillOpacity=".58" stroke="#B9FFF3" strokeOpacity=".38"/><path d="M4 13 14 19M4 24 14 30M4 35 14 41M4 46 14 52M4 57 14 63M4 68 14 74" stroke="#A9FFF1" strokeOpacity=".48" strokeWidth="1.4"/><circle cx="6" cy="82" r="1.8" fill="#F5CA68"/><circle cx="12" cy="85" r="1.8" fill="#00C9B8"/></g>)}
+        {/* Main data-centre tower: the visual anchor, not a floating icon. */}
+        <g className="rs-tower" filter="url(#rs-objectshadow)">
+          <path d="m290 214 224-132 189 109-225 134-188-111Z" fill="url(#rs-roof)" stroke="#E5FFF8" strokeOpacity=".82" strokeWidth="1.5"/>
+          <path d="m290 214 0 231 188 111V325L290 214Z" fill="url(#rs-glass)" stroke="#C7FFF6" strokeOpacity=".62" strokeWidth="1.4"/>
+          <path d="m478 325 225-134v230L478 556V325Z" fill="url(#rs-glass-side)" stroke="#B8CBFF" strokeOpacity=".58" strokeWidth="1.4"/>
+          <path d="m306 220 208-122 166 96-209 124-165-98Z" fill="#E8FFF9" fillOpacity=".10" stroke="#F0FFF9" strokeOpacity=".36"/>
+          <path d="m331 218 181-106 129 75-182 108-128-77Z" fill="#0C2942" fillOpacity=".68" stroke="#B9F7EE" strokeOpacity=".3"/>
+          <path d="m478 325 225-134v230L478 556V325Z" fill="url(#rs-facade-grid)" opacity=".72"/>
+          <path d="M316 229v204M350 249v204M384 269v204M418 289v204M452 309v204" stroke="#E2FFF8" strokeOpacity=".35" strokeWidth="1.1"/>
+          <path d="m502 311 0 211M539 289v211M576 267v211M613 245v211M650 223v211" stroke="#D7E1FF" strokeOpacity=".3" strokeWidth="1.1"/>
+          <path d="m290 270 188 111 225-134M290 325l188 111 225-134M290 382l188 110 225-134" stroke="#D9FFF7" strokeOpacity=".16"/>
+          <path d="m303 444 175 103 225-134" stroke="#00D0BE" strokeOpacity=".78" strokeWidth="2.2"/>
+          <path d="m290 214 188 111 225-134" stroke="#F2FFFA" strokeOpacity=".74" strokeWidth="2"/>
+          <path d="m478 325 0 231" stroke="#DFFFF9" strokeOpacity=".5" strokeWidth="1.5"/>
+          <g className="rs-server-bays">
+            {Array.from({length:5},(_,i)=><g key={i} transform={"translate("+(319+i*31)+" "+(267+i*18)+")"}><path d="M0 0 20 12v112L0 112V0Z" fill="#10253D" fillOpacity=".78" stroke="#C6FFF5" strokeOpacity=".38"/><path d="M4 16 15 22M4 31 15 37M4 46 15 52M4 61 15 67M4 76 15 82M4 91 15 97" stroke="#9EF6E8" strokeOpacity=".62" strokeWidth="1.4"/><circle cx="6" cy="103" r="1.8" fill="#F4C66A"/><circle cx="13" cy="107" r="1.8" fill="#00C9B8"/></g>)}
           </g>
-          <path d="m302 230 181-107 165 95" stroke="white" strokeOpacity=".45" strokeWidth="1.4"/>
+          <path d="m303 204 211-124 174 101" stroke="#FFFFFF" strokeOpacity=".52" strokeWidth="1.5"/>
         </g>
 
-        <g className="rhv-foundation">
-          <path d="m188 449 270 157 244-145-273-157-241 145Z" fill="url(#rhv-metal)" stroke="#8BD8D8" strokeOpacity=".55" strokeWidth="1.4"/>
-          <path d="m188 449 0 28 270 157v-28L188 449Z" fill="#1B3549"/>
-          <path d="m458 606 244-145v-28L458 578v28Z" fill="#29465B"/>
-          <path d="m211 450 218-128 248 143-219 129-247-144Z" stroke="#B8F4EA" strokeOpacity=".25" strokeDasharray="2 7"/>
-          <path d="m220 466 238 139 222-132" stroke="#00C9B8" strokeOpacity=".76" strokeWidth="2"/>
-          <path d="m188 449 270 157 244-145" stroke="#D9FFF7" strokeOpacity=".4" strokeWidth="1.5"/>
-          <path d="m241 463 0 18M262 475l0 18M283 487v18M304 499v18M325 511v18" stroke="#B1D7E9" strokeOpacity=".22"/>
+        {/* Software studio: a physical workstation built into the left foreground. */}
+        <g className="rs-workstation" filter="url(#rs-objectshadow)">
+          <path d="m73 280 128-75 145 84-129 77L73 280Z" fill="#B5D9E5" fillOpacity=".24" stroke="#D7FFF8" strokeOpacity=".75"/>
+          <path d="m73 280 0 118 144 84V366L73 280Z" fill="#1C4A67" stroke="#8ADBD3" strokeOpacity=".7"/>
+          <path d="m217 366 129-77v118l-129 75V366Z" fill="#102842" stroke="#B3D0EC" strokeOpacity=".56"/>
+          <path d="m88 282 112-66 128 74-113 67-127-75Z" fill="url(#rs-screen)" stroke="#DFFFF9" strokeOpacity=".78" strokeWidth="1.4"/>
+          <path d="m101 282 98-57 105 61-99 58-104-62Z" fill="#102F4A" stroke="#8CBAD2" strokeOpacity=".42"/>
+          <path d="m112 280 0 4 9 5v-4l-9-5M132 268l0 4 9 5v-4l-9-5M152 256l0 4 9 5v-4l-9-5" fill="#F4C66A"/>
+          <path d="m116 300 43-25 43 25-43 25-43-25Z" fill="#00A99D" fillOpacity=".7"/>
+          <path d="m125 300 33-19 31 18-33 20-31-19Z" fill="#DFFFF9" fillOpacity=".46"/>
+          <path d="m211 276 39-23 23 14-39 23-23-14ZM211 296l39-23 23 14-39 23-23-14ZM211 316l27-16 15 9-27 16-15-9Z" fill="#B8C8FF" fillOpacity=".7"/>
+          <path d="m117 341 42 25M117 353l29 17M117 365l20 12" stroke="#6DEBDD" strokeWidth="2" strokeLinecap="round"/>
+          <path d="m73 398 144 84 129-75" stroke="#E1FFF8" strokeOpacity=".72" strokeWidth="1.7"/>
+          <path d="m173 443 0 27 44 26v-27" fill="#2C5D78" stroke="#9DE8DF" strokeOpacity=".65"/>
+          <path d="m143 501 89 0 25 15-90 1-24-16Z" fill="#638A9D" stroke="#D1FFF8" strokeOpacity=".65"/>
         </g>
 
-        <g className="rhv-routes" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M54 386 163 323 239 367 282 342" stroke="#00C9B8" strokeOpacity=".7" strokeWidth="2.2" strokeDasharray="3 8"/>
-          <path d="m457 346 92-54 76 44 112-66" stroke="#8F9FE6" strokeOpacity=".75" strokeWidth="2" strokeDasharray="3 8"/>
-          <path d="m457 543 91-53 93 54 100-59" stroke="#F5C96B" strokeOpacity=".72" strokeWidth="2" strokeDasharray="3 8"/>
-          <path d="M82 504 190 441l65 38" stroke="#00C9B8" strokeOpacity=".5" strokeWidth="1.5" strokeDasharray="2 9"/>
-          <path d="m535 139 72 42 48-28" stroke="#A9B7EF" strokeOpacity=".55" strokeWidth="1.5" strokeDasharray="2 8"/>
-          <path d="m118 245 75 44 35-20" stroke="#F5C96B" strokeOpacity=".5" strokeWidth="1.5" strokeDasharray="2 8"/>
+        {/* Network operations: compact switch and cable spine on the left edge. */}
+        <g className="rs-switch" filter="url(#rs-objectshadow)">
+          <path d="m68 430 73-43 82 48-74 44-81-49Z" fill="#B8D3DE" fillOpacity=".3" stroke="#D6FFF8" strokeOpacity=".72"/>
+          <path d="m68 430 0 31 81 48v-30l-81-49Z" fill="#153A57" stroke="#8BCDD1" strokeOpacity=".6"/>
+          <path d="m149 479 74-44v31l-74 43v-30Z" fill="#102945" stroke="#B1D6E8" strokeOpacity=".55"/>
+          {Array.from({length:8},(_,i)=><g key={i} transform={"translate("+(82+i*8)+" "+(428-i*4.8)+")"}><path d="m0 0 5-3 7 4-5 3-7-4Z" fill="#07192C" stroke="#C9FFF8" strokeOpacity=".6" strokeWidth=".6"/><circle cx="5" cy="9" r="1.5" fill="#00D0BE"/></g>)}
+          <path d="m68 461 81 48 74-43" stroke="#DFFFF9" strokeOpacity=".55"/>
         </g>
 
-        <g className="rhv-modules" opacity=".16">
-          <g transform="translate(95 286)"><path d="m0 22 42-25 43 25-42 25L0 22Z" fill="#234F68" stroke="#8CE9DD" strokeOpacity=".7"/><path d="M0 22v47l43 25V47L0 22Z" fill="#31566A" stroke="#6DD6CF" strokeOpacity=".4"/><path d="m43 47 42-25v47L43 94V47Z" fill="#1B4560" stroke="#8ABDE1" strokeOpacity=".4"/><path d="m16 24 26-15 25 15-26 15-25-15Z" fill="#00C9B8" fillOpacity=".28"/></g>
-          <g transform="translate(615 388)"><path d="m0 15 31-18 33 19-32 19L0 15Z" fill="#746447" stroke="#F5C96B" strokeOpacity=".72"/><path d="M0 15v35l32 19V35L0 15Z" fill="#28364B"/><path d="m32 35 32-19v35L32 69V35Z" fill="#36435A"/><path d="m11 16 20-12 21 12-20 12-21-12Z" fill="url(#rhv-gold)" fillOpacity=".45"/></g>
-          <g transform="translate(300 44) scale(.8)" className="rhv-satellite"><path d="m0 18 27-16 29 17-28 17L0 18Z" fill="#315C70" stroke="#B1DFFF" strokeOpacity=".6"/><path d="M0 18v26l28 17V36L0 18Z" fill="#24465D"/><path d="m28 36 28-17v26L28 61V36Z" fill="#214C6B"/><path d="m10 18 17-10 18 10-17 10-18-10Z" fill="#B5FFF2" fillOpacity=".4"/></g>
+        {/* Security camera mounted to the architecture, not suspended in space. */}
+        <g className="rs-camera">
+          <path d="m163 165 44-25 27 16-45 26-26-17Z" fill="#2C5570" stroke="#B8DCE8" strokeOpacity=".65"/>
+          <path d="m183 181 7 26 17 10 4-28" stroke="#B7D6E5" strokeWidth="5" strokeLinecap="round"/>
+          <path d="m192 211 27 15" stroke="#B7D6E5" strokeWidth="5" strokeLinecap="round"/>
+          <path d="m145 145 82 5 23 21-8 39-84-5-21-20 8-40Z" fill="#C5DCE4" fillOpacity=".22" stroke="#E4FFF9" strokeOpacity=".82" strokeWidth="1.5"/>
+          <path d="m145 145 82 5-12 14-82-4 12-15Z" fill="#F0FFF9" fillOpacity=".38"/>
+          <path d="m133 160 85 5-6 39-84-5 5-39Z" fill="#365F7C" stroke="#C8F4EE" strokeOpacity=".66"/>
+          <path d="m218 165 23 9-6 28-23 2 6-39Z" fill="#132B47" stroke="#B5D7E8" strokeOpacity=".72"/>
+          <ellipse cx="229" cy="188" rx="9" ry="13" transform="rotate(10 229 188)" fill="#07172A" stroke="#DFFFF9" strokeWidth="1.4"/>
+          <ellipse cx="231" cy="188" rx="5.5" ry="8" fill="#168D9B"/>
+          <circle cx="232" cy="187" r="2.4" fill="#CFFFF7"/>
         </g>
 
-
-        {/* Floating CCTV bullet camera — lens, sunshield and articulated mount. */}
-        <g className="rhv-device rhv-camera" transform="translate(545 50) scale(.68)">
-          <path d="m18 43 23-19 18 10-23 20-18-11Z" fill="#263F5E" stroke="#B8D5E9" strokeOpacity=".7"/>
-          <path d="m36 54 4 22 13 7 3-25" stroke="#8CB7D2" strokeWidth="5" strokeLinecap="round"/>
-          <path d="m47 78 24 13" stroke="#C2D9E8" strokeWidth="5" strokeLinecap="round"/>
-          <path d="m8 16 72 3 19 18-7 33-74-4L0 49 8 16Z" fill="#C2D9E8" fillOpacity=".18" stroke="#E6FFFB" strokeOpacity=".85" strokeWidth="1.5"/>
-          <path d="m8 16 72 3-10 12-73-2L8 16Z" fill="#E6FFF9" fillOpacity=".42"/>
-          <path d="m0 29 75 4-5 34-73-5L0 29Z" fill="#345C7A" stroke="#BFEAFF" strokeOpacity=".72"/>
-          <path d="m75 33 20 8-5 23-20 3 5-34Z" fill="#152C49" stroke="#8ABBD0" strokeOpacity=".8"/>
-          <ellipse cx="88" cy="52" rx="9" ry="13" transform="rotate(10 88 52)" fill="#07182E" stroke="#D6FFF8" strokeWidth="1.5"/>
-          <ellipse cx="90" cy="52" rx="5.5" ry="8.5" transform="rotate(10 90 52)" fill="#168EA0"/>
-          <ellipse cx="91" cy="51" rx="2.5" ry="4" fill="#AFFFF3"/>
-          <path d="m82 44 12 2" stroke="#E8FFFF" strokeOpacity=".7" strokeWidth="1.4"/>
-          <circle cx="18" cy="46" r="2" fill="#F0CB78"/>
-          <path d="M8 16 0 29" stroke="#E5FFFF" strokeOpacity=".7" strokeWidth="1.4"/>
+        {/* AI compute module, integrated into the right-side platform. */}
+        <g className="rs-ai" filter="url(#rs-objectshadow)">
+          <path d="m608 395 63-37 76 44-64 38-75-45Z" fill="#BDD9E8" fillOpacity=".25" stroke="#DFFFF9" strokeOpacity=".76"/>
+          <path d="m608 395 0 75 75 44v-74l-75-45Z" fill="#1A4965" stroke="#8CE2D8" strokeOpacity=".65"/>
+          <path d="m683 440 64-38v75l-64 37v-74Z" fill="#102844" stroke="#B5D5E9" strokeOpacity=".6"/>
+          <path d="m620 396 50-29 59 34-51 30-58-35Z" fill="#0B1C34" stroke="#DFFFF9" strokeOpacity=".68"/>
+          <path d="m638 398 8-12 13-2 8 8 12-3 10 8-2 12-10 6-1 10-13 5-10-7-12 1-8-10 4-10Z" fill="#1597A7" fillOpacity=".72" stroke="#78F0E1" strokeWidth="1.5"/>
+          <path d="m648 388 7 10-7 11 8 12M668 392l-5 10 9 9-5 12M638 398l12 2 13-7 14 8 11-2M642 415l12-6 10 2 13-7" stroke="#E2FFF8" strokeWidth="1.3" strokeLinecap="round"/>
+          <g className="rs-ai-nodes" fill="#F4C66A"><circle cx="648" cy="388" r="2.5"/><circle cx="668" cy="392" r="2.5"/><circle cx="688" cy="400" r="2.5"/><circle cx="642" cy="415" r="2.5"/><circle cx="676" cy="420" r="2.5"/></g>
+          <path d="m601 390-12-7m12 25-13-7m13 25-13-7m13 25-13-7m156-62 13-8m-13 26 13-8m-13 26 13-8m-13 26 13-8" stroke="#73E6D9" strokeWidth="2.8" strokeLinecap="round"/>
         </g>
 
-        {/* Compact managed network switch with visible RJ45 port row. */}
-        <g className="rhv-device rhv-switch" transform="translate(20 490) scale(.68)">
-          <path d="m0 22 93-54 104 59-94 55L0 22Z" fill="#9AB9C8" fillOpacity=".25" stroke="#C9F1F1" strokeOpacity=".75"/>
-          <path d="m0 22 0 32 103 60V82L0 22Z" fill="#163A57" stroke="#6FAFC0" strokeOpacity=".55"/>
-          <path d="m103 82 94-55v32l-94 55V82Z" fill="#102C4B" stroke="#8BBBD2" strokeOpacity=".55"/>
-          <path d="m12 22 80-46 84 48-81 47-83-49Z" fill="#527B98" stroke="#D1FFF8" strokeOpacity=".72"/>
-          {Array.from({length:8},(_,i)=><g key={i} transform={"translate("+(24+i*9.5)+" "+(18-i*5.45)+")"}><path d="m0 0 6-3.5 7 4-6 3.5L0 0Z" fill="#07172B" stroke="#B8E5E4" strokeOpacity=".65" strokeWidth=".7"/><path d="m2 0 4-2.2 4 2.2-4 2.3L2 0Z" fill="#142D48"/><circle cx="6" cy="9" r="1.5" fill="#55E5D2"/></g>)}
-          <path d="m20 43 70 41" stroke="#A4D7DC" strokeOpacity=".55" strokeWidth="1"/>
-          <path d="m103 82 94-55" stroke="#D7FFF8" strokeOpacity=".65" strokeWidth="1.3"/>
-          <path d="m14 52 13 8" stroke="#F5C96B" strokeWidth="2" strokeLinecap="round"/>
+        {/* Server rack: grounded beside the tower as part of the same installation. */}
+        <g className="rs-rack" filter="url(#rs-objectshadow)">
+          <path d="m692 236 55-32 48 28-55 33-48-29Z" fill="#B8D6E3" fillOpacity=".24" stroke="#DFFFF9" strokeOpacity=".72"/>
+          <path d="M692 236v174l48 28V264l-48-28Z" fill="#285573" stroke="#A7E5E3" strokeOpacity=".7" strokeWidth="1.3"/>
+          <path d="m740 264 55-32v174l-55 32V264Z" fill="#0C2542" stroke="#B5D6E9" strokeOpacity=".68" strokeWidth="1.3"/>
+          {Array.from({length:4},(_,i)=><g key={i} transform={"translate(0 "+(i*38)+")"}><path d="m699 "+(247+i*0)+" 34 20v29l-34-20v-29Z" fill="#173B59" stroke="#A7F3E9" strokeOpacity=".46"/><path d={"m749 "+(274+i*38)+" 38-22v29l-38 22v-29Z"} fill="#183B5A" stroke="#BBD6EE" strokeOpacity=".42"/><circle cx="710" cy={269+i*38} r="2" fill="#00C9B8"/><circle cx="720" cy={275+i*38} r="2" fill="#F4C66A"/></g>)}
         </g>
 
-        {/* Independent three-unit rack, separated from the glass data-centre. */}
-        <g className="rhv-device rhv-rack" transform="translate(690 285) scale(.68)">
-          <path d="m0 15 54-31 48 28-54 32L0 15Z" fill="#A7C6D6" fillOpacity=".28" stroke="#D6F7F1" strokeOpacity=".7"/>
-          <path d="M0 15v153l48 28V43L0 15Z" fill="#315E79" stroke="#9DE1E7" strokeOpacity=".75" strokeWidth="1.4"/>
-          <path d="m48 43 54-31v153l-54 31V43Z" fill="#0C2542" stroke="#B6DCEB" strokeOpacity=".65" strokeWidth="1.4"/>
-          <path d="m7 29 34 20v31L7 60V29ZM7 69l34 20v31L7 100V69ZM7 109l34 20v31L7 140v-31Z" fill="#285373" stroke="#A8F3E9" strokeOpacity=".58"/>
-          <path d="m54 51 39-22v31L54 82V51ZM54 91l39-22v31L54 122V91ZM54 131l39-22v31L54 162v-31Z" fill="#20486A" stroke="#B4D1F0" strokeOpacity=".52"/>
-          <path d="m14 39 20 12M14 79l20 12M14 119l20 12" stroke="#B8EDE5" strokeOpacity=".6" strokeWidth="1.4"/>
-          <circle cx="18" cy="59" r="2" fill="#00C9B8"/><circle cx="27" cy="64" r="2" fill="#F5C96B"/>
-          <circle cx="18" cy="99" r="2" fill="#00C9B8"/><circle cx="27" cy="104" r="2" fill="#F5C96B"/>
-          <circle cx="18" cy="139" r="2" fill="#00C9B8"/><circle cx="27" cy="144" r="2" fill="#F5C96B"/>
-          <path d="m0 168 48 28 54-31" stroke="#E3FFF9" strokeOpacity=".75" strokeWidth="1.5"/>
+        {/* Routed optical paths connect all disciplines through one physical backbone. */}
+        <g className="rs-data-paths" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M48 382 112 420 150 398 217 437 290 394 365 438 478 372 580 430 675 372 780 428" stroke="#00B8A9" strokeOpacity=".25" strokeWidth="10" filter="url(#rs-softglow)"/>
+          <path className="rs-flow rs-flow-teal" d="M48 382 112 420 150 398 217 437 290 394 365 438 478 372 580 430 675 372 780 428" stroke="#8AFFF0" strokeWidth="2.1" strokeDasharray="2 13"/>
+          <path className="rs-flow rs-flow-blue" d="M112 235 190 280 252 245 290 267 478 378 590 312 708 382" stroke="#AFC2FF" strokeWidth="1.6" strokeDasharray="2 12" opacity=".8"/>
+          <path className="rs-flow rs-flow-gold" d="M225 520 306 472 414 535 525 470 608 518 748 435" stroke="#F4C66A" strokeWidth="1.5" strokeDasharray="2 15" opacity=".75"/>
         </g>
 
-        {/* Wireless access point with a subtle radiating signal, not a circular orbit. */}
-        <g className="rhv-device rhv-access-point" transform="translate(220 76)">
-          <path d="m0 21 38-22 41 24-39 23L0 21Z" fill="#D9F3F0" fillOpacity=".2" stroke="#B9F4EB" strokeOpacity=".8"/>
-          <path d="m8 21 30-17 32 19-31 18L8 21Z" fill="#477F91" fillOpacity=".65"/>
-          <path d="m22 22 16-9 17 10-16 10-17-11Z" fill="#B8FFF3" fillOpacity=".62"/>
-          <circle cx="39" cy="23" r="2.5" fill="#F5C96B"/>
-          <path d="M39 0v-13M31-7q8-8 16 0M25-13q14-14 28 0" stroke="#8DE9E0" strokeOpacity=".68" strokeWidth="1.5" strokeLinecap="round" fill="none" className="rhv-wifi-wave"/>
+        {/* Controlled light shafts and sparse particles provide scale, not visual noise. */}
+        <g className="rs-light-architecture" fill="none" strokeLinecap="round">
+          <path d="m265 158 54-32 45 26M545 105l63 37 34-20M92 330l39 23M710 190l39-23" stroke="#CFFFF7" strokeOpacity=".48" strokeWidth="1.4"/>
+          <path d="m282 242 196 115 225-134" stroke="#F0FFF9" strokeOpacity=".32" strokeWidth="4" filter="url(#rs-softglow)"/>
+          <path d="m130 470 284 166 280-166" stroke="#62E6D7" strokeOpacity=".34" strokeWidth="5" filter="url(#rs-softglow)"/>
         </g>
-
-        {/* Web design: a dimensional desktop display showing a finished responsive website. */}
-        <g className="rhv-device rhv-web-display" transform="translate(18 142) scale(.68)">
-          <path d="m0 22 100-58 116 67-101 59L0 22Z" fill="#10243B" stroke="#D5FFF8" strokeOpacity=".8" strokeWidth="2"/>
-          <path d="m0 22 0 124 115 67V90L0 22Z" fill="#20506B" stroke="#79DCCF" strokeOpacity=".72"/>
-          <path d="m115 90 101-59v124l-101 58V90Z" fill="#0C2846" stroke="#8CB9E7" strokeOpacity=".65"/>
-          <path d="m13 24 87-50 100 58-87 51-100-59Z" fill="#0A1A30" stroke="#D3FFF6" strokeOpacity=".65"/>
-          <path d="m22 25 77-44 88 51-78 45-87-52Z" fill="#315E79"/>
-          <path d="m22 25 77-44 88 51-78 45-87-52Z" stroke="#B3D8ED" strokeOpacity=".35"/>
-          <path d="m31 25 0 5 8 5v-5l-8-5ZM44 18l0 5 8 5v-5l-8-5ZM57 10l0 5 8 5v-5l-8-5Z" fill="#F5C96B"/>
-          <path d="m34 45 38-22 44 26-38 22-44-26Z" fill="#169DA0" fillOpacity=".85"/>
-          <path d="m42 45 29-17 30 18-29 17-30-18Z" fill="#B5FFF3" fillOpacity=".58"/>
-          <path d="m119 47 43-25 23 14-43 25-23-14ZM119 66l43-25 23 14-43 25-23-14ZM119 85l31-18 12 7-31 18-12-7Z" fill="#BFD2FF" fillOpacity=".65"/>
-          <path d="m34 82 45 27M34 94l31 18M34 106l22 13" stroke="#70E5D6" strokeWidth="2.2" strokeLinecap="round"/>
-          <path d="m0 146 115 67 101-58" stroke="#E0FFF8" strokeOpacity=".75" strokeWidth="2"/>
-          <path d="m77 177 0 23 38 22v-23" fill="#315C70" stroke="#80D8D0" strokeOpacity=".65"/>
-          <path d="m58 222 77 0 21 12-78 1-20-13Z" fill="#547C91" stroke="#B7EDE7" strokeOpacity=".65"/>
-          <path d="m24 138 79 46 86-50" stroke="#F5C96B" strokeOpacity=".5" strokeWidth="1.5"/>
+        <g className="rs-particles">
+          {Array.from({length:15},(_,i)=><circle key={i} cx={70+(i*97)%680} cy={95+(i*61)%420} r={i%4===0?2:1.1} fill={i%5===0?"#F4C66A":"#8AFFF0"} style={{animationDelay:(i*-.7)+"s"}}/>)}
         </g>
-
-        {/* Programming: a floating code editor and terminal, unmistakably software tooling. */}
-        <g className="rhv-device rhv-code-console" transform="translate(82 350) scale(.68)">
-          <path d="m0 18 78-45 100 58-79 46L0 18Z" fill="#10243B" stroke="#9BBFFF" strokeOpacity=".82" strokeWidth="1.5"/>
-          <path d="m0 18 0 68 99 58V76L0 18Z" fill="#24536C" stroke="#6FB9D0" strokeOpacity=".65"/>
-          <path d="m99 76 79-45v68l-79 45V76Z" fill="#0D2440" stroke="#BED7F3" strokeOpacity=".55"/>
-          <path d="m12 18 66-38 83 48-67 39-82-49Z" fill="#09182D" stroke="#A6C8F0" strokeOpacity=".6"/>
-          <path d="m20 18 10-6 7 4-10 6-7-4ZM43 5l10-6 7 4-10 6-7-4ZM66-8l8-5 7 4-8 5-7-4Z" fill="#F5C96B"/>
-          <path d="m25 34 22-13M39 42l29-17M52 50l18-10M78 35l25-15M91 43l18-10M39 63l19-11M64 77l29-17" stroke="#8BFFF0" strokeWidth="2.5" strokeLinecap="round"/>
-          <path d="m29 35 6 4-6 4M73 27l6 4-6 4" stroke="#D0D9FF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-          <path d="m112 85 49-28M112 96l35-20M112 107l24-14" stroke="#F5C96B" strokeOpacity=".78" strokeWidth="2" strokeLinecap="round"/>
-          <path d="m0 86 99 58 79-45" stroke="#6DEBDD" strokeOpacity=".65" strokeWidth="1.5"/>
-          <path d="m22 102 37 22M22 112l22 13" stroke="#91B8FF" strokeOpacity=".7" strokeWidth="1.6"/>
-        </g>
-
-        {/* Artificial intelligence: a recognizable neural-brain core seated in a compute chip. */}
-        <g className="rhv-device rhv-ai-chip" transform="translate(658 80) scale(.68)">
-          <path d="m16 28 59-34 70 40-60 35-69-41Z" fill="#C0DDE8" fillOpacity=".2" stroke="#B7F5EB" strokeOpacity=".85" strokeWidth="1.7"/>
-          <path d="m16 28 0 96 69 40V68L16 28Z" fill="#20506B" stroke="#7CE0D4" strokeOpacity=".72"/>
-          <path d="m85 68 60-35v96l-60 35V68Z" fill="#0C2948" stroke="#A4C8E8" strokeOpacity=".72"/>
-          <path d="m29 34 46-27 56 32-47 28-55-33Z" fill="#091B34" stroke="#D4FFF6" strokeOpacity=".7"/>
-          <path d="m39 35 9-12 13-2 8 8 12-3 10 8-2 12-10 6-1 10-13 5-10-7-12 1-8-10 4-10Z" fill="#1597A7" fillOpacity=".62" stroke="#6DEBDD" strokeWidth="1.7"/>
-          <path d="m49 25 7 10-7 11 8 12M69 29l-5 10 9 9-5 13M39 35l12 2 13-7 14 8 11-2M43 52l12-6 10 2 13-7" fill="none" stroke="#E0FFF8" strokeWidth="1.5" strokeLinecap="round"/>
-          <g className="rhv-ai-synapses" fill="#F5C96B">
-            <circle cx="49" cy="25" r="2.8"/><circle cx="69" cy="29" r="2.8"/><circle cx="88" cy="37" r="2.8"/><circle cx="43" cy="52" r="2.8"/><circle cx="77" cy="57" r="2.8"/>
-          </g>
-          <path d="m6 22-12-7M6 39-7 32M6 57-7 50M6 75-7 68M6 93-7 86M6 111-7 104M151 38l13-8M151 56l13-8M151 74l13-8M151 92l13-8M151 110l13-8" stroke="#6DEBDD" strokeWidth="3" strokeLinecap="round"/>
-          <path d="m85 68 60-35v96l-60 35" stroke="#DFFFF9" strokeOpacity=".55" strokeWidth="1.4"/>
-          <path d="m25 131 60 35 53-31" stroke="#F5C96B" strokeOpacity=".7" strokeWidth="1.8"/>
-        </g>
-
-        {/* Layered fiber trunks and moving optical packets add depth and a clear network story. */}
-        <g className="rhv-fiber-network" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path className="rhv-fiber-shadow" d="M92 520 176 470 244 510 282 488 457 590 620 495 700 540 760 505" />
-          <path className="rhv-fiber-line rhv-fiber-a" d="M92 520 176 470 244 510 282 488 457 590 620 495 700 540 760 505" />
-          <path className="rhv-fiber-line rhv-fiber-b" d="M110 535 190 488 250 523 300 494 457 585 614 505 694 548" />
-          <path className="rhv-fiber-line rhv-fiber-c" d="M580 100 625 126 662 104 708 130 744 109" />
-          <path className="rhv-fiber-line rhv-fiber-d" d="M83 360 128 334 169 358 205 337 242 359" />
-          <path className="rhv-fiber-pulse" d="M92 520 176 470 244 510 282 488 457 590 620 495 700 540 760 505" />
-          <path className="rhv-fiber-pulse rhv-fiber-pulse-alt" d="M580 100 625 126 662 104 708 130 744 109" />
-        </g>
-        <g className="rhv-architecture-details" fill="none" strokeLinecap="round">
-          <path d="m250 226 18-11 0 202-18-11M671 222l17-10v194l-17 10" stroke="#C8F6F0" strokeOpacity=".22" strokeWidth="2"/>
-          <path d="m266 214 0 203M678 212v194" stroke="#E8FFF9" strokeOpacity=".18" strokeDasharray="2 7"/>
-          <path d="m205 572 252 147 264-157" stroke="#6CE7D6" strokeOpacity=".16" strokeWidth="1.5"/>
-          <path d="m226 583 231 135 241-143" stroke="#D6B86F" strokeOpacity=".2" strokeWidth="1"/>
-        </g>
-
-        {/* Soft volumetric light ribbons — flowing diagonally through the scene, never forming orbits. */}
-        <g className="rhv-volumetric" fill="none" strokeLinecap="round">
-          <path className="rhv-ribbon-glow" d="M58 300 C150 205 194 188 278 218 S420 300 500 248 630 150 760 194"/>
-          <path className="rhv-ribbon rhv-ribbon-teal" d="M58 300 C150 205 194 188 278 218 S420 300 500 248 630 150 760 194"/>
-          <path className="rhv-ribbon rhv-ribbon-blue" d="M90 570 C190 492 240 476 330 520 S480 602 570 545 680 465 758 480"/>
-          <path className="rhv-ribbon rhv-ribbon-gold" d="M125 160 C195 116 238 124 290 160 S385 222 438 196 540 122 605 140"/>
-          <path className="rhv-ribbon-glow rhv-ribbon-low" d="M90 570 C190 492 240 476 330 520 S480 602 570 545 680 465 758 480"/>
-        </g>
-        <g className="rhv-atmospheric-points">
-          {Array.from({length:18},(_,i)=><circle key={i} cx={70+(i*83)%660} cy={95+(i*47)%470} r={i%4===0?2.2:1.15} fill={i%5===0?"#F5C96B":"#6DEBDD"} className="rhv-dust" style={{animationDelay:(i*-.63)+"s",animationDuration:(5.5+(i%5)*1.2)+"s"}}/>)}
-        </g>
-        <g className="rhv-beams" strokeLinecap="round">
-          <path d="m235 176 42-25 35 20" stroke="#8BF3E3" strokeOpacity=".5" strokeWidth="1.4"/>
-          <path d="m522 98 53 31 27-16" stroke="#A6B8FF" strokeOpacity=".45" strokeWidth="1.4"/>
-          <path d="m674 320 45-27" stroke="#E7C477" strokeOpacity=".65" strokeWidth="1.5"/>
-          <path d="m90 432 35 20" stroke="#79E8DA" strokeOpacity=".6" strokeWidth="1.5"/>
-        </g>
-        {signalPoints.map(([x,y],i)=><g key={i} className="rhv-signal" style={{animationDelay:(i*-.55)+"s"}}><path d={"M"+(x-4)+" "+y+"h8M"+x+" "+(y-4)+"v8"} stroke={i%3===0?"#F5C96B":"#6DEBDD"} strokeOpacity=".8" strokeWidth="1.2"/><circle cx={x} cy={y} r="2" fill={i%3===0?"#F5C96B":"#6DEBDD"}/></g>)}
-        <path d="m280 242 205-121 177 102" stroke="#E9FFF9" strokeOpacity=".22" strokeWidth="5" filter="url(#rhv-shadow)"/>
-        <path d="m220 466 238 139 222-132" stroke="#4CE0CF" strokeOpacity=".35" strokeWidth="8" filter="url(#rhv-glow)"/>
       </svg>
-      <span className="rhv-glint rhv-glint-a" aria-hidden="true"/>
-      <span className="rhv-glint rhv-glint-b" aria-hidden="true"/>
-      <span className="rhv-glint rhv-glint-c" aria-hidden="true"/>
     </div>
   );
 }
