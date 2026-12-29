@@ -94,7 +94,7 @@ export default async function Home() {
             <HomeHeroCards variant="features" />
           </div>
           <div className="radman-hero-art relative mx-auto flex min-h-[430px] w-full max-w-[760px] items-center justify-center lg:min-h-[480px]">
-            <RadmanOrb />
+            <RadmanOrb locale={locale} />
           </div>
         </div>
       </section>
