@@ -7477,3 +7477,123 @@ html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stac
     line-height:1.85!important;
   }
 }
+
+
+/* Radman contact section — premium graphite / silver atmosphere with restrained brand accents. */
+.radman-contact-replica{
+  --rc-primary:#8f9eae;
+  --rc-secondary:#526b86;
+  --rc-paper:248 249 251;
+  --rc-bg:#edf0f4;
+  --rc-ink:#343b45;
+  padding:clamp(34px,5vw,76px) clamp(14px,2.4vw,32px);
+  background:
+    radial-gradient(ellipse at 12% 18%,rgba(64,85,223,.075),transparent 34%),
+    radial-gradient(ellipse at 88% 82%,rgba(197,164,119,.11),transparent 31%),
+    linear-gradient(180deg,#f6f7f9 0%,#e9edf1 52%,#f2f3f5 100%);
+}
+.radman-contact-panel{
+  border:1px solid rgba(119,132,149,.22);
+  border-radius:30px;
+  background:
+    radial-gradient(ellipse 52% 62% at 50% 0%,rgba(255,255,255,.92),transparent 76%),
+    radial-gradient(ellipse 34% 48% at 0% 100%,rgba(64,85,223,.055),transparent 100%),
+    radial-gradient(ellipse 34% 48% at 100% 100%,rgba(197,164,119,.09),transparent 100%),
+    linear-gradient(145deg,#f7f8fa 0%,#e8ecf1 54%,#f1f2f4 100%);
+  box-shadow:0 24px 70px rgba(37,48,64,.09),inset 0 1px 0 rgba(255,255,255,.92);
+}
+.radman-contact-panel:before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  inset:0;
+  pointer-events:none;
+  border-radius:inherit;
+  background:
+    linear-gradient(112deg,transparent 0 24%,rgba(255,255,255,.22) 49%,transparent 72%),
+    repeating-linear-gradient(0deg,rgba(74,87,104,.018) 0 1px,transparent 1px 5px);
+  opacity:.8;
+}
+.radman-contact-panel:after{
+  content:"";
+  position:absolute;
+  z-index:1;
+  top:0;
+  left:50%;
+  width:min(420px,46%);
+  height:2px;
+  transform:translateX(-50%);
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(64,85,223,.48),rgba(197,164,119,.62),transparent);
+  box-shadow:0 0 22px rgba(64,85,223,.12);
+}
+.radman-contact-panel > .radman-contact-sky{
+  z-index:1;
+  opacity:.7;
+}
+.radman-contact-sky:before{
+  background:
+    radial-gradient(ellipse 35% 45% at 50% 16%,rgba(64,85,223,.13),transparent),
+    radial-gradient(ellipse 22% 36% at 12% 72%,rgba(118,132,151,.15),transparent),
+    radial-gradient(ellipse 22% 36% at 88% 72%,rgba(197,164,119,.13),transparent);
+  opacity:.72;
+}
+.radman-contact-arcs i{
+  border-color:rgba(91,109,132,.15);
+}
+.radman-contact-arcs i:before{
+  background:#8d9bad;
+  box-shadow:0 0 0 4px rgba(64,85,223,.07),0 0 14px rgba(64,85,223,.2);
+}
+.radman-contact-intro-stage{
+  z-index:2;
+}
+.radman-contact-intro-stage .radman-social-stage{
+  z-index:3;
+}
+html[data-theme="dark"] .radman-contact-replica{
+  --rc-primary:#8998aa;
+  --rc-secondary:#c5a477;
+  --rc-paper:35 43 54;
+  --rc-bg:#171d26;
+  --rc-ink:#e7ebf0;
+  background:
+    radial-gradient(ellipse at 12% 14%,rgba(64,85,223,.13),transparent 35%),
+    radial-gradient(ellipse at 88% 86%,rgba(197,164,119,.10),transparent 32%),
+    linear-gradient(180deg,#111720 0%,#171d26 52%,#121821 100%);
+}
+html[data-theme="dark"] .radman-contact-panel{
+  border-color:rgba(174,187,203,.16);
+  background:
+    radial-gradient(ellipse 52% 62% at 50% 0%,rgba(105,119,138,.17),transparent 76%),
+    radial-gradient(ellipse 34% 48% at 0% 100%,rgba(64,85,223,.09),transparent 100%),
+    radial-gradient(ellipse 34% 48% at 100% 100%,rgba(197,164,119,.075),transparent 100%),
+    linear-gradient(145deg,#242d39 0%,#1b232e 54%,#171e28 100%);
+  box-shadow:0 28px 80px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.055);
+}
+html[data-theme="dark"] .radman-contact-panel:before{
+  background:
+    linear-gradient(112deg,transparent 0 24%,rgba(255,255,255,.035) 49%,transparent 72%),
+    repeating-linear-gradient(0deg,rgba(220,230,242,.014) 0 1px,transparent 1px 5px);
+}
+html[data-theme="dark"] .radman-contact-panel:after{
+  background:linear-gradient(90deg,transparent,rgba(115,133,255,.62),rgba(197,164,119,.72),transparent);
+}
+html[data-theme="dark"] .radman-contact-sky:before{
+  background:
+    radial-gradient(ellipse 35% 45% at 50% 16%,rgba(64,85,223,.19),transparent),
+    radial-gradient(ellipse 22% 36% at 12% 72%,rgba(118,132,151,.11),transparent),
+    radial-gradient(ellipse 22% 36% at 88% 72%,rgba(197,164,119,.10),transparent);
+}
+html[data-theme="dark"] .radman-contact-arcs i{border-color:rgba(174,187,203,.13)}
+html[data-theme="dark"] .radman-contact-arcs i:before{
+  background:#c5a477;
+  box-shadow:0 0 0 4px rgba(197,164,119,.08),0 0 14px rgba(197,164,119,.2);
+}
+@media(max-width:640px){
+  .radman-contact-replica{padding:22px 10px}
+  .radman-contact-panel{border-radius:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  .radman-contact-sky:before,.radman-contact-arcs{animation:none!important}
+}
