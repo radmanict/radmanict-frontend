@@ -7365,14 +7365,20 @@ html[data-theme="dark"] .radman-social-stage.is-stacked .radman-social-link .rad
   from{opacity:.55;translate:0 12px}
   to{opacity:1;translate:0 0}
 }
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-copy,
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-arrow{
-  opacity:1;
-  transform:none;
+@keyframes radmanSocialSurfaceIn{from{opacity:0}to{opacity:1}}
+@keyframes radmanSocialCopyIn{from{opacity:0;translate:10px 0}to{opacity:1;translate:0 0}}
+@keyframes radmanSocialArrowIn{from{opacity:0;translate:-8px 0}to{opacity:1;translate:0 0}}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:before{
+  animation:radmanSocialSurfaceIn .48s ease .38s both!important;
 }
-.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:before,
 .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:after{
-  opacity:1;
+  animation:radmanSocialSurfaceIn .42s ease .5s both!important;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-copy{
+  animation:radmanSocialCopyIn .45s cubic-bezier(.2,.72,.18,1) .48s both!important;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link .radman-contact-arrow{
+  animation:radmanSocialArrowIn .38s ease .58s both!important;
 }
 @media(hover:hover) and (pointer:fine){
   .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover{
