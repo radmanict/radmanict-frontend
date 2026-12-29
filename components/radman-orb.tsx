@@ -1,6 +1,6 @@
 "use client";
 
-export default function RadmanOrb() {
+export default function RadmanOrb({ locale = "fa" }: { locale?: "fa" | "en" }) {
   return (
     <div className="radman-visual-hero radman-signature-scene" role="img" aria-label="اکوسیستم یکپارچه فناوری رادمان؛ زیرساخت، شبکه، امنیت، نرم‌افزار و هوش مصنوعی">
       <div className="rhv-atmosphere" aria-hidden="true" />
@@ -139,6 +139,20 @@ export default function RadmanOrb() {
           {Array.from({length:15},(_,i)=><circle key={i} cx={70+(i*97)%680} cy={95+(i*61)%420} r={i%4===0?2:1.1} fill={i%5===0?"#C5A477":"#BFC8D1"} style={{animationDelay:(i*-.7)+"s"}}/>)}
         </g>
       </svg>
+      <div className="radman-domain-glass-layer" aria-hidden="true">
+        <div className="radman-domain-glass radman-domain-web" dir={locale === "en" ? "ltr" : "rtl"}>
+          <span className="radman-domain-icon radman-domain-icon-web"><svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17M7 6.8h.1M10 6.8h.1M8 13h8M8 16h5"/></svg></span>
+          <span className="radman-domain-copy"><strong>{locale === "en" ? "Web design & development" : "طراحی و توسعه سایت"}</strong><small>{locale === "en" ? "DIGITAL EXPERIENCES" : "WEB EXPERIENCE"}</small></span><i className="radman-domain-status" />
+        </div>
+        <div className="radman-domain-glass radman-domain-ai" dir={locale === "en" ? "ltr" : "rtl"}>
+          <span className="radman-domain-icon radman-domain-icon-ai"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M5.99 5.99l2.12 2.12m7.78 7.78 2.12 2.12m0-12.02-2.12 2.12m-7.78 7.78-2.12 2.12"/><rect x="7" y="7" width="10" height="10" rx="3"/><path d="M10 10h4v4h-4z"/></svg></span>
+          <span className="radman-domain-copy"><strong>{locale === "en" ? "Artificial intelligence" : "هوش مصنوعی"}</strong><small>INTELLIGENT SYSTEMS</small></span><i className="radman-domain-status" />
+        </div>
+        <div className="radman-domain-glass radman-domain-infra" dir={locale === "en" ? "ltr" : "rtl"}>
+          <span className="radman-domain-icon radman-domain-icon-infra"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/><circle cx="16" cy="15" r=".8" fill="currentColor" stroke="none"/><path d="M9 20.5v-2"/></svg></span>
+          <span className="radman-domain-copy"><strong>{locale === "en" ? "Infrastructure" : "زیرساخت"}</strong><small>NETWORK • SERVER • SECURITY</small></span><i className="radman-domain-status" />
+        </div>
+      </div>
     </div>
   );
 }
