@@ -7104,8 +7104,6 @@ html[data-theme="dark"] .radman-contact-icon{background:linear-gradient(140deg,#
   text-decoration:none;direction:rtl;text-align:right;
   transform:translate(-50%,-50%);
   transition:
-    left 1.45s cubic-bezier(.16,1,.3,1),
-    top 1.45s cubic-bezier(.16,1,.3,1),
     width 1.25s cubic-bezier(.16,1,.3,1),
     height 1.25s cubic-bezier(.16,1,.3,1),
     padding .9s ease,border-radius 1s ease,
