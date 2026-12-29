@@ -7435,3 +7435,45 @@ html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stac
     line-height:1.9!important;
   }
 }
+
+
+/* Final contact heading scale and compact inline brand mark. */
+.radman-contact-intro-stage .radman-contact-intro h2{
+  gap:12px;
+}
+.radman-contact-intro-stage .radman-contact-brand{
+  display:inline-flex;
+  flex-direction:row;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-size:clamp(14px,1.25vw,16px)!important;
+  line-height:1.35!important;
+  white-space:nowrap;
+}
+.radman-contact-intro-stage .radman-contact-brand-logo{
+  width:27px;
+  height:30px;
+  margin:0;
+  object-fit:contain;
+}
+.radman-contact-intro-stage .radman-contact-type{
+  font-size:clamp(32px,3vw,39px)!important;
+  line-height:1.75!important;
+  font-weight:650;
+}
+@media(max-width:640px){
+  .radman-contact-intro-stage .radman-contact-intro h2{gap:10px}
+  .radman-contact-intro-stage .radman-contact-brand{
+    gap:4px;
+    font-size:13px!important;
+  }
+  .radman-contact-intro-stage .radman-contact-brand-logo{
+    width:23px;
+    height:26px;
+  }
+  .radman-contact-intro-stage .radman-contact-type{
+    font-size:25px!important;
+    line-height:1.85!important;
+  }
+}
