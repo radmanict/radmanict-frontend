@@ -104,6 +104,28 @@ export default async function Home() {
 <Suspense fallback={<section id="services" className="business-domains bd-section relative border-y border-white/[.06] bg-[#091321]"><div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-32"><div className="mb-14 h-20 max-w-2xl animate-pulse rounded-2xl bg-white/[.04]" /><div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{Array.from({ length: 7 }, (_, index) => <div key={index} className="min-h-64 animate-pulse rounded-3xl border border-white/[.06] bg-white/[.025]" />)}</div></div></section>}><BusinessDomains /></Suspense>
       <HomeEnterpriseSolutions />
       <AcademySection />
+      <section id="contact" dir={english ? "ltr" : "rtl"} className="radman-contact-replica" data-mode="light">
+        <div className="radman-contact-panel">
+          <div className="radman-contact-sky" aria-hidden="true">
+            <div className="radman-contact-arcs"><i/><i/><i/></div>
+          </div>
+          <div className="radman-contact-intro-stage">
+            <div className="radman-contact-intro">
+              <span className="radman-contact-tag">{english ? "CONNECT WITH RADMAN" : "راه‌های ارتباطی با"}</span>
+              <h2>
+                <span className="radman-contact-brand">
+                  <Image src="/brand/radman-mark.svg" alt="" width={38} height={42} priority className="radman-contact-brand-logo" />
+                  <span>{english ? "RADMAN" : "توسعه فناوری رادمان"}</span>
+                </span>
+                <RadmanContactTypewriter english={english} />
+              </h2>
+              <p>{english ? homepageSections.contact.description_en : "برای مشاوره، دریافت اطلاعات بیشتر یا شروع یک همکاری حرفه‌ای، از راه‌های زیر با ما در ارتباط باشید."}</p>
+            </div>
+            <RadmanContactSocialOrbit english={english} />
+          </div>
+        </div>
+      </section>
+
       <section className="radman-blog-section">
         <div className="radman-blog-shell mx-auto max-w-[1320px] px-5 sm:px-8">
           <div className="radman-blog-panel">
@@ -237,27 +259,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section id="contact" dir={english ? "ltr" : "rtl"} className="radman-contact-replica" data-mode="light">
-        <div className="radman-contact-panel">
-          <div className="radman-contact-sky" aria-hidden="true">
-            <div className="radman-contact-arcs"><i/><i/><i/></div>
-          </div>
-          <div className="radman-contact-intro-stage">
-            <div className="radman-contact-intro">
-              <span className="radman-contact-tag">{english ? "CONNECT WITH RADMAN" : "راه‌های ارتباطی با"}</span>
-              <h2>
-                <span className="radman-contact-brand">
-                  <Image src="/brand/radman-mark.svg" alt="" width={38} height={42} priority className="radman-contact-brand-logo" />
-                  <span>{english ? "RADMAN" : "توسعه فناوری رادمان"}</span>
-                </span>
-                <RadmanContactTypewriter english={english} />
-              </h2>
-              <p>{english ? homepageSections.contact.description_en : "برای مشاوره، دریافت اطلاعات بیشتر یا شروع یک همکاری حرفه‌ای، از راه‌های زیر با ما در ارتباط باشید."}</p>
-            </div>
-            <RadmanContactSocialOrbit english={english} />
-          </div>
-        </div>
-      </section>
+
 
       <PublicFooter site="main" />
     </main>
