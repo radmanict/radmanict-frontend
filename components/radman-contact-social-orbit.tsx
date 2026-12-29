@@ -40,8 +40,8 @@ export default function RadmanContactSocialOrbit({ english }: { english: boolean
     <div className={"radman-social-stage" + (stacked ? " is-stacked" : "")}>
       <nav className="radman-social-dock" aria-label="Social media and contact links">
         {socialLinks.map((item) => (
-          <a key={item.id} className={"radman-social-link" + (stacked ? " radman-contact-card" : "") + " radman-social-" + item.id} href={item.href} target={item.id === "phone" ? undefined : "_blank"} rel={item.id === "phone" ? undefined : "noopener noreferrer"} aria-label={item.label} title={item.label}>
-            <span className="radman-contact-slot"><span className="radman-contact-icon">
+          <a key={item.id} className={"radman-social-link radman-contact-card radman-social-" + item.id} href={item.href} target={item.id === "phone" ? undefined : "_blank"} rel={item.id === "phone" ? undefined : "noopener noreferrer"} aria-label={item.label} title={item.label}>
+            <span className="radman-social-float-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{item.icon}</svg></span><span className="radman-contact-slot"><span className="radman-contact-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{item.icon}</svg>
             </span></span>
             <span className="radman-contact-copy"><strong>{english ? item.label : item.labelFa}</strong><bdi dir="ltr">{item.detail}</bdi></span>
