@@ -249,7 +249,7 @@ export default async function Home() {
               </h2>
               <p>{english ? homepageSections.contact.description_en : "برای مشاوره، دریافت اطلاعات بیشتر یا شروع یک همکاری حرفه‌ای، از راه‌های زیر با ما در ارتباط باشید."}</p>
             </div>
-            <RadmanContactSocialOrbit />
+            <RadmanContactSocialOrbit english={english} />
           </div>
         </div>
       </section>
