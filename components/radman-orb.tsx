@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+
 export default function RadmanOrb({ locale = "fa" }: { locale?: "fa" | "en" }) {
   return (
     <div className="radman-visual-hero radman-signature-scene">
@@ -140,22 +142,22 @@ export default function RadmanOrb({ locale = "fa" }: { locale?: "fa" | "en" }) {
         </g>
       </svg>
       <div className="radman-domain-glass-layer">
-        <div className="radman-domain-glass radman-domain-software" dir={locale === "en" ? "ltr" : "rtl"}>
+        <Link href={`${locale === "en" ? "/en" : ""}/services/software-web-development`} aria-label={locale === "en" ? "توسعه نرم‌افزار و وب" : "توسعه نرم‌افزار و وب"} className="radman-domain-glass radman-domain-software" dir={locale === "en" ? "ltr" : "rtl"}>
           <span className="radman-domain-icon radman-domain-icon-software"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2.2"/><path d="M8 21h8M12 18v3M7 8h4M7 11h2M13 11h4M13 14h4"/></svg></span>
           <span className="radman-domain-copy"><strong>{locale === "en" ? "Software & web development" : "توسعه نرم‌افزار و وب"}</strong><small>{locale === "en" ? "SOFTWARE • WEB • DIGITAL" : "SOFTWARE • WEB • DIGITAL"}</small></span><i className="radman-domain-status" />
-        </div>
-        <div className="radman-domain-glass radman-domain-ai" dir={locale === "en" ? "ltr" : "rtl"}>
+        </Link>
+        <Link href={`${locale === "en" ? "/en" : ""}/services/artificial-intelligence-data`} aria-label={locale === "en" ? "هوش مصنوعی و داده" : "هوش مصنوعی و داده"} className="radman-domain-glass radman-domain-ai" dir={locale === "en" ? "ltr" : "rtl"}>
           <span className="radman-domain-icon radman-domain-icon-ai"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM12 2v3M12 19v3M2 12h3M19 12h3M7 7 5.5 5.5M17 7l1.5-1.5M7 17l-1.5 1.5M17 17l1.5 1.5"/></svg></span>
           <span className="radman-domain-copy"><strong>{locale === "en" ? "AI & data" : "هوش مصنوعی و داده"}</strong><small>{locale === "en" ? "INTELLIGENCE • ANALYTICS" : "INTELLIGENCE • ANALYTICS"}</small></span><i className="radman-domain-status" />
-        </div>
-        <div className="radman-domain-glass radman-domain-network" dir={locale === "en" ? "ltr" : "rtl"}>
+        </Link>
+        <Link href={`${locale === "en" ? "/en" : ""}/services/network-infrastructure`} aria-label={locale === "en" ? "شبکه و زیرساخت" : "شبکه و زیرساخت"} className="radman-domain-glass radman-domain-network" dir={locale === "en" ? "ltr" : "rtl"}>
           <span className="radman-domain-icon radman-domain-icon-network"><svg viewBox="0 0 24 24" fill="none"><rect x="8" y="3" width="8" height="6" rx="1.5"/><rect x="2.5" y="16" width="8" height="5" rx="1.3"/><rect x="13.5" y="16" width="8" height="5" rx="1.3"/><path d="M12 9v3.5M6.5 16v-3.5h11V16"/></svg></span>
           <span className="radman-domain-copy"><strong>{locale === "en" ? "Network & infrastructure" : "شبکه و زیرساخت"}</strong><small>{locale === "en" ? "NETWORK • SERVER • CLOUD" : "NETWORK • SERVER • CLOUD"}</small></span><i className="radman-domain-status" />
-        </div>
-        <div className="radman-domain-glass radman-domain-security" dir={locale === "en" ? "ltr" : "rtl"}>
+        </Link>
+        <Link href={`${locale === "en" ? "/en" : ""}/services/security-surveillance`} aria-label={locale === "en" ? "امنیت و نظارت هوشمند" : "امنیت و نظارت هوشمند"} className="radman-domain-glass radman-domain-security" dir={locale === "en" ? "ltr" : "rtl"}>
           <span className="radman-domain-icon radman-domain-icon-security"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 19 6v5.2c0 4.5-2.8 7.8-7 9.8-4.2-2-7-5.3-7-9.8V6l7-3Z"/><path d="m9 12 2 2 4-4M3 8l2-1M21 8l-2-1"/></svg></span>
           <span className="radman-domain-copy"><strong>{locale === "en" ? "Security & smart surveillance" : "امنیت و نظارت هوشمند"}</strong><small>{locale === "en" ? "SECURITY • CCTV • CONTROL" : "SECURITY • CCTV • CONTROL"}</small></span><i className="radman-domain-status" />
-        </div>
+        </Link>
       </div>   </div>
   );
 }
