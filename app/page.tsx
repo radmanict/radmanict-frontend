@@ -248,14 +248,14 @@ export default async function Home() {
             <p>{english ? homepageSections.contact.description_en : "برای مشاوره، دریافت اطلاعات بیشتر یا شروع یک همکاری حرفه‌ای، از راه‌های زیر با ما در ارتباط باشید."}</p>
           </div>
           <div className="radman-contact-grid">
-            <a className="radman-contact-card" href={`mailto:${homepageSections.contact.email}`} style={{"--radman-contact-brand":"#229799"} as React.CSSProperties}>
+            <a className="radman-contact-card radman-contact-email" href={`mailto:${homepageSections.contact.email}`}>
               <span className="radman-contact-slot"><span className="radman-contact-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5zm1.8.1 7.2 5.7 7.2-5.7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/><path d="m4 7 6.8 5.4a2 2 0 0 0 2.4 0L20 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
               </span></span>
               <span className="radman-contact-copy"><strong>{english ? "Email us" : "ارتباط از طریق ایمیل"}</strong><bdi dir="ltr">{homepageSections.contact.email}</bdi></span>
               <svg className="radman-contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
             </a>
-            <a className="radman-contact-card" href="https://instagram.com/radmanict.ir" target="_blank" rel="noopener noreferrer" style={{"--radman-contact-brand":"#9A5B87"} as React.CSSProperties}>
+            <a className="radman-contact-card radman-contact-instagram" href="https://instagram.com/radmanict.ir" target="_blank" rel="noopener noreferrer">
               <span className="radman-contact-slot"><span className="radman-contact-icon">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor"/></svg>
               </span></span>
