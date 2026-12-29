@@ -7245,3 +7245,106 @@ html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-copy bdi{col
  .radman-contact-intro-stage .radman-social-link:before,
  .radman-contact-intro-stage .radman-social-link:after{transition:none!important}
 }
+
+
+/* Final visual tuning: controlled brand accents, premium neutral card surfaces,
+   and immediate text removal when returning to the floating-icon state. */
+.radman-contact-intro-stage .radman-social-link{
+  border-color:color-mix(in srgb,var(--social-brand) 58%,#aeb7c2);
+  color:var(--social-brand);
+  background:linear-gradient(145deg,#ffffff 0%,#f1f3f5 58%,#e6e9ed 100%);
+  box-shadow:0 10px 26px rgba(27,36,49,.16),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.radman-contact-intro-stage .radman-contact-icon{
+  color:var(--social-brand);
+  background:linear-gradient(145deg,#fff 0%,color-mix(in srgb,var(--social-brand) 9%,#f3f5f7) 100%);
+  box-shadow:0 7px 20px color-mix(in srgb,var(--social-brand) 23%,transparent),inset 0 0 0 1px rgba(255,255,255,.92);
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link{
+  border:1px solid rgba(105,117,132,.2);
+  background:transparent;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:before{
+  border:1px solid rgba(105,117,132,.2);
+  background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(239,242,245,.94));
+  box-shadow:0 9px 26px rgba(35,45,58,.075),inset 0 1px 0 rgba(255,255,255,.96);
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:after{
+  background:linear-gradient(110deg,transparent 10%,color-mix(in srgb,var(--social-brand) 7%,transparent));
+  opacity:.75;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-icon{
+  color:var(--social-brand);
+  background:linear-gradient(145deg,#fff 0%,color-mix(in srgb,var(--social-brand) 10%,#edf0f3) 100%);
+  box-shadow:0 5px 16px color-mix(in srgb,var(--social-brand) 20%,transparent),inset 0 0 0 1px rgba(255,255,255,.96);
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy strong{color:#4b5563;opacity:1}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy bdi{color:var(--social-brand)}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-arrow{
+  border-color:color-mix(in srgb,var(--social-brand) 25%,#cbd1d8);
+  color:var(--social-brand);
+  background:rgba(255,255,255,.72);
+}
+@media(hover:hover) and (pointer:fine){
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover{
+   border-color:color-mix(in srgb,var(--social-brand) 42%,#9ba6b3);
+   box-shadow:0 17px 38px rgba(30,41,55,.13);
+ }
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover:before{
+   border-color:color-mix(in srgb,var(--social-brand) 38%,#aeb8c4);
+   background:linear-gradient(135deg,#fff,color-mix(in srgb,var(--social-brand) 5%,#edf0f3));
+   box-shadow:0 17px 38px rgba(30,41,55,.13),0 0 0 3px color-mix(in srgb,var(--social-brand) 7%,transparent);
+ }
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover .radman-contact-icon{
+   box-shadow:0 9px 22px color-mix(in srgb,var(--social-brand) 28%,transparent),inset 0 0 0 1px #fff;
+ }
+ .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:hover .radman-contact-arrow{
+   background:var(--social-brand);border-color:var(--social-brand);color:#fff;
+ }
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-link{
+  border-color:color-mix(in srgb,var(--social-brand) 48%,#596574);
+  color:var(--social-brand);
+  background:linear-gradient(145deg,#35404d 0%,#222c38 100%);
+  box-shadow:0 12px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.07);
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-contact-icon{
+  color:var(--social-brand);
+  background:linear-gradient(145deg,#3b4653,#222d39);
+  box-shadow:0 7px 20px color-mix(in srgb,var(--social-brand) 20%,transparent),inset 0 1px 0 rgba(255,255,255,.09);
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-social-link:before{
+  border-color:rgba(174,188,203,.17);
+  background:linear-gradient(135deg,rgba(53,64,78,.97),rgba(31,41,53,.97));
+  box-shadow:0 12px 30px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045);
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy strong{color:#d7dee7}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy bdi{color:color-mix(in srgb,var(--social-brand) 72%,#dce5ef)}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-icon{
+  background:linear-gradient(145deg,#3b4653,#27323f);
+  box-shadow:0 7px 20px color-mix(in srgb,var(--social-brand) 18%,transparent),inset 0 1px 0 rgba(255,255,255,.08);
+}
+html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-arrow{
+  border-color:color-mix(in srgb,var(--social-brand) 30%,#657181);
+  background:rgba(255,255,255,.045);color:var(--social-brand);
+}
+/* No text or arrow is allowed to leak beside the icons in floating mode. */
+.radman-contact-intro-stage .radman-social-stage:not(.is-stacked) .radman-contact-copy,
+.radman-contact-intro-stage .radman-social-stage:not(.is-stacked) .radman-contact-arrow{
+  display:none!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  translate:0 0!important;
+  transition:none!important;
+  animation:none!important;
+  pointer-events:none!important;
+}
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-copy,
+.radman-contact-intro-stage .radman-social-stage.is-stacked .radman-contact-arrow{
+  display:block!important;
+  visibility:visible!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .radman-contact-intro-stage .radman-social-stage:not(.is-stacked) .radman-contact-copy,
+ .radman-contact-intro-stage .radman-social-stage:not(.is-stacked) .radman-contact-arrow{display:none!important}
+}
