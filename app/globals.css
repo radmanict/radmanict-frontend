@@ -7348,3 +7348,48 @@ html[data-theme="dark"] .radman-contact-intro-stage .radman-social-stage.is-stac
  .radman-contact-intro-stage .radman-social-stage:not(.is-stacked) .radman-contact-copy,
  .radman-contact-intro-stage .radman-social-stage:not(.is-stacked) .radman-contact-arrow{display:none!important}
 }
+
+
+/* Contact intro refinement: graphite typewriter and calmer, more open hierarchy. */
+.radman-contact-intro-stage .radman-contact-intro h2{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:15px;
+  margin:16px 0 20px;
+  line-height:1.75;
+}
+.radman-contact-intro-stage .radman-contact-brand{
+  color:#5C5C5C!important;
+  font-size:clamp(22px,2.1vw,27px)!important;
+  line-height:1.8!important;
+}
+.radman-contact-intro-stage .radman-contact-type{
+  display:inline-flex;
+  align-items:baseline;
+  justify-content:center;
+  min-height:1.8em;
+  color:#5C5C5C!important;
+  font-size:clamp(19px,1.8vw,23px)!important;
+  line-height:1.9!important;
+  font-weight:600;
+}
+.radman-contact-intro-stage .radman-contact-type i{
+  background:#5C5C5C!important;
+}
+.radman-contact-intro-stage .radman-contact-tag{
+  font-size:10px!important;
+  letter-spacing:.12em;
+}
+.radman-contact-intro-stage .radman-contact-intro p{
+  margin-top:17px;
+  font-size:13px!important;
+  line-height:2.15!important;
+}
+@media(max-width:640px){
+  .radman-contact-intro-stage .radman-contact-intro h2{gap:12px;margin:14px 0 18px}
+  .radman-contact-intro-stage .radman-contact-brand{font-size:20px!important}
+  .radman-contact-intro-stage .radman-contact-type{font-size:18px!important;line-height:2!important}
+  .radman-contact-intro-stage .radman-contact-tag{font-size:9px!important}
+  .radman-contact-intro-stage .radman-contact-intro p{font-size:12px!important;line-height:2.1!important;margin-top:14px}
+}
