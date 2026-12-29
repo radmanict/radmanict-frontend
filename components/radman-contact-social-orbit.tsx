@@ -11,7 +11,7 @@ const socialLinks = [
   { id: "whatsapp", label: "WhatsApp", detail: "+00 000 000 0000", href: "https://wa.me/0000000000", icon: <><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5c.5 2 2 3.5 4 4.5l1.5-1 2 1c-.2 1.5-1.2 2.2-2.5 2.2-3.5-.5-6.5-3.5-7-7C7 7 8 6 9.5 6Z"/></> },
 ];
 
-export default function RadmanContactSocialOrbit() {
+export default function RadmanContactSocialOrbit({ english }: { english: boolean }) {
   const [stacked, setStacked] = useState(false);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function RadmanContactSocialOrbit() {
             <span className="radman-contact-slot"><span className="radman-contact-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{item.icon}</svg>
             </span></span>
-            <span className="radman-contact-copy"><strong>{item.label}</strong><bdi dir="ltr">{item.detail}</bdi></span>
+            <span className="radman-contact-copy"><strong>{english ? item.label : ({ phone: "تماس تلفنی", telegram: "تلگرام", instagram: "اینستاگرام", channel: "کانال تلگرام", group: "گروه تلگرام", whatsapp: "واتساپ" } as const)[item.id]}</strong><bdi dir="ltr">{item.detail}</bdi></span>
             <svg className="radman-contact-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </a>
         ))}
