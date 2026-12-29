@@ -6850,3 +6850,84 @@ html[data-theme="dark"] .radman-visual-hero .rhv-artwork{
   .radman-signature-scene:after,.radman-signature-scene .rs-specular-sweep,
   .radman-signature-scene .rs-light-architecture{animation:none!important}
 }
+
+
+/* RADMAN SIGNATURE — stronger independent motion for each physical element */
+.radman-signature-scene .rs-tower{
+  animation:rsTowerMotion 7.2s cubic-bezier(.42,0,.58,1) infinite!important;
+}
+.radman-signature-scene .rs-workstation{
+  animation:rsWorkstationMotion 6.4s ease-in-out -1.7s infinite!important;
+}
+.radman-signature-scene .rs-switch{
+  animation:rsSwitchMotion 5.6s ease-in-out -2.4s infinite!important;
+}
+.radman-signature-scene .rs-camera{
+  transform-box:fill-box;transform-origin:50% 40%;
+  animation:rsCameraMotion 5.2s ease-in-out -1.1s infinite!important;
+}
+.radman-signature-scene .rs-ai{
+  transform-box:fill-box;transform-origin:50% 50%;
+  animation:rsAiMotion 5.9s ease-in-out -3s infinite!important;
+}
+.radman-signature-scene .rs-rack{
+  animation:rsRackMotion 6.8s ease-in-out -2s infinite!important;
+}
+.radman-signature-scene .rs-plinth{
+  animation:rsPlinthMotion 9s ease-in-out infinite!important;
+}
+.radman-signature-scene .rs-server-bays circle,
+.radman-signature-scene .rs-ai-nodes circle{
+  animation:rsSignalPulse 1.15s ease-in-out infinite alternate!important;
+}
+.radman-signature-scene .rs-particles circle{
+  animation:rsParticleMotion 5.4s ease-in-out infinite!important;
+}
+.radman-signature-scene .rs-particles circle:nth-child(3n){animation-delay:-1.8s!important}
+.radman-signature-scene .rs-particles circle:nth-child(3n + 1){animation-delay:-3.2s!important}
+@keyframes rsTowerMotion{
+  0%,100%{transform:translate3d(0,0,0) rotate(0deg)}
+  28%{transform:translate3d(0,-8px,0) rotate(-.22deg)}
+  62%{transform:translate3d(0,-13px,0) rotate(.18deg)}
+}
+@keyframes rsWorkstationMotion{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  36%{transform:translate3d(-5px,-9px,0) rotate(-.55deg)}
+  72%{transform:translate3d(3px,-4px,0) rotate(.3deg)}
+}
+@keyframes rsSwitchMotion{
+  0%,100%{transform:translate3d(0,0,0)}
+  42%{transform:translate3d(-7px,-10px,0)}
+  76%{transform:translate3d(3px,-3px,0)}
+}
+@keyframes rsCameraMotion{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  32%{transform:translate3d(4px,-7px,0) rotate(2.2deg)}
+  68%{transform:translate3d(-3px,-3px,0) rotate(-1.5deg)}
+}
+@keyframes rsAiMotion{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  38%{transform:translate3d(5px,-11px,0) rotate(1.15deg)}
+  74%{transform:translate3d(-3px,-5px,0) rotate(-.7deg)}
+}
+@keyframes rsRackMotion{
+  0%,100%{transform:translate3d(0,0,0) rotate(0)}
+  35%{transform:translate3d(0,-12px,0) rotate(.45deg)}
+  70%{transform:translate3d(2px,-5px,0) rotate(-.3deg)}
+}
+@keyframes rsPlinthMotion{
+  0%,100%{transform:translate3d(0,0,0);opacity:.96}
+  50%{transform:translate3d(0,3px,0);opacity:1}
+}
+@keyframes rsParticleMotion{
+  0%,100%{opacity:.18;transform:translate3d(0,9px,0) scale(.8)}
+  48%{opacity:.92;transform:translate3d(7px,-15px,0) scale(1.35)}
+}
+@media(prefers-reduced-motion:reduce){
+  .radman-signature-scene .rs-tower,.radman-signature-scene .rs-workstation,
+  .radman-signature-scene .rs-switch,.radman-signature-scene .rs-camera,
+  .radman-signature-scene .rs-ai,.radman-signature-scene .rs-rack,
+  .radman-signature-scene .rs-plinth,.radman-signature-scene .rs-particles circle{
+    animation:none!important;transform:none!important
+  }
+}
