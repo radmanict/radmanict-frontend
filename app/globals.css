@@ -7259,3 +7259,23 @@ html[data-theme="dark"] .radman-social-stage.is-stacked .radman-social-link .rad
 @media(prefers-reduced-motion:reduce){
   .radman-social-link,.radman-social-stage,.radman-social-dock{transition:none!important}
 }
+
+
+/* Give the floating-to-card reflow a perceptible, staggered entrance. */
+@keyframes radmanSocialStackIn{
+  0%{opacity:.42;transform:translateY(22px) scale(.94);filter:blur(2px)}
+  72%{opacity:1;filter:blur(0)}
+  100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+.radman-social-stage.is-stacked .radman-social-link{
+  animation:radmanSocialStackIn 1.25s cubic-bezier(.2,.72,.18,1) both!important;
+}
+.radman-social-stage.is-stacked .radman-social-link:nth-child(1){animation-delay:0ms!important}
+.radman-social-stage.is-stacked .radman-social-link:nth-child(2){animation-delay:85ms!important}
+.radman-social-stage.is-stacked .radman-social-link:nth-child(3){animation-delay:170ms!important}
+.radman-social-stage.is-stacked .radman-social-link:nth-child(4){animation-delay:255ms!important}
+.radman-social-stage.is-stacked .radman-social-link:nth-child(5){animation-delay:340ms!important}
+.radman-social-stage.is-stacked .radman-social-link:nth-child(6){animation-delay:425ms!important}
+@media(prefers-reduced-motion:reduce){
+  .radman-social-stage.is-stacked .radman-social-link{animation:none!important}
+}
